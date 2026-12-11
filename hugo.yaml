@@ -1,3 +1,52 @@
+---
+baseURL: https://danielsanchezandrade.me/
+languageCode: es
+title: Daniel Sánchez Andrade
+defaultContentLanguage: es
+
+languages:
+  es:
+    languageCode: es
+    languageName: Español
+    title: Daniel Sánchez Andrade
+    weight: 1
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+enableEmoji: true
+
+params:
+  gitRepo: https://github.com/drdandrade/drdandrade.github.io
+  gitBranch: main
+  topNavbar:
+    maxVisibleSections: 5
+  features:
+    theme:
+      enable: true
+      services:
+        light: true
+        dark: true
+        default: system
+    portfolio:
+      enable: false
+    blog:
+      enable: false
+    notes:
+      enable: false
+    toc:
+      enable: false
+    tags:
+      enable: false
+
 module:
   hugoVersion:
     min: "0.146.0"
@@ -23,3 +72,4 @@ module:
     target: static/files
   - source: ../../node_modules/katex/dist/fonts
     target: static/fonts
+---
