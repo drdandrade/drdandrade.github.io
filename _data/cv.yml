@@ -1,0 +1,13 @@
+cv:
+  name: Daniel Sánchez Andrade
+  label: Estudiante de Medicina
+  email: danielsanchezandrade@ieee.org
+  location: Puebla, México
+  image: ""
+  summary: Estudiante de Medicina en México, con interés en derecho médico y sanitario.
+
+  social_networks:
+    - network: GitHub
+      username: drdandrade
+    - network: LinkedIn
+      username: daniel-sanchez-andrade

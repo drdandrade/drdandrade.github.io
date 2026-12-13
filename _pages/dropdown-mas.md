@@ -1,0 +1,22 @@
+---
+layout: page
+title: más
+nav: true
+nav_order: 6
+dropdown: true
+children:
+  - title: english
+    permalink: /english/
+  - title: faqs
+    permalink: /faqs/
+  - title: media
+    permalink: /media/
+  - title: consultas
+    permalink: /consultas/
+  - title: eventos
+    permalink: /eventos/
+  - title: cursos
+    permalink: /cursos/
+  - title: recomendaciones
+    permalink: /recomendaciones/
+---
