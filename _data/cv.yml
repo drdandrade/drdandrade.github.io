@@ -1,13 +1,209 @@
 cv:
   name: Daniel Sanchez Andrade
-  label: Estudiante de Medicina
+  label: Estudiante de Medicina y Derecho
   email: danielsanchezandrade@ieee.org
   location: Puebla, México
-  image: ""
-  summary: Estudiante de Medicina en México, con interés en derecho médico y sanitario.
-
+  image: ''
+  summary: Estudiante de tercer año de las licenciaturas en Medicina y Derecho, con formación previa en atención prehospitalaria, ciencias biomédicas y ciencias computacionales con especialización en Ciencia de Datos. Fundador y director de Omicademy, escuela online de idiomas para profesionales de la salud y el derecho, y presidente fundador de la Sociedad de Ingeniería en Medicina y Biología (EMBS) del IEEE en la Benemérita Universidad Autónoma de Puebla. Experiencia en investigación, docencia, divulgación científica y traducción e interpretación médica y jurídica para clientes del sector sanitario y corporativo en Estados Unidos y el Reino Unido. Le apasiona la convergencia de la medicina, la ingeniería, el derecho y la tecnología para abordar los desafíos de la salud global. Tras completar su formación médica planea continuar en la Maestría en Filosofía de la Ciencia y la Especialización en Estadística Aplicada en la UNAM.
   social_networks:
-    - network: GitHub
-      username: drdandrade
-    - network: LinkedIn
-      username: daniel-sanchez-andrade
+  - network: GitHub
+    username: drdandrade
+  - network: LinkedIn
+    username: daniel-sanchez-andrade
+  sections:
+    education:
+    - institution: Universidad de la Salud del Estado de Puebla (USEP)
+      area: Medicina
+      degree: Licenciatura en Médico Cirujano
+      start_date: '2024'
+      end_date: '2030'
+      location: Puebla, México
+      summary: Instructor Honorario del Departamento de Inmunología.
+    - institution: Universidad Nacional Autónoma de México (UNAM)
+      area: Derecho
+      degree: Licenciatura en Derecho
+      start_date: '2025'
+      end_date: '2030'
+      location: México
+    - institution: University of the People
+      area: Computer Science
+      degree: Associate's Degree in Computer Science
+      start_date: '2023'
+      end_date: '2026'
+    - institution: Benemérita Universidad Autónoma de Puebla (BUAP)
+      area: Ciencias Biomédicas
+      degree: Licenciatura en Ciencias Biomédicas (créditos transferidos a Medicina)
+      location: Puebla, México
+      highlights:
+      - Estudiante de intercambio en la Facultad de Ingeniería Eléctrica de la Universidad Tecnológica de Panamá en 2023, cursos selectos de Circuitos Eléctricos.
+    - institution: Bachillerato Internacional
+      area: Concentración en Estadística, Biología y Economía
+      degree: Programa del Diploma del Bachillerato Internacional
+      start_date: '2017'
+      end_date: '2020'
+      summary: 38/45 puntos (percentil 70), la puntuación más alta de la certificación internacional desde la apertura del Bachillerato hasta la fecha.
+    experience:
+    - company: Omicademy
+      position: Fundador, director general e instructor principal
+      start_date: '2024'
+      end_date: present
+      summary: Escuela online de idiomas para profesionales de la salud y el derecho.
+      highlights:
+      - Liderazgo de un equipo multidisciplinario enfocado en bioingeniería, medicina y ciencia.
+      - Desarrollo de estrategias para la divulgación científica y la investigación independiente.
+      - Promoción del talento científico-tecnológico joven en México.
+    - company: LanguageLine Solutions
+      position: Intérprete médico profesional
+      start_date: '2025'
+      end_date: '2025'
+      highlights:
+      - Interpretación médica consecutiva inglés-español entre personal sanitario y pacientes.
+      - Precisión terminológica y cultural en consultas, procedimientos y emergencias.
+      - Cumplimiento de códigos de ética y confidencialidad (HIPAA).
+    - company: Sociedad de Ingeniería en Medicina y Biología (EMBS) del IEEE, BUAP
+      position: Fundador, Presidente y Asociado de Asuntos Públicos
+      start_date: '2024'
+      end_date: '2025'
+      location: Puebla, México
+      highlights:
+      - Fundó y consolidó la sección estudiantil, con actividades en nanotecnología médica, biosensores, ingeniería clínica y biología sintética.
+      - Apoyó la estrategia de comunicación y asuntos públicos.
+    - company: GGA Solutions
+      position: Procesador de documentos de seguros de vehículos
+      start_date: '2024'
+      end_date: '2024'
+      summary: Procesamiento y verificación de documentos de seguros de vehículos con alta precisión y eficiencia.
+    - company: Duolingo Inc.
+      position: Embajador Global y Experto en Idiomas
+      start_date: '2022'
+      end_date: '2023'
+      highlights:
+      - Organización y facilitación de eventos virtuales de intercambio de idiomas para una comunidad global.
+      - Profesor de español, inglés y esperanto para estudiantes de todos los niveles (+10,000 estudiantes, +450 clases en directo, valoración media de 4.97/5.00).
+    - company: Organización del Bachillerato Internacional
+      position: Revisor de trabajos de investigación y asistente de docencia y laboratorio
+      summary: Revisión de investigaciones preuniversitarias en Biología y Fisiología Humana; asistente en clases de Biología Nivel Medio y Superior.
+    - company: Clases particulares
+      position: Profesor particular de ciencias y matemáticas
+      start_date: '2020'
+      end_date: present
+    - company: Mexicana de Salud y Biotecnología (MEXSABI)
+      position: Miembro del consejo académico
+      start_date: 2025-02
+      summary: Estrategia académica, contenido científico e iniciativas educativas en salud y biotecnología.
+    - company: Dendritic
+      position: Vicepresidente y jefe del Comité de Innovación
+      start_date: 2024-09
+      summary: Estrategia de innovación y evaluación de proyectos en biotecnología y ciencias de la salud.
+    - company: IEEE Nuclear and Plasma Sciences Society
+      position: Secretario y embajador de posgrado; fundador y presidente del capítulo BUAP
+      start_date: 2025-02
+      summary: 'Capítulo estudiantil NPSS BUAP: ciencia nuclear, física de plasmas y aplicaciones médicas.'
+    publications:
+    - title: Asociación de la microbiota intestinal y el desarrollo de trastorno depresivo mayor
+      authors:
+      - Daniel Sanchez Andrade
+      journal: II Congreso Internacional de Microbiología Básica y Aplicada
+      date: '2019'
+    - title: Tendencias de Investigación y Desarrollo en Rehabilitación en países líderes en investigación en Latinoamérica (2000-2026)
+      authors:
+      - Daniel Sanchez Andrade
+      journal: XIII Congreso Internacional de Investigación en Rehabilitación y XX Jornadas de Médicos Residentes del Instituto Nacional de Rehabilitación
+    - title: 'El hábito no hace al monje: malas prácticas en pesquisas por estudiantes de medicina'
+      authors:
+      - Daniel Sanchez Andrade
+      journal: 'Congreso Internacional: Diálogos entre el saber médico y las humanidades, Sociedad Mexicana de Historia y Filosofía de la Medicina'
+    - title: 'Blackbook: Approaches to Medical Presentations (traducción al español, en preparación)'
+      authors:
+      - Daniel Sanchez Andrade
+      journal: University of Calgary
+      date: '2027'
+    - title: Asociación del uso de lenguaje explícito con modelos de lenguaje grandes (LLM) y trato deshumano en estudiantes y personal profesional de un instituto de salud público en México
+      authors:
+      - Daniel Sanchez Andrade
+      journal: En preparación
+    - title: Revisión del status quo de la alfabetización tecnológica en materia de salud por parte de estudiantes y trabajadores de un instituto de salud público en México
+      authors:
+      - Daniel Sanchez Andrade
+      journal: En preparación
+    - title: El estatus actual de la necesidad de programas híbridos de pregrado y posgrado en materia de medicina, ciencia y tecnología en el Valle de México
+      authors:
+      - Daniel Sanchez Andrade
+      journal: En preparación
+    certifications:
+    - name: Salud pública y clínica (OPS/PAHO, IMSS, Secretaría de Salud)
+      summary: Manejo clínico de la coinfección TB/VIH; prevención combinada del VIH con énfasis en PrEP; diagnóstico y manejo clínico del dengue; mhGAP; medición automática precisa de la presión arterial (HEARTS); correcto llenado del certificado de defunción; NOM-004-SSA3-2012 Expediente Clínico; enfermedades del trabajo; buena práctica en la prescripción; resistencia antimicrobiana para el primer nivel de atención.
+    - name: Habilidades clínicas y de laboratorio
+      summary: Electrocardiografía e interpretación de exámenes de laboratorio (UNAM, UPAEP, 2023); Soporte Vital Básico (SVB) y patógenos transmitidos por la sangre (2020).
+    - name: Inteligencia artificial y tecnología
+      summary: Ingeniería de mensajes para ChatGPT (Universidad de Vanderbilt, 2025); Microsoft 365 Copilot; Introducción a los conceptos de ingeniería (MIT Lincoln Laboratory, 2024); Inteligencia artificial para todos (DeepLearning.AI, 2024); programación en Python, terminal Linux y Google Suite (Universidad de Michigan).
+    - name: Interpretación médica y sanitaria (LanguageLine Solutions, 2024)
+      summary: Certified Medical Interpreter (CMI); Certified Healthcare Interpreter (CHI); terminología médica; cumplimiento HIPAA; ética profesional para intérpretes.
+    - name: Ingeniería biomédica y neurociencias (Coursera, BUAP, 2023)
+      summary: Fundamentos de ingeniería biomédica; dispositivos e instrumentación médica; biomateriales; ingeniería de tejidos; biomecánica; imagen médica; neurociencias y neuroanatomía; nanotecnología; propiedad intelectual; microbiología industrial.
+    - name: Ciencias biomédicas y datos (Coursera, 2023-2024)
+      summary: Bioinformática, genómica, proteómica, biología molecular y celular, genética, bioquímica, fisiología, anatomía, farmacología, patología, microbiología, inmunología, epidemiología, salud pública, ética médica, informática en salud, IA en salud, machine learning, Python, ciencia y análisis de datos, estadística para ciencias de la salud, métodos de investigación, escritura académica, diseño instruccional y curricular.
+    - name: Laboratorio clínico (Instituto de Capacitación de Occidente, 2022)
+      summary: Tecnología de laboratorio clínico; seguridad y bioseguridad; química clínica; hematología; microbiología; inmunología; parasitología; uroanálisis; banco de sangre; control de calidad.
+    - name: Soporte vital y primeros auxilios (2021-2022)
+      summary: BLS, ACLS y PALS (American Heart Association); NRP (American Academy of Pediatrics); Trauma Life Support (American College of Surgeons); primeros auxilios y RCP, primeros auxilios en áreas remotas (Cruz Roja Mexicana); primeros auxilios psicológicos, salud mental, prevención del suicidio y promoción de la salud (OMS).
+    - name: Docencia e idiomas (Duolingo, 2020)
+      summary: Certified Duolingo Educator; enseñanza del inglés; tecnología educativa; enseñanza en línea; evaluación de idiomas; gamificación en educación.
+    - name: Membresías IEEE (2025)
+      summary: Miembro profesional del IEEE y de EMBS, NPSS, Sensors Council, Education Society, Young Professionals y Life Sciences Community.
+    volunteering:
+    - company: Senado de la República
+      position: Parlamentarista, Segundo Parlamento Nacional de Salud
+      start_date: '2026'
+      end_date: '2026'
+      location: Ciudad de México, México
+      summary: Iniciativa con proyecto de decreto de reforma a la Ley General de Salud en materia de política de salud basada en evidencia e inversión estratégica en investigación para la salud (Red Mundial de Jóvenes Políticos).
+    - company: Clubes de Ciencia México
+      position: Voluntario y participante
+      summary: Participante en "Finding treatments for cancer, one gene at a time" (2023, Tecnológico de Monterrey campus Chihuahua y CIMAV) y en "La ciencia de la música" (2026, Universidad de Guadalajara); voluntario de la organización.
+    - company: Servicios Integrales de Atención Prehospitalaria SOS Puebla A.C.
+      position: Paramédico voluntario
+      start_date: 2019-06
+      end_date: 2020-03
+      location: Puebla, México
+    - company: Asociación de Scouts de México
+      position: Scout, voluntario y líder local
+      start_date: '2012'
+      end_date: '2018'
+    - company: Catedral de Puebla
+      position: Campanero
+    - company: Caballeros de Colón
+      position: Miembro
+    - company: Modelo de Naciones Unidas del Bachillerato Internacional 5 de Mayo (MUNB5M)
+      position: Presidente del Comité de la Asamblea General
+      start_date: 2018-09
+      end_date: 2019-02
+    - company: Vamos a la escuela, ¡yo invito!
+      position: Apoyo académico en matemáticas, español y ciencias para niños de primaria
+      start_date: 2018-09
+      end_date: 2019-02
+    - company: Biología (curso intensivo) y Komencu! (curso de esperanto)
+      position: Instructor
+      start_date: '2019'
+      end_date: '2019'
+      summary: Biología avanzada para estudiantes de secundaria rumbo a evaluaciones del Bachillerato Internacional (mayo-octubre 2019); esperanto para promover la comunicación internacional (enero-marzo 2019).
+    skills:
+    - label: Investigación
+      details: 'Intereses: interfaces cerebro-computadora, biofísica, bioimagen, cienciometría, comunicación animal, comportamiento y evolución, radiotrazadores, desarrollo económico y econometría, inteligencia computacional, metacognición, multiómica, nanomedicina, neuroética, neurotecnología, política de investigación, políticas públicas en salud, sistemas y redes complejas.'
+    - label: Membresías
+      details: International Neuroethics Society, American Academy of Neurology, Institute of Electrical and Electronics Engineers (IEEE); Instructor Honorario del Departamento de Inmunología de la USEP.
+    - label: Traducción e interpretación
+      details: Interpretación consecutiva médica y jurídica inglés-español, en contextos médicos, jurídicos y de emergencia.
+    - label: Comunicación científica
+      details: Contenidos interactivos en YouTube e Instagram sobre medicina nuclear, farmacología, fisiología, política científica y ciencia de la ciencia.
+    - label: Programas y reconocimientos
+      details: Cohorte 2025 de Aspire Leaders; taller de microscopía confocal y electrónica (Talleres Mexicanos de Bioimagen, 2025); beca completa para cursos de bioinformática y genómica en el Instituto Nacional de Medicina Genómica; participante en TeachMe Physio.
+    languages:
+    - label: Español
+      details: Nativo
+    - label: Inglés
+      details: C1 certificado
+    - label: Esperanto
+      details: B2 certificado
+    - label: Italiano y farsi
+      details: Nivel básico
