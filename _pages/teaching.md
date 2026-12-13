@@ -33,3 +33,7 @@ nav_order: 6
 - Ponente invitado, *Cómo elegir tu carrera ideal en STEM*, Sociedad Científica Juvenil (2023).
 - Comunicación científica en YouTube e Instagram con contenidos interactivos sobre medicina nuclear, farmacología, fisiología, política científica y ciencia de la ciencia.
 - Actividades y ponencias en la Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (OMS) en la USEP.
+
+## Recursos para estudiantes de medicina
+
+- **[Recursos interactivos de 6.º semestre](/recursos-interactivos-6-semestre/)**: 148 recursos interactivos de aprendizaje para las 8 materias de sexto semestre de Medicina (Farmacología, Ginecología y Obstetricia, Urología, Traumatología y Ortopedia, Endocrinología, Medicina Familiar y Comunitaria, Neurología y Psiquiatría), filtrables por especialidad y tipo de recurso.
