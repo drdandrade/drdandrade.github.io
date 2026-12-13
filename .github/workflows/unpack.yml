@@ -1,0 +1,24 @@
+name: Unpack al-folio site
+on:
+  push:
+    paths:
+      - "al-folio-site.zip"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site content
+        run: |
+          mkdir -p /tmp/site
+          unzip -o al-folio-site.zip -d /tmp/site
+          find . -maxdepth 1 ! -name .git ! -name al-folio-site.zip ! -name . -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          rm -f al-folio-site.zip .github/workflows/unpack.yml
+          git config user.name "Daniel Sánchez Andrade"
+          git config user.email "danielsanchezandrade@ieee.org"
+          git add -A
+          git commit -m "Nueva página personal con al-folio"
+          git push
