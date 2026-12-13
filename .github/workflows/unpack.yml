@@ -1,0 +1,21 @@
+name: Unpack site update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip update
+        run: |
+          unzip -o site-update2.zip
+          rm site-update2.zip
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "CV en formato JSONResume" || echo "nothing to commit"
+          git push
