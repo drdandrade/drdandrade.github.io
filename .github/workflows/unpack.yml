@@ -1,8 +1,6 @@
 name: Unpack al-folio site
 on:
-  push:
-    paths:
-      - "al-folio-site.zip"
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,9 +12,10 @@ jobs:
         run: |
           mkdir -p /tmp/site
           unzip -o al-folio-site.zip -d /tmp/site
-          find . -maxdepth 1 ! -name .git ! -name al-folio-site.zip ! -name . -exec rm -rf {} +
+          rm -rf /tmp/site/.github
+          find . -maxdepth 1 ! -name .git ! -name .github ! -name al-folio-site.zip ! -name . -exec rm -rf {} +
           cp -a /tmp/site/. .
-          rm -f al-folio-site.zip .github/workflows/unpack.yml
+          rm -f al-folio-site.zip
           git config user.name "Daniel Sánchez Andrade"
           git config user.email "danielsanchezandrade@ieee.org"
           git add -A
