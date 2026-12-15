@@ -11,6 +11,8 @@ children:
     permalink: /faqs/
   - title: media
     permalink: /media/
+  - title: social
+    permalink: /social/
   - title: consultas
     permalink: /consultas/
   - title: eventos

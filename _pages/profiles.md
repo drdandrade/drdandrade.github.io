@@ -14,4 +14,10 @@ profiles:
     more_info: >
       <p>Puebla, México</p>
       <p>danielsanchezandrade@ieee.org</p>
+  - align: left
+    content: about_lisseth.md
+    image_circular: false
+    more_info: >
+      <p>Universidad de la Salud del Estado de Puebla</p>
+      <p>Embajadora, Connectomics Research Competition 2026–2027 (Oxford · Cambridge · Toronto)</p>
 ---

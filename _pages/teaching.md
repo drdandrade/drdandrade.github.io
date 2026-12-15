@@ -36,4 +36,4 @@ nav_order: 6
 
 ## Recursos para estudiantes de medicina
 
-- **[Recursos interactivos de 6.º semestre](/recursos-interactivos-6-semestre/)**: 148 recursos interactivos de aprendizaje para las 8 materias de sexto semestre de Medicina (Farmacología, Ginecología y Obstetricia, Urología, Traumatología y Ortopedia, Endocrinología, Medicina Familiar y Comunitaria, Neurología y Psiquiatría), filtrables por especialidad y tipo de recurso.
+- **[Recursos interactivos de Medicina](/recursos-interactivos-6-semestre/)**: 2,632 recursos interactivos de aprendizaje para las 65 materias de toda la carrera de Medicina (de 1.º a 8.º semestre) más una compilación de recursos de investigación, filtrables por materia y tipo de recurso.
