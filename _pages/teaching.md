@@ -33,8 +33,3 @@ nav_order: 6
 - Ponente invitado, *Cómo elegir tu carrera ideal en STEM*, Sociedad Científica Juvenil (2023).
 - Comunicación científica en YouTube e Instagram con contenidos interactivos sobre medicina nuclear, farmacología, fisiología, política científica y ciencia de la ciencia.
 - Actividades y ponencias en la Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (OMS) en la USEP.
-
-## Recursos para estudiantes de medicina
-
-- **[Recursos interactivos de Medicina](/recursos-interactivos-6-semestre/)**: 2,632 recursos interactivos de aprendizaje para las 65 materias de toda la carrera de Medicina (de 1.º a 8.º semestre) más una compilación de recursos de investigación, filtrables por materia y tipo de recurso.
-- **[Recursos interactivos de Derecho — Plan 2125](/recursos-interactivos-derecho/)**: recursos interactivos de aprendizaje para las 63 materias de la Licenciatura en Derecho del Plan 2125 (SUAyED, UNAM), filtrables por materia y tipo de recurso.

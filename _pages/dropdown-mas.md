@@ -21,4 +21,8 @@ children:
     permalink: /cursos/
   - title: recomendaciones
     permalink: /recomendaciones/
+  - title: material de estudio de medicina
+    permalink: /recomendaciones/material-medicina/
+  - title: material de estudio de derecho
+    permalink: /recomendaciones/material-derecho/
 ---
