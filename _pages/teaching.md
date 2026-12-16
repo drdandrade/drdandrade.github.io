@@ -37,3 +37,4 @@ nav_order: 6
 ## Recursos para estudiantes de medicina
 
 - **[Recursos interactivos de Medicina](/recursos-interactivos-6-semestre/)**: 2,632 recursos interactivos de aprendizaje para las 65 materias de toda la carrera de Medicina (de 1.º a 8.º semestre) más una compilación de recursos de investigación, filtrables por materia y tipo de recurso.
+- **[Recursos interactivos de Derecho — Plan 2125](/recursos-interactivos-derecho/)**: recursos interactivos de aprendizaje para las 63 materias de la Licenciatura en Derecho del Plan 2125 (SUAyED, UNAM), filtrables por materia y tipo de recurso.

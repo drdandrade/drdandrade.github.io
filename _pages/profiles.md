@@ -15,6 +15,7 @@ profiles:
       <p>Puebla, México</p>
       <p>danielsanchezandrade@ieee.org</p>
   - align: left
+    image: lisseth-calva-alonso.jpg
     content: about_lisseth.md
     image_circular: false
     more_info: >
