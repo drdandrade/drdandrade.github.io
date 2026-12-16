@@ -170,11 +170,32 @@ category: work
   <div class="om-card">
     <p class="om-nivel">División de idiomas</p>
     <h3>Omicademy Connect</h3>
-    <p>La división de idiomas de Omicademy. Ofrece cursos de <strong>inglés médico</strong>, <strong>inglés legal</strong> e <strong>inglés general</strong>, entre ellos:</p>
+    <p>La división de idiomas de Omicademy. Estos son los cursos de inglés que ofrece, por área (17 en total):</p>
+    <p><strong>Medical English (10):</strong></p>
     <ul>
-      <li><strong>Medical English:</strong> terminología médica, exploración física, entrevista médica e interpretación consecutiva, farmacología y buena prescripción, laboratorios y procedimientos, inglés para urgencias, síntomas y diagnóstico, entre otros.</li>
-      <li><strong>Legal English:</strong> derecho de la salud, delitos y derecho penal, propiedad intelectual, <em>common law</em> y <em>civil law</em>, introducción a los juicios.</li>
-      <li><strong>General English:</strong> inglés intensivo y material complementario.</li>
+      <li>Clinical Medicine (Clark &amp; Clinical Diagnosis and Treatment)</li>
+      <li>Medical Terminology</li>
+      <li>Physical Examination</li>
+      <li>English for Scientists in Biology</li>
+      <li>Symptoms and Diagnosis (LANGE)</li>
+      <li>Medical Interview and Consecutive Interpretation</li>
+      <li>Basic Science Methods for Clinical Researchers</li>
+      <li>English for Urgent Care and Emergency Medicine</li>
+      <li>Pharmacology and Good Prescription</li>
+      <li>Labs and Procedures</li>
+    </ul>
+    <p><strong>Legal English (5):</strong></p>
+    <ul>
+      <li>Health Law</li>
+      <li>Crimes and Criminal Law</li>
+      <li>Intellectual Property</li>
+      <li>Common Law and Civil Law</li>
+      <li>Introduction to Trials</li>
+    </ul>
+    <p><strong>General English (2):</strong></p>
+    <ul>
+      <li>Inglés Intensivo</li>
+      <li>Material de Duolingo</li>
     </ul>
   </div>
 </div>
