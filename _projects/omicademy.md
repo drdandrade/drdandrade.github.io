@@ -1,11 +1,197 @@
 ---
 layout: page
 title: Omicademy
-description: Escuela online de idiomas para profesionales de la salud y el derecho, fundada y dirigida por Daniel Sanchez Andrade desde 2024.
+description: Academia de entrenamiento profesional de inglés y de asignaturas de salud y derecho, fundada y dirigida por Daniel Sanchez Andrade. Esta es su sede temporal en la web personal de Daniel; a mediano plazo Omicademy tendrá su propio dominio.
 importance: 1
 category: work
 ---
 
-Omicademy es una escuela online de idiomas para profesionales de la salud y el derecho. Daniel Sanchez Andrade es su fundador, director general e instructor principal desde 2024.
+<style>
+  .om-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    background: linear-gradient(120deg, #0b3c5d, #14666b, #7a2e7f, #0b3c5d);
+    background-size: 300% 300%;
+    animation: om-gradiente 14s ease infinite;
+  }
+  @keyframes om-gradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .om-hero h2 { color: #fff; margin-top: 0; }
+  .om-hero p { color: rgba(255, 255, 255, 0.92); }
+  .om-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .om-chip {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.85rem;
+    animation: om-flotar 5s ease-in-out infinite;
+  }
+  .om-chip:nth-child(2) { animation-delay: 0.6s; }
+  .om-chip:nth-child(3) { animation-delay: 1.2s; }
+  .om-chip:nth-child(4) { animation-delay: 1.8s; }
+  @keyframes om-flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .om-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem 0; }
+  .om-card {
+    border: 1px solid var(--global-divider-color, #ddd);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.25s ease;
+  }
+  .om-card.om-visible { opacity: 1; transform: translateY(0); }
+  .om-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
+  .om-card h3 { margin-top: 0; }
+  .om-nivel { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+  .om-socio-demo { border: 1px dashed var(--global-divider-color, #bbb); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0 1.5rem 0; text-align: center; }
+  .om-socio-grande { font-size: 2rem; font-weight: 700; margin: 0.6rem 0; }
+  .om-socio-demo button { margin: 0 0.25rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .om-hero, .om-chip { animation: none; }
+    .om-card { opacity: 1; transform: none; transition: none; }
+  }
+</style>
 
-Lidera un equipo multidisciplinario enfocado en bioingeniería, medicina y ciencia, con estrategias de divulgación científica e investigación independiente, y el objetivo de promover el talento científico-tecnológico joven en México.
+<div class="om-hero">
+  <h2>Omicademy</h2>
+  <p>Academia de entrenamiento profesional de <strong>inglés</strong> y de asignaturas de <strong>salud</strong> y <strong>derecho</strong> para colegas que lo requieran, además de cursos de alto rendimiento y material educativo. Fundada y dirigida por Daniel Sanchez Andrade, fundador, director general e instructor principal desde 2024, con un equipo multidisciplinario enfocado en bioingeniería, medicina y ciencia, divulgación científica e investigación independiente, y el objetivo de promover el talento científico-tecnológico joven en México.</p>
+  <div class="om-chips">
+    <span class="om-chip">Nivel superior</span>
+    <span class="om-chip">Nivel medio superior</span>
+    <span class="om-chip">Nivel básico</span>
+    <span class="om-chip">Idiomas y formación docente</span>
+  </div>
+</div>
+
+<p><em>Nota: esta sección es la sede temporal de Omicademy dentro de la página personal de Daniel. A mediano plazo, Omicademy se trasladará a su propio dominio web.</em></p>
+
+## Nivel superior
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">Nivel superior · Investigación</p>
+    <h3>Omicademy Research</h3>
+    <p>Programas de formación en investigación. Cada programa cuenta con un curso al final del cual las y los estudiantes realizan un <strong>proyecto final</strong>, en el que eligen trabajar en <strong>bibliometría</strong> o en <strong>tecnovigilancia</strong>.</p>
+  </div>
+  <div class="om-card">
+    <p class="om-nivel">Nivel superior · Internado</p>
+    <h3>OmicadeMIP</h3>
+    <p>Curso de preparación de <strong>dos meses</strong> para estudiantes que van a ingresar como <strong>Médicos Internos de Pregrado</strong> — de ahí sus siglas: <strong>MIP</strong>.</p>
+  </div>
+  <div class="om-card">
+    <p class="om-nivel">Nivel superior · Educación continua</p>
+    <h3>Omicademy Edu</h3>
+    <p>Academia de educación continua con cursos en temáticas selectas de nivel <strong>posgrado</strong> y de nivel <strong>pregrado</strong> para Derecho y para Medicina: ciencias básicas, ciencias clínicas y materias interdisciplinarias entre medicina y derecho.</p>
+    <p>Meta a futuro: que Omicademy Edu obtenga una <strong>primera certificación de la Red CONOCER</strong> de la Secretaría de Educación Pública, para que las y los estudiantes obtengan sus certificados y puedan agregarlos a su currículum y a su constancia de registro profesional.</p>
+  </div>
+</div>
+
+## Nivel medio superior
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">Medio superior · Admisión</p>
+    <h3>Omicademy STEM+</h3>
+    <p>Preparación preuniversitaria para estudiantes que buscan ingresar a <strong>ciencias de la salud</strong> y a carreras de <strong>ciencia y tecnología</strong>. STEM son las siglas de <em>Science, Technology, Engineering and Medicine</em>; el «+» es una cruz de salud y, en su logotipo, la T se sustituye por un estetoscopio: S🩺EM+.</p>
+  </div>
+  <div class="om-card">
+    <p class="om-nivel">Medio superior · Admisión</p>
+    <h3>Omicademy SocioLex</h3>
+    <p>Curso de preparación preuniversitaria para aspirantes a licenciaturas en <strong>ciencias sociales y derecho</strong>.</p>
+  </div>
+</div>
+
+<div class="om-socio-demo">
+  <p><strong>Identidad visual en exploración — SocioLex:</strong> estamos probando cómo se ve «Socio» como superíndice antes de «Lex», o «Lex» como subíndice de «Socio». Pruébalo aquí:</p>
+  <p class="om-socio-grande" id="om-socio-texto"><sup>Socio</sup>Lex</p>
+  <button type="button" id="om-socio-sup">Socio como superíndice</button>
+  <button type="button" id="om-socio-sub">Lex como subíndice</button>
+</div>
+
+## Nivel básico
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">Nivel básico · Niños y adolescentes</p>
+    <h3>Omicademy Kids&amp;Teens</h3>
+    <p>División para la educación básica: <strong>cursos de verano en ciencia y tecnología</strong> y <strong>cursos de regularización por edades</strong> para niñas, niños y adolescentes.</p>
+  </div>
+</div>
+
+## Idiomas
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">División de idiomas</p>
+    <h3>Omicademy Connect</h3>
+    <p>La división de idiomas de Omicademy. Ofrece cursos de <strong>inglés médico</strong>, <strong>inglés legal</strong> e <strong>inglés general</strong>, entre ellos:</p>
+    <ul>
+      <li><strong>Medical English:</strong> terminología médica, exploración física, entrevista médica e interpretación consecutiva, farmacología y buena prescripción, laboratorios y procedimientos, inglés para urgencias, síntomas y diagnóstico, entre otros.</li>
+      <li><strong>Legal English:</strong> derecho de la salud, delitos y derecho penal, propiedad intelectual, <em>common law</em> y <em>civil law</em>, introducción a los juicios.</li>
+      <li><strong>General English:</strong> inglés intensivo y material complementario.</li>
+    </ul>
+  </div>
+</div>
+
+<details>
+  <summary><strong>Catálogo en preparación — cursos de salud (en español)</strong></summary>
+  <p>Carpetas de cursos ya preparadas en el archivo de Omicademy, que alimentarán la oferta de salud y de derecho:</p>
+  <p>Anestesiología · Anatomía clínica · Bioquímica clínica · Cardiología · Cirugía (principios) · Cuidados críticos · Endocrinología · Farmacología en nutrición · Farmacología en fisioterapia · Farmacología en medicina de emergencias · Fisiología · Gastroenterología · Genética clínica · Genómica clínica · Hematología · Histología · Historia de la enfermedad · Medicina de emergencias · Medicina forense · Medicina legal · Medicina nuclear · Medicina reproductiva · Microbiología e inmunología clínicas · Nanomedicina · Nefrología · Neuroimagen (fundamentos) · Neuroinmunoendocrinología · Neurología · Neurología clínica y neuroanatomía · Neumología · Patología humana · Radiología · Rehabilitación neurológica · Sistemas de salud · Toxicología · Ultrasonografía · Virología · Biología del desarrollo · Diseño de investigación (fundamentos) · Técnicas de investigación · NOMs en la práctica clínica · Medicina de redes · <em>Nobel Stories</em> · Diagnóstico y tratamiento de heridas · Administración de farmacia · <em>Blackbook: Approaches to Medical Presentations</em>.</p>
+</details>
+
+## Entrenamiento docente
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">Formación docente · Material didáctico</p>
+    <h3>Campus Omicademy</h3>
+    <p>La división de entrenamiento docente. Se encarga de realizar el material didáctico de la academia:</p>
+    <ul>
+      <li>Diapositivas y traducciones de libros.</li>
+      <li><strong>OmiNotes</strong>: los <em>handouts</em> (folletos) oficiales para las clases.</li>
+      <li>Software de simulación.</li>
+      <li><em>Workbooks</em>.</li>
+      <li><em>Outlines</em> de cursos completos: guías para dar una clase, como un librillo de bolsillo para saber qué dar semana con semana o día con día.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var cards = document.querySelectorAll(".om-card");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("om-visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      cards.forEach(function (c) { io.observe(c); });
+    } else {
+      cards.forEach(function (c) { c.classList.add("om-visible"); });
+    }
+    var texto = document.getElementById("om-socio-texto");
+    var bSup = document.getElementById("om-socio-sup");
+    var bSub = document.getElementById("om-socio-sub");
+    if (texto && bSup && bSub) {
+      bSup.addEventListener("click", function () { texto.innerHTML = "<sup>Socio</sup>Lex"; });
+      bSub.addEventListener("click", function () { texto.innerHTML = "Socio<sub>Lex</sub>"; });
+    }
+  })();
+</script>
