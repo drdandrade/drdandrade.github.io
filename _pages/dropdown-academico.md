@@ -13,4 +13,6 @@ children:
     permalink: /people/
   - title: CV
     permalink: /cv/
+  - title: temáticas de posgrado (Omicademy)
+    permalink: /omicademy/tematicas-posgrado/
 ---

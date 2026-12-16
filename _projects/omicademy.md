@@ -76,6 +76,10 @@ category: work
 
 <p><em>Nota: esta sección es la sede temporal de Omicademy dentro de la página personal de Daniel. A mediano plazo, Omicademy se trasladará a su propio dominio web.</em></p>
 
+<p style="margin: 1rem 0;">
+  <a href="/omicademy/tematicas-posgrado/" class="btn btn-primary" role="button">Ver las temáticas de posgrado de Omicademy Edu →</a>
+</p>
+
 ## Nivel superior
 
 <div class="om-grid">
