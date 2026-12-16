@@ -94,6 +94,35 @@ category: work
     <h3>Omicademy Edu</h3>
     <p>Academia de educación continua con cursos en temáticas selectas de nivel <strong>posgrado</strong> y de nivel <strong>pregrado</strong> para Derecho y para Medicina: ciencias básicas, ciencias clínicas y materias interdisciplinarias entre medicina y derecho.</p>
     <p>Meta a futuro: que Omicademy Edu obtenga una <strong>primera certificación de la Red CONOCER</strong> de la Secretaría de Educación Pública, para que las y los estudiantes obtengan sus certificados y puedan agregarlos a su currículum y a su constancia de registro profesional.</p>
+    <p>Dentro de sus temáticas selectas de nivel posgrado se incorporará <strong>Roadmap to ENARM</strong>, el curso para aspirantes a especialidad médica que presentan el ENARM (Examen Nacional para Aspirantes a Residencias Médicas).</p>
+  </div>
+</div>
+
+## Qué incluye cada paquete
+
+<div class="om-grid">
+  <div class="om-card">
+    <p class="om-nivel">Posgrado · ENARM</p>
+    <h3>Roadmap to ENARM</h3>
+    <ul>
+      <li>Videoclases y calendario de estudio.</li>
+      <li>Flashcards digitales en formato Anki (y, si el estudiante lo desea, impresas sin costo adicional).</li>
+      <li><strong>Todas las Guías de Práctica Clínica (GPC) mexicanas impresas</strong>, enviadas a su casa.</li>
+      <li><strong>Las GPC internacionales del último año impresas</strong>, enviadas a su casa, por especialidad de referencia (las importantes).</li>
+      <li>Libro de mapas conceptuales (<em>workbook</em>) de los temas del ENARM, esencialmente de todas las GPC.</li>
+      <li>Manual de creación de mapas conceptuales, en videotutorial y en formato escrito sencillo, para usar CmapTools por su cuenta.</li>
+    </ul>
+  </div>
+  <div class="om-card">
+    <p class="om-nivel">Admisión · Medio superior y superior</p>
+    <h3>Paquetes de admisión (EXANI-II)</h3>
+    <ul>
+      <li>Videoclases.</li>
+      <li><em>Workbook</em> de mapas conceptuales.</li>
+      <li>Manual de creación de mapas conceptuales.</li>
+      <li>Flashcards digitales, únicamente en formato Anki.</li>
+    </ul>
+    <p>Además, los cursos de admisión se apoyan en sesiones en vivo, PowerPoints, OmiNotes interactivas, exámenes de revisión en Kahoot y asignaciones extra en Khan Academy.</p>
   </div>
 </div>
 
