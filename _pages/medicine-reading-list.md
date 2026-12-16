@@ -81,6 +81,16 @@ Libro principal («gold standard») y versión alternativa para cada una de las 
 | 62 | neurocirugía | Greenberg — *Handbook of Neurosurgery* — Thieme — (edición por verificar) | Winn (ed.) — *Youmans and Winn Neurological Surgery* — Elsevier — (edición por verificar) |
 | 63 | comunicación para la salud | Schiavo — *Health Communication: From Theory to Practice* — Jossey-Bass / Wiley — (edición por verificar) | Nutbeam et al. / Glanz, Rimer y Viswanath (eds.) — *Health Behavior and Health Education: Theory, Research, and Practice* — Jossey-Bass — (edición por verificar) |
 
+## Complemento transversal recomendado (agregado el 16 de diciembre de 2026)
+
+**Caldararo, Mario D. — *Pathognomonic Signs of Disease* — Jacket Media, LLC — 1st ed., 2026 — 460 pp. — ISBN 979-8-9968244-0-3 — [pathognomonic.com/book](https://pathognomonic.com/book)**
+
+Atlas visual a todo color que no sustituye al libro principal ni a la alternativa de ninguna materia: los complementa en varias a la vez, porque un signo patognomónico (especificidad del 100% para una sola enfermedad) se trabaja desde la exploración, el mecanismo, la imagen y el microscopio. Reúne 72 signos principales y 20 menciones honoríficas, cada uno con fotografía clínica, mecanismo, historia, diagnósticos que lo imitan y veredicto basado en evidencia sobre si realmente merece llamarse patognomónico.
+
+**Materias en las que se recomienda:** clínica propedéutica (su área natural, es semiología pura), anatomía patológica, fisiopatología, histología humana, radiología e imaginología, infectología, bacteriología, virología, micología, parasitología, oncología, dermatología, cardiología, oftalmología, hematología, genética, gastroenterología, reumatología, neurología y endocrinología. Ejemplos que justifican esa amplitud: células globoides (Krabbe) y cuerpos de Donovan (granuloma inguinal) en patología/histología; larva currens (estrongiloidiasis) en parasitología e infectología; coilocitos (VPH) en virología; columna de bambú (espondilitis anquilosante) en radiología y reumatología; pico de pájaro (acalasia) en gastroenterología; manchas café con leche (neurofibromatosis tipo 1) en dermatología y genética; alternancia eléctrica (derrame pericárdico) en cardiología; xantomas tendinosos (hipercolesterolemia familiar) en endocrinología; y macroglosia por amiloidosis AL en hematología.
+
+También está catalogado, bajo cada una de esas materias, en [Material de estudio de Medicina](/recomendaciones/material-medicina/).
+
 ## Notas
 
 - Las 8 materias de 6.º semestre conservan los matices de la fuente: ginecología y obstetricia es principal dual (Williams Obstetricia + Berek & Novak); neurología combina Snell como base anatómica con Adams & Victor como principal clínico; en psiquiatría la alternativa viable es el *Synopsis* (no el *Comprehensive* completo), con Stahl como complemento.
