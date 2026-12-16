@@ -126,6 +126,12 @@ category: work
   </div>
 </div>
 
+<details>
+  <summary><strong>Materias selectas de pregrado en Medicina — Omicademy Edu (33)</strong></summary>
+  <p><strong>Ciencias básicas:</strong> Biología celular · Inmunología y microbiología · Bioquímica · Histología · Genética · Fisiología · Farmacología · Anatomía patológica.</p>
+  <p><strong>Materias clínicas:</strong> Infectología · Ginecología y obstetricia · Traumatología y ortopedia · Pediatría · Medicina familiar · Geriatría · Urología · Anestesiología · Cardiología · Neumología · Psiquiatría · Neurología · Otorrinolaringología · Endocrinología · Medicina legal · Medicina forense · Nefrología · Hematología · Medicina de urgencia · Cirugía · Gastroenterología · Dermatología · Oftalmología · Oncología · Reumatología.</p>
+</details>
+
 ## Nivel medio superior
 
 <div class="om-grid">
