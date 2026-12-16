@@ -95,6 +95,7 @@ category: work
     <p>Academia de educación continua con cursos en temáticas selectas de nivel <strong>posgrado</strong> y de nivel <strong>pregrado</strong> para Derecho y para Medicina: ciencias básicas, ciencias clínicas y materias interdisciplinarias entre medicina y derecho.</p>
     <p>Meta a futuro: que Omicademy Edu obtenga una <strong>primera certificación de la Red CONOCER</strong> de la Secretaría de Educación Pública, para que las y los estudiantes obtengan sus certificados y puedan agregarlos a su currículum y a su constancia de registro profesional.</p>
     <p>Dentro de sus temáticas selectas de nivel posgrado se incorporará <strong>Roadmap to ENARM</strong>, el curso para aspirantes a especialidad médica que presentan el ENARM (Examen Nacional para Aspirantes a Residencias Médicas).</p>
+    <p>El catálogo completo de temáticas de posgrado está en su propia subpágina, para no saturar esta: <a href="/omicademy/tematicas-posgrado/"><strong>Temáticas selectas de posgrado →</strong></a></p>
   </div>
 </div>
 
