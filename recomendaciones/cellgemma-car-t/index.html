@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Juego interactivo CellGemma y CAR-T — Misión: hacer visible lo invisible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#e9f2f1; --bg2:#dcebe9; --surface:#ffffff; --surface2:#f2f8f7;
+    --ink:#0f222b; --muted:#48636d; --line:#c3d8d4;
+    --teal:#0b7a78; --teal-dark:#075e5c; --violet:#6547c9; --violet-soft:#ece7fb;
+    --amber:#d98a06; --amber-soft:#fdf0d3; --coral:#d84a2b; --coral-soft:#fde7e0;
+    --green:#1a7f4b; --green-soft:#dcf2e4; --red:#b3261e; --red-soft:#fbe3e1;
+    --shadow:0 10px 30px rgba(11,60,58,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a151d; --bg2:#0e1e28; --surface:#13242f; --surface2:#182c3a;
+      --ink:#e8f2f0; --muted:#9db8bf; --line:#2a4552;
+      --teal:#2ec4b6; --teal-dark:#7fe0d4; --violet:#a78bfa; --violet-soft:#2b2145;
+      --amber:#f2b33d; --amber-soft:#3d2f10; --coral:#ff8a70; --coral-soft:#3d2018;
+      --green:#4ade80; --green-soft:#123324; --red:#ff9d97; --red-soft:#3d1a18;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+  /* HERO */
+  .hero{padding:34px 0 10px;text-align:left}
+  .hero-badge{display:inline-block;background:var(--violet);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.04em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+  @media (prefers-color-scheme: dark){.hero-badge{color:#16102b}}
+  .hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:16px 0 12px;font-weight:800}
+  .hero h1 .hl{color:var(--teal)}
+  .hero h1 .hl2{color:var(--coral)}
+  .hero p.lead{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-width:128px;flex:1}
+  .stat b{display:block;font-size:1.15rem}
+  .stat span{font-size:.8rem;color:var(--muted)}
+  .howto{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .howto h2{margin:0 0 8px;font-size:1.05rem}
+  .howto ul{margin:0;padding-left:20px}
+  .howto li{margin:4px 0}
+  /* HUD */
+  .hud{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:2px solid var(--line);padding:10px 16px;margin:22px -16px 0}
+  .hud-inner{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .hud .pts{font-weight:800;background:var(--amber-soft);color:var(--ink);border:1.5px solid var(--amber);border-radius:999px;padding:4px 12px;font-size:.9rem;white-space:nowrap}
+  .hud .mission-label{font-size:.85rem;color:var(--muted);font-weight:600}
+  .progress{flex:1;min-width:120px;height:12px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--teal),var(--violet));width:0%;transition:width .5s ease}
+  /* MAP */
+  .map{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 4px}
+  .map button{flex:1;min-width:118px;border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:8px 6px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;line-height:1.3}
+  .map button.active{border-color:var(--teal);color:var(--ink);background:var(--surface2)}
+  .map button.done{border-color:var(--green);color:var(--ink)}
+  .map button:disabled{opacity:.45;cursor:not-allowed}
+  .map button .n{display:block;font-size:1rem}
+  /* MISSION CARD */
+  .mission{display:none;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px 18px 26px;box-shadow:var(--shadow);margin-top:14px}
+  .mission.visible{display:block}
+  .mission .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--violet);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .mission h2{margin:6px 0 8px;font-size:1.55rem;line-height:1.2}
+  .mission h3{margin:22px 0 8px;font-size:1.12rem}
+  .mission p{margin:8px 0}
+  .story{background:var(--surface2);border-left:5px solid var(--violet);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+  .story p{margin:4px 0}
+  .plain{background:var(--amber-soft);border:1.5px dashed var(--amber);border-radius:12px;padding:12px 16px;margin:14px 0}
+  .plain b.tag{display:inline-block;background:var(--amber);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-bottom:6px}
+  @media (prefers-color-scheme: dark){.plain b.tag{color:#241a02}}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;font-size:1rem;min-height:44px}
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#062522}}
+  .btn-violet{background:var(--violet);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-violet{color:#17102e}}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  /* Feedback */
+  .feedback{display:none;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.97rem}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--green-soft);border:1.5px solid var(--green)}
+  .feedback.bad{background:var(--red-soft);border:1.5px solid var(--red)}
+  .feedback.info{background:var(--violet-soft);border:1.5px solid var(--violet)}
+  .feedback b{display:block;margin-bottom:2px}
+  /* Quiz */
+  .quiz{border:2px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;background:var(--surface)}
+  .quiz .q{font-weight:800;margin:0 0 10px}
+  .opts{display:grid;gap:8px}
+  .opts button{text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:48px}
+  .opts button:hover{border-color:var(--teal)}
+  .opts button.correct{border-color:var(--green);background:var(--green-soft)}
+  .opts button.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opts button:disabled{cursor:default;opacity:.92}
+  /* Cell stage */
+  .stage{background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;text-align:center}
+  .stage svg{max-width:340px;width:100%;height:auto}
+  .slider-row{display:flex;align-items:center;gap:12px;max-width:480px;margin:12px auto 4px;text-align:left}
+  .slider-row input[type=range]{flex:1;min-height:36px;accent-color:var(--coral)}
+  .slider-row output{font-weight:800;min-width:86px;text-align:right;font-size:.9rem}
+  .stage-caption{font-weight:700;margin:8px 0 0;min-height:1.6em}
+  .stage-sub{color:var(--muted);font-size:.92rem;margin:2px 0 0}
+  /* Acronym */
+  .acro{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .acro button{flex:1;min-width:56px;border:2px solid var(--violet);background:var(--violet-soft);color:var(--ink);border-radius:12px;padding:10px 4px;font:inherit;cursor:pointer}
+  .acro button b{display:block;font-size:1.3rem}
+  .acro button span{font-size:.72rem;font-weight:700;line-height:1.25;display:block}
+  .acro button.open{background:var(--violet);color:#fff}
+  @media (prefers-color-scheme: dark){.acro button.open{color:#17102e}}
+  /* Gene grid */
+  .gene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:12px 0}
+  .gene-grid button{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer;font-weight:700;font-size:.85rem;min-height:52px}
+  .gene-grid button.up{border-color:var(--green);background:var(--green-soft)}
+  .gene-grid button.flat{border-color:var(--line);opacity:.75}
+  .gene-grid button.down{border-color:var(--red);background:var(--red-soft)}
+  .gene-grid button small{display:block;font-weight:600;font-size:.72rem}
+  .meter{height:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+  .meter > div{height:100%;background:var(--coral);width:12%;transition:width .4s ease}
+  /* Sort game */
+  .sort-item{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--surface)}
+  .sort-item p{margin:0 0 8px;font-weight:600}
+  .sort-item .row{display:flex;gap:8px;flex-wrap:wrap}
+  .sort-item .row button{flex:1;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  .sort-item.resolved-silico{border-color:var(--violet);background:var(--violet-soft)}
+  .sort-item.resolved-vitro{border-color:var(--teal);background:var(--surface2)}
+  .sort-item .verdict{font-size:.85rem;font-weight:700;margin-top:6px;display:none}
+  .sort-item.done .verdict{display:block}
+  /* Filter / pick cards */
+  .cards{display:grid;gap:10px;margin:12px 0}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .fcard{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+  .fcard h4{margin:0 0 4px;font-size:1rem}
+  .fcard p{margin:4px 0;font-size:.92rem;color:var(--muted)}
+  .fcard .row{display:flex;gap:8px;margin-top:10px}
+  .fcard .row button{flex:1;border-radius:10px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:8px;min-height:44px}
+  .fcard.keep{border-color:var(--green)}
+  .fcard.drop{border-color:var(--red);opacity:.85}
+  .fcard .why{font-size:.85rem;display:none;margin-top:8px;color:var(--ink)}
+  .fcard.judged .why{display:block}
+  .pick-list{display:grid;gap:8px;margin:12px 0}
+  .pick-list label{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--surface);min-height:52px}
+  .pick-list input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+  .pick-list label small{display:block;color:var(--muted);font-weight:400}
+  .pick-list label b{font-size:.98rem}
+  /* Results table */
+  .results{display:grid;gap:10px;margin:14px 0}
+  .rcard{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+  .rcard h4{margin:0 0 2px}
+  .rcard .rank{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--violet);font-weight:600}
+  .dots{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
+  .dots figure{margin:0;text-align:center}
+  .dot{width:34px;height:34px;border-radius:50%;margin:0 auto;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;background:var(--surface2)}
+  .dot.yes{background:var(--green-soft);border-color:var(--green)}
+  .dot.no{background:var(--red-soft);border-color:var(--red)}
+  .dots figcaption{font-size:.72rem;color:var(--muted);margin-top:3px;max-width:74px}
+  .rcard .bet-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .rcard .bet-row button{flex:1;min-width:100px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 6px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:44px}
+  .rcard .bet-row button.picked{border-color:var(--violet);background:var(--violet-soft)}
+  .rcard .truth{display:none;margin-top:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.93rem}
+  .rcard.revealed .truth{display:block}
+  /* Final */
+  .final-score{text-align:center;padding:10px 0}
+  .final-score .big{font-size:2.6rem;font-weight:800;color:var(--teal)}
+  .takeaways{display:grid;gap:10px;margin:14px 0}
+  @media(min-width:640px){.takeaways{grid-template-columns:1fr 1fr}}
+  .takeaway{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2)}
+  .takeaway b{display:block;margin-bottom:4px}
+  .takeaway p{margin:0;font-size:.93rem;color:var(--muted)}
+  footer{margin-top:28px;color:var(--muted);font-size:.85rem;border-top:1.5px solid var(--line);padding-top:16px}
+  footer a{color:var(--teal-dark);font-weight:700}
+  .cell-anim{transition:opacity .3s ease}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-badge">Juego de laboratorio · CellGemma × CAR-T</span>
+    <h1>Misión: hacer <span class="hl2">visible</span> lo <span class="hl">invisible</span></h1>
+    <p class="lead">Unas células de cáncer de tiroides se volvieron “invisibles” para la terapia CAR-T porque casi no muestran una proteína llamada <b>GPNMB</b>. Tu misión: entender qué es esa proteína, usar la inteligencia artificial <b>CellGemma</b> para encontrar cómo hacerla reaparecer… y comprobar en el laboratorio si la predicción era verdad. Sin conocimientos previos: empezamos desde cero.</p>
+    <div class="stat-row">
+      <div class="stat"><b>564 millones</b><span>de estados celulares entrenaron a CellGemma</span></div>
+      <div class="stat"><b>+1 millón</b><span>de simulaciones virtuales en esta historia</span></div>
+      <div class="stat"><b>19,880 genes</b><span>apagados uno por uno en la computadora</span></div>
+      <div class="stat"><b>15,000 fármacos</b><span>probados primero solo en simulación</span></div>
+    </div>
+    <div class="howto">
+      <h2>🎮 Cómo se juega</h2>
+      <ul>
+        <li>Son <b>5 misiones cortas</b>. No es un examen tipo test: vas a <b>experimentar</b> — mover controles, apagar genes, filtrar fármacos, apostar predicciones — y el juego te responde al instante.</li>
+        <li>Cada acierto suma <b>puntos de investigador ⭐</b>. Equivocarse no castiga: explica y deja reintentar.</li>
+        <li>Tiempo estimado: <b>10–15 minutos</b>. Puedes volver a cualquier misión desde el mapa.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="startBtn">▶ Empezar la Misión 1</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-inner">
+      <span class="pts">⭐ <span id="points">0</span> pts</span>
+      <span class="mission-label" id="hudLabel">Elige una misión para empezar</span>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    </div>
+  </div>
+
+  <nav class="map" id="map" aria-label="Mapa de misiones"></nav>
+
+  <!-- ============ MISIÓN 1 ============ -->
+  <section class="mission" id="m1">
+    <span class="kicker">Misión 1 de 5 · Conoce al personaje</span>
+    <h2>🏳️ GPNMB: la bandera que la célula iza en su superficie</h2>
+    <div class="story">
+      <p>Imagina cada célula como una casa. En su pared exterior —su <b>superficie</b>— puede colgar letreros y banderas. Esos letreros son <b>proteínas de superficie</b>: cualquiera que pase por fuera puede verlos sin entrar a la casa.</p>
+      <p><b>GPNMB es una de esas banderas.</b> Nada más —y nada menos— que eso para empezar: una proteína colocada en la superficie de la célula, visible desde fuera.</p>
+    </div>
+
+    <h3>🔬 Experimento 1: sube y baja la bandera</h3>
+    <p>Mueve el control y observa qué pasa con las banderas GPNMB (los marcadores naranjas) en la célula de cáncer:</p>
+    <div class="stage">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Dibujo de una célula con banderas GPNMB en su superficie">
+        <circle cx="160" cy="110" r="78" fill="#f3b8a6" stroke="#d84a2b" stroke-width="3"/>
+        <circle cx="160" cy="110" r="30" fill="#e88a6d" stroke="#d84a2b" stroke-width="2"/>
+        <text x="160" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2410">NÚCLEO</text>
+        <g id="flags"></g>
+        <text x="160" y="208" text-anchor="middle" font-size="11" fill="#888">↑ banderas GPNMB en la superficie ↑</text>
+      </svg>
+      <div class="slider-row">
+        <label for="gpnmbSlider"><b>Nivel de GPNMB</b></label>
+        <input type="range" id="gpnmbSlider" min="0" max="100" value="8" step="1">
+        <output id="gpnmbOut">Muy bajo</output>
+      </div>
+      <p class="stage-caption" id="gpnmbCaption">Casi sin banderas: desde fuera, esta célula “no dice quién es”.</p>
+      <p class="stage-sub">En las células de cáncer de tiroides de esta historia, el nivel natural era así: <b>bajo o indetectable</b>. Quédate con eso, será el problema de la Misión 2.</p>
+    </div>
+
+    <h3>🔤 ¿Qué significa la sigla GPNMB?</h3>
+    <p>Viene del inglés. Toca cada letra para desplegarla — no necesitas memorizarla, solo entender de dónde sale el nombre:</p>
+    <div class="acro" id="acro">
+      <button data-w="Glycoprotein"><b>G</b><span>toca para abrir</span></button>
+      <button data-w="Protein (la P va dentro de la palabra anterior)"><b>P</b><span>toca para abrir</span></button>
+      <button data-w="Nonmetastatic = no metastásico"><b>N</b><span>toca para abrir</span></button>
+      <button data-w="Melanoma = melanoma"><b>M</b><span>toca para abrir</span></button>
+      <button data-w="B = variante B"><b>B</b><span>toca para abrir</span></button>
+    </div>
+    <div class="feedback info" id="acroFb">
+      <b>En español: Glicoproteína B de melanoma no metastásico.</b>
+      Suena a que solo existe en el melanoma, ¿verdad? Es un nombre histórico: se describió primero estudiando melanomas poco metastásicos. Hoy sabemos que <b>también aparece en otros tejidos y en otros cánceres</b> — como el de tiroides de esta historia — y también en tejido sano. Recuerda ese detalle: volverá en la Misión 5.
+    </div>
+
+    <div class="plain">
+      <b class="tag">EN LENGUAJE SENCILLO</b>
+      <p style="margin:0">GPNMB = una <b>proteína-etiqueta</b> en la superficie de la célula. Como la bandera de un barco o el letrero de una tienda: <b>se ve desde fuera</b>, sin entrar. Si la bandera está izada, quien busque esa bandera podrá encontrar la célula. Si está bajada… es como si no existiera.</p>
+    </div>
+
+    <div class="quiz" data-quiz="q1">
+      <p class="q">Pregunta rápida: ¿qué es GPNMB?</p>
+      <div class="opts">
+        <button data-correct="0">Un fármaco que se inyecta al paciente</button>
+        <button data-correct="1">Una proteína en la superficie de la célula, visible desde fuera como una bandera o etiqueta</button>
+        <button data-correct="0">Un tipo de célula del sistema inmunitario</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz" data-quiz="q2">
+      <p class="q">En las células de cáncer de tiroides de este experimento, GPNMB estaba…</p>
+      <div class="opts">
+        <button data-correct="0">Altísima, por eso eran fáciles de atacar</button>
+        <button data-correct="0">Igual que en cualquier célula sana</button>
+        <button data-correct="1">Baja o indetectable: la bandera estaba bajada</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary next-btn" data-next="2" disabled>Completar misión ➜ Ir a la Misión 2</button>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN 2 ============ -->
+  <section class="mission" id="m2">
+    <span class="kicker">Misión 2 de 5 · El problema</span>
+    <h2>🦸 Llegan las CAR-T… pero no ven nada</h2>
+    <div class="story">
+      <p>La terapia <b>CAR-T</b> funciona así, en 3 pasos: <b>1)</b> se extraen células T del propio paciente (soldados de su sistema inmunitario), <b>2)</b> en el laboratorio se les instala un “detector” artificial llamado <b>CAR</b> (<i>receptor de antígeno quimérico</i>), programado para buscar <b>una sola bandera concreta</b>, y <b>3)</b> se devuelven al paciente para que patrullen buscando células con esa bandera.</p>
+      <p>En esta historia el detector busca <b>GPNMB</b>. Pregunta clave: ¿qué pasa si la célula cancerosa tiene la bandera bajada?</p>
+    </div>
+
+    <h3>🎯 Experimento 2: patrulla CAR-T</h3>
+    <p>Hay 3 células de cáncer con distinto nivel de GPNMB. Pulsa <b>“Enviar CAR-T”</b> en cada una y mira si el detector la reconoce:</p>
+    <div class="cards" id="patrol">
+      <div class="fcard" data-level="low">
+        <h4>Célula A · GPNMB indetectable 🚩⬇️</h4>
+        <p>Bandera bajada del todo. Es el caso real de las células resistentes de este estudio.</p>
+        <div class="row"><button class="attack">Enviar CAR-T anti-GPNMB</button></div>
+        <p class="why"></p>
+      </div>
+      <div class="fcard" data-level="mid">
+        <h4>Célula B · GPNMB bajo 🚩</h4>
+        <p>Alguna bandera suelta, pero muy pocas para un reconocimiento fiable.</p>
+        <div class="row"><button class="attack">Enviar CAR-T anti-GPNMB</button></div>
+        <p class="why"></p>
+      </div>
+      <div class="fcard" data-level="high">
+        <h4>Célula C · GPNMB alto 🚩🚩🚩</h4>
+        <p>Superficie cubierta de banderas: imposible pasar desapercibida.</p>
+        <div class="row"><button class="attack">Enviar CAR-T anti-GPNMB</button></div>
+        <p class="why"></p>
+      </div>
+    </div>
+    <div class="feedback" id="patrolFb"></div>
+
+    <div class="plain">
+      <b class="tag">LA IDEA CENTRAL DE TODO EL JUEGO</b>
+      <p style="margin:0">Las CAR-T no “fallaron” por débiles: fallaron porque <b>su blanco era invisible</b>. Entonces la pregunta cambia: en vez de fabricar un soldado mejor… <b>¿podemos obligar a la célula cancerosa a izar su bandera GPNMB?</b> Para responder sin tardar años en el laboratorio, entra en escena una IA: CellGemma.</p>
+    </div>
+
+    <div class="quiz" data-quiz="q3">
+      <p class="q">¿Por qué las CAR-T anti-GPNMB no eliminaban estas células de tiroides?</p>
+      <div class="opts">
+        <button data-correct="0">Porque las células T estaban muertas</button>
+        <button data-correct="1">Porque GPNMB estaba bajo o indetectable: el detector CAR no tenía bandera que reconocer</button>
+        <button data-correct="0">Porque el cáncer de tiroides no tiene superficie celular</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary next-btn" data-next="3" disabled>Completar misión ➜ Ir a la Misión 3</button>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN 3 ============ -->
+  <section class="mission" id="m3">
+    <span class="kicker">Misión 3 de 5 · La herramienta</span>
+    <h2>🤖 CellGemma: ensayar un millón de veces… sin tocar una célula real</h2>
+    <div class="story">
+      <p><b>CellGemma</b> es un modelo de inteligencia artificial abierto de <b>Google DeepMind</b>. Aprendió cómo se comportan las células leyendo más de <b>564 millones de estados celulares</b>. Su truco: representa cada célula como una <b>“frase” de genes</b> — la lista de genes ordenada según cuánto se expresa cada uno — y con esa frase <b>predice</b> cómo responderá la célula si le das un fármaco, le apagas un gen con CRISPR, etc.</p>
+      <p>Es un modelo abierto (licencia Apache 2.0, arquitectura Gemma 4 E4B) que corre en <b>una sola GPU</b> de una computadora de trabajo. En las 32 evaluaciones de su presentación fue el único modelo que superó al “promedio poblacional” — la referencia de comparar contra la respuesta típica — capturando ~50% más señal biológica verdadera que ese promedio.</p>
+    </div>
+
+    <h3>🧪 Primero, el vocabulario: in silico vs. in vitro</h3>
+    <p>Esta distinción es el corazón del experimento. Clasifica cada frase: ¿describe algo <b>in silico</b> (en la computadora 💻) o <b>in vitro</b> (con células reales en el laboratorio 🧫)? Toca tu respuesta en cada tarjeta:</p>
+    <div id="sortGame"></div>
+    <div class="feedback" id="sortFb"></div>
+
+    <div class="plain">
+      <b class="tag">REGLA DE ORO</b>
+      <p style="margin:0"><b>In silico = predicción.</b> Rápido y barato: puedes ensayar un millón de ideas. Pero una predicción <b>no es una prueba</b>. <b>In vitro = comprobación</b> con células reales en una placa de laboratorio (la expresión viene del latín: “en vidrio”). Y ojo: ni siquiera in vitro es todavía “funciona en pacientes”: es una <b>prueba de concepto</b>, un escalón previo.</p>
+    </div>
+
+    <div class="quiz" data-quiz="q4">
+      <p class="q">CellGemma representa la célula como…</p>
+      <div class="opts">
+        <button data-correct="0">Una fotografía de microscopio</button>
+        <button data-correct="0">Un escaneo del paciente completo</button>
+        <button data-correct="1">Una “frase” de genes: la lista de genes ordenada por cuánto se expresa cada uno</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary next-btn" data-next="4" disabled>Completar misión ➜ Ir a la Misión 4</button>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN 4 ============ -->
+  <section class="mission" id="m4">
+    <span class="kicker">Misión 4 de 5 · El gran cribado in silico</span>
+    <h2>🗂️ Cómo se eligieron genes y fármacos entre millones de opciones</h2>
+    <p>Nadie probó 15,000 fármacos al azar. Hubo un embudo con 4 pasos, y vas a recorrerlo jugando. En total, CellGemma ejecutó <b>más de 1 millón de simulaciones virtuales</b>.</p>
+
+    <h3>Paso 1 · Cribado genético: apagar 19,880 genes, uno por uno 🧬</h3>
+    <p>La idea: si apago (hago <i>knockdown</i> de) un gen y GPNMB <b>sube</b>, ese gen estaba actuando como un <b>freno</b> de GPNMB. CellGemma simuló el apagado de <b>cada gen, uno por uno: 19,880 genes</b>. Aquí tienes una mini-versión con 8 genes ficticios de práctica: apágalos y encuentra los <b>3 frenos</b> que hacen subir GPNMB:</p>
+    <div class="stage" style="text-align:left">
+      <p style="margin:0 0 4px"><b>Nivel de GPNMB tras tus apagados:</b></p>
+      <div class="meter"><div id="geneMeter"></div></div>
+      <p class="mono" style="margin:0;font-size:.85rem" id="geneCounter">Genes probados: 0 / 8 · Frenos encontrados: 0 / 3</p>
+      <div class="gene-grid" id="geneGrid"></div>
+      <div class="feedback" id="geneFb"></div>
+    </div>
+
+    <h3>Paso 2 · Cribado químico: 15,000 compuestos 💊</h3>
+    <p>En paralelo, CellGemma simuló el efecto de <b>15,000 compuestos</b> (fármacos y moléculas) sobre la célula: ¿cuáles hacían subir GPNMB en la predicción? Misma lógica, otra puerta de entrada: en vez de apagar el gen directamente, un fármaco puede <b>bloquear el producto de ese gen</b>.</p>
+
+    <h3>Paso 3 · El cruce: ¿se parece el fármaco al apagado de su gen diana? 🔀</h3>
+    <p>Aquí está la parte elegante. Cada fármaco tiene <b>genes diana</b> (los genes cuyo producto bloquea). El equipo <b>puntuó cada fármaco según cuánto se parecía su efecto predicho al efecto de apagar sus genes diana</b>. Si el fármaco “imita” al knockdown que subía GPNMB, es un candidato coherente por dos caminos distintos: eso se llama <b>concordancia</b>.</p>
+    <div class="quiz" data-quiz="q5">
+      <p class="q">Un fármaco sube en el ranking de concordancia cuando…</p>
+      <div class="opts">
+        <button data-correct="0">Es el más barato del catálogo</button>
+        <button data-correct="1">Su efecto predicho se parece al efecto de apagar sus genes diana, y ese apagado hacía subir GPNMB</button>
+        <button data-correct="0">Su nombre aparece primero alfabéticamente</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <h3>Paso 4 · Los filtros: no todo lo que brilla pasa 🧹</h3>
+    <p>Antes de quedarse con candidatos, se aplicaron filtros. Juzga estas 4 tarjetas de práctica: ¿se <b>queda</b> o se <b>descarta</b> cada compuesto?</p>
+    <div class="cards" id="filterGame"></div>
+    <div class="feedback" id="filterFb"></div>
+
+    <h3>Paso 5 · La decisión humana: elegir 5 de los 10 mejores 👩‍🔬</h3>
+    <p>Del embudo salieron los <b>10 mejores pares gen–fármaco</b>. Pero al laboratorio no fueron el 1, 2, 3, 4 y 5 automáticamente: el equipo eligió <b>5</b> buscando <b>diversidad de dianas</b> (no apostar todo al mismo mecanismo), <b>disponibilidad</b> del compuesto e <b>interés</b> científico. Marca los 5 que crees que eligieron y comprueba:</p>
+    <div class="pick-list" id="pickList"></div>
+    <div class="btn-row">
+      <button class="btn btn-violet" id="checkPick">Comprobar mi selección (<span id="pickCount">0</span>/5)</button>
+    </div>
+    <div class="feedback" id="pickFb"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary next-btn" data-next="5" disabled>Completar misión ➜ Ir a la Misión 5</button>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN 5 ============ -->
+  <section class="mission" id="m5">
+    <span class="kicker">Misión 5 de 5 · La hora de la verdad</span>
+    <h2>🧫 Del ordenador a la placa: lo que pasó de verdad in vitro</h2>
+    <p>Los 5 elegidos se probaron con células reales de cáncer de tiroides de <b>3 líneas celulares</b>: <b>B-CPAP</b>, <b>IHH-4</b> y <b>TPC-1</b>. Antes de ver el resultado, <b>apuesta</b>: para cada fármaco, predice si subió GPNMB en las 3 líneas, solo en 1, o en ninguna. Tu apuesta no cambia la historia… pero te va a enseñar algo importante sobre los rankings.</p>
+
+    <div class="results" id="results"></div>
+    <div class="feedback" id="resultsFb"></div>
+
+    <h3>⚠️ La última lección: el riesgo on-target / off-tumor</h3>
+    <div class="story">
+      <p>Recuerda la Misión 1: GPNMB <b>también está en tejido sano</b>. Si un fármaco sube GPNMB en <b>todo el cuerpo</b> y luego llegan las CAR-T anti-GPNMB, podrían atacar también células sanas que ahora izan la bandera. Eso se llama toxicidad <b>on-target / off-tumor</b>: el blanco es el correcto (<i>on-target</i>), pero está en el lugar equivocado (<i>off-tumor</i>, fuera del tumor).</p>
+      <p>Por eso este experimento es, por ahora, una <b>prueba de concepto in vitro</b> —en células en placa—, <b>no un tratamiento probado en pacientes</b>. El salto a personas exigiría demostrar que se puede subir la bandera sobre todo en el tumor, con seguridad.</p>
+    </div>
+    <div class="quiz" data-quiz="q6">
+      <p class="q">¿Qué significa el riesgo on-target / off-tumor en esta estrategia?</p>
+      <div class="opts">
+        <button data-correct="0">Que el fármaco podría no subir GPNMB en absoluto</button>
+        <button data-correct="0">Que las CAR-T podrían olvidar su detector</button>
+        <button data-correct="1">Que si GPNMB sube también en tejido sano, las CAR-T podrían atacar células sanas: blanco correcto, lugar equivocado</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary next-btn" data-next="6" disabled>Ver mi resultado final 🏁</button>
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section class="mission" id="m6">
+    <span class="kicker">Fin de la misión</span>
+    <h2>🏆 Informe de laboratorio</h2>
+    <div class="final-score">
+      <p style="margin:0">Tu puntuación de investigador/a</p>
+      <p class="big"><span id="finalPoints">0</span> ⭐</p>
+      <p id="finalMsg" style="font-weight:700"></p>
+    </div>
+    <h3>Lo que ahora ya sabes (y antes quizá no)</h3>
+    <div class="takeaways">
+      <div class="takeaway"><b>🏳️ GPNMB es una bandera</b><p>Una proteína en la superficie celular (Glicoproteína B de melanoma no metastásico). Si está baja o indetectable, la célula es invisible para una CAR-T que la busca.</p></div>
+      <div class="takeaway"><b>🦸 CAR-T necesita ver su blanco</b><p>Son células T del paciente con un detector artificial (CAR). No fallaron por débiles: su blanco estaba escondido.</p></div>
+      <div class="takeaway"><b>💻 In silico predice; 🧫 in vitro comprueba</b><p>CellGemma simuló +1 millón de escenarios (19,880 genes apagados uno a uno y 15,000 compuestos). Solo el laboratorio con células reales pudo confirmar algo.</p></div>
+      <div class="takeaway"><b>🔀 La concordancia manda… pero no garantiza</b><p>Se puntuó cada fármaco por parecerse al apagado de su gen diana, se filtró por consistencia, subida de GPNMB y seguridad, y se eligieron 5 de 10 por diversidad, disponibilidad e interés. Aun así, el #2 y el #3 no funcionaron in vitro, y el #7 y el #8 sí (en una línea). <b>El ranking ordena apuestas; no emite veredictos.</b></p></div>
+      <div class="takeaway"><b>🥇 El ganador: NVP-BHG712 (#1)</b><p>Subió GPNMB en las 3 líneas de tiroides (B-CPAP, IHH-4, TPC-1) y mejoró la eliminación por CAR-T en 2 de ellas. Marimastat (#7) y DMH-1 (#8) solo funcionaron en B-CPAP. Tesaglitazar (#2) y TGX-221 (#3), sin efecto.</p></div>
+      <div class="takeaway"><b>⚠️ Bandera correcta, lugar equivocado</b><p>GPNMB también vive en tejido sano: subirlo en todo el cuerpo podría causar toxicidad on-target/off-tumor. Por eso esto es prueba de concepto in vitro, aún no un tratamiento en pacientes.</p></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-violet" id="replayBtn">↺ Volver a jugar desde la Misión 1</button>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Sobre esta historia:</b> juego educativo basado en el experimento difundido por Google DeepMind sobre CellGemma y la sensibilización de células de cáncer de tiroides a CAR-T anti-GPNMB mediante pretratamiento farmacológico guiado por IA. Es material de divulgación: no es consejo médico y el experimento descrito es una prueba de concepto <i>in vitro</i>, no un tratamiento disponible para pacientes.</p>
+    <p>Hecho para aprender jugando · Puedes guardar esta página y reutilizarla: es un archivo único y estático.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { points:0, current:0, unlocked:1, done:{}, quizDone:{}, missionTasks:{} };
+  var TOTAL_MISSIONS = 5;
+
+  var pointsEl = document.getElementById('points');
+  var barEl = document.getElementById('progressBar');
+  var hudLabel = document.getElementById('hudLabel');
+  var mapEl = document.getElementById('map');
+  var missionNames = ['','La bandera GPNMB','El problema CAR-T','CellGemma: in silico vs in vitro','El gran cribado','La verdad in vitro','Informe final'];
+
+  function addPoints(n){
+    state.points += n;
+    pointsEl.textContent = state.points;
+    var fp = document.getElementById('finalPoints');
+    if(fp) fp.textContent = state.points;
+  }
+  function updateProgress(){
+    var completed = Object.keys(state.done).length;
+    barEl.style.width = Math.round(completed/TOTAL_MISSIONS*100) + '%';
+  }
+  function buildMap(){
+    mapEl.innerHTML = '';
+    for(var i=1;i<=6;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.innerHTML = '<span class="n">' + (i===6?'🏁':'Misión '+i) + '</span>' + missionNames[i];
+        if(state.done[i]) b.className = 'done';
+        if(state.current===i) b.classList.add('active');
+        b.disabled = i > state.unlocked;
+        b.addEventListener('click', function(){ showMission(i); });
+        mapEl.appendChild(b);
+      })(i);
+    }
+  }
+  function showMission(i){
+    state.current = i;
+    var sections = document.querySelectorAll('.mission');
+    for(var k=0;k<sections.length;k++) sections[k].classList.remove('visible');
+    var el = document.getElementById('m'+i);
+    if(el) el.classList.add('visible');
+    hudLabel.textContent = i===6 ? 'Informe final' : ('Misión '+i+' de 5 · '+missionNames[i]);
+    buildMap();
+    var hud = document.getElementById('hud');
+    window.scrollTo({top: hud.offsetTop - 8, behavior:'smooth'});
+    checkMissionComplete(i);
+  }
+  function taskDone(mission, task){
+    if(!state.missionTasks[mission]) state.missionTasks[mission] = {};
+    state.missionTasks[mission][task] = true;
+    checkMissionComplete(mission);
+  }
+  var REQUIRED = {
+    1:['q1','q2','acro'],
+    2:['q3','patrol'],
+    3:['q4','sort'],
+    4:['genes','q5','filter','pick'],
+    5:['q6','bets']
+  };
+  function checkMissionComplete(m){
+    var req = REQUIRED[m];
+    var btn = document.querySelector('#m'+m+' .next-btn');
+    if(!req || !btn) return;
+    var tasks = state.missionTasks[m] || {};
+    var all = req.every(function(t){ return tasks[t]; });
+    btn.disabled = !all;
+    if(all && !state.done[m]){
+      state.done[m] = true;
+      if(m+1 > state.unlocked) state.unlocked = Math.min(6, m+1);
+      updateProgress(); buildMap();
+    }
+    if(m===5){
+      var fm = document.getElementById('finalMsg');
+      if(fm){
+        fm.textContent = state.points >= 260 ? '¡Nivel investigador principal! Entendiste la historia completa: bandera, simulación, cribado y comprobación.' :
+          state.points >= 170 ? '¡Muy buen trabajo de laboratorio! Tienes claras las ideas centrales de CellGemma y las CAR-T.' :
+          '¡Misión cumplida! Repasa el informe: ahí está el resumen de todo lo que descubriste jugando.';
+      }
+    }
+  }
+  document.querySelectorAll('.next-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.getAttribute('data-next'),10);
+      if(n > state.unlocked) state.unlocked = n;
+      showMission(n);
+    });
+  });
+  document.getElementById('startBtn').addEventListener('click', function(){ showMission(1); });
+  document.getElementById('replayBtn').addEventListener('click', function(){ showMission(1); });
+
+  /* ---------- Generic quizzes ---------- */
+  var QUIZ_FB = {
+    q1:{good:'¡Exacto! GPNMB es una proteína situada en la superficie: la “bandera” que se ve desde fuera de la célula.', bad:'Casi. Piensa en la casa y su pared exterior: GPNMB no es un fármaco ni una célula, es el letrero colgado en la superficie.'},
+    q2:{good:'¡Sí! Bajo o indetectable. Por eso estas células eran resistentes: su bandera estaba bajada.', bad:'Al revés: si estuviera alta, las CAR-T la verían sin problema. En este estudio estaba baja o indetectable.'},
+    q3:{good:'¡Eso es! El detector CAR solo actúa si “ve” su bandera. Sin GPNMB visible, la CAR-T pasa de largo.', bad:'No es un problema de fuerza ni de las células T: es un problema de visibilidad del blanco.'},
+    q4:{good:'¡Correcto! Esa “frase” de genes es lo que CellGemma lee para predecir respuestas.', bad:'No usa imágenes ni escaneos: trabaja con la lista ordenada de expresión de genes, como si leyera una frase.'},
+    q5:{good:'¡Exacto! Esa doble coincidencia —fármaco que imita al knockdown útil— es la concordancia, y es lo que puntuaba el ranking.', bad:'La clave no es el precio ni el nombre: es que el efecto del fármaco se parezca al de apagar su gen diana.'},
+    q6:{good:'¡Perfecto! Blanco correcto en lugar equivocado: ese es exactamente el riesgo a vigilar antes de pensar en pacientes.', bad:'Piensa en tejido sano que también iza la bandera: si sube en todo el cuerpo, las CAR-T no distinguen tumor de tejido sano.'}
+  };
+  document.querySelectorAll('[data-quiz]').forEach(function(box){
+    var id = box.getAttribute('data-quiz');
+    var fb = box.querySelector('.feedback');
+    var mission = parseInt(box.closest('.mission').id.replace('m',''),10);
+    box.querySelectorAll('.opts button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var correct = btn.getAttribute('data-correct')==='1';
+        if(correct){
+          btn.classList.add('correct');
+          box.querySelectorAll('.opts button').forEach(function(b){ b.disabled = true; });
+          fb.className = 'feedback show good';
+          fb.innerHTML = '<b>✅ +20 pts</b>' + QUIZ_FB[id].good;
+          if(!state.quizDone[id]){ state.quizDone[id]=true; addPoints(20); }
+          taskDone(mission, id);
+        } else {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          fb.className = 'feedback show bad';
+          fb.innerHTML = '<b>❌ Todavía no</b>' + QUIZ_FB[id].bad + ' Te quedan opciones: inténtalo otra vez.';
+        }
+      });
+    });
+  });
+
+  /* ---------- M1: flags slider ---------- */
+  var flagsG = document.getElementById('flags');
+  var slider = document.getElementById('gpnmbSlider');
+  var out = document.getElementById('gpnmbOut');
+  var caption = document.getElementById('gpnmbCaption');
+  var flagPos = [[82,60],[238,60],[160,26],[66,140],[254,140],[110,40],[210,40],[160,190],[92,178],[228,178],[52,104],[268,104]];
+  function drawFlags(){
+    var v = parseInt(slider.value,10);
+    var n = Math.round(v/100 * flagPos.length);
+    var html = '';
+    for(var i=0;i<n;i++){
+      var p = flagPos[i];
+      html += '<g class="cell-anim"><line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[0]+'" y2="'+(p[1]-16)+'" stroke="#8a4b08" stroke-width="2.5"/><rect x="'+p[0]+'" y="'+(p[1]-26)+'" width="17" height="11" rx="2" fill="#e07b00"/></g>';
+    }
+    flagsG.innerHTML = html;
+    var label, cap;
+    if(v<=15){ label='Muy bajo'; cap='Casi sin banderas: desde fuera, esta célula “no dice quién es”. Así estaban las células resistentes del estudio.'; }
+    else if(v<=45){ label='Bajo'; cap='Algunas banderas sueltas: un detector muy exigente probablemente pasaría de largo.'; }
+    else if(v<=75){ label='Moderado'; cap='Ya se distingue: una CAR-T anti-GPNMB empezaría a reconocerla.'; }
+    else { label='Alto'; cap='¡Bandera bien izada! Esta célula es perfectamente visible para quien busque GPNMB.'; }
+    out.textContent = label;
+    caption.textContent = cap;
+  }
+  slider.addEventListener('input', drawFlags);
+  drawFlags();
+
+  /* ---------- M1: acronym ---------- */
+  var acroOpened = 0;
+  document.querySelectorAll('#acro button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!btn.classList.contains('open')){
+        btn.classList.add('open');
+        btn.querySelector('span').textContent = btn.getAttribute('data-w');
+        acroOpened++;
+        if(acroOpened>=5){
+          document.getElementById('acroFb').classList.add('show');
+          taskDone(1,'acro');
+        }
+      }
+    });
+  });
+
+  /* ---------- M2: patrol ---------- */
+  var patrolDone = 0;
+  var patrolMsgs = {
+    low:{cls:'bad', txt:'<b>🚶 La CAR-T pasa de largo.</b> Su detector no encuentra ni una bandera GPNMB: para ella, esta célula no existe. La célula sobrevive. Esto es exactamente la resistencia que se observó sin pretratamiento.'},
+    mid:{cls:'bad', txt:'<b>🤔 Detección débil e irregular.</b> Con tan pocas banderas, el reconocimiento es poco fiable: la mayoría de las veces la CAR-T no se activa lo suficiente. En la práctica, la célula se escapa.'},
+    high:{cls:'good', txt:'<b>💥 ¡Reconocida y eliminada!</b> El detector CAR se engancha a las banderas GPNMB, la célula T se activa y destruye la célula cancerosa. Así funciona la terapia cuando el blanco es visible.'}
+  };
+  document.querySelectorAll('#patrol .fcard').forEach(function(card){
+    var btn = card.querySelector('.attack');
+    var why = card.querySelector('.why');
+    btn.addEventListener('click', function(){
+      var level = card.getAttribute('data-level');
+      var m = patrolMsgs[level];
+      card.classList.add('judged');
+      why.style.display = 'block';
+      why.innerHTML = m.txt;
+      btn.disabled = true;
+      if(!card.dataset.counted){
+        card.dataset.counted = '1';
+        patrolDone++;
+        addPoints(10);
+        if(patrolDone>=3){
+          var fb = document.getElementById('patrolFb');
+          fb.className = 'feedback show info';
+          fb.innerHTML = '<b>📌 Conclusión del experimento</b>La eficacia de la CAR-T depende de cuánta bandera haya. La estrategia del estudio no fue cambiar al soldado, sino <b>subir la bandera</b> de las células A y B. ¿Cómo encontrar qué la sube? Ahí entra CellGemma.';
+          taskDone(2,'patrol');
+        }
+      }
+    });
+  });
+
+  /* ---------- M3: sort game ---------- */
+  var SORT_ITEMS = [
+    {t:'CellGemma predice en segundos qué pasaría si apagas un gen, sin tocar ninguna célula real.', ans:'silico'},
+    {t:'Se añade el fármaco a células de tiroides vivas en una placa y días después se mide la proteína GPNMB real.', ans:'vitro'},
+    {t:'Se ejecutan más de un millón de simulaciones en una computadora con una GPU.', ans:'silico'},
+    {t:'Las CAR-T se mezclan con células reales en el laboratorio y se comprueba si las eliminan.', ans:'vitro'},
+    {t:'El resultado es una predicción puntuada: útil para priorizar, pero todavía no es una prueba.', ans:'silico'},
+    {t:'El resultado es una medición física sobre células de verdad, aunque todavía en placa, no en un paciente.', ans:'vitro'}
+  ];
+  var sortBox = document.getElementById('sortGame');
+  var sortSolved = 0;
+  SORT_ITEMS.forEach(function(item){
+    var div = document.createElement('div');
+    div.className = 'sort-item';
+    div.innerHTML = '<p>'+item.t+'</p><div class="row"><button data-a="silico">💻 In silico</button><button data-a="vitro">🧫 In vitro</button></div><p class="verdict"></p>';
+    sortBox.appendChild(div);
+    div.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var verdict = div.querySelector('.verdict');
+        if(b.getAttribute('data-a')===item.ans){
+          div.classList.add('done','resolved-'+item.ans);
+          verdict.textContent = item.ans==='silico' ? '✅ Correcto: esto ocurre en la computadora. Predicción, no prueba.' : '✅ Correcto: esto ocurre con células reales en el laboratorio.';
+          div.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+          sortSolved++; addPoints(10);
+          if(sortSolved>=SORT_ITEMS.length){
+            var fb = document.getElementById('sortFb');
+            fb.className = 'feedback show good';
+            fb.innerHTML = '<b>🎉 Distinción dominada</b>In silico = simular y priorizar. In vitro = comprobar con células reales. El experimento completo usa los dos, en ese orden.';
+            taskDone(3,'sort');
+          }
+        } else {
+          verdict.style.display = 'block';
+          verdict.textContent = '❌ Ese no: pregúntate si hay células reales y una placa de laboratorio, o solo una computadora calculando.';
+          b.disabled = true;
+        }
+      });
+    });
+  });
+
+  /* ---------- M4 step 1: gene knockdown ---------- */
+  var GENES = [
+    {name:'GEN-ARO', effect:'up'}, {name:'GEN-BRISA', effect:'flat'}, {name:'GEN-CEDRO', effect:'up'},
+    {name:'GEN-DUNA', effect:'down'}, {name:'GEN-ESTELA', effect:'flat'}, {name:'GEN-FARO', effect:'up'},
+    {name:'GEN-GLACIAR', effect:'down'}, {name:'GEN-HORIZONTE', effect:'flat'}
+  ];
+  var geneGrid = document.getElementById('geneGrid');
+  var genesTested = 0, brakesFound = 0;
+  GENES.forEach(function(g){
+    var b = document.createElement('button');
+    b.innerHTML = g.name + '<small>Toca para apagarlo (knockdown)</small>';
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      b.disabled = true; genesTested++;
+      var meter = document.getElementById('geneMeter');
+      var fb = document.getElementById('geneFb');
+      if(g.effect==='up'){
+        brakesFound++;
+        b.classList.add('up');
+        b.innerHTML = g.name + '<small>🔼 ¡GPNMB SUBE! Era un freno</small>';
+        meter.style.width = (12 + brakesFound*26) + '%';
+        fb.className = 'feedback show good';
+        fb.innerHTML = '<b>🎯 ¡Freno encontrado!</b>Al apagar '+g.name+', GPNMB sube: ese gen estaba frenando la bandera. En el estudio real, este mismo ensayo se simuló con <b>19,880 genes</b>, uno por uno.';
+        addPoints(15);
+      } else if(g.effect==='down'){
+        b.classList.add('down');
+        b.innerHTML = g.name + '<small>🔽 GPNMB baja aún más</small>';
+        fb.className = 'feedback show bad';
+        fb.innerHTML = '<b>No es un freno: es un acelerador.</b>Al apagar '+g.name+', GPNMB baja: ese gen ayudaba a producir la bandera. Apagarlo sería contraproducente.';
+      } else {
+        b.classList.add('flat');
+        b.innerHTML = g.name + '<small>➖ Sin cambio en GPNMB</small>';
+        fb.className = 'feedback show info';
+        fb.innerHTML = '<b>Sin efecto.</b>Apagar '+g.name+' no mueve GPNMB. La mayoría de los genes, en el cribado real, fueron así: ruido de fondo entre el que hay que pescar unos pocos frenos.';
+      }
+      document.getElementById('geneCounter').textContent = 'Genes probados: '+genesTested+' / 8 · Frenos encontrados: '+brakesFound+' / 3';
+      if(brakesFound>=3) taskDone(4,'genes');
+    });
+    geneGrid.appendChild(b);
+  });
+
+  /* ---------- M4 step 4: filters ---------- */
+  var FILTERS = [
+    {name:'Compuesto K-11', desc:'Sube mucho GPNMB en la predicción, pero en las réplicas de la simulación el resultado cambia cada vez: hoy sube, mañana no.', keep:false, why:'❌ Se descarta por <b>inconsistencia entre réplicas</b>: si la predicción no se repite, no es una base fiable para gastar tiempo de laboratorio.'},
+    {name:'Compuesto K-23', desc:'Sube GPNMB de forma consistente y su diana no es esencial para que la célula sobreviva.', keep:true, why:'✅ Se queda: <b>consistente</b>, con subida predicha de GPNMB y sin banderas rojas de seguridad. Candidato a seguir en el embudo.'},
+    {name:'Compuesto K-37', desc:'Sube GPNMB, pero es conocido por ser <b>tóxico</b> para muchos tipos de células, no solo para el tumor.', keep:false, why:'❌ Se descarta por <b>toxicidad</b>: de nada sirve izar la bandera si el compuesto daña todo lo demás.'},
+    {name:'Compuesto K-42', desc:'Su gen diana es <b>esencial</b>: bloquearlo mataría también a células sanas que lo necesitan para vivir.', keep:false, why:'❌ Se descarta por <b>diana esencial</b>: apagar ese gen no es una opción segura, así que el fármaco que lo imita tampoco.'}
+  ];
+  var filterBox = document.getElementById('filterGame');
+  var filterJudged = 0;
+  FILTERS.forEach(function(f){
+    var card = document.createElement('div');
+    card.className = 'fcard';
+    card.innerHTML = '<h4>'+f.name+'</h4><p>'+f.desc+'</p><div class="row"><button data-k="1">✅ Se queda</button><button data-k="0">🗑️ Se descarta</button></div><p class="why">'+f.why+'</p>';
+    filterBox.appendChild(card);
+    card.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        if(card.classList.contains('judged')) return;
+        var keep = b.getAttribute('data-k')==='1';
+        card.classList.add('judged', keep?'keep':'drop');
+        card.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        filterJudged++;
+        if(keep===f.keep){ addPoints(15); }
+        if(filterJudged>=FILTERS.length){
+          var fb = document.getElementById('filterFb');
+          var good = FILTERS.every(function(ff, idx){ return filterBox.children[idx].classList.contains(ff.keep?'keep':'drop'); });
+          fb.className = 'feedback show ' + (good ? 'good' : 'info');
+          fb.innerHTML = good ? '<b>🧹 Filtros dominados (+bonus)</b>Consistencia entre réplicas, subida predicha de GPNMB y fuera tóxicos y dianas esenciales: así se limpia una lista de miles hasta dejar candidatos serios.' : '<b>🧹 Filtros aplicados</b>Relee el porqué de cada tarjeta: la lógica real fue consistencia entre réplicas + subida predicha de GPNMB + descartar tóxicos y dianas esenciales.';
+          taskDone(4,'filter');
+        }
+      });
+    });
+  });
+
+  /* ---------- M4 step 5: pick 5 of 10 ---------- */
+  var TOP10 = [
+    {rank:1, name:'NVP-BHG712', real:true, note:'Diana: EPHB4 (receptor de efrina)'},
+    {rank:2, name:'Tesaglitazar', real:true, note:'Diana: PPAR α/γ'},
+    {rank:3, name:'TGX-221', real:true, note:'Diana: PI3K p110β'},
+    {rank:4, name:'Compuesto #4', real:false, note:'Misma familia de diana que el #1: poca diversidad nueva'},
+    {rank:5, name:'Compuesto #5', real:false, note:'No disponible para el laboratorio en ese momento'},
+    {rank:6, name:'Compuesto #6', real:false, note:'Diana ya cubierta por otro elegido'},
+    {rank:7, name:'Marimastat', real:true, note:'Diana: metaloproteinasas (MMP) — mecanismo distinto'},
+    {rank:8, name:'DMH-1', real:true, note:'Diana: receptores BMP — mecanismo distinto'},
+    {rank:9, name:'Compuesto #9', real:false, note:'Interés menor frente a los demás'},
+    {rank:10, name:'Compuesto #10', real:false, note:'Quedó como reserva'}
+  ];
+  var pickBox = document.getElementById('pickList');
+  TOP10.forEach(function(item, idx){
+    var label = document.createElement('label');
+    label.innerHTML = '<input type="checkbox" data-idx="'+idx+'"><span><b>#'+item.rank+' · '+item.name+'</b><small>'+item.note+'</small></span>';
+    pickBox.appendChild(label);
+  });
+  function pickedIdx(){
+    var arr = [];
+    pickBox.querySelectorAll('input:checked').forEach(function(c){ arr.push(parseInt(c.getAttribute('data-idx'),10)); });
+    return arr;
+  }
+  pickBox.addEventListener('change', function(e){
+    var arr = pickedIdx();
+    if(arr.length>5){
+      if(e.target && e.target.type==='checkbox') e.target.checked = false;
+      arr = pickedIdx();
+      var fb = document.getElementById('pickFb');
+      fb.className = 'feedback show bad';
+      fb.innerHTML = '<b>🛑 Máximo 5.</b>El equipo solo pudo llevar 5 pares al laboratorio. Desmarca uno antes de marcar otro.';
+    }
+    document.getElementById('pickCount').textContent = arr.length;
+    var lock = arr.length>=5;
+    pickBox.querySelectorAll('input:not(:checked)').forEach(function(c){ c.disabled = lock; });
+  });
+  document.getElementById('checkPick').addEventListener('click', function(){
+    var arr = pickedIdx();
+    var fb = document.getElementById('pickFb');
+    if(arr.length!==5){
+      fb.className = 'feedback show bad';
+      fb.innerHTML = '<b>Elige exactamente 5.</b>Llevas '+arr.length+'. El equipo tuvo que comprometerse con 5: ni 4 ni 6.';
+      return;
+    }
+    var hits = arr.filter(function(i){ return TOP10[i].real; }).length;
+    if(hits===5){
+      fb.className = 'feedback show good';
+      fb.innerHTML = '<b>🎯 ¡Los 5 exactos! +40 pts</b>NVP-BHG712 (#1), tesaglitazar (#2), TGX-221 (#3), marimastat (#7) y DMH-1 (#8). Fíjate: <b>no fueron el 1–5</b>. El #7 y el #8 entraron por <b>diversidad de dianas</b> e interés, aunque su ranking fuera peor. Guárdate este detalle para la Misión 5…';
+      addPoints(40);
+    } else {
+      fb.className = 'feedback show info';
+      fb.innerHTML = '<b>Acertaste '+hits+' de 5.</b>Los elegidos reales fueron: NVP-BHG712 (#1), tesaglitazar (#2), TGX-221 (#3), marimastat (#7) y DMH-1 (#8). No era “el top 5”: pesaron la <b>diversidad de dianas, la disponibilidad y el interés</b>, no solo el ranking. Ajusta tu selección y vuelve a comprobar.';
+      addPoints(hits*5);
+    }
+    if(hits>=3) taskDone(4,'pick');
+  });
+
+  /* ---------- M5: lab results bets ---------- */
+  var DRUGS = [
+    {rank:1, name:'NVP-BHG712', result:'all', kill:'y en 2 de las 3 líneas también mejoró la eliminación por CAR-T', truth:'Subió GPNMB en las <b>3 líneas</b> (B-CPAP, IHH-4 y TPC-1). El #1 del ranking cumplió: fue el mejor resultado del experimento.'},
+    {rank:2, name:'Tesaglitazar', result:'none', kill:'', truth:'<b>Sin efecto</b> in vitro. El #2 del ranking, con una predicción excelente… y ningún resultado real. Primera sorpresa.'},
+    {rank:3, name:'TGX-221', result:'none', kill:'', truth:'<b>Sin efecto</b> in vitro. El #3 tampoco funcionó. Dos de los tres favoritos, fuera.'},
+    {rank:7, name:'Marimastat', result:'one', kill:'', truth:'Subió GPNMB <b>solo en B-CPAP</b>. El #7, que entró por diversidad de diana, funcionó donde el #2 y el #3 no pudieron: en una línea.'},
+    {rank:8, name:'DMH-1', result:'one', kill:'', truth:'Subió GPNMB <b>solo en B-CPAP</b>. El #8 repite la lección: ranking modesto, resultado real.'}
+  ];
+  var resultsBox = document.getElementById('results');
+  var betsRevealed = 0;
+  DRUGS.forEach(function(d){
+    var card = document.createElement('div');
+    card.className = 'rcard';
+    var lines = ['B-CPAP','IHH-4','TPC-1'];
+    var dots = lines.map(function(ln, i){
+      var yes = d.result==='all' || (d.result==='one' && i===0);
+      return '<figure><div class="dot '+(yes?'yes':'no')+'">'+(yes?'🚩':'✕')+'</div><figcaption>'+ln+(yes?' · GPNMB ↑':' · sin cambio')+'</figcaption></figure>';
+    }).join('');
+    card.innerHTML = '<span class="rank">RANKING IN SILICO #'+d.rank+'</span><h4>'+d.name+'</h4>' +
+      '<p style="margin:4px 0">Tu apuesta: ¿en cuántas líneas subirá GPNMB in vitro?</p>' +
+      '<div class="bet-row"><button data-bet="all">En las 3</button><button data-bet="one">Solo en 1</button><button data-bet="none">En ninguna</button></div>' +
+      '<div class="truth"><div class="dots">'+dots+'</div><p style="margin:4px 0">'+d.truth+(d.kill?' Además, '+d.kill+'.':'')+'</p></div>';
+    resultsBox.appendChild(card);
+    var picked = null;
+    card.querySelectorAll('.bet-row button').forEach(function(b){
+      b.addEventListener('click', function(){
+        card.querySelectorAll('.bet-row button').forEach(function(x){ x.classList.remove('picked'); });
+        b.classList.add('picked');
+        picked = b.getAttribute('data-bet');
+      });
+    });
+    var revealBtn = document.createElement('button');
+    revealBtn.className = 'btn btn-ghost';
+    revealBtn.style.marginTop = '10px';
+    revealBtn.textContent = 'Revelar resultado real 🧫';
+    revealBtn.addEventListener('click', function(){
+      if(!picked){
+        revealBtn.textContent = '⚠️ Primero apuesta arriba (toca una opción)';
+        return;
+      }
+      card.classList.add('revealed');
+      revealBtn.disabled = true;
+      revealBtn.textContent = picked===d.result ? '✅ ¡Acertaste la apuesta! +15 pts' : 'La realidad fue otra — y esa es la lección';
+      if(picked===d.result) addPoints(15);
+      betsRevealed++;
+      if(betsRevealed>=DRUGS.length){
+        var fb = document.getElementById('resultsFb');
+        fb.className = 'feedback show info';
+        fb.innerHTML = '<b>📌 La moraleja del experimento completo</b>De 5 predicciones priorizadas, <b>1 funcionó en todas las líneas, 2 en una sola y 2 en ninguna</b>. El #1 acertó, pero el #2 y el #3 fallaron y el #7 y el #8 —elegidos por diversidad, no por ranking— rescataron parte del resultado. <b>In silico ordena dónde apostar primero; in vitro decide qué es verdad.</b> Por eso el flujo es: simular mucho, comprobar poco y bien.';
+        taskDone(5,'bets');
+      }
+    });
+    card.appendChild(revealBtn);
+  });
+
+  buildMap();
+  updateProgress();
+})();
+</script>
+</body>
+</html>

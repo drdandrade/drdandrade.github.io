@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>OCT Clínico — Atlas y Casos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#e9edef; --bg2:#dde3e6; --panel:#f7f9f9; --panel2:#ffffff; --ink:#14201f; --muted:#5a6a68;
+    --line:#c3ced0; --teal:#0b6e6a; --teal-d:#084f4c; --amber:#c07f16; --amber-bg:#fdf3df;
+    --red:#b3372c; --red-bg:#fbeae8; --green:#1e7a46; --green-bg:#e6f4ec;
+    --console:#101a1c; --console2:#182527; --console-ink:#dcebe9; --console-mut:#8fa8a4;
+    --radius:14px; --shadow:0 1px 2px rgba(16,32,32,.08),0 8px 24px rgba(16,32,32,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1113; --bg2:#0d1517; --panel:#121e20; --panel2:#162426; --ink:#e3edeb; --muted:#93a7a3;
+      --line:#26383a; --teal:#2fb3ab; --teal-d:#7fd8d1; --amber:#e2a63e; --amber-bg:#2b2110;
+      --red:#e07a6d; --red-bg:#331a16; --green:#5cc488; --green-bg:#12291c;
+      --console:#060b0c; --console2:#0d1618; --console-ink:#dcebe9; --console-mut:#7d9692;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+  /* ---------- Intro ---------- */
+  .intro{padding:30px 0 8px}
+  .intro h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  .intro h1 span{color:var(--teal)}
+  .intro p{max-width:68ch;color:var(--muted);font-size:1.02rem;margin:0}
+  .intro .note{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:.88rem;max-width:760px}
+  .intro .note b{color:var(--amber);white-space:nowrap}
+  /* ---------- Tabs ---------- */
+  nav.tabs{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px 0 10px}
+  .tabs-row{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{flex:1 1 auto;min-width:150px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:9px;justify-content:center;transition:border-color .15s,background .15s}
+  .tab .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;background:var(--bg2);border-radius:6px;padding:2px 7px;color:var(--muted)}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .tab[aria-selected="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+  .tab:focus-visible,.btn:focus-visible,.chip:focus-visible,.layer-row:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  section.view{display:none;padding-top:18px}
+  section.view.active{display:block}
+  .view-head{margin:6px 0 18px}
+  .view-head h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+  .view-head p{color:var(--muted);margin:0;max-width:70ch}
+  /* ---------- Console (OCT viewer) ---------- */
+  .console{background:var(--console);border-radius:18px;padding:16px;color:var(--console-ink);box-shadow:var(--shadow);border:1px solid #22343a}
+  .console-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-bottom:1px solid #22343a;padding-bottom:10px;margin-bottom:12px}
+  .console-top .id{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--console-mut);letter-spacing:.04em}
+  .console-top .id b{color:var(--console-ink)}
+  .badge-live{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:#7fe0a8;border:1px solid #2c5c40;border-radius:99px;padding:3px 10px}
+  .console svg{width:100%;height:auto;display:block;background:#05090a;border-radius:10px}
+  .scalebar{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--console-mut);margin-top:8px}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+  .readout .cell{background:var(--console2);border:1px solid #22343a;border-radius:10px;padding:9px 12px}
+  .readout .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;color:var(--console-mut);text-transform:uppercase}
+  .readout .v{font-weight:700;font-size:1.05rem;margin-top:2px}
+  .readout .v small{font-weight:500;font-size:.75rem;color:var(--console-mut)}
+  /* ---------- Controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+  .ctl{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;flex:1 1 260px;box-shadow:var(--shadow)}
+  .ctl h3{margin:0 0 10px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:8px 13px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  input[type="range"]{width:100%;accent-color:var(--teal);min-height:2.25rem}
+  .range-val{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal)}
+  select{font:inherit;padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+  /* ---------- Explorer layout ---------- */
+  .explorer-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){.explorer-grid{grid-template-columns:1fr}}
+  .layer-list{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+  .layer-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+  .layer-row .sw{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.25)}
+  .layer-row .nm{font-weight:700;font-size:.9rem}
+  .layer-row .rf{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);white-space:nowrap}
+  .layer-row[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 35%,transparent)}
+  .detail{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:sticky;top:86px}
+  @media (max-width:900px){.detail{position:static}}
+  .detail h3{margin:0 0 2px;font-size:1.25rem;font-weight:800}
+  .detail .abbr{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:.8rem;font-weight:600}
+  .detail dl{margin:14px 0 0;display:grid;gap:12px}
+  .detail dt{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .detail dd{margin:0;font-size:.95rem}
+  .refl{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:700}
+  .refl.alta{background:#f6d47c;color:#5c3d00}.refl.media{background:#a8c8c4;color:#0d3a37}.refl.baja{background:#5d7d99;color:#eaf3fa}.refl.hipo{background:#39434a;color:#e8edef}
+  /* ---------- Atlas ---------- */
+  .atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card .thumb{background:#05090a;padding:10px 12px 4px}
+  .card .thumb svg{width:100%;height:auto;display:block}
+  .card .thumb .cap{font-family:"IBM Plex Mono",monospace;font-size:.64rem;color:#7d9692;padding:4px 0 6px;letter-spacing:.03em}
+  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{margin:0;font-size:1.12rem;font-weight:800}
+  .card .sub{color:var(--muted);font-size:.88rem;margin:0}
+  .findings{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .findings li{font-size:.9rem;padding-left:20px;position:relative}
+  .findings li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+  .findings li.warn::before{background:var(--amber)}
+  .card .pearl{margin-top:auto;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.86rem}
+  .card .pearl b{color:var(--teal)}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:.66rem;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted)}
+  /* comparison table -> stacked on mobile */
+  .cmp{width:100%;border-collapse:collapse;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.88rem}
+  .cmp th,.cmp td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp thead th{background:var(--teal);color:#fff;font-size:.82rem}
+  .cmp tbody th{font-weight:700;white-space:nowrap}
+  .tablewrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:22px}
+  @media (max-width:640px){
+    .cmp thead{display:none}
+    .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block;width:100%}
+    .cmp tr{border-bottom:2px solid var(--line);padding:8px 0}
+    .cmp td,.cmp th{border-bottom:none;padding:5px 13px}
+    .cmp td::before{content:attr(data-h);display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  }
+  /* ---------- Simulator ---------- */
+  .case-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip .done{font-size:.75rem;opacity:.85}
+  .case-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){.case-grid{grid-template-columns:1fr}}
+  .history{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .history h3{margin:0 0 8px;font-size:1.1rem}
+  .history p{margin:0 0 10px;font-size:.95rem}
+  .history .vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+  .history .vitals div{background:var(--bg);border-radius:9px;padding:8px 11px}
+  .history .vitals .k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .history .vitals .v{font-weight:700}
+  .steps{margin-top:18px;display:grid;gap:14px}
+  .qcard{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .qcard.locked{opacity:.45}
+  .qcard .step-n{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}
+  .qcard h4{margin:4px 0 12px;font-size:1.02rem}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:11px;padding:11px 14px;font:inherit;font-size:.94rem;cursor:pointer;color:var(--ink)}
+  .opt .letter{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--bg2);border-radius:6px;padding:1px 8px;flex:none}
+  .opt.correct{border-color:var(--green);background:var(--green-bg)}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg)}
+  .opt:disabled{cursor:default}
+  .feedback{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:.92rem}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-bg);border:1px solid var(--green)}
+  .feedback.bad{background:var(--red-bg);border:1px solid var(--red)}
+  .feedback b{display:block;margin-bottom:3px}
+  .dx-box{display:none;margin-top:18px;background:var(--console);color:var(--console-ink);border-radius:16px;padding:20px 22px}
+  .dx-box.show{display:block}
+  .dx-box h3{margin:0 0 6px;font-size:1.2rem}
+  .dx-box p{color:var(--console-mut);margin:0 0 10px;font-size:.94rem}
+  .dx-box p b{color:var(--console-ink)}
+  .dx-box ul{margin:6px 0 0;padding-left:20px;font-size:.94rem}
+  .btn{border:none;border-radius:11px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;font-size:.95rem}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn.amber{background:var(--amber);color:#241a00}
+  .btn:disabled{opacity:.5;cursor:default}
+  .progress-line{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:6px}
+  .progress-line i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+  /* ---------- Checklist / flashcards / exam ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){.two-col{grid-template-columns:1fr}}
+  .panel{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 4px;font-size:1.15rem;font-weight:800}
+  .panel .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .check-step{display:flex;gap:13px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px 15px;font:inherit;cursor:pointer;color:var(--ink);margin-bottom:8px;align-items:flex-start}
+  .check-step .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);flex:none;display:grid;place-items:center;font-size:.85rem;color:#fff;margin-top:1px}
+  .check-step.done .box{background:var(--green);border-color:var(--green)}
+  .check-step.done .t{text-decoration:line-through;color:var(--muted)}
+  .check-step .t{font-weight:700;font-size:.95rem;display:block}
+  .check-step .d{font-size:.86rem;color:var(--muted);display:block;margin-top:2px}
+  .flash{perspective:1200px;margin-bottom:14px}
+  .flash-inner{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .flash-front{background:var(--console);color:var(--console-ink);border:1px solid #22343a}
+  .flash-back{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+  .flash-face .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+  .flash-face .big{font-size:1.35rem;font-weight:800;line-height:1.25}
+  .flash-face p{margin:0;font-size:.95rem}
+  .flash-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .flash-nav .count{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);margin-left:auto}
+  .timer{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:600;color:var(--teal)}
+  .timer.low{color:var(--red)}
+  .exam-q{margin-top:14px}
+  .result-big{font-size:1.5rem;font-weight:800}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <h1>OCT Clínico — <span>Atlas y Casos</span></h1>
+    <p>Consola de lectura para aprender a interpretar la tomografía de coherencia óptica (OCT) macular desde cero, por exploración: anatomía capa por capa, atlas comparativo de patologías y un simulador de casos que entrena el razonamiento sistemático, no la memorización.</p>
+    <div class="note"><b>Aviso didáctico</b><span>Todas las imágenes de esta página son <strong>esquemas dibujados con fines docentes</strong>. No son OCT reales de pacientes ni deben usarse para diagnosticar. Ante un caso real, la interpretación corresponde al oftalmólogo tratante.</span></div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <div class="tabs-row" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-view="explorador"><span class="n">01</span> Explorador de capas</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="atlas"><span class="n">02</span> Atlas de patologías</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="simulador"><span class="n">03</span> Simulador de casos</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="practica"><span class="n">04</span> Checklist · Flashcards · Examen</button>
+    </div>
+  </nav>
+
+  <!-- ================= EXPLORADOR ================= -->
+  <section class="view active" id="view-explorador">
+    <div class="view-head">
+      <h2>Explorador de capas de la retina</h2>
+      <p>La OCT es una «biopsia óptica»: cada banda horizontal es una capa de la retina y su brillo es su <strong>reflectividad</strong>. Toca cualquier capa —en el esquema o en la lista— para ver qué es, cómo se ve y qué ocurre cuando se altera. Después compara el ojo sano con una patología y mueve el grosor macular.</p>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <h3>Comparar: estado</h3>
+        <div class="seg" id="modeSeg">
+          <button aria-pressed="true" data-mode="normal">Normal</button>
+          <button aria-pressed="false" data-mode="patologia">Patología</button>
+        </div>
+        <div id="pathPicker" style="display:none;margin-top:12px">
+          <label for="pathSel" style="font-size:.85rem;font-weight:600;display:block;margin-bottom:6px">Patología a superponer</label>
+          <select id="pathSel">
+            <option value="edema">Edema macular (quistes intrarretinianos)</option>
+            <option value="drusas">Drusas / DMAE seca</option>
+            <option value="agujero">Agujero macular</option>
+            <option value="mer">Membrana epirretiniana</option>
+            <option value="csc">Desprendimiento neurosensorial (CSC)</option>
+          </select>
+        </div>
+      </div>
+      <div class="ctl">
+        <h3>Grosor macular central</h3>
+        <label for="thickRange" style="font-size:.9rem">Grosor foveal: <span class="range-val" id="thickVal">250 µm</span></label>
+        <input type="range" id="thickRange" min="120" max="620" step="10" value="250" />
+        <p style="margin:4px 0 0;font-size:.82rem;color:var(--muted)">Referencia orientativa: fóvea normal ≈ 180–260 µm según el equipo. El edema engrosa y borra la depresión foveal; la atrofia adelgaza.</p>
+      </div>
+    </div>
+
+    <div class="explorer-grid">
+      <div>
+        <div class="console">
+          <div class="console-top">
+            <span class="id">MÁCULA · OD · B-SCAN HORIZONTAL · <b id="consoleMode">NORMAL</b></span>
+            <span class="badge-live">ESQUEMA DIDÁCTICO</span>
+          </div>
+          <svg id="octSvg" viewBox="0 0 800 360" role="img" aria-label="Esquema interactivo de un corte de OCT macular"></svg>
+          <div class="scalebar"><span>← NASAL</span><span>FÓVEA ↓</span><span>TEMPORAL →</span></div>
+          <div class="readout">
+            <div class="cell"><div class="k">Grosor central</div><div class="v" id="roThick">250 <small>µm</small></div></div>
+            <div class="cell"><div class="k">Depresión foveal</div><div class="v" id="roFovea">Presente</div></div>
+            <div class="cell"><div class="k">Fluido</div><div class="v" id="roFluid">Ausente</div></div>
+            <div class="cell"><div class="k">Capa activa</div><div class="v" id="roLayer" style="font-size:.92rem">—</div></div>
+          </div>
+        </div>
+        <div class="layer-list" id="layerList" aria-label="Lista de capas de la retina"></div>
+      </div>
+
+      <aside class="detail" id="layerDetail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ================= ATLAS ================= -->
+  <section class="view" id="view-atlas">
+    <div class="view-head">
+      <h2>Atlas por patologías</h2>
+      <p>Siete entidades que explican la mayoría de los OCT maculares anormales. Cada tarjeta resume la firma tomográfica: qué buscar primero, dónde está el fluido y qué la diferencia de sus vecinas.</p>
+    </div>
+    <div class="atlas-grid" id="atlasGrid"></div>
+
+    <div class="tablewrap" role="region" aria-label="Tabla comparativa de patologías">
+      <table class="cmp">
+        <thead><tr><th>Patología</th><th>Grosor</th><th>Fluido</th><th>Hallazgo firma</th><th>Contexto típico</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SIMULADOR ================= -->
+  <section class="view" id="view-simulador">
+    <div class="view-head">
+      <h2>Simulador de casos clínicos</h2>
+      <p>Cada caso se lee como en la práctica: primero la historia, luego el corte, y después las preguntas en el orden de la lectura sistemática. No puedes avanzar sin responder: el error también enseña, porque cada respuesta trae su razonamiento.</p>
+    </div>
+    <div class="case-picker" id="casePicker" aria-label="Elegir caso"></div>
+    <div id="caseArea"></div>
+  </section>
+
+  <!-- ================= PRÁCTICA ================= -->
+  <section class="view" id="view-practica">
+    <div class="view-head">
+      <h2>Checklist, flashcards y examen</h2>
+      <p>La lectura sistemática en 7 pasos es la red de seguridad del principiante: síguela en cada OCT hasta que sea automática. Después, repasa hallazgos con las flashcards y pon a prueba el ojo con el examen cronometrado.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Checklist de lectura en 7 pasos</h3>
+        <p class="sub">Toca cada paso al completarlo en el OCT que estés leyendo. El avance vive solo en esta sesión.</p>
+        <div id="checkList"></div>
+        <div class="progress-line" aria-hidden="true"><i id="checkBar" style="width:0%"></i></div>
+        <p class="mono" id="checkMsg" style="font-size:.85rem;color:var(--muted);margin:10px 0 0">0 de 7 pasos</p>
+        <button class="btn ghost" id="checkReset" style="margin-top:12px">Reiniciar checklist</button>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:18px">
+          <h3>Flashcards de hallazgos</h3>
+          <p class="sub">Toca la tarjeta para voltearla: hallazgo al frente, significado y asociación al reverso.</p>
+          <div class="flash" id="flashCard" role="button" tabindex="0" aria-label="Flashcard, activar para voltear">
+            <div class="flash-inner">
+              <div class="flash-face flash-front"><span class="k">Hallazgo en OCT</span><span class="big" id="flashFront"></span><span style="font-size:.82rem;opacity:.7">Toca para ver el significado →</span></div>
+              <div class="flash-face flash-back"><span class="k">Significado</span><p id="flashBack"></p></div>
+            </div>
+          </div>
+          <div class="flash-nav">
+            <button class="btn ghost" id="flashPrev">← Anterior</button>
+            <button class="btn" id="flashNext">Siguiente →</button>
+            <button class="btn ghost" id="flashShuffle">Mezclar</button>
+            <span class="count" id="flashCount"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Modo examen cronometrado</h3>
+          <p class="sub">10 preguntas de interpretación, 5 minutos. Sin feedback hasta el final: como en una guardia, primero decides y luego revisas.</p>
+          <div id="examArea">
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <span class="timer" id="examTimer">05:00</span>
+              <button class="btn amber" id="examStart">Iniciar examen</button>
+            </div>
+            <div id="examBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>OCT Clínico — Atlas y Casos · Material de estudio de Daniel Sanchez Andrade</span>
+    <span class="mono">Esquemas didácticos · Sin datos de pacientes</span>
+  </footer>
+</div>
+<script>
+/* =============== NAVEGACIÓN POR PESTAÑAS =============== */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('section.view').forEach(function(v){v.classList.remove('active')});
+    document.getElementById('view-'+t.dataset.view).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* =============== DATOS: CAPAS DE LA RETINA =============== */
+var LAYERS=[
+ {id:'ilm',abbr:'ILM',name:'Membrana limitante interna',color:'#e8e4da',refl:'Alta',reflClass:'alta',thick:5,
+  what:'La capa más interna: la membrana basal de las células de Müller. Es la frontera entre el vítreo y la retina, y la primera línea brillante del OCT.',
+  alter:'Si se forma una membrana epirretiniana sobre ella, la superficie se arruga y tracciona la mácula. Es la capa que se «pela» (peeling) en la cirugía de agujero macular y de MER.'},
+ {id:'rnfl',abbr:'RNFL',name:'Capa de fibras nerviosas',color:'#d9b23c',refl:'Alta',reflClass:'alta',thick:13,
+  what:'Los axones de las células ganglionares en su camino al nervio óptico. Muy reflectiva porque los axones dispersan la luz. En la mácula es fina; engrosa hacia las arcadas.',
+  alter:'Se adelgaza en el glaucoma y en neuropatías ópticas. En la mácula su adelgazamiento acompaña a la pérdida de células ganglionares.'},
+ {id:'gcl',abbr:'GCL',name:'Capa de células ganglionares',color:'#8d99ae',refl:'Media-baja',reflClass:'baja',thick:15,
+  what:'Los cuerpos (somas) de las células ganglionares, las neuronas de salida de la retina. En la fóvea está desplazada: por eso la depresión foveal.',
+  alter:'Su adelgazamiento (complejo GCL+IPL) es marcador precoz de glaucoma y de daño neuronal en esclerosis múltiple y diabetes, aun con agudeza visual normal.'},
+ {id:'ipl',abbr:'IPL',name:'Capa plexiforme interna',color:'#b08968',refl:'Media',reflClass:'media',thick:14,
+  what:'Zona de sinapsis entre células bipolares, amacrinas y ganglionares. Reflectividad intermedia, grisácea.',
+  alter:'Junto con la GCL forma el complejo ganglionar que miden los mapas de glaucoma. Puede albergar microquistes en atrofias ópticas crónicas.'},
+ {id:'inl',abbr:'INL',name:'Capa nuclear interna',color:'#6d8ea0',refl:'Baja',reflClass:'baja',thick:14,
+  what:'Los somas de las células bipolares, horizontales, amacrinas y de Müller. Hiporreflectiva (oscura) porque los núcleos dejan pasar la luz.',
+  alter:'Es la capa donde con más frecuencia se alojan los quistes del edema macular. Su engrosamiento con espacios quísticos es la firma del edema diabético y venoso.'},
+ {id:'opl',abbr:'OPL',name:'Capa plexiforme externa',color:'#c9a86a',refl:'Media-alta',reflClass:'media',thick:11,
+  what:'Sinapsis entre fotorreceptores y células bipolares/horizontales. Incluye la capa de fibras de Henle alrededor de la fóvea.',
+  alter:'Aquí se deposita el fluido y los exudados duros en forma de estrella macular. La disrupción de la OPL acompaña a la pérdida de la zona elipsoide en distrofias.'},
+ {id:'onl',abbr:'ONL',name:'Capa nuclear externa',color:'#546e7a',refl:'Baja',reflClass:'baja',thick:20,
+  what:'Los somas de conos y bastones. Es la capa nuclear más gruesa fuera de la fóvea; en la fóvea solo quedan conos, muy empaquetados.',
+  alter:'Su adelgazamiento indica pérdida de fotorreceptores: atrofia geográfica, distrofias (retinosis pigmentaria) o daño crónico por desprendimiento.'},
+ {id:'elm',abbr:'ELM',name:'Membrana limitante externa',color:'#f2ead8',refl:'Alta (línea fina)',reflClass:'alta',thick:3,
+  what:'Línea fina hiperreflectiva: las uniones entre células de Müller y fotorreceptores. Marca el límite externo de la retina neurosensorial propiamente dicha.',
+  alter:'Su integridad predice recuperación visual: si la ELM está intacta tras un desprendimiento o un edema, el pronóstico de la zona elipsoide es mejor.'},
+ {id:'ez',abbr:'EZ / IS-OS',name:'Zona elipsoide (segmentos de fotorreceptores)',color:'#e4572e',refl:'Alta',reflClass:'alta',thick:8,
+  what:'La banda de los segmentos internos elipsoides de los fotorreceptores, cargados de mitocondrias. Es LA banda de la función visual: su brillo depende de fotorreceptores sanos y orientados.',
+  alter:'Su interrupción o atenuación es el correlato tomográfico de la pérdida visual: DMAE, CSC crónica, agujero macular, distrofias. Su restauración tras tratamiento predice buena agudeza final.'},
+ {id:'rpe',abbr:'RPE',name:'Epitelio pigmentario de la retina',color:'#3d2c1e',refl:'Muy alta',reflClass:'alta',thick:9,
+  what:'Monocapa de células pigmentadas que nutre a los fotorreceptores, recicla el ciclo visual y forma la barrera hematorretiniana externa. Es la banda más brillante y gruesa del fondo del corte.',
+  alter:'Se eleva con drusas y desprendimientos del epitelio pigmentario (DEP); se rompe en la DMAE neovascular; se atrofia en la atrofia geográfica, dejando pasar la luz a la coroides (hipertransmisión).'},
+ {id:'bruch',abbr:'MB',name:'Membrana de Bruch',color:'#9c6644',refl:'Alta (línea fina)',reflClass:'alta',thick:3,
+  what:'Lámina de colágeno y elastina entre el RPE y la coroides. En el OCT normal suele verse fusionada con la banda del RPE.',
+  alter:'Se separa del RPE cuando crece una membrana neovascular tipo 1 «bajo» el epitelio. Sus roturas (estrías angioides, traumatismos) abren la puerta a neovascularización.'},
+ {id:'choroid',abbr:'COR',name:'Coroides',color:'#7f1d1d',refl:'Variable',reflClass:'hipo',thick:44,
+  what:'El lecho vascular que irriga la retina externa. En el OCT se ve como una zona de grandes vasos (hiporreflectivos) con estroma hiperreflectivo, bajo el RPE. Su grosor normal ronda 250–350 µm subfoveal.',
+  alter:'Engrosada en el espectro paquicoroide (CSC, paquicoroidopatía): coroides gruesa con paquivasos. Adelgazada en miopía alta y en la edad avanzada. Es clave medirla en CSC y en uveítis.'}
+];
+var state={mode:'normal',path:'edema',thick:250,layer:'ez'};
+
+/* =============== EXPLORADOR: DIBUJO DEL ESQUEMA =============== */
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function pitDip(x,pit){
+  // profundidad de la depresión foveal en x (la superficie se HUNDE en el centro)
+  var cx=400, w=95;
+  return pit*Math.exp(-Math.pow(x-cx,2)/(2*w*w));
+}
+function topContour(x,thick,pit){
+  return 26 + pitDip(x,pit) + (thick-250)*0.012;
+}
+function renderOCT(){
+  var svg=document.getElementById('octSvg');
+  svg.innerHTML='';
+  var thick=state.thick;
+  var pathMode = state.mode==='patologia';
+  var pit = pathMode && (state.path==='edema'||state.path==='csc') ? 2 : (thick<190?10:(thick>330?3:16));
+  if(pathMode && state.path==='agujero') pit=0;
+  var totalScale = 0.55 + (thick/250)*0.45; // escala vertical de la retina neurosensorial
+  // fondo vítreo
+  svg.appendChild(el('rect',{x:0,y:0,width:800,height:360,fill:'#05090a'}));
+  // contorno superior por capa
+  var xs=[]; for(var x=20;x<=780;x+=10) xs.push(x);
+  var layerPaths={};
+  // El hundimiento foveal se atenúa con la profundidad: máximo en la superficie, nulo en el RPE
+  var neuroTotal = LAYERS.slice(0,10).reduce(function(s,L){return s+L.thick*totalScale*1.55;},0);
+  var cumPx = xs.map(function(){return 0;});
+  var cum = xs.map(function(x){return topContour(x,thick,pit);});
+  LAYERS.forEach(function(L,li){
+    var h = L.thick * (li<10 ? totalScale : 1) * 1.55;
+    var top = xs.map(function(x,i){
+      var frac = li<10 ? Math.min(cumPx[i]/neuroTotal,1) : 1;
+      return 26 + pitDip(x,pit)*(1-frac) + (thick-250)*0.012 + cumPx[i];
+    });
+    var bot = xs.map(function(x,i){
+      var fracB = li<10 ? Math.min((cumPx[i]+h)/neuroTotal,1) : 1;
+      return 26 + pitDip(x,pit)*(1-fracB) + (thick-250)*0.012 + cumPx[i] + h;
+    });
+    var dTop = top.map(function(y,i){return (i===0?'M':'L')+xs[i]+','+y.toFixed(1);}).join(' ');
+    var dBot = bot.map(function(y,i){return 'L'+xs[xs.length-1-i]+','+bot[xs.length-1-i].toFixed(1);}).join(' ');
+    var p=el('path',{d:dTop+' '+dBot+' Z',fill:L.color,opacity:(state.layer===L.id?1:0.62),
+      stroke:(state.layer===L.id?'#ffd166':'none'),'stroke-width':(state.layer===L.id?2:0),style:'cursor:pointer'});
+    p.addEventListener('click',function(){selectLayer(L.id);});
+    svg.appendChild(p);
+    layerPaths[L.id]={top:top,bot:bot};
+    cumPx = cumPx.map(function(v){return v+h;});
+    cum=bot;
+  });
+  var retinaBottom = cum;
+  // ---- superposiciones patológicas ----
+  function cyst(cx,cy,r){var c=el('ellipse',{cx:cx,cy:cy,rx:r,ry:r*0.72,fill:'#04070a',stroke:'#9db8b4','stroke-width':1});svg.appendChild(c);}
+  if(pathMode){
+    var inl=layerPaths['inl'], onl=layerPaths['onl'], rpe=layerPaths['rpe'];
+    var midI = Math.floor(xs.length/2);
+    if(state.path==='edema'){
+      [350,400,450,318,482].forEach(function(cx,i){
+        var idx=Math.round((cx-20)/10);
+        cyst(cx,(inl.top[idx]+inl.bot[idx])/2, 16+ (i%3)*5);
+        cyst(cx+14,(onl.top[idx]+onl.bot[idx])/2, 11+(i%2)*4);
+      });
+    }
+    if(state.path==='drusas'){
+      for(var i=-3;i<=3;i++){
+        var cx2=400+i*52, idx2=Math.round((cx2-20)/10);
+        var bump=el('path',{d:'M'+(cx2-26)+','+rpe.top[idx2]+' Q'+cx2+','+(rpe.top[idx2]-17)+' '+(cx2+26)+','+rpe.top[idx2]+' L'+(cx2+26)+','+rpe.bot[idx2]+' L'+(cx2-26)+','+rpe.bot[idx2]+' Z',fill:'#c9a227',opacity:.95});
+        svg.appendChild(bump);
+      }
+    }
+    if(state.path==='agujero'){
+      var hole=el('path',{d:'M368,'+(layerPaths['ilm'].top[midI]-2)+' L432,'+(layerPaths['ilm'].top[midI]-2)+' L424,'+layerPaths['rpe'].top[midI]+' L376,'+layerPaths['rpe'].top[midI]+' Z',fill:'#05090a',stroke:'#e4572e','stroke-width':1.5});
+      svg.appendChild(hole);
+      cyst(352,(inl.top[midI-3]+inl.bot[midI-3])/2,10); cyst(452,(inl.top[midI+3]+inl.bot[midI+3])/2,10);
+    }
+    if(state.path==='mer'){
+      var ilm=layerPaths['ilm'];
+      var dMer=ilm.top.map(function(y,i){return (i===0?'M':'L')+xs[i]+','+(y-4+Math.sin(i*1.7)*2.4).toFixed(1);}).join(' ');
+      svg.appendChild(el('path',{d:dMer,fill:'none',stroke:'#ffffff','stroke-width':3.4,opacity:.95}));
+      var dW=ilm.top.map(function(y,i){return (i===0?'M':'L')+xs[i]+','+(y+1+Math.sin(i*2.6)*1.6).toFixed(1);}).join(' ');
+      svg.appendChild(el('path',{d:dW,fill:'none',stroke:'#ffd166','stroke-width':1.2,opacity:.8}));
+    }
+    if(state.path==='csc'){
+      var rpeT=layerPaths['rpe'].top;
+      var domeTop = xs.map(function(x){var g=Math.exp(-Math.pow(x-400,2)/(2*120*120));return null;});
+      var pts=xs.map(function(x,i){var g=Math.exp(-Math.pow(x-400,2)/(2*120*120));return [x, layerPaths['onl'].top[i]-g*46];});
+      var fluidTop=pts.map(function(p,i){return (i===0?'M':'L')+p[0]+','+p[1].toFixed(1);}).join(' ');
+      var fluidBot=rpeT.map(function(y,i){return 'L'+xs[xs.length-1-i]+','+rpeT[xs.length-1-i].toFixed(1);}).join(' ');
+      // desplazar retina hacia arriba en la zona del desprendimiento: se dibuja el espacio subretiniano
+      svg.appendChild(el('path',{d:fluidTop+' '+fluidBot+' Z',fill:'#0a1418',opacity:.92}));
+      var domeLine=pts.map(function(p,i){return (i===0?'M':'L')+p[0]+','+p[1].toFixed(1);}).join(' ');
+      svg.appendChild(el('path',{d:domeLine,fill:'none',stroke:'#e4572e','stroke-width':2}));
+    }
+  }
+  // marcador fóvea
+  var fx=400, fy=topContour(400,thick,pit)-14;
+  var mk=el('path',{d:'M'+fx+','+fy+' l-6,-9 h12 Z',fill:'#ffd166'});
+  svg.appendChild(mk);
+  // lecturas
+  document.getElementById('roThick').innerHTML=thick+' <small>µm</small>';
+  document.getElementById('roFovea').textContent = pit<4?'Borrada / plana':(pit<11?'Disminuida':'Presente');
+  document.getElementById('roFluid').textContent = !pathMode?'Ausente':(state.path==='edema'?'Intra: quistes':state.path==='csc'?'Subretiniano':state.path==='drusas'?'No (drusas)':state.path==='agujero'?'Intra: bordes':'No');
+  document.getElementById('consoleMode').textContent = pathMode? document.querySelector('#pathSel option:checked').textContent.split('(')[0].trim().toUpperCase() : 'NORMAL';
+}
+function selectLayer(id){
+  state.layer=id;
+  var L=LAYERS.filter(function(x){return x.id===id})[0];
+  document.getElementById('roLayer').textContent=L.abbr;
+  document.querySelectorAll('.layer-row').forEach(function(r){r.setAttribute('aria-pressed', r.dataset.id===id?'true':'false');});
+  document.getElementById('layerDetail').innerHTML=
+    '<span class="abbr">'+L.abbr+'</span><h3>'+L.name+'</h3>'+
+    '<dl>'+
+    '<div><dt>Reflectividad en OCT</dt><dd><span class="refl '+L.reflClass+'">'+L.refl+'</span></dd></div>'+
+    '<div><dt>Qué es</dt><dd>'+L.what+'</dd></div>'+
+    '<div><dt>Si se altera…</dt><dd>'+L.alter+'</dd></div>'+
+    '</dl>';
+  renderOCT();
+}
+var list=document.getElementById('layerList');
+LAYERS.forEach(function(L){
+  var b=document.createElement('button');
+  b.className='layer-row'; b.dataset.id=L.id; b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="sw" style="background:'+L.color+'"></span><span class="nm">'+L.name+'</span><span class="rf">'+L.abbr+' · '+L.refl+'</span>';
+  b.addEventListener('click',function(){selectLayer(L.id);});
+  list.appendChild(b);
+});
+document.querySelectorAll('#modeSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#modeSeg button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    state.mode=b.dataset.mode;
+    document.getElementById('pathPicker').style.display = state.mode==='patologia'?'block':'none';
+    renderOCT();
+  });
+});
+document.getElementById('pathSel').addEventListener('change',function(e){state.path=e.target.value;renderOCT();});
+document.getElementById('thickRange').addEventListener('input',function(e){
+  state.thick=+e.target.value;
+  document.getElementById('thickVal').textContent=state.thick+' µm';
+  renderOCT();
+});
+selectLayer('ez');
+</script>
+<script>
+/* =============== ATLAS =============== */
+function miniOCT(type){
+  // Esquemas mini en SVG (vista 320x120). Fondo oscuro tipo visor.
+  var base='<rect width="320" height="120" fill="#05090a"/>';
+  var layers='<path d="M10,34 Q160,26 310,34 L310,44 Q160,38 10,44 Z" fill="#8d99ae" opacity=".8"/>'+
+    '<path d="M10,44 Q160,38 310,44 L310,58 Q160,52 10,58 Z" fill="#546e7a" opacity=".9"/>'+
+    '<path d="M10,58 Q160,52 310,58 L310,64 Q160,59 10,64 Z" fill="#e4572e"/>'+
+    '<path d="M10,64 Q160,59 310,64 L310,72 Q160,67 10,72 Z" fill="#5a3a22"/>'+
+    '<path d="M10,72 Q160,67 310,72 L310,104 Q160,96 10,104 Z" fill="#4a1518" opacity=".85"/>';
+  var extra='';
+  if(type==='dmae') extra='<path d="M110,66 Q135,52 160,66 Q185,50 210,66 L210,72 L110,72 Z" fill="#c9a227"/><path d="M226,60 Q244,44 262,60 L262,70 Q244,64 226,70 Z" fill="#7a1f1f"/><circle cx="150" cy="40" r="6" fill="#04070a"/><circle cx="185" cy="44" r="4.5" fill="#04070a"/>';
+  if(type==='emd') extra='<ellipse cx="130" cy="46" rx="17" ry="9" fill="#04070a" stroke="#9db8b4"/><ellipse cx="168" cy="42" rx="21" ry="11" fill="#04070a" stroke="#9db8b4"/><ellipse cx="205" cy="47" rx="13" ry="7" fill="#04070a" stroke="#9db8b4"/><circle cx="95" cy="52" r="2.4" fill="#f2e3b3"/><circle cx="235" cy="50" r="2.4" fill="#f2e3b3"/>';
+  if(type==='agujero') extra='<path d="M142,28 L178,28 L170,64 L150,64 Z" fill="#05090a" stroke="#e4572e" stroke-width="1.6"/><ellipse cx="128" cy="44" rx="8" ry="5" fill="#04070a"/><ellipse cx="194" cy="44" rx="8" ry="5" fill="#04070a"/>';
+  if(type==='mer') extra='<path d="M10,28 Q60,20 110,27 T210,26 T310,29" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M10,33 Q80,27 160,32 T310,34" fill="none" stroke="#ffd166" stroke-width="1.2" opacity=".8"/>';
+  if(type==='csc') extra='<path d="M95,60 Q160,18 225,60" fill="none" stroke="#e4572e" stroke-width="2"/><path d="M95,60 Q160,18 225,60 L225,66 Q160,60 95,66 Z" fill="#0a1418"/><circle cx="160" cy="63" r="3" fill="#c9a227"/>';
+  if(type==='ovr') extra='<ellipse cx="120" cy="45" rx="14" ry="8" fill="#04070a" stroke="#9db8b4"/><ellipse cx="160" cy="40" rx="19" ry="10" fill="#04070a" stroke="#9db8b4"/><ellipse cx="200" cy="46" rx="12" ry="7" fill="#04070a" stroke="#9db8b4"/><path d="M100,58 Q160,50 220,58 L220,63 Q160,57 100,63 Z" fill="#d8d2c4" opacity=".55"/><circle cx="80" cy="50" r="2.2" fill="#e8b4b0"/><circle cx="245" cy="48" r="2.2" fill="#e8b4b0"/>';
+  if(type==='dns') extra='<path d="M70,58 Q160,6 250,58" fill="none" stroke="#e4572e" stroke-width="2"/><path d="M70,58 Q160,6 250,58 L250,66 Q160,58 70,66 Z" fill="#0a1418"/><path d="M120,50 Q160,34 200,50" fill="none" stroke="#9db8b4" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  return '<svg viewBox="0 0 320 120" role="img" aria-label="Esquema OCT de la patología">'+base+layers+extra+'</svg>';
+}
+var ATLAS=[
+ {type:'dmae',name:'DMAE — Degeneración macular asociada a la edad',sub:'La causa más frecuente de pérdida visual central en mayores de 65 años en países desarrollados. Dos formas: seca (drusas y atrofia) y neovascular («húmeda»).',
+  tags:['RPE','Drusas','Neovascularización'],
+  findings:['Drusas: depósitos bajo el RPE que lo elevan en cúpulas suaves (forma seca).','En la forma neovascular: fluido subretiniano y/o intrarretiniano, hemorragia y desprendimiento del epitelio pigmentario (DEP).','Atrofia geográfica: pérdida del RPE y de la zona elipsoide con hipertransmisión coroidea (la luz «atraviesa» donde falta el pigmento).'],
+  warn:1, pearl:'Regla de oro: drusas solas = DMAE seca, observación. Drusas + fluido = neovascularización activa hasta demostrar lo contrario: es urgencia relativa, candidata a anti-VEGF.'},
+ {type:'emd',name:'Edema macular diabético (EMD)',sub:'Engrosamiento retiniano por fuga de los capilares en la retinopatía diabética. Primera causa de pérdida visual en diabéticos en edad laboral.',
+  tags:['Fluido intrarretiniano','Quistes en INL/ONL','Exudados duros'],
+  findings:['Quistes hiporreflectivos (espacios oscuros redondeados) en capas nucleares, sobre todo INL y ONL, con engrosamiento central.','Puntos hiperreflectivos (microaneurismas, exudados, células inflamatorias) dentro de la retina.','Exudados duros: depósitos brillantes, a menudo en anillo, en la plexiforme externa.','Puede coexistir fluido subretiniano y desorganización de capas internas (DRIL), marcador de mal pronóstico visual.'],
+  warn:2, pearl:'Pregunta clave: ¿el edema afecta al centro (subcampo central)? El EMD con afectación central y mala visión es la indicación clásica de anti-VEGF.'},
+ {type:'agujero',name:'Agujero macular',sub:'Defecto de espesor completo de la retina neurosensorial en la fóvea, casi siempre por tracción vitreomacular. Típico en mujeres de 60–75 años.',
+  tags:['Defecto de espesor completo','Tracción vítrea','Cirugía'],
+  findings:['Interrupción completa de todas las capas en la fóvea, con bordes elevados y «en meseta».','Quistes intrarretinianos en los bordes del agujero y a veces opérculo vítreo flotante.','La zona elipsoide y la ELM están interrumpidas justo en el defecto: su tamaño predice el cierre quirúrgico.','Se mide el diámetro mínimo: orienta el pronóstico (mejor si < 250 µm).'],
+  warn:1, pearl:'No confundir con el pseudoagujero (hay MER y el tejido foveal está íntegro) ni con el agujero lamelar (pérdida parcial, solo de capas internas). El tratamiento del agujero completo es quirúrgico: vitrectomía con peeling de ILM.'},
+ {type:'mer',name:'Membrana epirretiniana (MER)',sub:'Lámina fibrocelular que crece sobre la superficie interna de la mácula y la arruga al contraerse. Muy frecuente con la edad y tras desprendimiento de vítreo.',
+  tags:['Superficie interna','Tracción tangencial','Metamorfopsia'],
+  findings:['Línea hiperreflectiva adherida a la superficie interna de la retina, a veces separada por un plano de clivaje.','Pérdida de la depresión foveal y engrosamiento macular sin quistes grandes (o con quistes por tracción).','Pliegues y ondulación de la superficie retiniana; ectopia foveal en casos avanzados.','La integridad de la zona elipsoide marca el pronóstico visual si se opera.'],
+  warn:2, pearl:'La queja típica es metamorfopsia (líneas torcidas), no tanto pérdida de agudeza. Se opera cuando la distorsión o la visión limitan la vida diaria.'},
+ {type:'csc',name:'Coroidopatía serosa central (CSC)',sub:'Desprendimiento neurosensorial seroso por hiperpermeabilidad coroidea (espectro paquicoroide). Clásica en varones de 30–50 años, estrés y corticoides.',
+  tags:['Fluido subretiniano','Coroides gruesa','Paquivasos'],
+  findings:['Cúpula de fluido subretiniano hiporreflectivo y «limpio»: la retina se despega del RPE conservando su arquitectura.','Coroides engrosada con paquivasos (vasos coroideos dilatados) bajo la lesión.','A veces un pequeño DEP (desprendimiento del epitelio pigmentario) en el punto de fuga.','En la forma crónica: zona elipsoide atenuada, RPE irregular y tractos gravitacionales de atrofia.'],
+  warn:1, pearl:'Fluido subretiniano SIN quistes ni hemorragia en un adulto joven = piensa CSC antes que DMAE. Revisa siempre el uso de corticoides por cualquier vía.'},
+ {type:'ovr',name:'Oclusión venosa retiniana (OVR)',sub:'Trombosis de la vena central (OVCR) o de una rama (OVRR): edema macular por aumento de presión venosa y VEGF. Asociada a hipertensión y glaucoma.',
+  tags:['Edema sectorial o difuso','Hemorragias','Isquemia'],
+  findings:['Edema con quistes intrarretinianos grandes; en la OVRR respeta un territorio sectorial (respeta el rafe horizontal).','Hemorragias intrarretinianas y capa de fibras con edema en el fondo de ojo asociado.','Engrosamiento marcado con desorganización de capas; el fluido subretiniano puede acompañar.','La OCT no mide la isquemia: para eso sirven la angiografía y el campo; la OCT vigila el edema y la respuesta al anti-VEGF.'],
+  warn:1, pearl:'La distribución manda: edema en un sector triangular que respeta la línea media horizontal = rama venosa. Edema difuso en los 4 cuadrantes con hemorragias = vena central.'},
+ {type:'dns',name:'Desprendimiento neurosensorial (DNS)',sub:'Separación de la retina neurosensorial del RPE por líquido subretiniano. Es un HALLAZGO, no un diagnóstico: hay que buscar la causa.',
+  tags:['Fluido subretiniano','Hallazgo transversal','Buscar la causa'],
+  findings:['Espacio hiporreflectivo entre la zona elipsoide y el RPE, con la retina elevada en cúpula o en «mesa».','Preguntas obligadas: ¿hay DEP o drusas (DMAE)? ¿coroides gruesa (CSC)? ¿membrana neovascular? ¿inflamación posterior (VKH, escleritis)?','La altura y extensión del fluido sirven para seguir la respuesta al tratamiento.','Si el desprendimiento es bulloso y cambiante con la postura, piensa en causa inflamatoria o exudativa, no regmatógena.'],
+  warn:0, pearl:'Ante todo DNS nuevo: revisa coroides y RPE en el mismo corte. La causa casi siempre se anuncia en la capa que está justo debajo del fluido.'}
+];
+var grid=document.getElementById('atlasGrid');
+ATLAS.forEach(function(a){
+  var card=document.createElement('article'); card.className='card';
+  var lis=a.findings.map(function(f,i){return '<li'+(i===a.warn?' class="warn"':'')+'>'+f+'</li>';}).join('');
+  card.innerHTML='<div class="thumb">'+miniOCT(a.type)+'<div class="cap">ESQUEMA DIDÁCTICO · NO ES UNA OCT REAL</div></div>'+
+   '<div class="body"><h3>'+a.name+'</h3><p class="sub">'+a.sub+'</p>'+
+   '<div class="tagrow">'+a.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div>'+
+   '<ul class="findings">'+lis+'</ul>'+
+   '<div class="pearl"><b>Perla clínica — </b>'+a.pearl+'</div></div>';
+  grid.appendChild(card);
+});
+var CMP=[
+ ['DMAE seca','Normal o ↓','Sin fluido','Drusas bajo el RPE','> 65 años, bilateral'],
+ ['DMAE neovascular','↑','Sub y/o intrarretiniano','Fluido + DEP ± hemorragia','> 65 años, inicio brusco'],
+ ['Edema macular diabético','↑','Intrarretiniano (quistes)','Quistes en INL/ONL + exudados','Diabetes de años de evolución'],
+ ['Agujero macular','Variable','Quistes en bordes','Defecto foveal completo','Mujer 60–75 años, unilateral'],
+ ['Membrana epirretiniana','↑ leve','Escaso o ausente','Línea hiperreflectiva superficial','Metamorfopsia, > 50 años'],
+ ['CSC','↑ por el DNS','Solo subretiniano','Cúpula serosa + coroides gruesa','Varón 30–50 años, estrés/corticoides'],
+ ['Oclusión venosa','↑↑','Intrarretiniano ± subretiniano','Edema sectorial (rama) o difuso (central)','Hipertensión, glaucoma, brusco']
+];
+document.getElementById('cmpBody').innerHTML=CMP.map(function(r){
+  return '<tr><th>'+r[0]+'</th><td data-h="Grosor">'+r[1]+'</td><td data-h="Fluido">'+r[2]+'</td><td data-h="Hallazgo firma">'+r[3]+'</td><td data-h="Contexto típico">'+r[4]+'</td></tr>';
+}).join('');
+
+/* =============== SIMULADOR DE CASOS =============== */
+function caseSVG(type){ return miniOCT(type).replace('320','640').replace('viewBox="0 0 320 120"','viewBox="0 0 320 120"'); }
+var CASES=[
+ {id:'c1',label:'Caso 1 · Visión borrosa y diabetes',type:'emd',
+  title:'Caso 1 — «Veo borroso desde hace meses»',
+  hist:'Mujer de 58 años con diabetes tipo 2 de 14 años de evolución e hipertensión. Refiere pérdida progresiva de visión central en OD durante 6 meses, sin dolor ni metamorfopsia franca. HbA1c 8.4 %.',
+  vitals:{'Agudeza visual OD':'20/60','Grosor central':'486 µm','Fondo de ojo':'Microaneurismas, hemorragias puntiformes y exudados duros maculares','Segmento anterior':'Sin hallazgos'},
+  qs:[
+   {step:'Paso 1 · Calidad y centrado',q:'Antes de interpretar: ¿qué verificas primero en este corte?',opts:['El grosor exacto en micras','Que el corte pasa por la fóvea y la señal es adecuada','El estado de la coroides','Si hay drusas'],ok:1,fb:'Toda lectura empieza por la calidad: un corte descentrado o con baja señal simula patología (o la oculta). La fóvea se reconoce por la depresión y por el mapa de grosor centrado.'},
+   {step:'Paso 2 · Fóvea y grosor',q:'El grosor central es 486 µm y la depresión foveal está borrada. ¿Qué significa?',opts:['Es un valor normal para su edad','Hay engrosamiento macular: existe edema','Es un artefacto del equipo','Indica atrofia foveal'],ok:1,fb:'La fóvea normal ronda 180–260 µm según el equipo. 486 µm con pérdida de la depresión foveal es edema macular franco: hay líquido acumulado dentro o bajo la retina.'},
+   {step:'Paso 3 · Localizar el fluido',q:'En el esquema ves espacios oscuros redondeados DENTRO de la retina, en las capas nucleares. ¿Cómo se clasifica ese fluido?',opts:['Fluido subretiniano','Quistes intrarretinianos','Desprendimiento del epitelio pigmentario','Fluido sub-RPE'],ok:1,fb:'Los espacios quísticos están dentro del espesor retiniano (INL y ONL sobre todo): es fluido intrarretiniano. El subretiniano estaría entre la zona elipsoide y el RPE, separando ambas estructuras.'},
+   {step:'Paso 4 · Capas y RPE',q:'Además hay puntos brillantes intrarretinianos y exudados. ¿Qué capa NO debería atribuirse como origen principal del problema en este caso?',opts:['Los capilares retinianos (barrera interna)','El RPE como fuente única del edema','Las capas nucleares que alojan los quistes','La plexiforme externa con exudados'],ok:1,fb:'En el edema diabético la fuga nace de los capilares retinianos (microaneurismas, barrera hematorretiniana interna rota). El RPE puede fallar de forma secundaria, pero no es el origen: por eso el tratamiento es anti-VEGF y control metabólico, no cirugía del RPE.'}
+  ],
+  dxq:{step:'Diagnóstico',q:'¿Cuál es el diagnóstico más probable?',opts:['DMAE neovascular','Edema macular diabético con afectación central','Coroidopatía serosa central','Agujero macular'],ok:1,fb:'Diabetes de larga evolución + edema con quistes intrarretinianos + exudados duros + afectación del centro = edema macular diabético centro-afectante.'},
+  dx:'Edema macular diabético con afectación central',
+  reasoning:['El fluido es intrarretiniano y quístico, con exudados: patrón de fuga capilar diabética.','No hay cúpula serosa aislada (eso sugeriría CSC) ni defecto foveal completo (agujero) ni drusas con neovascularización (DMAE).','Conducta: anti-VEGF intravítreo como primera línea si el centro está afectado y la visión reducida, optimizar HbA1c, presión arterial y lípidos, y seguimiento con OCT seriada comparando grosor y quistes.']},
+ {id:'c2',label:'Caso 2 · Manchas y edad avanzada',type:'dmae',
+  title:'Caso 2 — «Las líneas se ondulan desde la semana pasada»',
+  hist:'Varón de 76 años, exfumador. Metamorfopsia brusca en OI desde hace 8 días, con escotoma central relativo. En la exploración se ven drusas bilaterales y una hemorragia macular pequeña en OI.',
+  vitals:{'Agudeza visual OI':'20/80 (antes 20/30)','Grosor central':'352 µm','Fondo de ojo':'Drusas grandes blandas, hemorragia intrarretiniana macular','Otro ojo':'Drusas sin fluido'},
+  qs:[
+   {step:'Paso 1 · Fóvea y RPE',q:'En el corte destacan elevaciones en cúpula DEBAJO de la retina, que levantan la banda del RPE. ¿Qué son?',opts:['Quistes intrarretinianos','Drusas','Membrana epirretiniana','Paquivasos coroideos'],ok:1,fb:'Las cúpulas están entre el RPE y la membrana de Bruch: son depósitos de material (drusas), la lesión elemental de la DMAE seca. Los quistes, en cambio, están dentro de la retina.'},
+   {step:'Paso 2 · Localizar el fluido',q:'Además de las drusas hay líquido entre la retina y el RPE, y algo de fluido intrarretiniano. ¿Qué cambio de estadio implica el fluido en un ojo con drusas?',opts:['Sigue siendo DMAE seca','Conversión a DMAE neovascular («húmeda»)','Es un artefacto por la hemorragia','Indica CSC concomitante'],ok:1,fb:'Drusas + fluido = neovascularización coroidea activa hasta demostrar lo contrario. La metamorfopsia brusca y la hemorragia apoyan la conversión: es el momento de derivar con urgencia relativa.'},
+   {step:'Paso 3 · Zona elipsoide',q:'La zona elipsoide está atenuada sobre la lesión pero conservada en la periferia del corte. ¿Qué te dice eso?',opts:['Nada, es una banda sin valor clínico','Hay daño de fotorreceptores sobre la lesión; donde se conserva, el pronóstico visual es mejor','Indica que el RPE está intacto','Sugiere agujero lamelar'],ok:1,fb:'La zona elipsoide es el correlato de los fotorreceptores funcionantes. Su conservación fuera de la lesión explica que aún vea 20/80 y marca el techo de recuperación con tratamiento.'}
+  ],
+  dxq:{step:'Diagnóstico',q:'¿Cuál es el diagnóstico más probable?',opts:['CSC crónica','DMAE neovascular (membrana neovascular coroidea activa)','Oclusión de rama venosa','Membrana epirretiniana'],ok:1,fb:'Edad avanzada + drusas + inicio brusco con metamorfopsia + hemorragia + fluido: DMAE que se ha neovascularizado.'},
+  dx:'DMAE neovascular (forma «húmeda»)',
+  reasoning:['La base del cuadro son las drusas (DMAE seca previa, también en el otro ojo).','El fluido sub e intrarretiniano con hemorragia indica una membrana neovascular activa que fuga.','Conducta: derivación urgente a retina, anti-VEGF intravítreo precoz (el tiempo es visión), OCT seriada para vigilar el fluido y consejería sobre tabaquismo y signos de alarma en el ojo contralateral.']},
+ {id:'c3',label:'Caso 3 · Mancha central en adulto joven',type:'csc',
+  title:'Caso 3 — «Veo una mancha gris y las cosas más pequeñas»',
+  hist:'Varón de 39 años, directivo, con insomnio y tratamiento reciente con corticoides por una lumbalgia. Nota desde hace 3 semanas una mancha central en OD y micropsia (ve los objetos más pequeños). Sin enfermedades conocidas.',
+  vitals:{'Agudeza visual OD':'20/40','Grosor central':'398 µm','Fondo de ojo':'Elevación serosa macular, sin hemorragias ni exudados','Coroides subfoveal':'Engrosada, con paquivasos'},
+  qs:[
+   {step:'Paso 1 · Localizar el fluido',q:'El esquema muestra una cúpula limpia: la retina está despegada del RPE pero su arquitectura interna es normal, sin quistes. ¿Dónde está el fluido?',opts:['Intrarretiniano quístico','Subretiniano','Sub-RPE (dentro de un DEP)','En el vítreo'],ok:1,fb:'El espacio oscuro está ENTRE la zona elipsoide y el RPE, y las capas internas están intactas: es fluido subretiniano puro, el patrón de la CSC.'},
+   {step:'Paso 2 · Coroides',q:'La coroides está engrosada con vasos dilatados (paquivasos). ¿Qué espectro de enfermedad sugiere?',opts:['Espectro paquicoroide','DMAE atrófica','Retinopatía diabética','Miopía patológica'],ok:0,fb:'Coroides gruesa e hiperpermeable = espectro paquicoroide, cuya manifestación clásica es la CSC. En la DMAE atrófica y la miopía alta la coroides suele estar ADELGAZADA, lo contrario.'},
+   {step:'Paso 3 · Diagnóstico diferencial',q:'¿Qué dato aleja más el diagnóstico de DMAE neovascular en este paciente?',opts:['Su edad y la ausencia de drusas y hemorragia','Que el fluido sea subretiniano','Que vea 20/40','Que sea varón'],ok:0,fb:'La DMAE es enfermedad de mayores de 60–65 años con drusas. Un varón de 39 años, sin drusas ni hemorragia, con corticoides recientes y coroides gruesa: el cuadro es CSC hasta demostrar lo contrario.'}
+  ],
+  dxq:{step:'Diagnóstico',q:'¿Cuál es el diagnóstico más probable?',opts:['Coroidopatía serosa central aguda','Edema macular diabético','Agujero macular estadio 2','Oclusión de vena central'],ok:0,fb:'Adulto joven + fluido subretiniano limpio + coroides paquicoroide + corticoides: CSC aguda.'},
+  dx:'Coroidopatía serosa central aguda',
+  reasoning:['Fluido exclusivamente subretiniano, sin quistes ni exudados: no es edema por fuga capilar retiniana.','Coroides engrosada con paquivasos: la fuente es la hiperpermeabilidad coroidea.','Conducta: suspender o reducir corticoides si es posible, observación inicial (muchos casos se resuelven en 3–4 meses), evitar anti-VEGF de rutina en la forma aguda simple y revalorar con OCT; si se cronifica, valorar terapia fotodinámica o láser según el punto de fuga.']},
+ {id:'c4',label:'Caso 4 · Distorsión de líneas',type:'mer',
+  title:'Caso 4 — «Las letras se deforman al leer»',
+  hist:'Mujer de 67 años. Desde hace un año nota metamorfopsia progresiva en OD: las líneas rectas se curvan y las letras «bailan». No tiene diabetes. Desprendimiento posterior de vítreo documentado hace 2 años.',
+  vitals:{'Agudeza visual OD':'20/40','Grosor central':'342 µm','Fondo de ojo':'Reflejo macular anómalo, brillo celofán','Rejilla de Amsler':'Distorsión central'},
+  qs:[
+   {step:'Paso 1 · Superficie interna',q:'Sobre la superficie interna de la retina se dibuja una línea brillante adherida, con ondulación del contorno. ¿Qué estructura es?',opts:['Una drusa','Una membrana epirretiniana','El vítreo posterior normal','Un exudado duro'],ok:1,fb:'La línea hiperreflectiva está POR ENCIMA de la ILM, en la interfase vitreorretiniana: es una membrana epirretiniana que al contraerse arruga la superficie.'},
+   {step:'Paso 2 · Fóvea',q:'La depresión foveal ha desaparecido pero NO hay defecto de tejido ni quistes grandes. ¿Cómo se explica el engrosamiento?',opts:['Por tracción tangencial de la membrana, que «plancha» y engrosa la mácula','Por fluido subretiniano','Por un agujero macular completo','Por drusas confluentes'],ok:0,fb:'La MER tira en el plano de la superficie: borra la fóvea, engrosa levemente y deforma, pero el tejido está completo. Por eso la queja dominante es metamorfopsia y no escotoma absoluto.'},
+   {step:'Paso 3 · Descartar agujero',q:'¿Qué hallazgo debería estar presente si fuera un agujero macular completo y aquí falta?',opts:['Pérdida de la depresión foveal','Interrupción de espesor completo de todas las capas en la fóvea','Engrosamiento macular','Metamorfopsia'],ok:1,fb:'El agujero completo exige solución de continuidad de TODAS las capas con bordes elevados. Aquí la retina está íntegra: es tracción superficial (MER), con la zona elipsoide además conservada, buen dato pronóstico.'}
+  ],
+  dxq:{step:'Diagnóstico',q:'¿Cuál es el diagnóstico más probable?',opts:['Membrana epirretiniana con tracción macular','Pseudoagujero por CSC','Edema macular diabético','DMAE seca'],ok:0,fb:'Línea superficial + superficie arrugada + fóvea borrada sin defecto ni fluido significativo: membrana epirretiniana.'},
+  dx:'Membrana epirretiniana',
+  reasoning:['La lesión está en la superficie interna, no dentro ni debajo de la retina.','El mecanismo es tracción tangencial: metamorfopsia con agudeza relativamente conservada.','Conducta: observación si los síntomas son leves; vitrectomía con peeling de la membrana (y de la ILM) cuando la distorsión limita la lectura o la visión cae. La zona elipsoide intacta anticipa buen resultado.']},
+ {id:'c5',label:'Caso 5 · Pérdida brusca sectorial',type:'ovr',
+  title:'Caso 5 — «Perdí visión de la mitad inferior de golpe»',
+  hist:'Varón de 70 años, hipertenso mal controlado y glaucoma en tratamiento. Pérdida visual brusca e indolora en OI al despertar. El fondo de ojo muestra hemorragias en llama en el territorio temporal superior.',
+  vitals:{'Agudeza visual OI':'20/100','Grosor central':'560 µm','Fondo de ojo':'Hemorragias y edema en un sector, resto de la retina respetado','Presión arterial':'168/98 mmHg'},
+  qs:[
+   {step:'Paso 1 · Distribución',q:'El edema con quistes afecta a un territorio y respeta el rafe horizontal. ¿Qué patrón vascular sugiere?',opts:['Oclusión de vena central','Oclusión de rama venosa retiniana','Retinopatía diabética simétrica','DMAE bilateral'],ok:1,fb:'La distribución sectorial que respeta la línea media horizontal es la firma de la oclusión de una RAMA venosa: solo drena mal el territorio de esa rama. La vena central afectaría toda la retina.'},
+   {step:'Paso 2 · Fluido y capas',q:'Hay quistes intrarretinianos grandes y algo de fluido subretiniano, con grosor de 560 µm. ¿Cuál es el motor principal de este edema?',opts:['Tracción vítrea','Aumento de presión venosa y VEGF por isquemia relativa','Hiperpermeabilidad coroidea primaria','Rotura del RPE'],ok:1,fb:'Al obstruirse la vena sube la presión capilar y el tejido isquémico libera VEGF: fuga y edema. Por eso el anti-VEGF es el tratamiento del edema macular en la OVR, junto al control de la presión arterial.'},
+   {step:'Paso 3 · Límite de la OCT',q:'¿Qué pregunta clínica clave NO puede responder la OCT macular en este caso?',opts:['Si hay edema macular','La extensión de la isquemia retiniana periférica','Si el edema responde al tratamiento','El grosor central'],ok:1,fb:'La OCT ve estructura, no perfusión periférica. La isquemia (y el riesgo de neovascularización) se valora con angiografía con fluoresceína y exploración periférica. La OCT sí es la herramienta para seguir el edema.'}
+  ],
+  dxq:{step:'Diagnóstico',q:'¿Cuál es el diagnóstico más probable?',opts:['Oclusión de rama venosa retiniana con edema macular','CSC aguda','Edema macular diabético','Agujero macular'],ok:0,fb:'Inicio brusco + sector respetando el rafe + hemorragias en llama + hipertensión: oclusión de rama venosa con edema macular.'},
+  dx:'Oclusión de rama venosa retiniana con edema macular',
+  reasoning:['La topografía manda: un sector, un territorio venoso.','El edema es quístico e importante (560 µm) y explica la caída a 20/100.','Conducta: anti-VEGF para el edema, control estricto de presión arterial y factores de riesgo, estudio de glaucoma, y vigilancia de neovascularización (angiografía si hay sospecha de isquemia amplia).']}
+];
+var caseState={idx:0,answered:{},correct:0,total:0};
+var picker=document.getElementById('casePicker');
+CASES.forEach(function(c,i){
+  var b=document.createElement('button'); b.className='chip'; b.dataset.i=i; b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.textContent=c.label;
+  b.addEventListener('click',function(){loadCase(i);});
+  picker.appendChild(b);
+});
+function loadCase(i){
+  caseState={idx:i,answered:{},correct:0,total:0};
+  document.querySelectorAll('#casePicker .chip').forEach(function(ch,j){ch.setAttribute('aria-pressed', j===i?'true':'false');});
+  var c=CASES[i];
+  var area=document.getElementById('caseArea');
+  var allQs=c.qs.concat([c.dxq]);
+  caseState.total=allQs.length;
+  var vit=Object.keys(c.vitals).map(function(k){return '<div><div class="k">'+k+'</div><div class="v">'+c.vitals[k]+'</div></div>';}).join('');
+  var qhtml=allQs.map(function(q,qi){
+    var opts=q.opts.map(function(o,oi){return '<button class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="letter">'+'ABCD'[oi]+'</span><span>'+o+'</span></button>';}).join('');
+    return '<div class="qcard'+(qi>0?' locked':'')+'" id="qcard-'+qi+'"><span class="step-n">'+q.step+'</span><h4>'+q.q+'</h4><div class="opts">'+opts+'</div><div class="feedback" id="fb-'+qi+'"></div></div>';
+  }).join('');
+  area.innerHTML='<div class="case-grid"><div>'+
+    '<div class="console"><div class="console-top"><span class="id">MÁCULA · <b>'+c.title.split('—')[0].trim().toUpperCase()+'</b> · B-SCAN</span><span class="badge-live">ESQUEMA DIDÁCTICO</span></div>'+
+    miniOCT(c.type).replace('viewBox="0 0 320 120"','viewBox="0 0 320 120" width="100%"')+
+    '<div class="scalebar"><span>ESQUEMA DEL CORTE — NO ES LA OCT REAL DEL PACIENTE</span><span>GROSOR: '+c.vitals['Grosor central']+'</span></div></div>'+
+    '<div class="steps">'+qhtml+'</div>'+
+    '<div class="dx-box" id="dxBox"><h3>Diagnóstico: '+c.dx+'</h3><p><b>Razonamiento completo</b></p><ul>'+
+    c.reasoning.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul>'+
+    '<p style="margin-top:14px" id="caseScore"></p>'+
+    '<button class="btn" onclick="loadCase('+(i+1<CASES.length?i+1:0)+')">'+(i+1<CASES.length?'Siguiente caso →':'Volver al caso 1')+'</button></div>'+
+    '</div>'+
+    '<div class="history"><h3>'+c.title+'</h3><p>'+c.hist+'</p><div class="vitals">'+vit+'</div>'+
+    '<p style="margin-top:14px;font-size:.88rem;color:var(--muted)">Progreso del caso</p><div class="progress-line"><i id="caseBar" style="width:0%"></i></div>'+
+    '<p class="mono" id="caseProg" style="font-size:.82rem;color:var(--muted);margin:8px 0 0">0 de '+allQs.length+' preguntas</p></div></div>';
+  area.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){answer(btn,c);});
+  });
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function answer(btn,c){
+  var qi=+btn.dataset.q, oi=+btn.dataset.o;
+  if(caseState.answered[qi]!==undefined) return;
+  var allQs=c.qs.concat([c.dxq]);
+  var q=allQs[qi];
+  caseState.answered[qi]=oi;
+  var card=document.getElementById('qcard-'+qi);
+  card.querySelectorAll('.opt').forEach(function(b){
+    b.disabled=true;
+    if(+b.dataset.o===q.ok) b.classList.add('correct');
+    else if(b===btn) b.classList.add('wrong');
+  });
+  var ok = oi===q.ok;
+  if(ok) caseState.correct++;
+  var fb=document.getElementById('fb-'+qi);
+  fb.className='feedback show '+(ok?'ok':'bad');
+  fb.innerHTML='<b>'+(ok?'Correcto. ':'No exactamente. La respuesta es «'+q.opts[q.ok]+'». ')+'</b>'+q.fb;
+  var done=Object.keys(caseState.answered).length;
+  document.getElementById('caseBar').style.width=(done/caseState.total*100)+'%';
+  document.getElementById('caseProg').textContent=done+' de '+caseState.total+' preguntas · '+caseState.correct+' correctas';
+  var next=document.getElementById('qcard-'+(qi+1));
+  if(next) next.classList.remove('locked');
+  if(done===caseState.total){
+    var box=document.getElementById('dxBox'); box.classList.add('show');
+    document.getElementById('caseScore').innerHTML='<b>Tu lectura:</b> '+caseState.correct+' de '+caseState.total+' respuestas correctas. '+(caseState.correct===caseState.total?'Lectura sistemática impecable.':caseState.correct>=caseState.total-1?'Muy buen ojo: repasa el paso que falló y el patrón quedará fijado.':'Vuelve al Explorador de capas y al Atlas de esta misma patología: el patrón se aprende comparando.');
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+loadCase(0);
+
+/* =============== CHECKLIST 7 PASOS =============== */
+var CHECKS=[
+ ['1 · Calidad y centrado','¿La señal es buena y el corte pasa por la fóvea? Descarta artefactos (parpadeo, descentrado, espejo) antes de interpretar nada.'],
+ ['2 · Fóvea y perfil','¿Existe la depresión foveal? ¿El perfil es cóncavo (normal), plano (tracción/edema) o convexo (fluido subretiniano)?'],
+ ['3 · Grosor','Compara el grosor central con el rango del equipo y con el ojo contralateral. Engrosado = edema/tracción; adelgazado = atrofia.'],
+ ['4 · Fluido: ¿hay y dónde?','Intrarretiniano (quistes), subretiniano (entre EZ y RPE) o sub-RPE (DEP). La localización recorta el diagnóstico diferencial a la mitad.'],
+ ['5 · Capas internas y superficie','Busca membrana epirretiniana, tracción vitreomacular, desorganización de capas internas (DRIL) y estado de la interfase.'],
+ ['6 · Complejo externo: ELM, zona elipsoide, RPE','¿La zona elipsoide está íntegra? ¿El RPE está plano, elevado por drusas/DEP, roto o atrófico con hipertransmisión?'],
+ ['7 · Coroides y contexto','Grosor coroideo y paquivasos (CSC) frente a coroides fina (miopía, atrofia). Cierra integrando historia, agudeza visual y fondo de ojo.']
+];
+var checkDone={};
+var cl=document.getElementById('checkList');
+CHECKS.forEach(function(s,i){
+  var b=document.createElement('button'); b.className='check-step'; b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="box"></span><span><span class="t">'+s[0]+'</span><span class="d">'+s[1]+'</span></span>';
+  b.addEventListener('click',function(){
+    checkDone[i]=!checkDone[i];
+    b.classList.toggle('done',!!checkDone[i]);
+    b.setAttribute('aria-pressed',checkDone[i]?'true':'false');
+    b.querySelector('.box').textContent=checkDone[i]?'✓':'';
+    var n=Object.values(checkDone).filter(Boolean).length;
+    document.getElementById('checkBar').style.width=(n/7*100)+'%';
+    document.getElementById('checkMsg').textContent = n===7 ? '7 de 7 pasos — lectura sistemática completa. Así se lee una OCT.' : n+' de 7 pasos';
+  });
+  cl.appendChild(b);
+});
+document.getElementById('checkReset').addEventListener('click',function(){
+  checkDone={};
+  cl.querySelectorAll('.check-step').forEach(function(b){b.classList.remove('done');b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';});
+  document.getElementById('checkBar').style.width='0%';
+  document.getElementById('checkMsg').textContent='0 de 7 pasos';
+});
+
+/* =============== FLASHCARDS =============== */
+var FLASH=[
+ ['Quistes intrarretinianos','Espacios hiporreflectivos redondeados dentro de la retina (INL/ONL). Significan fluido intrarretiniano: edema macular diabético, oclusión venosa, uveítis.'],
+ ['Fluido subretiniano','Espacio oscuro entre la zona elipsoide y el RPE. Piensa: CSC, DMAE neovascular, desprendimiento exudativo. La retina conserva su arquitectura si la causa es serosa pura.'],
+ ['Drusas','Depósitos entre el RPE y la membrana de Bruch que elevan el RPE en cúpulas. Lesión elemental de la DMAE seca; las grandes y blandas tienen más riesgo de progresión.'],
+ ['DEP (desprendimiento del epitelio pigmentario)','El RPE se despega de la membrana de Bruch. Puede ser seroso, fibrovascular (DMAE neovascular) o drusenoide. Su contenido y vascularización definen el riesgo.'],
+ ['Interrupción de la zona elipsoide','Pérdida de la banda de los fotorreceptores: correlato directo de pérdida visual. Su extensión predice la agudeza final en agujero macular, CSC crónica y DMAE.'],
+ ['Hipertransmisión coroidea','La luz atraviesa en exceso donde falta el RPE: ventana brillante hacia la coroides. Firma de atrofia geográfica en la DMAE avanzada.'],
+ ['DRIL','Desorganización de las capas internas de la retina: no se distinguen los límites entre GCL-IPL-INL-OPL. Marcador de isquemia capilar y de mal pronóstico visual en el edema diabético.'],
+ ['Paquivasos','Vasos coroideos dilatados con coroides engrosada: espectro paquicoroide. Asociación clásica: coroidopatía serosa central.'],
+ ['Puntos hiperreflectivos','Focos brillantes intrarretinianos: exudados, células inflamatorias o agregados. En diabetes se asocian a actividad y a peor pronóstico si son numerosos.'],
+ ['Tracción vitreomacular','El vítreo posterior, aún adherido, tira de la fóvea y la deforma en «pico». Puede resolverse sola o progresar a agujero macular: la OCT decide la conducta.']
+];
+var flashIdx=0;
+function showFlash(){
+  document.getElementById('flashCard').classList.remove('flipped');
+  document.getElementById('flashFront').textContent=FLASH[flashIdx][0];
+  document.getElementById('flashBack').textContent=FLASH[flashIdx][1];
+  document.getElementById('flashCount').textContent=(flashIdx+1)+' / '+FLASH.length;
+}
+document.getElementById('flashCard').addEventListener('click',function(){this.classList.toggle('flipped');});
+document.getElementById('flashCard').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.classList.toggle('flipped');}});
+document.getElementById('flashNext').addEventListener('click',function(){flashIdx=(flashIdx+1)%FLASH.length;showFlash();});
+document.getElementById('flashPrev').addEventListener('click',function(){flashIdx=(flashIdx-1+FLASH.length)%FLASH.length;showFlash();});
+document.getElementById('flashShuffle').addEventListener('click',function(){
+  for(var i=FLASH.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=FLASH[i];FLASH[i]=FLASH[j];FLASH[j]=t;}
+  flashIdx=0;showFlash();
+});
+showFlash();
+
+/* =============== EXAMEN CRONOMETRADO =============== */
+var EXAM=[
+ {q:'Una OCT muestra quistes en la capa nuclear interna y engrosamiento central en un diabético. El fluido es…',opts:['Subretiniano','Intrarretiniano','Sub-RPE','Vítreo'],ok:1},
+ {q:'¿Qué banda de la OCT se correlaciona mejor con la función de los fotorreceptores y la agudeza visual?',opts:['La ILM','La capa de fibras nerviosas','La zona elipsoide','La membrana de Bruch'],ok:2},
+ {q:'Varón de 40 años, fluido subretiniano en cúpula, sin quistes, coroides gruesa. Diagnóstico más probable:',opts:['DMAE neovascular','CSC','Agujero macular','OVCR'],ok:1},
+ {q:'Las drusas se localizan…',opts:['Sobre la ILM','Dentro de la capa nuclear externa','Entre el RPE y la membrana de Bruch','En la coroides'],ok:2},
+ {q:'La pérdida de la depresión foveal con una línea brillante adherida a la superficie interna sugiere…',opts:['Membrana epirretiniana','Drusas confluentes','Atrofia geográfica','DEP seroso'],ok:0},
+ {q:'Hipertransmisión coroidea en la OCT significa…',opts:['Coroides engrosada','Falta RPE y la luz pasa en exceso: atrofia','Artefacto de espejo','Edema de la capa de fibras'],ok:1},
+ {q:'Un defecto de espesor completo en la fóvea con quistes en los bordes es…',opts:['Pseudoagujero','Agujero lamelar','Agujero macular completo','Quiste foveal simple'],ok:2},
+ {q:'El edema que respeta el rafe horizontal y afecta un solo sector sugiere…',opts:['Vena central ocluida','Rama venosa ocluida','CSC','DMAE'],ok:1},
+ {q:'Antes de interpretar cualquier OCT, el primer paso es…',opts:['Medir la coroides','Verificar calidad de señal y centrado en la fóvea','Buscar drusas','Comparar grosores con el otro ojo'],ok:1},
+ {q:'En la DMAE, la aparición de fluido en un ojo con drusas indica…',opts:['Que las drusas se resolvieron','Neovascularización activa hasta demostrar lo contrario','Un error de segmentación','CSC asociada siempre'],ok:1}
+];
+var exam={running:false,idx:0,score:0,time:300,timer:null,answers:[]};
+function fmtTime(s){return '0'+Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function startExam(){
+  exam={running:true,idx:0,score:0,time:300,answers:[],timer:exam.timer};
+  document.getElementById('examStart').textContent='Reiniciar examen';
+  clearInterval(exam.timer);
+  exam.timer=setInterval(function(){
+    exam.time--;
+    var t=document.getElementById('examTimer');
+    t.textContent=fmtTime(Math.max(exam.time,0));
+    t.classList.toggle('low',exam.time<=60);
+    if(exam.time<=0) finishExam(true);
+  },1000);
+  document.getElementById('examTimer').textContent='05:00';
+  document.getElementById('examTimer').classList.remove('low');
+  showExamQ();
+}
+function showExamQ(){
+  var body=document.getElementById('examBody');
+  if(exam.idx>=EXAM.length){finishExam(false);return;}
+  var q=EXAM[exam.idx];
+  body.innerHTML='<div class="exam-q"><span class="step-n mono" style="color:var(--teal);font-size:.7rem;letter-spacing:.08em">PREGUNTA '+(exam.idx+1)+' DE '+EXAM.length+'</span>'+
+   '<h4 style="margin:6px 0 12px">'+q.q+'</h4><div class="opts">'+
+   q.opts.map(function(o,oi){return '<button class="opt" data-o="'+oi+'"><span class="letter">'+'ABCD'[oi]+'</span><span>'+o+'</span></button>';}).join('')+
+   '</div></div>';
+  body.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var oi=+b.dataset.o;
+      exam.answers.push(oi);
+      if(oi===q.ok) exam.score++;
+      exam.idx++;
+      showExamQ();
+    });
+  });
+}
+function finishExam(timeout){
+  clearInterval(exam.timer);
+  exam.running=false;
+  var pct=Math.round(exam.score/EXAM.length*100);
+  var review=EXAM.map(function(q,i){
+    var a=exam.answers[i];
+    var ok=a===q.ok;
+    return '<div style="border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;font-size:.9rem"><b>'+(i+1)+'. '+q.q+'</b><br>'+(a===undefined?'<span style="color:var(--red)">Sin responder</span>':(ok?'<span style="color:var(--green)">Tu respuesta: '+q.opts[a]+' ✓</span>':'<span style="color:var(--red)">Tu respuesta: '+q.opts[a]+'</span>'))+(ok?'':'<br><span style="color:var(--muted)">Correcta: '+q.opts[q.ok]+'</span>')+'</div>';
+  }).join('');
+  document.getElementById('examBody').innerHTML='<p class="result-big" style="margin:14px 0 4px">'+exam.score+' / '+EXAM.length+' · '+pct+'%</p>'+
+   '<p style="color:var(--muted);margin:0">'+(timeout?'Se acabó el tiempo. ':'')+(pct>=80?'Ojo clínico sólido: pasas a leer casos reales con supervisión.':pct>=50?'Buena base: repasa el Atlas en las patologías que fallaste.':'Vuelve al Explorador de capas y a la checklist de 7 pasos, y reinténtalo: la sistemática se entrena.')+'</p>'+review;
+}
+document.getElementById('examStart').addEventListener('click',startExam);
+</script>
+</body>
+</html>
