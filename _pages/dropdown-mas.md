@@ -33,4 +33,6 @@ children:
     permalink: /recomendaciones/derecho-sanitario-y-medico/
   - title: juego CellGemma y CAR-T
     permalink: /recomendaciones/cellgemma-car-t/
+  - title: escalera terapéutica
+    permalink: /recomendaciones/escalera-terapeutica/
 ---

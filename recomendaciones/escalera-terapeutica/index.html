@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Escalera Terapéutica</title>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f4; --ink:#14212b; --muted:#5a6b78; --line:#d7e0e6;
+  --teal:#0b6e6b; --teal-dark:#084f4d; --teal-soft:#e0f2f1;
+  --s0:#2e7d4f; --s0bg:#e6f4ec; --s1:#1565a0; --s1bg:#e3eff9; --s2:#9a6a00; --s2bg:#fdf3d7; --s3:#a83232; --s3bg:#fbe9e9;
+  --warn-bg:#fff7e0; --warn-line:#e3c35a; --warn-ink:#6b5200;
+  --red:#b3261e; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e151b; --surface:#16222c; --surface2:#1c2c38; --ink:#e6eef3; --muted:#9db0bd; --line:#2c3f4d;
+    --teal:#3db5b0; --teal-dark:#7fd6d2; --teal-soft:#173a3a;
+    --s0bg:#173327; --s1bg:#173049; --s2bg:#3a3010; --s3bg:#3d1e1e; --warn-bg:#2e270e; --warn-ink:#e8cf7a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+a{color:var(--teal)}
+button,[role="button"],input,select{min-height:2.75rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+.hero{background:linear-gradient(160deg,var(--teal-dark),var(--teal));color:#fff;padding:28px 0 22px}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(160deg,#0b3534,#125a57)}}
+.hero .wrap{padding-bottom:6px}
+.hero h1{font-size:clamp(1.9rem,5vw,2.9rem);letter-spacing:-.01em}
+.hero p.sub{opacity:.92;max-width:640px;margin:8px 0 0;font-size:1.02rem}
+.draft-banner{background:#b3261e;color:#fff;font-weight:700;font-size:.92rem;padding:10px 14px;border-radius:10px;margin:16px 0 0;display:flex;gap:8px;align-items:flex-start}
+.draft-banner.small{font-size:.85rem}
+.searchbox{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.searchbox input{flex:1 1 260px;padding:12px 16px;border-radius:12px;border:2px solid transparent;font-size:1rem;color:#14212b}
+.searchbox input:focus{outline:none;border-color:#ffd54d}
+.searchbox .count{align-self:center;font-size:.9rem;opacity:.9}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 14px;font-size:.88rem}
+.stat b{font-size:1.05rem}
+section.block{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:1.55rem}
+.sec-head .hint{color:var(--muted);font-size:.92rem}
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.disc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius);padding:14px 16px}
+.disc h3{font-size:1.02rem;font-family:inherit;font-weight:700;margin-bottom:4px}
+.disc p{margin:0;font-size:.93rem;color:var(--ink)}
+.disc p b{color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.disc p b{color:var(--teal)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;transition:border-color .15s, box-shadow .15s}
+.card:hover,.card:focus-visible{border-color:var(--teal);box-shadow:0 4px 18px rgba(0,0,0,.10);outline:none}
+.card .num{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--teal)}
+.card h3{font-size:1.22rem}
+.card .cie{font-size:.85rem;color:var(--muted)}
+.card .desc{font-size:.93rem;color:var(--ink);flex:1}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.tag.gpc{color:var(--teal-dark);font-weight:600}
+@media (prefers-color-scheme: dark){.tag.gpc{color:var(--teal)}}
+.card .go{color:var(--teal);font-weight:700;font-size:.92rem}
+.empty{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+.soon-group{margin-top:16px}
+.soon-group h3{font-size:1.05rem;font-family:inherit;margin-bottom:8px}
+.soon-list{display:flex;flex-wrap:wrap;gap:7px}
+.soon{font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);opacity:.62}
+.soon b{font-weight:600}
+/* Detail */
+#detail{display:none}
+.backbtn{background:var(--surface);border:1px solid var(--line);color:var(--teal);font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:.95rem;margin-top:18px}
+.detail-head{margin-top:16px}
+.detail-head .num{color:var(--teal);font-weight:700;letter-spacing:.05em;font-size:.85rem}
+.detail-head h2{font-size:clamp(1.6rem,4.5vw,2.3rem);margin-top:4px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.meta{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.meta span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:2px}
+.en10{background:var(--teal-soft);border:1px solid var(--teal);border-radius:var(--radius);padding:16px 18px;margin-top:16px;font-size:1rem}
+.en10 h3{font-size:.85rem;font-family:inherit;text-transform:uppercase;letter-spacing:.07em;color:var(--teal-dark);margin-bottom:6px}
+@media (prefers-color-scheme: dark){.en10 h3{color:var(--teal)}}
+.ficha-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+.ficha-sec>h3{font-size:1.18rem;margin-bottom:10px}
+.ficha-sec ul,.ficha-sec ol{margin:6px 0;padding-left:22px}
+.ficha-sec li{margin:5px 0}
+.ficha-sec p{margin:8px 0}
+.ficha-sec table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0;display:block;overflow-x:auto}
+.ficha-sec th,.ficha-sec td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:110px}
+.ficha-sec th{background:var(--surface2)}
+.step{border-radius:var(--radius);padding:18px;margin-top:14px;border:1px solid}
+.step h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step .pill{font-size:.75rem;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;color:#fff;font-family:inherit}
+.step.s0{background:var(--s0bg);border-color:var(--s0)} .step.s0 .pill{background:var(--s0)}
+.step.s1{background:var(--s1bg);border-color:var(--s1)} .step.s1 .pill{background:var(--s1)}
+.step.s2{background:var(--s2bg);border-color:#c9a227} .step.s2 .pill{background:var(--s2)}
+.step.s3{background:var(--s3bg);border-color:var(--s3)} .step.s3 .pill{background:var(--s3)}
+.step table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0;display:block;overflow-x:auto}
+.step th,.step td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;background:var(--surface);min-width:110px}
+.step th{background:var(--surface2)}
+.step ul{padding-left:22px}.step li{margin:5px 0}.step p{margin:8px 0}
+.criterio{background:var(--surface);border:1px dashed currentColor;border-radius:10px;padding:10px 14px;font-size:.93rem;margin-top:10px}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:.92rem;margin:10px 0}
+.nohacer{background:var(--s3bg);border:1px solid var(--s3)}
+.nohacer li{margin:6px 0}
+.redflags{background:#fdf0ec;border:1px solid #d96a4a}
+@media (prefers-color-scheme: dark){.redflags{background:#33201a}}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.88rem}
+.hidden{display:none!important}
+@media (max-width:560px){.grid,.disc-grid{grid-template-columns:1fr}.ficha-sec,.step{padding:14px}}
+@media (max-width:640px){
+  .ficha-sec table,.step table{display:block;overflow-x:visible}
+  .ficha-sec tbody,.step tbody{display:block}
+  .ficha-sec tr,.step tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden;background:var(--surface)}
+  .ficha-sec tr:first-child,.step tr:first-child{display:none}
+  .ficha-sec td,.step td{display:block;min-width:0;border:none;border-bottom:1px solid var(--line);background:transparent}
+  .ficha-sec td:last-child,.step td:last-child{border-bottom:none}
+  .ficha-sec td:first-child,.step td:first-child{font-weight:700;background:var(--surface2)}
+}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Escalera Terapéutica</h1>
+      <p class="sub">Orden de tratamientos por diagnóstico para México: qué va primero, cuándo escalar, qué no hacer y cuándo referir. Basado en las GPC de CENETEC, contrastado con la guía internacional vigente.</p>
+      <div class="draft-banner"><span aria-hidden="true">⚠</span><span>ESTADO: BORRADOR — Fichas pendientes de revisión. No sustituyen el juicio clínico ni la GPC original. Verifica dosis y disponibilidad en tu institución antes de prescribir.</span></div>
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="Busca por diagnóstico, CIE-10, fármaco o código de GPC… (ej. metformina, E11, IMSS-718)" aria-label="Buscar fichas"/>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b> fichas listas · Bloque B</div>
+        <div class="stat"><b>60</b> fichas en el índice v1</div>
+        <div class="stat">Versión 1 · 17 dic 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="block" id="disc-sec">
+      <div class="sec-head"><h2>Lo que tienes que decidir: 6 discrepancias México vs. internacional</h2></div>
+      <p class="hint" style="color:var(--muted);margin:0">Cabecera del documento fuente. Cuando la GPC mexicana y la guía internacional difieren, la ficha lo declara — no lo oculta.</p>
+      <div class="disc-grid">
+        <div class="disc"><h3>1 · DM2 — la mayor del proyecto</h3><p>La GPC IMSS-718-18 (2018) <b>no</b> inicia iSGLT2 en el recién diagnosticado y pone al iDPP4 como primer agregado tras metformina. ADA 2025/2026 lo invierte: iSGLT2 y/o GLP-1 RA van <b>independientemente de la HbA1c</b> si hay ECV, IC o ERC. <b>La ficha 12 sigue a ADA</b> en ese punto.</p></div>
+        <div class="disc"><h3>2 · Hipertensión — la meta ya no es una sola</h3><p>GPC: <b>&lt;140/90</b> general y <b>&lt;130/80</b> solo con ECV/DM2/riesgo ≥10&nbsp;%. ESC 2024: <b>PAS 120–129 / PAD 70–79</b> si se tolera. También se corrigió enalapril, se añadió indapamida y el recontrol es a las <b>2 semanas</b>, no 4.</p></div>
+        <div class="disc"><h3>3 · Obesidad — orlistat vs. GLP-1</h3><p>La GPC 2018 pone a <b>orlistat</b> primero; la práctica internacional actual pone a los <b>GLP-1/GIP</b> (semaglutida, tirzepatida) por encima en eficacia. En cirugía: criterio clásico ≥40 / ≥35 con comorbilidad vs. ASMBS/IFSO 2022 (≥35 sin exigir comorbilidad). Ambas posturas están anotadas.</p></div>
+        <div class="disc"><h3>4 · Fibrilación auricular — GPC de 2008</h3><p>La GPC IMSS-014-08 es <b>anterior a todos los anticoagulantes directos</b>: manda ESC 2024 (marco AF-CARE, que ya usa CHA<sub>2</sub>DS<sub>2</sub>-VA sin punto por sexo) y ACC/AHA/HRS 2023.</p></div>
+        <div class="disc"><h3>5 · Dislipidemia — buena noticia</h3><p>Verificada en texto completo, la IMSS-233-22 (2022) <b>ya trae las metas ESC actuales</b> (&lt;55 muy alto riesgo, &lt;70 alto, &lt;100 moderado, &lt;116 bajo). Los resúmenes viejos que circulan con otras cifras están desactualizados.</p></div>
+        <div class="disc"><h3>6 · DM1 — sin GPC mexicana del adulto</h3><p>No hay GPC mexicana de DM1 del adulto: la SS-302-21 es <b>pediátrica y mixta</b> DM1+DM2. El adulto se apoya en ADA 2026, que además ya eleva los sistemas <b>AID</b> (bomba con algoritmo) a método preferido.</p></div>
+      </div>
+      <div class="warnbox" style="margin-top:14px"><b>Pendientes de verificación (⚠ en las fichas):</b> disponibilidad real en cuadro básico de iSGLT2/GLP-1 RA, ACOD, CGM/bombas, iPCSK9, denosumab/zoledronato, ARNI, ivabradina/vericiguat y semaglutida/tirzepatida para obesidad · Texto completo no consultado directamente: SS-093-19 (CENETEC denegó acceso), IMSS-265-10, IMSS-514-11 y SS-292-10 · Código de IC crónica: las fuentes citan ISSSTE-722-<b>15</b>, no -14 · Umbral FRAX formal para México.</div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Bloque B · Crónicas cardiometabólicas y endocrinas</h2><span class="hint">Fichas 11–20 · Toca una tarjeta para abrir la ficha completa</span></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">Ninguna ficha coincide con tu búsqueda. Prueba con un fármaco (p. ej. «espironolactona»), un código CIE-10 (p. ej. «E11») o un código de GPC (p. ej. «IMSS-076»).</div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Índice completo v1 · Próximamente</h2><span class="hint">50 fichas pendientes, sin contenido clínico hasta su elaboración y verificación</span></div>
+      <div id="soon"></div>
+    </section>
+
+    <footer>
+      <p><b>Escalera Terapéutica · Versión 1 — 17 de diciembre de 2026.</b> Jerarquía de fuentes: 1) GPC mexicana vigente (CENETEC/IMSS/SSA) → 2) guía internacional vigente → 3) contraste. Cada ficha lleva fecha de elaboración y de próxima revisión (17 dic 2027). Lo marcado ⚠ no pudo verificarse en fuente primaria y no debe usarse hasta contrastarlo.</p>
+      <p>Referencia de consulta rápida para profesionales de la salud. No es un sustituto de la GPC completa ni del juicio clínico.</p>
+    </footer>
+  </div>
+</div>
+
+<div id="detail">
+  <div class="wrap">
+    <button class="backbtn" id="back">← Volver al índice</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<script>
+var SOON=[
+ {g:"A · Urgencias y circunstancias clínicas",items:[[1,"Anafilaxia"],[2,"Crisis asmática / exacerbación de asma"],[3,"Estado epiléptico"],[4,"Síndrome coronario agudo (IAM)"],[5,"Evento vascular cerebral isquémico agudo"],[6,"Sepsis y choque séptico"],[7,"Hipoglucemia en paciente con diabetes"],[8,"Crisis hipertensiva"],[9,"Cetoacidosis diabética"],[10,"Choque hemorrágico en obstetricia"]]},
+ {g:"C · Infecciosas frecuentes de primer nivel",items:[[21,"Faringoamigdalitis aguda"],[22,"Sinusitis aguda"],[23,"Otitis media aguda"],[24,"Otitis externa aguda"],[25,"Neumonía adquirida en la comunidad (adulto)"],[26,"Infección de vías urinarias no complicada en la mujer"],[27,"Infección de vías urinarias en el embarazo"],[28,"Pielonefritis aguda"],[29,"Diarrea aguda en el adulto"],[30,"Diarrea aguda en niños de 2 meses a 5 años"],[31,"Infección por Helicobacter pylori"],[32,"Celulitis y erisipela"]]},
+ {g:"D · Respiratorio, ORL y ojo",items:[[33,"Asma crónica (mantenimiento)"],[34,"EPOC (mantenimiento y exacerbación)"],[35,"Rinitis alérgica"],[36,"Conjuntivitis (alérgica, viral y bacteriana)"],[37,"Bronquiolitis aguda"]]},
+ {g:"E · Digestivo",items:[[38,"Enfermedad por reflujo gastroesofágico"],[39,"Dispepsia funcional"],[40,"Síndrome de intestino irritable"],[41,"Estreñimiento crónico"],[42,"Hemorroides"]]},
+ {g:"F · Neuro, psiquiatría y dolor",items:[[43,"Migraña (crisis y profilaxis)"],[44,"Cefalea tensional"],[45,"Trastorno depresivo mayor"],[46,"Trastorno de ansiedad generalizada"],[47,"Insomnio"],[48,"Lumbalgia aguda y crónica inespecífica"],[49,"Neuropatía / dolor neuropático"]]},
+ {g:"G · Ginecología, obstetricia y urología",items:[[50,"Vaginitis infecciosa / vaginosis"],[51,"Enfermedad inflamatoria pélvica"],[52,"Preeclampsia"],[53,"Amenaza de parto pretérmino"],[54,"Hiperplasia prostática benigna"],[55,"Cólico renoureteral / litiasis urinaria"]]},
+ {g:"H · Traumatología, reuma y piel",items:[[56,"Esguince de tobillo"],[57,"Osteoartritis de rodilla"],[58,"Gota (crisis aguda y profilaxis)"],[59,"Dermatitis atópica"],[60,"Tiña y onicomicosis"]]}
+];
+var soonHtml="";
+SOON.forEach(function(gr){ soonHtml+='<div class="soon-group"><h3>'+gr.g+'</h3><div class="soon-list">'+gr.items.map(function(it){return '<span class="soon"><b>'+it[0]+'.</b> '+it[1]+'</span>';}).join("")+'</div></div>'; });
+document.getElementById("soon").innerHTML=soonHtml;
+</script>
+<script>
+var FICHAS=[
+
+{n:11,t:"Hipertensión arterial esencial en el adulto",cie:"I10",nivel:"1.º (con referencia a 2.º/3.º según criterios)",pob:"Adulta",gpc:"IMSS-076-21 — Promoción, prevención, diagnóstico y tratamiento de la hipertensión arterial en el primer nivel de atención (CENETEC, actualización 2021)",guia:"ESC 2024, Guidelines for the management of elevated blood pressure and hypertension (Eur Heart J 2024;45:3912–4018)",estado:"Revisada (re-verificada línea por línea)",
+kw:"hipertension arterial has presion i10 enalapril losartan amlodipino clortalidona indapamida hidroclorotiazida espironolactona ieca ara2 tiazida imss-076-21 esc 2024 mapa",
+en10:`Confirma con técnica correcta y medición fuera de consultorio (MAPA/MDPA) antes de etiquetar. Casi nadie va con monoterapia: <b>inicia con combinación dual en una sola píldora</b> (IECA o ARA2 + BCC dihidropiridínico, o IECA/ARA2 + diurético tiazídico/tipo tiazida). La meta ya no es una sola: GPC mexicana <b>&lt;140/90</b> en general y <b>&lt;130/80</b> si ECV conocida, riesgo a 10 años ≥10 % o diabetes; ESC 2024 pide <b>PAS 120–129 / PAD 70–79 si se tolera</b>.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> PA en consultorio <b>≥140/90 mmHg</b> en mediciones repetidas y protocolizadas; la GPC señala al <b>MAPA como método de elección</b> para confirmar y evitar sobrediagnóstico por bata blanca. Umbrales fuera de consultorio: MDPA/domicilio ≥135/85, MAPA 24 h ≥130/80 (ESC 2024: hipertensión ≥140/90 en consultorio; elevada 120–139/70–89).</li>
+<li><b>Clasificación GPC (consultorio):</b> óptima &lt;120/&lt;80; normal 120–129/80–84; limítrofe 130–139/85–89; estadio 1: 140–159/90–99; estadio 2: 160–179/100–109; estadio 3: ≥180/≥110. En DM2 o daño renal, la GPC clasifica HAS desde <b>≥135/85</b>.</li>
+<li><b>Estratificación que cambia la escalera:</b> riesgo CV global y daño a órgano blanco (HVI, microalbuminuria/cociente albúmina-creatinina, FG 30–59 o &lt;30, índice tobillo-brazo &lt;0.9, retinopatía, ECV establecida, FA, IC), porque define meta (&lt;130/80) y urgencia de inicio.</li>
+<li><b>Laboratorio basal (GPC):</b> glucosa en ayuno, creatinina/FG, Na⁺, K⁺, perfil de lípidos, Hb/Hto, ácido úrico, EGO y microalbuminuria, ECG; HbA1c si diabetes o glucosa 100–120.</li>
+<li><b>Descarta primero (secundaria/pseudorresistencia):</b> mala técnica, bata blanca, <b>falta de adherencia</b>, AINE, descongestivos, anticonceptivos orales, estimulantes, exceso de sal/alcohol; secundaria si inicio &lt;30 años, inicio súbito, hipopotasemia (aldosteronismo primario 8–20 % en series de la GPC), soplo abdominal (renovascular), apnea del sueño (muy frecuente), enfermedad renal, tiroidea, Cushing, feocromocitoma (raro).</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Sodio:</b> reducir a <b>2,000 mg de sodio/día (5 g de sal)</b> — recomendación grado A de la GPC; potencia el efecto de los fármacos.</li>
+<li><b>Actividad física:</b> <b>30–45 min de ejercicio aeróbico moderado-intenso, 5–7 días/semana</b> (caminar, correr, bicicleta, nadar) + resistencia 2–3 veces/semana (GPC, grado A).</li>
+<li><b>Peso:</b> identificar sobrepeso/obesidad e iniciar manejo nutricional para bajar de peso (GPC, grado B).</li>
+<li><b>Tabaco:</b> suspensión en todo paciente con HAS o riesgo CV (GPC, grado B). <b>Alcohol:</b> suspender o disminuir (GPC, grado B).</li>
+<li>Dieta saludable tipo DASH/mediterránea como marco general (la GPC la respalda dentro de “alimentación saludable”; el detalle DASH cuantificado no se verificó en el texto de la GPC — <i>dato parcialmente no verificado en la fuente mexicana</i>).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea</h3>
+<p><b>Se entra si:</b> HAS confirmada. La GPC indica terapia dual de inicio en estadio 1 con alto riesgo CV y en estadios 2 y 3; ESC 2024 recomienda combinación dual a dosis bajas, en una sola píldora, para la mayoría. <b>Monoterapia solo en:</b> ≥85 años, fragilidad moderada/grave, hipotensión ortostática sintomática, o PA “elevada” (130–139/80–89) con riesgo alto tras 3 meses de estilo de vida (ESC 2024).</p>
+<p><b>Elección del dúo según la GPC:</b> si hay <b>síndrome metabólico, obesidad o DM2 → IECA/ARA2 + BCC</b> (evitar tiazida de inicio); si no hay riesgo metabólico → <b>IECA/ARA2 + diurético</b> (indapamida o hidroclorotiazida).</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Duración</th></tr>
+<tr><td>1A (preferida)</td><td>IECA: enalapril — o ARA2: losartán</td><td>Enalapril <b>5 mg VO c/24 h</b> de inicio, rango usual <b>5–40 mg/día</b> en 1–2 dosis. Losartán <b>25–50 mg VO c/24 h</b> de inicio, rango <b>50–100 mg/día</b></td><td>Indefinida, titular c/2–4 sem</td></tr>
+<tr><td>1A</td><td>BCC dihidropiridínico: amlodipino</td><td><b>2.5–5 mg VO c/24 h</b> de inicio (2.5 en adulto mayor/frágil), rango <b>2.5–10 mg/día</b></td><td>Indefinida</td></tr>
+<tr><td>1A</td><td>Diurético tipo tiazida: clortalidona o indapamida (o tiazídico: hidroclorotiazida)</td><td>Clortalidona <b>12.5 mg VO c/24 h</b>, máx. <b>25 mg/día</b>; indapamida <b>1.25 mg VO c/24 h</b>, máx. <b>2.5 mg/día</b>; HCTZ 12.5–25 mg/día</td><td>Indefinida</td></tr></table>
+<ul>
+<li><b>Si alergia/intolerancia a 1A:</b> tos por IECA → cambiar a ARA2 (no suspender el eje renina-angiotensina). Angioedema por IECA → ARA2 solo con precaución y valoración especializada. Edema maleolar por amlodipino → reducir dosis o cambiar el componente BCC por diurético.</li>
+<li><b>Betabloqueador:</b> no es primera línea en HAS no complicada (GPC y ESC coinciden), pero la GPC indica considerarlo <b>en cualquier paso</b> si hay indicación específica: insuficiencia cardiaca, fibrilación auricular, cardiopatía isquémica o mujer en edad fértil con posibilidad de embarazo.</li>
+<li><b>Disponibilidad México:</b> IECA, ARA2, amlodipino y tiazidas son genéricos ubicuos; su inclusión específica en cuadro básico institucional queda <b>por verificar</b> por institución.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> no alcanzar la meta tras <b>2 semanas</b> con el paso vigente según el flujograma de la GPC (que reevalúa meta &lt;130/80 a las 2 semanas de cada paso), con adherencia y técnica verificadas; ESC 2024 espera control dentro de los <b>primeros 3 meses</b>.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea</h3>
+<p><b>Se entra si:</b> no hay meta con la terapia dual a dosis optimizadas y adherencia confirmada.</p>
+<table><tr><th>Opción</th><th>Fármaco / intervención</th><th>Dosis</th><th>Duración</th></tr>
+<tr><td>2A</td><td><b>Terapia triple en una sola píldora:</b> IECA o ARA2 + BCC + diurético (ej. ARA2 + amlodipino + HCTZ, o IECA + indapamida + BCC)</td><td>Titular cada componente a dosis máxima tolerada (rangos del Escalón 1)</td><td>Indefinida</td></tr>
+<tr><td>2B</td><td>Si el dúo inicial fue IECA/ARA2 + BCC → añadir diurético; si fue IECA/ARA2 + diurético → añadir BCC</td><td>Ídem</td><td>Indefinida</td></tr></table>
+<p>Antes de declarar resistencia: repetir MAPA/MDPA (descartar bata blanca), adherencia, AINE y otras sustancias, exceso de sal/alcohol, apnea del sueño.</p></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / rescate — hipertensión resistente</h3>
+<p><b>Se entra si:</b> PA ≥140/90 (o sobre la meta individual) pese a triple terapia a dosis máximas toleradas <b>incluyendo diurético</b>, con adherencia confirmada y pseudorresistencia descartada = hipertensión resistente verdadera.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>Espironolactona 25–50 mg VO c/24 h</b> como 4.º fármaco (inicio prudente 12.5–25 mg si FG baja o K⁺ alto-normal)</td><td>⚠ <b>No usar si aclaramiento de creatinina &lt;30 mL/min</b> (GPC: en ese caso diurético de asa; y como alternativa a espironolactona, prazosina o betabloqueador) ni si K⁺ &gt;5.0 mmol/L (ESC 2024). Vigilar K⁺ y creatinina a las <b>1–2 semanas</b> y tras cada ajuste</td></tr>
+<tr><td>3B</td><td>Si espironolactona no se tolera (ginecomastia): <b>eplerenona</b>; después <b>betabloqueador</b>, y luego alfabloqueador, hidralazina u otros ahorradores de K⁺ (ESC 2024, clase IIa)</td><td>Segundo nivel / centro de hipertensión</td></tr>
+<tr><td>3C</td><td>Denervación renal</td><td>Solo considerar en resistente verdadera, centros seleccionados (ESC 2024, clase IIb) — no primer nivel</td></tr></table>
+<p>La GPC cierra este paso con: si aun así no hay meta → <b>HAS resistente → envío a subespecialidad</b>.</p></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>❌ IECA, ARA2 y antagonistas de mineralocorticoides (espironolactona) contraindicados/evitar. Usar <b>labetalol, nifedipino de liberación prolongada o metildopa</b>; manejo con obstetricia (ver ficha n.º 52, preeclampsia). La GPC incluye al betabloqueador como opción en mujer con posibilidad de embarazo</td></tr>
+<tr><td>Niño</td><td><b>No aplica:</b> esta ficha y la GPC IMSS-076-21 son para &gt;18 años. HAS pediátrica requiere su propia guía y valoración especializada</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>≥85 años o fragilidad moderada/grave: monoterapia inicial aceptable y metas más laxas e individualizadas (ESC 2024: considerar &lt;140/90 si hipotensión ortostática o fragilidad); vigilar ortostatismo y caídas; iniciar amlodipino en 2.5 mg</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Proteinuria/albuminuria o ERC: base con inhibidor del sistema renina-angiotensina (IECA <b>o</b> ARA2, nunca ambos) — GPC grado A. Con aclaramiento &lt;30: cambiar tiazida por <b>diurético de asa</b> y <b>no</b> espironolactona. K⁺/creatinina 1–2 sem tras iniciar o ajustar IECA/ARA2/diurético/espironolactona</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Precaución con fármacos de metabolismo hepático; evitar metildopa en enfermedad hepática activa y usar labetalol con cautela (<i>recomendación de práctica estándar; la GPC consultada no detalla ajuste hepático — dato marcado como no verificado en la GPC</i>)</td></tr>
+<tr><td>Comorbilidad: IC, FA, cardiopatía isquémica</td><td>Betabloqueador en cualquier paso (GPC); en IC con FEVI reducida, el esquema sigue la ficha de IC (n.º 18)</td></tr>
+<tr><td>Comorbilidad: DM2 / síndrome metabólico</td><td>Dúo inicial IECA/ARA2 + BCC (no tiazida de inicio, según algoritmo GPC); meta &lt;130/80</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ Combinar <b>IECA + ARA2</b>: la GPC lo desaconseja expresamente; más hiperpotasemia y daño renal sin beneficio.</li>
+<li>❌ Usar <b>betabloqueador como primera línea</b> en HAS no complicada (ni GPC ni ESC 2024 lo respaldan).</li>
+<li>❌ Tratar una <b>sola toma aislada</b> alta sin confirmación, ni bajar la PA de golpe en urgencia hipertensiva sin daño agudo a órgano blanco (eso es ficha n.º 8).</li>
+<li>❌ Dar espironolactona con FG &lt;30 o K⁺ &gt;5.0, o sin control de K⁺/creatinina posterior.</li>
+<li>❌ Suspender el tratamiento al llegar a meta: la meta se mantiene <i>con</i> el tratamiento.</li>
+<li>❌ Nifedipino sublingual de liberación inmediata para “bajar rápido” la PA en consulta (descenso impredecible; práctica desaconsejada — <i>principio estándar, no literal en el texto de la GPC consultada</i>).</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> durante titulación, reevaluación de meta a las <b>2 semanas</b> de cada paso (flujograma GPC) y objetivo de control en ≤3 meses (ESC 2024); ya controlado, <b>cada 3 meses</b> (GPC).</p>
+<p><b>Qué medir:</b> PA en consultorio con técnica correcta + bitácora domiciliaria (MDPA = 2 tomas/día por 10 días según algoritmo GPC), K⁺, creatinina/FG, glucosa/HbA1c y lípidos periódicos, búsqueda de daño a órgano blanco anual.</p>
+<p><b>Meta numérica:</b> GPC — <b>&lt;140/90 mmHg</b> en &lt;80 años en general; <b>&lt;130/80 mmHg</b> si ECV conocida, riesgo CV a 10 años ≥10 % o DM2. ESC 2024 — <b>PAS 120–129 y PAD 70–79 mmHg si se tolera</b>; si no, “lo más bajo razonablemente alcanzable” (principio ALARA).</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a <b>urgencias</b> si: PA <b>&gt;180/110 mmHg con síntomas o daño agudo a órgano blanco</b> (ruta crítica de la GPC: isquemia coronaria/código infarto, EVC, disección aórtica, edema agudo de pulmón, encefalopatía, hipertensión maligna, eclampsia/preeclampsia/HELLP) → ficha n.º 8.</li>
+<li>Referir a <b>2.º nivel/subespecialidad</b> si: HAS resistente verdadera, sospecha de secundaria, inicio &lt;30 años, elevación de creatinina &gt;30 % o caída de FG tras IECA/ARA2, hipopotasemia espontánea, deterioro renal progresivo.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-076-21 (2021), Guía de Referencia Rápida, CENETEC/IMSS — <a href="https://saii.mx/gpc/Guias/2021/Enfermedades/Promocion,%20prevencion,%20diagnostico%20y%20tratamiento%20de%20la%20hipertension%20arterial%20en%20el%20primer%20nivel%20de%20atencion/RR.pdf" target="_blank" rel="noopener">PDF oficial</a></li>
+<li>McEvoy JW et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11805683/" target="_blank" rel="noopener">resumen en PMC</a> (guía completa: doi 10.1093/eurheartj/ehae178)</li>
+<li>Rangos de dosis contrastados con BMJ Best Practice, <i>Essential hypertension — Treatment algorithm</i>.</li></ol>
+<p><b>Nota de discrepancia México vs. internacional:</b> la diferencia principal es la <b>meta</b>. La GPC (2021) mantiene &lt;140/90 general y &lt;130/80 solo en alto riesgo/DM2/ECV; la ESC 2024 bajó la meta a <b>PAS 120–129 / PAD 70–79</b> para la mayoría de los tratados. Esta ficha presenta ambas: en el primer nivel mexicano se opera con la meta GPC y se anota la meta ESC como objetivo si se tolera. Segunda discrepancia menor: la GPC prefiere <b>indapamida/HCTZ</b> y evita tiazida inicial en síndrome metabólico, mientras la ESC agrupa tiazídicos y tipo tiazida sin esa distinción inicial.</p>
+<p><b>Correcciones a la ficha de ejemplo original:</b> meta estratificada (ya no “&lt;130/80 para todos”); enalapril corregido (inicio 2.5–5 mg, usual 5–40 mg/día); amlodipino inicio 2.5–5 mg; se añadió indapamida; se añadió el matiz metabólico del dúo inicial; espironolactona confirmada como 4.º fármaco con candados (no si aclaramiento &lt;30 ni K⁺ &gt;5.0; en ESC 2024 bajó a clase IIa); seguimiento corregido a 2 semanas por paso y cada 3 meses controlado; monoterapia restringida a los casos ESC 2024.</p></div>
+`},
+{n:12,t:"Diabetes mellitus tipo 2 en el adulto",cie:"E11",nivel:"1.º (con referencia a 2.º según criterios)",pob:"Adulta no embarazada",gpc:"IMSS-718-18, Diagnóstico y tratamiento farmacológico de la DM2 en el primer nivel de atención (2018); SS-093-19, Prevención, diagnóstico, metas de control ambulatorio y referencia oportuna de la DM2 (2019)",guia:"ADA, Standards of Care in Diabetes—2025, Sección 9 (farmacoterapia) y Sección 6 (metas, actualización 2026)",estado:"Revisada, con la salvedad de la SS-093-19 indicada en Fuentes",
+kw:"diabetes tipo 2 dm2 e11 metformina empagliflozina dapagliflozina isglt2 semaglutida dulaglutida glp-1 sitagliptina glimepirida gliclazida glibenclamida pioglitazona insulina nph glargina hba1c imss-718-18 ss-093-19 ada",
+en10:`Inicia <b>metformina + estilo de vida al diagnóstico</b>, sin esperar. Pero la pregunta que manda hoy no es “¿cuánto es la HbA1c?” sino <b>“¿tiene ECV aterosclerótica, insuficiencia cardiaca o enfermedad renal crónica?”</b>: si sí, un <b>iSGLT2 y/o un GLP-1 RA con beneficio demostrado van independientemente de la HbA1c</b>, con o sin metformina (ADA). Meta habitual: <b>HbA1c &lt;7 %</b>, individualizada.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo (GPC/ADA):</b> HbA1c <b>≥6.5 %</b>, o glucosa en ayuno ≥126 mg/dL, o glucosa a las 2 h de CTOG 75 g ≥200 mg/dL, o glucosa al azar ≥200 mg/dL con síntomas clásicos; confirmar con segunda prueba si no hay hiperglucemia inequívoca/sintomática.</li>
+<li><b>Estratificación que cambia la escalera (en todos, al diagnóstico):</b> ECV aterosclerótica establecida o riesgo alto (ADA: ≥55 años + ≥2 factores: HAS, obesidad, tabaquismo, dislipidemia, albuminuria) · Insuficiencia cardiaca (cualquier FEVI) · ERC: FG &lt;60 o cociente albúmina/creatinina ≥30 mg/g · Peso: obesidad como meta terapéutica en sí misma · Distancia a la meta: HbA1c ≥1.5–2 % por encima de la meta individual → considerar combinación desde el inicio.</li>
+<li><b>Descarta primero:</b> DM1/LADA si catabolismo, cetosis, pérdida de peso rápida, edad joven o falla rápida a orales; causas secundarias (esteroides, pancreatitis); condiciones que falsean la HbA1c (anemia, hemoglobinopatías, transfusión reciente, embarazo 2.º–3.er trimestre, hemodiálisis — en esos casos la GPC indica usar solo criterios de glucosa plasmática).</li>
+<li><b>Basal:</b> HbA1c, FG y cociente albúmina/creatinina, perfil de lípidos, PA, peso/IMC, fondo de ojo, pies, B12 si metformina prolongada.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Educación y automanejo (DSMES)</b> y consulta nutricional desde el diagnóstico.</li>
+<li><b>Dieta mediterránea:</b> la GPC la recomienda con grado A en DM2 recién diagnosticada; SS-093-19 coincide en iniciar con estilo de vida y pasar a fármaco si no hay metas en <b>3 meses</b> en quien debuta solo con medidas (en la práctica ADA: fármaco desde el diagnóstico, ver discrepancia).</li>
+<li><b>Actividad física:</b> la GPC la recomienda para disminuir mortalidad (grado A). Meta práctica ADA: ≥150 min/semana aeróbica moderada + resistencia 2–3 veces/semana (<i>cifra estándar ADA/Sección 5; no verificada literal en el texto de la GPC 718</i>).</li>
+<li><b>Pérdida de peso</b> si sobrepeso/obesidad: meta inicial 5–10 % del peso; el peso es meta de tratamiento (ADA).</li>
+<li>No fumar; vacunación y control de PA/lípidos como paquete cardiometabólico (la GPC indica IECA o ARA2 si hay microalbuminuria persistente, aun sin HAS).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea</h3>
+<p><b>Se entra si:</b> al momento del diagnóstico (ADA: iniciar farmacoterapia al diagnosticar, sin retraso, salvo contraindicación; GPC: metformina + estilo de vida aun si la HbA1c inicial está cerca de lo óptimo, recomendación fuerte).</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta</th></tr>
+<tr><td>1A (base)</td><td><b>Metformina</b> (liberación inmediata o prolongada/XR)</td><td>Inicio <b>500 mg VO c/12 h con alimentos</b> (o 850 mg c/24 h); titular +500 mg/semana según tolerancia GI; usual <b>1,500–2,000 mg/día</b>; máx. 2,550 mg/día (IR) / 2,000 mg/día (XR) según tabla ADA. La SS-093-19 (resumen secundario) describe inicio bajo, 425 mg/día, subiendo a 850 mg — <i>dosis inicial mexicana por confirmar en el PDF oficial, no accesible</i></td><td>HbA1c &lt;7 % (individualizar)</td></tr>
+<tr><td>1B (si ECV/IC/ERC — en paralelo, no “después”)</td><td><b>iSGLT2 con beneficio:</b> empagliflozina o dapagliflozina</td><td>Empagliflozina <b>10 mg VO c/24 h</b>, máx. 25 mg/día. Dapagliflozina <b>5 mg VO c/24 h</b>, máx. 10 mg/día (10 mg cuando la indicación es IC/ERC)</td><td>Beneficio CV/renal <b>independiente de HbA1c</b></td></tr>
+<tr><td>1B</td><td><b>GLP-1 RA con beneficio CV:</b> semaglutida SC o dulaglutida</td><td>Semaglutida <b>0.25 mg SC semanal × 4 sem → 0.5 mg</b>, subir c/4 sem a 1–2 mg semanal. Dulaglutida <b>0.75 mg SC semanal → 1.5 mg</b>, máx. 4.5 mg semanal</td><td>HbA1c y peso; beneficio CV</td></tr></table>
+<ul><li><b>Si intolerancia/contraindicación a metformina:</b> la GPC indica considerar <b>sitagliptina</b> (iDPP4) en intolerancia o contraindicación (incluye insuficiencia hepática o depuración de creatinina &lt;30). En el paciente con ECV/IC/ERC, la sustitución preferente hoy es iSGLT2/GLP-1 RA (ADA), no iDPP4.</li>
+<li><b>Disponibilidad México:</b> metformina, sulfonilureas e insulina humana son de bajo costo y amplia disponibilidad; iSGLT2 y GLP-1 RA en cuadro básico institucional: <b>por verificar</b> por institución (ADA los reconoce como de costo alto).</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> HbA1c fuera de la meta individual a los <b>3 meses</b> (revalorar cada 3 meses si no hay meta, ADA Sección 6-2026; la GPC usa seguimiento trimestral). No esperar más: la inercia terapéutica es un error explícito en ADA.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea</h3>
+<p><b>Se entra si:</b> HbA1c fuera de meta tras 3 meses con metformina a dosis máxima tolerada, o HbA1c de inicio &gt;8 % (GPC: terapia combinada desde el diagnóstico si HbA1c &gt;8 %) / ≥1.5 % sobre la meta (ADA: combinación inicial). Cada clase oral añadida baja la HbA1c ~0.7–1.0 %; un GLP-1 RA, ~1 a ≥2 % (ADA). <b>La elección la dicta la comorbilidad, no un orden fijo:</b></p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis</th><th>Cuándo preferirla</th></tr>
+<tr><td>2A</td><td><b>iSGLT2</b> (si no está ya)</td><td>Empagliflozina 10–25 mg VO c/24 h o dapagliflozina 5–10 mg VO c/24 h</td><td>IC (cualquier FEVI) o ERC: opción prioritaria; también ECV</td></tr>
+<tr><td>2A</td><td><b>GLP-1 RA</b> (si no está ya)</td><td>Semaglutida SC semanal o dulaglutida semanal (ver Escalón 1)</td><td>ECV establecida/alto riesgo, obesidad como meta, o alta potencia sin hipoglucemia</td></tr>
+<tr><td>2B</td><td><b>iDPP4:</b> sitagliptina</td><td><b>100 mg VO c/24 h</b>; ⚠ renal: FG 30–45 → <b>50 mg/día</b>; FG &lt;30 → <b>25 mg/día</b></td><td>La GPC lo pone como <b>primer paso al fallar metformina</b> por su balance riesgo-beneficio: sin hipoglucemia, neutro en peso. Ideal en adulto mayor frágil</td></tr>
+<tr><td>2C</td><td><b>Sulfonilurea de bajo riesgo:</b> glimepirida o gliclazida</td><td>Glimepirida <b>1–2 mg VO c/24 h</b>, máx. <b>8 mg/día</b>. Gliclazida 80 mg, rango GPC 160–240 mg/día (presentaciones MR difieren: 30–120 mg/día — <i>verificar presentación local</i>)</td><td>Solo si iDPP4/iSGLT2 no están disponibles o están contraindicados. <b>No iniciar combinación con glibenclamida</b> por hipoglucemia (GPC, grado A en contra); si se usa: 5 mg, máx. 15 mg/día</td></tr>
+<tr><td>2D</td><td><b>Pioglitazona</b></td><td><b>15 mg VO c/24 h</b>, máx. <b>45 mg/día</b></td><td>Alternativa de bajo costo; ⚠ precaución/contraindicada en IC y edema, gana peso, riesgo de fractura</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / rescate</h3>
+<p><b>Se entra si:</b> HbA1c fuera de meta con terapia dual (o triple oral) a los 3 meses, <b>o de entrada</b> si HbA1c <b>&gt;10 %</b>, glucosa <b>≥300 mg/dL</b> con síntomas, o hay catabolismo/pérdida de peso/cetosis.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>GLP-1 RA antes que insulina</b> si aún no lo recibe y se necesita inyectable (ADA: preferir GLP-1 RA o dual GIP/GLP-1 — tirzepatida — sobre insulina)</td><td>Suspender el iDPP4 al iniciar GLP-1 RA (no combinar: sin beneficio adicional, ADA)</td></tr>
+<tr><td>3B</td><td><b>Insulina basal:</b> NPH nocturna (algoritmo GPC) o análogo de larga duración (glargina/detemir/degludec; ADA: menos hipoglucemia que NPH)</td><td>Inicio: <b>10 U SC por la noche o 0.1–0.2 U/kg/día</b>. Titulación: glucosa en ayuno diaria, <b>+2 U cada 3 días</b> hasta ayuno 80–130 mg/dL (si ayuno &gt;180, aumentos de 4 U c/3 días); si hipoglucemia o ayuno &lt;80, <b>−4 U o −10 %</b>. Mantener metformina/iSGLT2/GLP-1 RA; reducir o suspender sulfonilurea</td></tr>
+<tr><td>3C</td><td><b>Intensificación prandial:</b> si ayuno en meta pero HbA1c no, o basal &gt;~0.5 U/kg con signos de sobrebasalización</td><td>Añadir insulina prandial en la comida mayor: <b>4 U o 10 % de la dosis basal</b> (ADA). Esquema basal-bolo completo o premezclas: valorar referencia a 2.º nivel</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>Ficha para no embarazadas. En embarazo el tratamiento es <b>insulina</b>; los antidiabéticos no insulínicos se suspenden/planifican desde la etapa preconcepcional. Metformina solo bajo criterio especializado. Referencia obligada a obstetricia/endocrinología</td></tr>
+<tr><td>Niño / adolescente</td><td><b>No aplica:</b> GPC y ficha son de adultos</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Meta menos estricta; evitar glibenclamida y esquemas con hipoglucemia; preferir iDPP4 o iSGLT2 según comorbilidad; desintensificar sulfonilurea/insulina si hay hipoglucemias</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td><b>Metformina:</b> no iniciar si FG &lt;45; si ya la toma, reducir dosis al caer &lt;45 y <b>suspender &lt;30</b>. <b>iSGLT2:</b> efecto glucémico cae con FG &lt;45, pero el beneficio renal/CV se mantiene; puede iniciarse con FG ≥20 y continuarse hasta diálisis/trasplante. <b>Sitagliptina:</b> ajustar (50 mg si FG 30–45; 25 mg si &lt;30). GLP-1 RA preferido en ERC avanzada. IECA/ARA2 si albuminuria</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Metformina: evitar en insuficiencia hepática grave (acidosis láctica). Pioglitazona y sulfonilureas con cautela. En MASLD/MASH, ADA 2025 prefiere GLP-1 RA, dual GIP/GLP-1 o pioglitazona</td></tr>
+<tr><td>ECV aterosclerótica</td><td>iSGLT2 y/o GLP-1 RA con beneficio CV, <b>independientemente de la HbA1c</b> y de si toma metformina (ADA)</td></tr>
+<tr><td>Insuficiencia cardiaca</td><td>iSGLT2 con beneficio en IC en todo el espectro de FEVI; ❌ pioglitazona contraindicada/precaución por retención de líquidos</td></tr>
+<tr><td>Obesidad</td><td>Priorizar GLP-1 RA de alta eficacia o tirzepatida y evitar/minimizar sulfonilureas, pioglitazona e insulina si hay alternativa</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ Esperar a que la metformina “falle” para dar el iSGLT2/GLP-1 RA que el paciente ya necesita por IC, ERC o ECV: ADA lo indica <b>independientemente de la HbA1c</b>.</li>
+<li>❌ Iniciar combinación con <b>glibenclamida</b> (GPC, grado A en contra, por hipoglucemia).</li>
+<li>❌ Combinar <b>iDPP4 + GLP-1 RA</b> (o + tirzepatida): sin beneficio glucémico adicional (ADA).</li>
+<li>❌ Seguir subiendo la insulina basal con ayuno ya en meta y HbA1c alta (sobrebasalización).</li>
+<li>❌ Mantener sulfonilurea a dosis plena al intensificar con insulina: reducir o suspender (ADA).</li>
+<li>❌ Usar iSGLT2 sin educar en riesgo de cetoacidosis euglucémica e infección genital, ni sin suspenderlo en enfermedad aguda grave/deshidratación.</li>
+<li>❌ Retrasar la intensificación “a ver en 6 meses” (inercia terapéutica): la revaloración es a los <b>3 meses</b>.</li>
+<li>❌ Seguir literalmente la frase de la GPC 2018 de <b>no iniciar iSGLT2 en el recién diagnosticado</b>: quedó superada por la evidencia posterior (ver discrepancia).</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> HbA1c <b>cada 3 meses</b> si no hay meta o hubo cambio; cada 6 meses si está estable en meta (ADA 2026).</p>
+<p><b>Qué medir:</b> HbA1c; glucosa en ayuno (meta 80–130 mg/dL) y posprandial pico (&lt;180 mg/dL); si usa monitor continuo, tiempo en rango 70–180 mg/dL <b>&gt;70 %</b> y tiempo &lt;70 mg/dL &lt;4 %; PA, peso, FG y albuminuria al menos anual, B12 periódica con metformina, fondo de ojo y pies anual, bitácora de hipoglucemias.</p>
+<p><b>Meta numérica:</b> HbA1c <b>&lt;7 %</b> para muchos adultos no embarazados sin hipoglucemia grave. <b>&lt;6.5 %</b> si buena salud y bajo riesgo de hipoglucemia. <b>Menos estricta (p. ej. &lt;8 %)</b> si esperanza de vida limitada, fragilidad, deterioro cognitivo/funcional, comorbilidad grave o hipoglucemias previas.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a <b>urgencias</b> si: glucosa ≥300 mg/dL con vómitos, dolor abdominal, respiración rápida, deshidratación o alteración del estado mental (sospecha de cetoacidosis — incluida la euglucémica con iSGLT2), estado hiperosmolar, o hipoglucemia grave que requiere ayuda de terceros.</li>
+<li>Referir a <b>2.º nivel (endocrinología/medicina interna)</b> si: sospecha de DM1/LADA o secundaria, HbA1c persistentemente fuera de meta con triple terapia, necesidad de esquema basal-bolo complejo, hipoglucemias graves recurrentes, ERC progresiva, embarazo, o complicaciones microvasculares avanzadas.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-718-18 (2018), Guía de Referencia Rápida y cuadros de dosis, IMSS — <a href="https://uat-www.imss.gob.mx/sites/all/statics/guiasclinicas/718GRR.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>ADA. <i>9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes—2025</i>. Diabetes Care 2025;48(Suppl.1):S181–S206 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11635045/" target="_blank" rel="noopener">PMC</a></li>
+<li>ADA. <i>6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026</i>. Diabetes Care 2026;49(Suppl.1):S132–S149 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/" target="_blank" rel="noopener">PMC</a></li>
+<li>GPC SS-093-19 (2019), CENETEC — <b>⚠ No verificado directamente:</b> el PDF oficial no pudo abrirse en esta revisión (acceso denegado del servidor); los datos atribuidos (inicio con estilo de vida, fármaco si no hay metas en 3 meses, metformina con inicio bajo 425→850 mg, tamizaje desde los 45 años) provienen de resúmenes secundarios concordantes y deben confirmarse contra el PDF antes de publicar.</li></ol>
+<p><b>Nota de discrepancia (importante):</b> 1) <i>Papel del iSGLT2:</i> la IMSS-718-18 dice textualmente <i>no</i> iniciar iSGLT2 en el recién diagnosticado y pone al <b>iDPP4 como primer agregado</b>; ADA invierte la jerarquía por comorbilidad. Esta ficha sigue a ADA en ese punto y conserva el orden GPC solo sin ECV/IC/ERC. 2) <i>GLP-1 RA como tercer fármaco:</i> la GPC lo recomienda en quienes “no son obesos” (2018); ADA lo prioriza también —y sobre todo— cuando la obesidad es meta. Se sigue a ADA. 3) <i>Insulina:</i> la GPC inicia con <b>NPH</b>; ADA prefiere análogos de larga duración por menos hipoglucemia nocturna. Se presentan ambas. 4) <i>Umbrales de combinación:</i> GPC, si HbA1c &gt;8 %; ADA, si está 1.5–2 % sobre la meta. Compatibles en la práctica.</p>
+<p><i>Pendiente antes de publicar: confirmar el PDF oficial de la SS-093-19 y la inclusión de iSGLT2/GLP-1 RA en los cuadros básicos institucionales vigentes.</i></p></div>
+`},
+{n:13,t:"Diabetes mellitus tipo 1",cie:"E10",nivel:"1.º (detección, educación y seguimiento compartido) / 2.º–3.º (inicio y ajuste, tecnología)",pob:"Mixta — niños, adolescentes y adultos",gpc:"SS-302-21, Diagnóstico y tratamiento de la diabetes mellitus tipo 1 y tipo 2 en paciente pediátrico en los tres niveles de atención (CENETEC, 2021)",guia:"ADA, Standards of Care in Diabetes—2026, secciones 6, 7, 9, 14 y 15",estado:"Borrador",
+kw:"diabetes tipo 1 dm1 e10 insulina glargina degludec detemir lispro aspart glulisina nph bomba cgm aid glucagon hipoglucemia regla 15-15 conteo carbohidratos ss-302-21 ada",
+en10:`La insulina es <b>insustituible y de por vida</b>: sin insulina no hay escalón válido. El esquema estándar es <b>basal-bolo con análogos</b> (o bomba), con conteo de carbohidratos y monitoreo continuo de glucosa (CGM). Meta: <b>HbA1c &lt;7%</b> en la mayoría (niños y adultos) sin hipoglucemias significativas; el error mortal es omitir la basal.`,
+body:`
+<div class="warnbox"><b>Alcance de la referencia mexicana (léase primero):</b> la GPC SS-302-21 es una guía <b>pediátrica</b> (menores de 18 años) y cubre DM1 <b>y</b> DM2. Es la referencia nacional vigente localizada para DM1, pero <b>no existe en el catálogo una GPC mexicana de DM1 del adulto</b>; para el adulto, esta ficha se apoya en ADA 2026. No extrapolar las dosis pediátricas al adulto ni viceversa sin ajuste por peso y etapa puberal.</div>
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> glucosa en ayuno ≥126 mg/dL, o ≥200 mg/dL a las 2 h en CTGO, o HbA1c ≥6.5%, o glucosa al azar ≥200 mg/dL con síntomas clásicos (confirmar con segunda prueba si no hay hiperglucemia inequívoca/síntomas).</li>
+<li><b>Clasifica el tipo:</b> en niño/adolescente con obesidad no asumir DM2 — anticuerpos (anti-GAD, anti-IA2, anti-ZnT8, anti-insulina) y péptido C ayudan a diferenciar DM1 de DM2 (objetivo explícito de la GPC SS-302-21).</li>
+<li><b>Estratifica al diagnóstico:</b> ¿hay cetoacidosis (CAD), deshidratación o pérdida de peso acelerada? → manejo hospitalario urgente (ficha n.º 9), no inicio ambulatorio.</li>
+<li><b>Descarta primero:</b> debut con CAD tratado como "gastroenteritis", DM monogénica (MODY) en casos seleccionados, diabetes secundaria (pancreatitis, fármacos, fibrosis quística).</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Educación estructurada en diabetes (DSMES)</b> desde el diagnóstico y periódica: técnica de inyección, rotación de sitios (abdomen absorbe más rápido; rotar para evitar lipodistrofia — recomendación expresa de la GPC), reconocimiento de hipoglucemia, manejo en días de enfermedad y uso de cetonas.</li>
+<li><b>Conteo de carbohidratos</b> con relación insulina:carbohidratos (I:C) y factor de sensibilidad/corrección individualizados.</li>
+<li><b>Plan de actividad física:</b> actividad regular con ajuste preventivo (glucosa antes/durante/después, carbohidratos extra o reducción de bolo); el ejercicio con hiperglucemia y cetonas se pospone.</li>
+<li><b>Kit permanente:</b> glucómetro y/o CGM, tiras, insulina rápida extra, carbohidratos de acción rápida, <b>glucagón prescrito</b> y plan escrito de hipoglucemia para casa/escuela/trabajo.</li>
+<li>Apoyo psicológico y plan escolar en menores (la GPC incluye terapia psicológica y checklist anual).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea: insulina basal-bolo con análogos (MDI)</h3>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>1A (preferida)</td><td><b>Basal:</b> análogo prolongado SC — glargina U-100 1 vez/día, detemir 1–2 veces/día o degludec 1 vez/día. <b>Bolo:</b> análogo rápido SC — lispro, aspart o glulisina antes de cada comida</td><td>Dosis diaria total (DDT) de inicio estimada: <b>0.4–1.0 U/kg/día SC</b> (inicio típico 0.5 U/kg/día en adulto estable; en niños varía por etapa ⚠ individualizar con endocrinología). <b>Basal = 40–50% de la DDT</b> (la GPC indica 40–60% basal); bolos según conteo: relación I:C inicial ≈ 500/DDT y factor de corrección ≈ 1800/DDT — fórmulas de estimación inicial, siempre a individualizar. Duración: de por vida</td><td>HbA1c &lt;7%; preprandial 80–130 y posprandial &lt;180 mg/dL (adulto); con CGM: tiempo en rango 70–180 &gt;70%, tiempo &lt;70 &lt;4% y &lt;54 &lt;1%</td></tr>
+<tr><td>1B (si no hay acceso a análogos)</td><td>Insulina humana: NPH (basal, 2 veces/día) + regular (bolo, 30 min antes de comer)</td><td>Misma DDT estimada por peso, SC</td><td>Mismas metas, aceptando mayor riesgo de hipoglucemia (ADA prefiere análogos, rec. 9.2)</td></tr></table>
+<ul><li><b>CGM desde el diagnóstico:</b> ADA recomienda ofrecer monitoreo continuo en DM1 desde el diagnóstico y en todo paciente con insulina. Si no hay CGM: automonitoreo capilar estructurado.</li>
+<li><b>Disponibilidad en México:</b> insulinas humanas y análogos basales de uso institucional ✔ (verificar presentación por institución); CGM y bombas ◐ <i>por verificar</i> (acceso desigual, frecuentemente compra externa).</li>
+<li><b>Si problema con 1A:</b> no existe "alergia" que permita suspender insulina; ante lipodistrofia, rotar sitios y revisar técnica; ante hipoglucemias, ajustar dosis antes que cambiar de molécula.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> HbA1c fuera de meta en 2 mediciones trimestrales consecutivas pese a adherencia, técnica y conteo verificados; <b>o</b> hipoglucemias nivel 2–3 recurrentes; <b>o</b> tiempo en rango &lt;70% sostenido con tiempo bajo rango elevado.</div>
+<h3 style="margin-top:14px">Manejo de la hipoglucemia leve (parte del escalón 1)</h3>
+<ul><li><b>Nivel 1 (glucosa &lt;70 y ≥54 mg/dL), paciente consciente — regla 15-15 (ADA 6.15):</b> 15 g de carbohidrato de acción rápida (glucosa pura preferida; ½ vaso de jugo o refresco regular, 1 cucharada de miel/azúcar); <b>evitar</b> alimentos altos en grasa/proteína para el rescate inicial. Re-medir a los <b>15 minutos</b>; si sigue &lt;70, repetir 15 g. Al superar 70 y si falta &gt;1 h para la siguiente comida, dar colación con carbohidrato + proteína.</li>
+<li><b>Con sistemas automatizados (AID):</b> suele bastar <b>5–10 g</b> por episodio (ADA, sec. 6), salvo ejercicio o sobreestimación del bolo.</li>
+<li><b>Nivel 3 (grave, no puede tragar):</b> <b>nada por boca</b>. Glucagón por un tercero: <b>nasal 3 mg</b> en una fosa (≥4 años), o <b>inyectable 1 mg IM/SC</b> en adulto y niño ≥20–25 kg (<b>0.5 mg</b> si &lt;20–25 kg); repetir a los 15 min si no responde y activar emergencias. Todo paciente con insulina debe tener glucagón prescrito.</li>
+<li>La cetoacidosis diabética <b>no</b> se desarrolla aquí: ver ficha n.º 9.</li></ul></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea: bomba de insulina (CSII)</h3>
+<p><b>Se entra si:</b> fracaso del escalón 1, hipoglucemias recurrentes (sobre todo nocturnas o con pérdida de percepción), fenómeno del alba marcado, gran variabilidad, o necesidad de flexibilidad en paciente seleccionado y capacitado. La GPC recomienda cambiar a infusión continua (ICIS) cuando el control con multidosis es inadecuado <b>con predominio de hipoglucemias</b>, en pacientes que dominen relación I:C y factor de sensibilidad, con médico experimentado.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Dosis</th><th>Meta</th></tr>
+<tr><td>2A</td><td>Bomba de insulina (CSII) con análogo rápido + CGM</td><td>Infusión SC continua: basal programada por horas (≈40–50% de la DDT, a menudo se reduce ~10–20% la DDT al pasar de MDI a bomba ⚠ ajuste por especialista) + bolos por conteo/corrección. De por vida</td><td>HbA1c &lt;7% y/o ↑ tiempo en rango, ↓ hipoglucemias</td></tr>
+<tr><td>2B</td><td>Si no hay bomba: optimizar MDI — cambiar basal (p. ej., a degludec), análogo ultrarrápido en bolos, plumas conectadas, reeducación</td><td>SC, según molécula</td><td>Mismas metas</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / rescate tecnológico</h3>
+<p><b>Se entra si:</b> persisten hipoglucemias graves, HbA1c fuera de meta o variabilidad alta pese a CSII + CGM bien utilizados, o hipoglucemia inadvertida.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>Sistema automatizado de administración de insulina (AID / asa cerrada híbrida)</b>: bomba + CGM + algoritmo que ajusta basal y corrige</td><td>ADA 2026 (sec. 9) lo integra como opción de intensificación; la edición ADA 2027 (publicada el 14-dic-2026) lo eleva a <b>método preferido</b> en DM1. Requiere educación, insumos continuos y seguimiento especializado (3.er nivel)</td></tr>
+<tr><td>3B</td><td>Valoración en centro especializado: trasplante de páncreas/islotes solo en escenarios muy seleccionados</td><td>No es tratamiento de rutina; decisión de comité en 3.er nivel</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>Metas más estrictas (ADA sec. 15): ayuno <b>70–95 mg/dL</b>, 1 h posprandial <b>110–140</b> o 2 h <b>100–120 mg/dL</b>; HbA1c ideal <b>&lt;6%</b> si no hay hipoglucemia significativa (relajar a &lt;7% si es necesario); preconcepción &lt;6.5%. CGM recomendado. La insulina sigue siendo el tratamiento. Manejo conjunto con medicina materno-fetal/endocrinología</td></tr>
+<tr><td>Niño (dosis por kg)</td><td>Población de la GPC SS-302-21. HbA1c &lt;7% para la mayoría (ADA sec. 14); &lt;6.5% si se logra sin hipoglucemia significativa; &lt;7.5% si no percibe/reporta hipoglucemias o no tiene acceso a análogos/CGM; &lt;8% si hipoglucemia grave previa. DDT por peso y etapa puberal; agujas cortas (4–6 mm) y plan escolar obligatorio</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Metas relajadas: sano &lt;7–7.5%; complejo &lt;8%; con CGM, tiempo en rango &gt;50% y tiempo &lt;70 &lt;1%. Priorizar evitar hipoglucemia; simplificar esquema</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Al bajar la TFG disminuye la depuración de insulina → <b>reducir la DDT</b> y vigilar hipoglucemia; la HbA1c pierde fiabilidad (apoyarse en CGM)</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Menor glucogenogénesis/gluconeogénesis → mayor riesgo de hipoglucemia; metas menos estrictas y monitoreo más estrecho</td></tr>
+<tr><td>Comorbilidad: enfermedad celíaca / tiroides autoinmune</td><td>Tamizaje periódico en niños (GPC/ADA sec. 14); su presencia descontrola glucemia sin causa aparente</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ Suspender o "descansar" la insulina basal (en días de enfermedad tampoco): es la puerta a la cetoacidosis.</li>
+<li>❌ Tratar la DM1 con metformina u otros orales <b>en lugar de</b> insulina.</li>
+<li>❌ Dar alimentos o líquidos por boca en hipoglucemia grave con alteración de conciencia: riesgo de aspiración; corresponde glucagón + emergencias.</li>
+<li>❌ Corregir hipoglucemia leve con chocolate o alimentos grasos como primera opción: enlentecen la recuperación.</li>
+<li>❌ Reutilizar agujas y no rotar sitios: lipodistrofia y absorción errática.</li>
+<li>❌ Ajustar dosis con una sola glucosa aislada: se ajusta por patrones de 3 o más días / datos de CGM de 10–14 días.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> HbA1c <b>cada 3 meses</b> si no está en meta, hubo cambio o es niño/adolescente en crecimiento; al menos 2 veces al año si está estable y en meta (ADA 6.2). Revisión de datos de CGM (10–14 días, uso ≥70% del tiempo) en cada consulta.</p>
+<p><b>Qué medir:</b> HbA1c, tiempo en/sobre/bajo rango, episodios de hipoglucemia, peso/IMC y crecimiento en niños, TA y lípidos, función renal (TFG y cociente albúmina/creatinina), fondo de ojo, pies, salud mental y tamizaje anual de complicaciones (checklist anual de la GPC).</p>
+<p><b>Meta numérica:</b> HbA1c &lt;7% (individualizada) · TIR &gt;70% · tiempo &lt;70 mg/dL &lt;4% · tiempo &lt;54 mg/dL &lt;1% · preprandial 80–130 y posprandial &lt;180 mg/dL en adulto.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a <b>urgencias</b> si: vómitos, dolor abdominal, respiración rápida, aliento cetónico, deshidratación o somnolencia (sospecha de CAD → ficha n.º 9); hipoglucemia grave que no responde a glucagón; glucosa persistentemente &gt;250–300 mg/dL con cetonas positivas.</li>
+<li>Referir a <b>endocrinología (2.º/3.er nivel)</b> si: diagnóstico reciente, fracaso de MDI, hipoglucemias graves o inadvertidas, candidatura a bomba/AID, embarazo, pubertad con descontrol, comorbilidad autoinmune asociada.</li>
+<li>Referir a psicología/nutrición si: trastorno de conducta alimentaria (incluye omisión de insulina para bajar de peso), depresión, "distrés por diabetes", fracaso del conteo pese a reeducación.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC SS-302-21 (CENETEC, 2021), texto completo: <a href="http://www.cenetec-difusion.com/CMGPC/GPC-SS-302-21/ER.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>ADA. <i>Standards of Care in Diabetes—2026</i>, sec. 6 (metas e hipoglucemia): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/" target="_blank" rel="noopener">PMC</a>; sec. 9 (tratamiento farmacológico en DM1, recs. 9.1–9.4); sec. 14 (niños y adolescentes).</li>
+<li>ADA, material de hipoglucemia y regla 15-15.</li></ol>
+<p><b>Nota de discrepancia:</b> (a) Alcance: la GPC mexicana es pediátrica y de 2021 (basada en ADA 2020/ISPAD 2018); ADA 2026 incorpora CGM desde el diagnóstico y AID con más fuerza — esta ficha sigue a ADA 2026 en tecnología y a la GPC en el marco nacional pediátrico. (b) Reparto basal: GPC 40–60% de la DDT; la práctica ADA habitual parte de ~50% (40–50% basal) — se reportan ambos rangos. (c) Dosis de glucagón pediátrico: el punto de corte de peso varía por presentación (20 o 25 kg) — verificar la presentación disponible.</p>
+<p>⚠ <i>Por verificar:</i> disponibilidad institucional actualizada de análogos, CGM y bombas/AID en el sector público mexicano; DDT inicial exacta por subgrupo etario según endocrinología local.</p></div>
+`},
+{n:14,t:"Dislipidemia / hipercolesterolemia en el adulto",cie:"E78.0, E78.5, E78.1, E78.2",nivel:"1.º (riesgo bajo/moderado) / 2.º (riesgo alto y muy alto)",pob:"Adulta",gpc:"IMSS-233-22, Diagnóstico y tratamiento de dislipidemias (hipercolesterolemia) en el adulto (CENETEC/IMSS, 2022)",guia:"ESC/EAS 2019 de dislipidemias con actualización focalizada 2025; ACC/AHA (colesterol 2018, consenso no estatina 2022)",estado:"Borrador",
+kw:"dislipidemia colesterol ldl e78 atorvastatina rosuvastatina simvastatina pravastatina ezetimiba evolocumab alirocumab pcsk9 fenofibrato bezafibrato icosapent trigliceridos hipercolesterolemia familiar imss-233-22 esc eas",
+en10:`Primero <b>estratifica el riesgo cardiovascular</b>: la meta de LDL depende del riesgo, no solo de la cifra. La escalera es <b>estatina a la intensidad que pide el riesgo → + ezetimiba → + iPCSK9</b>, re-midiendo a las 4–12 semanas de cada cambio. El error más común: tratar la cifra sin riesgo, o dejar fibratos para bajar LDL.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> perfil de lípidos (colesterol total, LDL-C, HDL-C, triglicéridos; calcular no-HDL). Repetir si el resultado no encaja o hay causa aguda intercurrente.</li>
+<li><b>Estratificación de riesgo (cambia meta e intensidad):</b> <i>Muy alto:</i> ECVA documentada; diabetes con daño a órgano blanco, ≥3 factores mayores o DM1 &gt;20 años; TFG &lt;30; hipercolesterolemia familiar (HF) con ECVA u otro factor mayor; riesgo estimado muy alto. <i>Alto:</i> un factor muy elevado (colesterol total &gt;310, LDL-C &gt;190, PA ≥180/110); HF sin otros factores; diabetes ≥10 años sin daño a órgano; TFG 30–59. <i>Moderado:</i> diabetes joven &lt;10 años sin otros factores; riesgo intermedio. <i>Bajo:</i> riesgo bajo, sin los criterios anteriores.</li>
+<li><b>Descarta causas secundarias:</b> hipotiroidismo (pedir TSH), diabetes descontrolada, síndrome nefrótico, colestasis, alcohol, fármacos (corticoesteroides, algunos antirretrovirales, isotretinoína, tiazidas en dosis altas). Sospecha <b>HF</b> si LDL-C ≥190, antecedentes familiares de ECVA prematura o signos (xantomas, arco corneal &lt;45 años).</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li>Patrón tipo mediterráneo: grasas saturadas <b>&lt;10%</b> de la energía total y <b>cero grasas trans</b>; fibra 25–45 g/día; pescado 1–2 veces/semana; limitar azúcares simples y alcohol (clave si hay triglicéridos altos).</li>
+<li>Actividad física aeróbica <b>≥150 min/semana</b> moderada (o 75 vigorosa) + fortalecimiento 2 días/semana.</li>
+<li>Peso: meta de pérdida 5–10% si hay sobrepeso/obesidad; cintura &lt;94 cm en hombres y &lt;80 cm en mujeres como referencia (la GPC maneja puntos de corte propios ⚠ verificar cuadro vigente).</li>
+<li><b>No fumar</b> y tratar en paralelo PA, glucosa y demás factores: la dislipidemia no se trata aislada.</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea: estatina a la intensidad según riesgo</h3>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta</th></tr>
+<tr><td>1A (riesgo alto/muy alto o ECVA)</td><td>Estatina de <b>alta intensidad</b>: atorvastatina o rosuvastatina VO</td><td>Atorvastatina <b>40–80 mg c/24 h</b> o rosuvastatina <b>20–40 mg c/24 h</b> (reducción esperada de LDL ≥50%). Indefinida</td><td>Meta de LDL según riesgo; perfil a las <b>4–12 semanas</b></td></tr>
+<tr><td>1B (riesgo moderado, o intolerancia parcial)</td><td>Estatina de <b>intensidad moderada</b> VO</td><td>Atorvastatina 10–20 mg, rosuvastatina 5–10 mg, simvastatina 20–40 mg o pravastatina 40–80 mg, c/24 h (reducción 30–49%). Indefinida</td><td>Misma meta por riesgo</td></tr></table>
+<ul><li><b>Umbrales de inicio según GPC IMSS-233-22</b> (tras cambios de estilo de vida): riesgo moderado con LDL &gt;100; riesgo alto con LDL &gt;70; riesgo muy alto con LDL &gt;55 (y la GPC incluso contempla iniciar con LDL &lt;55 en muy alto riesgo con ECVA). Con LDL ≥190: estatina de alta intensidad sin esperar cálculo de riesgo.</li>
+<li><b>Si intolerancia a 1A:</b> verificar que sea real (descartar interacciones e hipotiroidismo); bajar a la <b>dosis máxima tolerada</b>, cambiar de estatina o usar días alternos antes de abandonar la clase. La GPC sugiere ezetimiba o iPCSK9 en quien debe evitarse elevación de transaminasas/CK.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> no alcanzar la meta de LDL (ni la reducción ≥50% cuando aplica) con la dosis máxima tolerada y adherencia verificada, en el perfil de control a las 4–12 semanas.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea: añadir ezetimiba</h3>
+<p><b>Se entra si:</b> fracaso del escalón 1, o intolerancia a estatinas (ezetimiba en monoterapia).</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis</th><th>Meta</th></tr>
+<tr><td>2A</td><td>Ezetimiba añadida a la estatina</td><td><b>10 mg VO c/24 h</b> (recomendación textual de la GPC). Indefinida</td><td>Reducción adicional de LDL ≈20–25%; re-medir en 4–12 semanas</td></tr>
+<tr><td>2B</td><td>Ácido bempedoico (actualización ESC/EAS 2025, sobre todo en intolerancia a estatinas)</td><td>180 mg VO c/24 h. Indefinida</td><td>Reducción adicional ≈17–24% ⚠ disponibilidad en México por verificar</td></tr></table>
+<div class="criterio"><b>Criterio para escalar:</b> seguir fuera de meta tras 4–12 semanas con estatina máxima tolerada + ezetimiba → la propia GPC indica <b>referir a 2.º nivel</b>.</div></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea: inhibidor de PCSK9</h3>
+<p><b>Se entra si:</b> riesgo <b>muy alto</b> (o HF de muy alto riesgo) fuera de meta pese a escalón 2; o intolerancia total a estatinas con riesgo alto/muy alto.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td>Evolocumab <b>140 mg SC cada 2 semanas</b> o <b>420 mg SC cada mes</b></td><td>Manejo en 2.º/3.er nivel. ◐ Disponibilidad institucional en México limitada — <i>por verificar</i></td></tr>
+<tr><td>3B</td><td>Alirocumab <b>75 mg SC cada 2 semanas</b> (aumentar a 150 mg c/2 sem si la respuesta es insuficiente)</td><td>Igual que 3A</td></tr>
+<tr><td>3C</td><td>HF homocigota o dislipidemia refractaria: valoración en centro especializado (excepcionalmente, aféresis de LDL)</td><td>Solo 3.er nivel</td></tr></table>
+<h3 style="margin-top:14px">Rama paralela — Triglicéridos (no confundir con la escalera de LDL)</h3>
+<ul><li><b>TG 150–499 mg/dL:</b> manda el riesgo cardiovascular → <b>estatina primero</b> (la GPC: estatina como primera elección si TG &gt;200). Con ECVA o diabetes + factor de riesgo, ya con estatina y TG 135–499, ACC contempla <b>icosapent etilo 2 g VO c/12 h</b> para reducir riesgo (no sustituir por omega-3 de suplemento).</li>
+<li><b>TG ≥500 mg/dL (ayuno, confirmado):</b> el objetivo inmediato cambia a <b>prevenir pancreatitis</b>: dieta muy baja en grasa, cero alcohol, corregir causas y <b>fibrato</b>: fenofibrato <b>48–145 mg VO c/24 h</b> (ajustar en insuficiencia renal ⚠) u omega-3 de prescripción 4 g/día. La GPC mexicana usa <b>bezafibrato</b> (inicio si TG &gt;200 persisten pese a estatina) — ver discrepancia. Meta de esta rama: TG &lt;500 primero; después, volver a la escalera de LDL.</li>
+<li><b>TG ≥1000 mg/dL o dolor abdominal:</b> urgencia (ver banderas rojas).</li></ul></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td><b>Estatinas contraindicadas en embarazo y lactancia.</b> Suspender al planear embarazo y durante toda la gestación; la HF grave embarazada se maneja con especialista (dieta; resinas no absorbibles son la opción clásica ⚠ valorar en 2.º nivel). Ezetimiba, iPCSK9 y fibratos: evitar por datos insuficientes</td></tr>
+<tr><td>Niño</td><td>Ficha y GPC <b>del adulto</b>. Niño/adolescente con LDL ≥190 o sospecha de HF → referir a pediatría/especialista</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>&gt;75 años: estatina de intensidad <b>moderada</b> es lo habitual en prevención primaria, individualizando; en prevención secundaria, mantener la intensidad tolerada. Revisar interacciones (CYP3A4)</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Rosuvastatina en insuficiencia renal grave sin hemodiálisis (CLcr &lt;30): iniciar 5 mg y <b>máximo 10 mg/día</b>. Fenofibrato: reducir dosis con TFG 30–59 y evitar si &lt;30. En ERC, la GPC recomienda estatina ± ezetimiba</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td><b>Enfermedad hepática activa o elevación persistente inexplicada de transaminasas = contraindicación de estatinas.</b> No iniciar con transaminasas &gt;3× LSN sin estudio; la esteatosis simple no es, por sí sola, contraindicación</td></tr>
+<tr><td>Comorbilidad: diabetes / hipotiroidismo</td><td>Diabetes 40–75 años: al menos intensidad moderada (alta si múltiples factores). Hipotiroidismo: tratar primero/simultáneo — parte de la "dislipidemia" puede resolverse al normalizar TSH</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ Combinar <b>gemfibrozilo con estatina</b>: aumenta mucho el riesgo de miopatía/rabdomiólisis (si se necesita fibrato junto a estatina, el de elección es fenofibrato).</li>
+<li>❌ Usar fibratos, niacina u omega-3 de suplemento <b>para bajar LDL</b> o como sustituto de la estatina en riesgo alto.</li>
+<li>❌ Suspender la estatina por una CPK o transaminasas mínimas sin síntomas: medir CPK solo si hay síntomas musculares.</li>
+<li>❌ Pedir perfiles de lípidos cada mes sin cambiar nada: el control es a las <b>4–12 semanas</b> y, ya en meta, <b>semestral</b> (GPC).</li>
+<li>❌ Tratar solo el colesterol total sin estratificar riesgo ni fijar meta de LDL.</li>
+<li>❌ Mantener estatina al saberse embarazada "porque es dosis baja": está contraindicada a cualquier dosis.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> perfil de lípidos a las <b>4–12 semanas</b> de iniciar o cambiar; ya en meta, control <b>semestral</b> (GPC). Seguridad: síntomas musculares en cada visita; CPK y transaminasas solo si hay síntomas o indicación.</p>
+<p><b>Qué medir:</b> LDL-C (y no-HDL/ApoB si TG altos o discordancia), TG, TA, HbA1c, peso/cintura, adherencia y tolerancia.</p>
+<p><b>Meta numérica (GPC IMSS-233-22 = ESC/EAS):</b> Muy alto: LDL <b>&lt;55 mg/dL</b> y reducción <b>≥50%</b> (segundo evento en 2 años con terapia máxima: <b>&lt;40</b>) · Alto: <b>&lt;70</b> y ≥50% · Moderado: <b>&lt;100</b> · Bajo: <b>&lt;116</b>. Secundarias: no-HDL &lt;85/&lt;100/&lt;130; ApoB &lt;65/&lt;80/&lt;100; <b>triglicéridos &lt;150 mg/dL</b>.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a <b>urgencias</b> si: dolor abdominal intenso con TG muy elevados (sospecha de pancreatitis), dolor muscular intenso con orina oscura (rabdomiólisis), o síntomas de evento cardiovascular agudo.</li>
+<li>Referir a <b>2.º nivel</b> si: no se alcanzan metas pese a estatina + ezetimiba (indicación textual de la GPC), candidatura a iPCSK9, sospecha de HF (con estudio familiar en cascada), TG ≥500 persistentes, síntomas graves por estatinas, o dislipidemia secundaria no resuelta.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-233-22 (CENETEC/IMSS, 2022), texto completo: <a href="http://www.cenetec-difusion.com/CMGPC/GPC-IMSS-233-22/ER.pdf" target="_blank" rel="noopener">PDF</a> — metas, ezetimiba 10 mg c/24 h, iPCSK9, umbrales y referencia verificados en el documento.</li>
+<li>ESC/EAS 2019 y actualización focalizada ESC/EAS 2025 (metas por riesgo, SCORE2/SCORE2-OP, ácido bempedoico).</li>
+<li>ACC/AHA: intensidades de estatina e icosapent etilo.</li>
+<li>Etiqueta de rosuvastatina (DailyMed/FDA): contraindicaciones y dosis máxima en insuficiencia renal grave.</li></ol>
+<p><b>Nota de discrepancia:</b> (a) <b>Metas: no hay discrepancia real</b> — la GPC adopta las mismas metas ESC/EAS; los resúmenes secundarios con metas "&lt;70/&lt;100/&lt;115" corresponden a versiones anteriores y <b>no</b> deben usarse. (b) Fibrato: la GPC nombra <b>bezafibrato</b>; EE. UU. usa <b>fenofibrato</b> — se conservan ambas con su origen etiquetado; la dosis de bezafibrato ⚠ <i>por verificar</i>. (c) Estratificación: la GPC usa su cuadro propio/Globorisk y ESC 2025 usa SCORE2 (no calibrado para México): se sigue la estratificación de la GPC y las metas comunes. (d) ⚠ Referencias a una guía ACC/AHA de dislipidemia 2026 quedan <i>por verificar</i> en fuente primaria.</p>
+<p>⚠ <i>Por verificar:</i> disponibilidad institucional de iPCSK9 y ácido bempedoico en México; punto de corte de cintura exacto del cuadro vigente de la GPC.</p></div>
+`},
+{n:15,t:"Hipotiroidismo primario en el adulto",cie:"E03 (E03.9 no especificado; E02 forma subclínica)",nivel:"1.º (diagnóstico, inicio y seguimiento); 2.º/endocrinología en supuestos de referencia",pob:"Adulta (incluye embarazo como situación especial)",gpc:"IMSS-265-10, Hipotiroidismo Primario en el Adulto (IMSS, 2010 — guía antigua, 16 años sin actualización localizada; úsese solo como marco)",guia:"ATA 2014, Guidelines for the Treatment of Hypothyroidism; embarazo: ATA Thyroid Disease in Pregnancy 2017 y actualización ATA 2026",estado:"Borrador",
+kw:"hipotiroidismo e03 levotiroxina lt4 tsh hashimoto subclinico anti-tpo coma mixedematoso imss-265-10 ata",
+en10:`El tratamiento es <b>levotiroxina (LT4) en monoterapia, de por vida en la forma franca</b>: ~1.6 µg/kg/día en el adulto joven sano, tomada en ayuno, siempre a la misma hora y separada de hierro/calcio. La meta es <b>TSH dentro del rango de referencia del laboratorio</b> (≈0.4–4.0 mIU/L), control a las <b>6–8 semanas</b> de cada cambio. El error a evitar: dar T3 o extracto tiroideo de rutina, o tratar todo hipotiroidismo subclínico sin criterios.`,
+body:`
+<div class="warnbox"><b>Advertencia de verificación:</b> el <b>texto completo</b> de la GPC IMSS-265-10 no se consultó directamente en esta ronda; donde una recomendación proviene solo de la guía internacional, se dice expresamente. Todo lo marcado ⚠ <b>por verificar</b> no debe usarse hasta contrastarlo.</div>
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> <b>franco (primario): TSH elevada + T4 libre baja.</b> <b>Subclínico: TSH elevada + T4 libre normal.</b> Confirmar con una segunda determinación antes de etiquetar de por vida, sobre todo en la forma subclínica y en elevaciones leves (ATA 2026 insiste en repetir la prueba en el subclínico leve: una proporción importante se normaliza).</li>
+<li><b>Estratificación:</b> Franco vs. subclínico con <b>TSH ≥10 mIU/L</b> → tratar. Subclínico con <b>TSH 4.5–9.9</b> → decisión individualizada (embarazo o deseo de embarazo, anti-TPO positivos, bocio, síntomas, edad &lt;65, riesgo cardiovascular). Subclínico en <b>adulto mayor (&gt;70–80), asintomático</b> → en general <b>no tratar</b>, vigilar (ATA 2014 acepta meta de 4–6 mIU/L en &gt;70–80 años).</li>
+<li><b>Anti-TPO:</b> útiles para etiología (Hashimoto) y pronóstico en el subclínico; según ATA 2026 ya <b>no</b> deben ser el factor que por sí solo decida tratar en embarazo/subclínico (cambio respecto a ATA 2017).</li>
+<li><b>Descarta primero:</b> <b>hipotiroidismo central</b> (T4 libre baja con TSH baja o inapropiadamente normal → referir); enfermedad no tiroidea grave; fármacos que alteran TSH/absorción (amiodarona, litio, inhibidores de tirosina cinasa ⚠ lista completa por verificar); embarazo no detectado.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li>Educación: la LT4 se toma <b>una vez al día, en ayuno, 60 minutos antes del desayuno</b> (alternativa válida: al acostarse, ≥3 horas después de la última comida), <b>siempre con la misma formulación/marca</b>; si se cambia de producto, repetir TSH a las 4–6 semanas (ATA 2014).</li>
+<li>Hoja de interacciones: hierro, calcio, antiácidos y multivitamínicos se separan <b>≥4 horas</b>; el café se espera <b>≥60 minutos</b>.</li>
+<li>Ingesta de yodo adecuada con dieta normal/sal yodada; <b>no</b> suplementos de yodo en megadosis ni «suplementos tiroideos» de venta libre.</li>
+<li>Registrar peso (la dosis es por kg), lista completa de medicamentos y comorbilidad cardiaca antes de fijar la dosis inicial.</li>
+<li>En el subclínico que no se trata: acordar por escrito el plan de vigilancia (TSH en 6–12 meses, o antes si embarazo).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea</h3>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>1A (preferida) — franco, adulto joven sano sin cardiopatía</td><td>Levotiroxina sódica</td><td><b>≈1.6 µg/kg/día VO</b> (peso actual; en obesidad usar peso ideal/magro ⚠ criterio exacto por verificar), 1 vez al día en ayuno. De por vida</td><td>TSH en rango de referencia (≈0.4–4.0 mIU/L) a las 6–8 semanas</td></tr>
+<tr><td>1B — adulto mayor, cardiopatía isquémica o hipotiroidismo de larga evolución/grave</td><td>Levotiroxina sódica</td><td><b>Inicio bajo: 12.5–25 µg/día VO</b> (ATA 2014), aumentos de 12.5–25 µg cada 6–8 semanas. De por vida</td><td>TSH en rango; en &gt;70–80 años es aceptable 4–6 mIU/L; vigilar angina/palpitaciones</td></tr>
+<tr><td>1C — subclínico <b>cuando sí se trata</b> (TSH ≥10, embarazo/deseo, o criterios)</td><td>Levotiroxina sódica</td><td><b>Dosis baja inicial: 25–50 µg/día VO</b> (≈1 µg/kg/día en resúmenes de ATA ⚠ por verificar); no usar dosis plenas</td><td>Revalorar beneficio a los 3–6 meses si se inició por síntomas: si no hay mejoría, suspender. TSH en rango</td></tr></table>
+<ul><li><b>Si alergia/intolerancia a 1A:</b> la «alergia» a LT4 suele ser a excipientes: cambiar de marca/formulación (incluidas formulaciones líquidas o en cápsula de gel blando; <b>disponibilidad en México: por verificar ◐</b>). No sustituir por T3 ni por extracto desecado como primera reacción.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> TSH fuera de meta a las <b>6–8 semanas</b> con dosis aparentemente adecuada <b>después</b> de verificar adherencia, horario de toma, misma formulación e interacciones → pasar al Escalón 2 (no declarar «resistencia» sin esa verificación).</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea</h3>
+<p><b>Se entra si:</b> TSH no está en meta pese a dosis ajustada por peso y toma correcta, o la TSH «rebota» en un paciente previamente estable.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Dosis</th><th>Meta</th></tr>
+<tr><td>2A</td><td>Ajuste fino de LT4</td><td><b>±12.5–25 µg/día VO</b> según TSH, un solo cambio por vez. Permanente</td><td>Nuevo control de TSH a las 6–8 semanas del cambio</td></tr>
+<tr><td>2B</td><td>Corrección de la causa de malabsorción/interferencia</td><td>Separar interferentes ≥4 h; tratar causa gastrointestinal si se confirma (enfermedad celíaca, gastritis atrófica o por <i>H. pylori</i>, cirugía bariátrica); considerar toma nocturna o formulación líquida/gel (◐ por verificar)</td><td>TSH en meta sin seguir escalando la dosis indefinidamente</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / rescate</h3>
+<p><b>Se entra si:</b> requerimientos muy altos sin explicación, síntomas persistentes con TSH ya normal, o sospecha de hipotiroidismo central.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>Referencia a endocrinología</b> para estudio de malabsorción, pseudomalabsorción (no adherencia) y valoración integral</td><td>No seguir subiendo la dosis a ciegas en primer nivel</td></tr>
+<tr><td>3B</td><td>Combinación LT4 + liotironina (T3)</td><td><b>Solo</b> como prueba terapéutica por especialista, con LT4 optimizada, sin cardiopatía ni embarazo, con revaloración y suspensión si no hay beneficio. ATA 2014: no hay evidencia consistente de superioridad; <b>nunca</b> es primera línea</td></tr>
+<tr><td>3C</td><td>Coma mixedematoso</td><td>No es manejo de esta ficha: urgencia hospitalaria/UCI (LT4 IV, glucocorticoide empírico previo, soporte). Ver banderas rojas</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td><b>Embarazo / lactancia</b></td><td>En quien ya toma LT4: <b>aumentar la dosis ≈20–30% en cuanto se confirma el embarazo</b>, sin esperar laboratorio — forma práctica ATA: <b>2 tabletas extra por semana</b> (≈+29%). Meta: ATA 2026 propone TSH <b>0.5–2.5 mIU/L</b> en preexistente tratada; la referencia clásica ATA 2017 es por trimestre: <b>T1 &lt;2.5, T2 &lt;3.0, T3 &lt;3.0 mIU/L</b>. Control: <b>TSH cada 4 semanas hasta la mitad de la gestación y al menos una vez cerca de la semana 30</b>. Al parto: volver a la dosis previa y controlar TSH a las <b>6 semanas posparto</b>. Franco nuevo en el embarazo: iniciar sustitución plena (≈1.6 µg/kg/día). Subclínico nuevo: confirmar con repetición (ATA 2026), tratar si TSH &gt;10; en leve, dosis bajas de 25–75 µg si se decide tratar. Lactancia: LT4 es compatible</td></tr>
+<tr><td>Niño</td><td><b>Fuera del alcance de esta ficha (adulto).</b> Referir: las dosis pediátricas por kg son mayores y el hipotiroidismo congénito es urgencia del tamiz neonatal (10–15 µg/kg/día según ATA 2014)</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Inicio bajo (12.5–25 µg/día) y titulación lenta. Meta de TSH más laxa: 4–6 mIU/L aceptable en &gt;70–80 años. Evitar sobretratamiento: TSH suprimida se asocia a fibrilación auricular y pérdida ósea</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>No hay ajuste de dosis de LT4 específico por función renal descrito en ATA 2014 (<b>por verificar</b>); sí vigilar que quelantes de fosfato, calcio y hierro interfieren con la absorción — separar ≥4 h</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Sin ajuste específico descrito (<b>por verificar</b>); precaución si hay hepatopatía grave y polifarmacia</td></tr>
+<tr><td>Cardiopatía isquémica / arritmia</td><td>Inicio bajo y subidas de 12.5–25 µg cada 6–8 semanas; si aparece angina o palpitaciones, no seguir subiendo y revalorar</td></tr>
+<tr><td><b>Interacciones que reducen la absorción (todos)</b></td><td><b>Hierro, calcio, magnesio/aluminio: separar ≥4 h.</b> Secuestrantes de ácidos biliares: LT4 al menos 4 h antes. <b>IBP</b>: reducen la absorción y <b>separarlos no siempre basta</b> → controlar TSH tras iniciar/suspender el IBP. Café: esperar ≥60 min. Soya, fibra, nueces y orlistat también pueden reducir la absorción. Estrógenos orales y embarazo <b>aumentan el requerimiento</b></td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ <b>No T3 en monoterapia ni combinación LT4/T3 de rutina:</b> ATA 2014 concluye que la LT4 debe seguir siendo el estándar.</li>
+<li>❌ <b>No extracto tiroideo desecado ni productos «naturales»</b> como sustitutos: contenido hormonal variable y no recomendado por ATA 2014.</li>
+<li>❌ <b>No tratar todo hipotiroidismo subclínico:</b> con TSH &lt;10, sin embarazo ni criterios, y en especial en el adulto mayor asintomático, lo correcto suele ser vigilar.</li>
+<li>❌ No ajustar la dosis <b>solo por síntomas</b> cuando la TSH ya está en rango: buscar otra causa.</li>
+<li>❌ No tomar la LT4 con el desayuno, el café, el hierro o el calcio: es la causa más frecuente de «fracaso» falso.</li>
+<li>❌ No suspender la LT4 al normalizarse la TSH: la normalidad se mantiene <i>con</i> el tratamiento.</li>
+<li>❌ No repetir la TSH a la semana de un cambio de dosis: antes de ~6 semanas no hay estado estable.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> TSH (y T4 libre si hace falta) a las <b>6–8 semanas</b> de iniciar y de <b>cada</b> cambio de dosis o de formulación; una vez en meta, control a los <b>6 meses</b> y después <b>anual</b> si está estable. En embarazo: cada 4 semanas hasta mitad de la gestación, una vez ≈semana 30 y a las 6 semanas posparto. <b>Qué medir:</b> TSH como prueba principal; peso, adherencia, horario de toma, nuevos fármacos/suplementos y síntomas en cada visita. <b>Meta numérica:</b> TSH dentro del rango de referencia (≈<b>0.4–4.0 mIU/L</b>; 4–6 aceptable en &gt;70–80 años; en embarazo, ver tabla).</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Referir a <b>endocrinología</b> si: sospecha de hipotiroidismo central, requerimientos de LT4 inexplicablemente altos o crecientes, síntomas persistentes con TSH en meta, nódulo/bocio asociado, o embarazo con control difícil.</li>
+<li>Enviar a <b>urgencias</b> si: sospecha de <b>coma mixedematoso</b> — alteración del estado de conciencia, hipotermia, bradicardia, hipoventilación, hiponatremia en paciente hipotiroideo. No esperar laboratorio para trasladar.</li>
+<li>Revalorar de inmediato si al titular aparecen <b>angina, dolor torácico o palpitaciones sostenidas</b>.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-265-10, <i>Hipotiroidismo Primario en el Adulto</i>, IMSS, 2010 — ⚠ <b>antigua (2010)</b> y su texto completo <b>no se consultó directamente</b> en esta ronda: por verificar dosis y metas atribuibles a la GPC.</li>
+<li>Jonklaas J, et al. Guidelines for the Treatment of Hypothyroidism (ATA). <i>Thyroid</i>. 2014;24(12):1670–1751 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/" target="_blank" rel="noopener">PMC</a> (LT4 como estándar; dosis plena ≈1.6 µg/kg/día; inicio 12.5–25 µg/día en adulto mayor/cardiopatía; toma 60 min antes del desayuno; meta TSH en rango, 4–6 aceptable en &gt;70–80 años).</li>
+<li>ATA, enfermedad tiroidea en embarazo: guía 2017 (metas por trimestre; +2 tabletas/semana) y actualización 2026 — Korevaar TIM, et al. <i>Thyroid</i>. 2026;36(5):481–544.</li>
+<li>Interacciones y tiempos de separación: ficha técnica de levotiroxina y resúmenes basados en ATA 2014 — ⚠ fuente secundaria: por verificar contra la ficha técnica vigente en México.</li></ol>
+<p><b>Nota de discrepancia:</b> (a) <b>GPC 2010 vs. ATA:</b> la GPC es anterior incluso a ATA 2014; esta ficha sigue a ATA para dosis, tiempos de control y embarazo, y deja la GPC como referencia local por verificar. (b) <b>ATA 2017 vs. ATA 2026:</b> la guía 2026 pide <b>confirmar con repetición</b> el subclínico leve antes de tratar, ya <b>no usa el estado anti-TPO para decidir</b>, y propone meta 0.5–2.5 mIU/L en preexistente tratada. La ficha conserva también las metas por trimestre de 2017, pero la conducta de confirmar antes de tratar es la de 2026.</p>
+<p><b>Disponibilidad en México:</b> levotiroxina es de uso extendido en primer nivel, pero la marca en cuadro básico se deja <b>por verificar</b> (no se afirma sin fuente documental).</p></div>
+`},
+{n:16,t:"Hipertiroidismo / enfermedad de Graves",cie:"E05.0 (tirotoxicosis con bocio difuso)",nivel:"1.º para detección, betabloqueo e inicio/seguimiento de tionamida no complicada con referencia a endocrinología; tratamiento definitivo y orbitopatía moderada-grave: 2.º/3.er nivel",pob:"Adulta >18 años (embarazo como situación especial)",gpc:"IMSS-514-11, Diagnóstico y tratamiento de la enfermedad de Graves en mayores de 18 años (IMSS, 2011 — antigua); embarazo: SS-292-10 (SSA, 2010 — antigua)",guia:"ATA 2016 (Ross et al., Thyroid 2016;26:1343–1421); ETA 2018 (Kahaly et al.); orbitopatía: ETA/EUGOGO 2021",estado:"Borrador",
+kw:"hipertiroidismo graves e05 metimazol tiamazol propiltiouracilo ptu propranolol atenolol yodo radiactivo tiroidectomia orbitopatía trab tormenta tiroidea imss-514-11 ss-292-10 ata eta eugogo",
+en10:`En Graves no complicado se hacen <b>dos cosas a la vez</b>: <b>betabloqueador</b> para los síntomas adrenérgicos y <b>metimazol</b> como tionamida de elección (el propiltiouracilo se reserva para el <b>primer trimestre del embarazo</b>, intolerancia menor al metimazol y tormenta tiroidea). El curso de tionamida es de <b>12–18 meses</b>; si hay recaída o no hay remisión, el tratamiento <b>definitivo</b> es yodo radiactivo o tiroidectomía total. El error a evitar: dar tionamidas a una tirotoxicosis que no es por hiperproducción (tiroiditis), o seguir con tionamida tras una reacción grave cambiando a la otra.`,
+body:`
+<div class="warnbox"><b>Advertencia de verificación:</b> los textos completos de IMSS-514-11 y SS-292-10 <b>no se consultaron directamente</b> en esta ronda (ambas antiguas, 2010–2011). Todo lo marcado ⚠ <b>por verificar</b> no debe usarse hasta contrastarlo.</div>
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> <b>tirotoxicosis bioquímica (TSH suprimida + T4 libre y/o T3 elevadas)</b> con datos de Graves: bocio difuso, orbitopatía, y <b>TRAb/TSI positivos</b> (ETA 2018 recomienda medir TRAb para diagnóstico diferencial, antes de suspender la tionamida y en el embarazo).</li>
+<li><b>Estratificación de gravedad que fija la dosis inicial de metimazol (ATA 2016, según T4 libre sobre el límite superior normal, LSN):</b> <b>1–1.5× LSN → 5–10 mg/día; 1.5–2× LSN → 10–20 mg/día; 2–3× LSN → 30–40 mg/día.</b> ETA 2018 usa en la práctica 10–30 mg/día según gravedad.</li>
+<li><b>Antes de iniciar tionamida:</b> <b>biometría hemática con diferencial y perfil hepático basales</b>. No iniciar si neutrófilos absolutos muy bajos o transaminasas muy elevadas (umbrales citados: ANC &lt;1.0×10⁹/L o transaminasas &gt;5× LSN ⚠ por verificar contra GPC/ATA).</li>
+<li><b>Descarta primero:</b> <b>tiroiditis destructiva</b> (no hay hiperproducción → <b>no</b> tionamidas, solo betabloqueo ± antiinflamatorio y referencia); <b>bocio multinodular tóxico / adenoma tóxico</b> (la tionamida controla pero <b>no</b> da remisión: el tratamiento de elección es definitivo); tirotoxicosis facticia y por amiodarona (referencia); embarazo no detectado.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Dejar de fumar</b>: el tabaquismo empeora la orbitopatía de Graves y la respuesta al tratamiento; es la medida no farmacológica con más impacto (ETA/EUGOGO).</li>
+<li>Evitar <b>exceso de yodo</b>: suplementos de algas/kelp, «quemadores» con yodo y, en lo posible, contrastes yodados y amiodarona sin indicación clara.</li>
+<li>Mientras haya tirotoxicosis no controlada: evitar ejercicio intenso, reducir cafeína y estimulantes, e instruir signos de alarma <b>por escrito</b>, incluida la regla de la tionamida: <i>fiebre o dolor de garganta = suspender y acudir el mismo día por biometría</i>.</li>
+<li>Ojo: gafas de sol, lubricantes oculares y elevar la cabecera si hay síntomas oculares leves, mientras se clasifica la orbitopatía (EUGOGO).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea (betabloqueo + tionamida, en paralelo)</h3>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>1A (sintomático, para casi todos)</td><td>Betabloqueador: <b>propranolol</b></td><td><b>10–40 mg VO c/6 h</b>; alternativa 1 vez al día: <b>atenolol 25–100 mg VO c/24 h</b>. Hasta lograr eutiroidismo; después reducir y suspender</td><td>FC en reposo <b>&lt;90–100 lpm</b>, sin temblor ni palpitaciones</td></tr>
+<tr><td>1B (preferida)</td><td><b>Metimazol (tiamazol)</b></td><td>Según T4 libre: <b>5–40 mg VO 1 vez al día</b>; uso habitual 10–30 mg/día; mantenimiento al normalizar: <b>2.5–10 mg/día</b>. Duración total <b>12–18 meses</b> (ETA 2018 y ATA 2016)</td><td>T4 libre y T3 en rango a las 4–6 semanas; la <b>TSH puede seguir suprimida meses</b> y no guía el ajuste inicial</td></tr>
+<tr><td>1C (alternativa restringida)</td><td><b>Propiltiouracilo (PTU)</b></td><td><b>50–150 mg VO c/8 h</b> (150–450 mg/día). Solo mientras dure la indicación especial</td><td>Reservado a: <b>1.er trimestre del embarazo</b>, intolerancia <b>menor</b> al metimazol cuando no se acepta tratamiento definitivo, y tormenta tiroidea (hospital)</td></tr></table>
+<ul><li><b>Si alergia/intolerancia:</b> reacción <b>menor</b> (exantema, prurito, molestia GI): antihistamínico y valorar cambio metimazol ↔ PTU (hay reactividad cruzada en una proporción importante ⚠). Reacción <b>mayor</b> (agranulocitosis, hepatotoxicidad grave, vasculitis ANCA): <b>suspender para siempre y NO cambiar a la otra tionamida</b> → tratamiento definitivo (Escalón 3).</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> T4 libre/T3 <b>sin descenso claro a las 4–6 semanas</b> con dosis acorde a la gravedad, tras verificar adherencia y carga de yodo; o imposibilidad de mantener eutiroidismo con dosis de mantenimiento; o <b>recaída tras completar 12–18 meses</b>. En cualquiera de esos casos se pasa al Escalón 2 y se plantea el 3.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea</h3>
+<p><b>Se entra si:</b> respuesta parcial o lenta en el Escalón 1, efectos menores que obligan a ajustar, o fin del curso de 12–18 meses sin remisión (TRAb persistentemente altos).</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Dosis</th><th>Meta</th></tr>
+<tr><td>2A</td><td>Optimización de metimazol (régimen de titulación)</td><td>Ajustar según T4 libre/T3 c/4–6 semanas hasta la <b>dosis mínima eficaz</b> (mantenimiento 2.5–10 mg/día). Completar 12–18 meses</td><td>Eutiroidismo sostenido; medir <b>TRAb antes de suspender</b>: si siguen altos, mayor riesgo de recaída</td></tr>
+<tr><td>2B</td><td>Metimazol prolongado a dosis bajas</td><td>Dosis mínima eficaz (2.5–10 mg/día) tras los 18 meses, con controles periódicos y revaloración anual</td><td>Opción reconocida por ETA 2018 cuando el paciente no acepta o no es candidato a tratamiento definitivo</td></tr>
+<tr><td>2C</td><td>Esquema «bloqueo y reemplazo» (tionamida a dosis plena + LT4)</td><td>Solo indicado y vigilado por endocrinología</td><td><b>No</b> mejora la remisión frente a titulación (ETA 2018); no usarlo en primer nivel ni en embarazo</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / tratamiento definitivo</h3>
+<p><b>Se entra si:</b> recaída tras un curso completo, TRAb persistentemente altos a los 12–18 meses con decisión del paciente, efectos adversos mayores de tionamidas, bocio grande/compresivo, sospecha de malignidad asociada, o preferencia informada del paciente desde el inicio (ATA 2016: tionamida, yodo radiactivo y cirugía son opciones válidas; la elección es compartida).</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>Yodo radiactivo (¹³¹I)</b>: dosis única habitual <b>10–15 mCi VO</b>, con la meta de dejar al paciente <b>hipotiroideo</b> (ATA 2016)</td><td><b>Contraindicado en embarazo y lactancia</b> y en <b>orbitopatía activa moderada-grave</b>; en orbitopatía leve activa, dar <b>profilaxis con prednisona oral</b> (esquemas EUGOGO ⚠ verificar esquema local). Control con T4 libre/T3 a los 1–2 meses; si persiste hipertiroidismo a los ~6 meses, valorar segunda dosis. Evitar embarazo en los meses posteriores según medicina nuclear (<b>por verificar</b> plazo local)</td></tr>
+<tr><td>3B</td><td><b>Tiroidectomía total o casi total</b> por <b>cirujano de tiroides de alto volumen</b></td><td>Preparación: llevar a <b>eutiroidismo con metimazol</b> antes de operar y dar <b>yoduro potásico/Lugol en el preoperatorio inmediato</b> (p. ej., Lugol 5–7 gotas VO c/8 h durante 10 días ⚠ verificar protocolo del centro). Preferir cirugía si bocio grande, síntomas compresivos, orbitopatía moderada-grave activa, nódulo sospechoso o rechazo al yodo radiactivo. Posoperatorio: calcio/PTH; iniciar <b>LT4 ≈1.6–1.7 µg/kg/día</b> y controlar TSH a las 6–8 semanas (ficha 15)</td></tr></table>
+<h3 style="margin-top:14px">Orbitopatía de Graves (subescalera — siempre clasificar, EUGOGO 2021)</h3>
+<table><tr><th>Gravedad</th><th>Conducta</th></tr>
+<tr><td><b>Leve y activa</b></td><td>Medidas locales + control de factores de riesgo (no fumar, eutiroidismo) + <b>selenio durante 6 meses</b> en áreas con deficiencia (dosis habitual 200 µg/día ⚠ por verificar presentación/disponibilidad en México). Si se usa yodo radiactivo, profilaxis con prednisona oral en dosis bajas</td></tr>
+<tr><td><b>Moderada-grave y activa</b></td><td><b>Referencia a centro especializado.</b> Para el hipertiroidismo, preferir <b>tionamida</b> (evitar yodo radiactivo). 1ª línea EUGOGO 2021: <b>metilprednisolona IV (dosis acumulada óptima 4.5 g en 12 infusiones semanales; no exceder 8 g por ciclo) combinada con micofenolato</b>. 2ª línea (especialista): segundo ciclo IV, prednisona oral + ciclosporina/azatioprina, radioterapia orbitaria, teprotumumab, rituximab o tocilizumab</td></tr>
+<tr><td><b>Con amenaza visual</b></td><td><b>Urgencia oftalmológica</b>: pulsos IV altos de metilprednisolona y, si no hay respuesta, descompresión orbitaria urgente. No manejar en primer nivel</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td><b>Embarazo / lactancia</b></td><td>GPC mexicana específica: <b>SS-292-10 (2010, antigua)</b>. Regla internacional: al planear embarazo y durante el <b>1.er trimestre usar PTU</b>; <b>cambiar a metimazol en el 2.º trimestre</b> (el PTU es el de mayor hepatotoxicidad). Usar la <b>dosis mínima eficaz</b>: mantener la <b>T4 libre en el límite alto o ligeramente por encima del rango</b>, para no inducir hipotiroidismo fetal; controles <b>cada 4 semanas</b> ⚠. <b>Yodo radiactivo absolutamente contraindicado</b>; la cirugía se reserva —si es imprescindible— al 2.º trimestre. TRAb maternos altos obligan a vigilar tirotoxicosis fetal/neonatal. Betabloqueo: solo si es imprescindible, a la menor dosis y por el menor tiempo</td></tr>
+<tr><td>Niño</td><td><b>Fuera del alcance de esta ficha (&gt;18 años).</b> Referir: en niños ETA 2018 recomienda cursos más largos de metimazol (24–36 meses) y el PTU se evita por hepatotoxicidad</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Betabloqueo con cautela si hay insuficiencia cardiaca o bradicardia; mayor riesgo cardiovascular (fibrilación auricular): umbral bajo para tratamiento definitivo y para pretratar con metimazol antes del yodo radiactivo</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Sin ajuste de dosis de tionamidas específico descrito en ATA/ETA (<b>por verificar</b>); atenolol se acumula en insuficiencia renal: preferir ajuste o alternativa</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td><b>Clave:</b> el PTU puede causar necrosis hepatocelular e insuficiencia hepática fulminante (advertencia de caja negra en EE. UU.); el metimazol daña más por patrón colestásico. Con hepatopatía previa o transaminasas basales &gt;5× LSN, no iniciar tionamida sin endocrinología. Suspender y no reintentar ninguna si transaminasas &gt;3× LSN con síntomas, ictericia, orina oscura o dolor en hipocondrio derecho</td></tr>
+<tr><td>Asma/EPOC</td><td>Betabloqueador no selectivo puede broncoespasmar: valorar cardioselectivo a dosis baja o antagonista de calcio no dihidropiridínico para control de frecuencia — decisión individualizada ⚠</td></tr>
+<tr><td>Fibrilación auricular / cardiopatía</td><td>El betabloqueo es prioritario; la anticoagulación se decide por riesgo embólico con cardiología. Controlar la tirotoxicosis suele ser condición para la cardioversión</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ <b>No dar tionamidas en tiroiditis destructiva</b> (subaguda, silente, posparto): no hay síntesis aumentada que bloquear.</li>
+<li>❌ <b>No cambiar de tionamida tras una reacción mayor</b> (agranulocitosis, hepatotoxicidad grave, vasculitis): corresponde tratamiento definitivo.</li>
+<li>❌ <b>No yodo radiactivo en embarazo, lactancia ni orbitopatía activa moderada-grave.</b></li>
+<li>❌ No suspender la tionamida a los 3–4 meses «porque ya se siente bien»: sin completar 12–18 meses la remisión cae drásticamente.</li>
+<li>❌ No ajustar la dosis inicial guiándose por la <b>TSH</b>: permanece suprimida meses; el ajuste temprano es por <b>T4 libre y T3</b>.</li>
+<li>❌ No pedir biometrías seriadas de rutina en el paciente asintomático (ATA 2016 no lo recomienda: el inicio es abrupto); lo que salva es la <b>instrucción escrita</b> de suspender y acudir ante fiebre/dolor de garganta.</li>
+<li>❌ No tratar la <b>tormenta tiroidea</b> en primer nivel ni «observarla»: es traslado urgente.</li>
+<li>❌ No usar amiodarona ni contrastes yodados sin valorar el riesgo de exacerbar la tirotoxicosis o de bloquear un yodo radiactivo próximo.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> T4 libre y T3 (no TSH) a las <b>4–6 semanas</b> de iniciar y de cada ajuste, hasta el eutiroidismo; después, controles cada <b>2–3 meses</b> con dosis de mantenimiento. Al completar 12–18 meses: <b>TRAb antes de suspender</b>; si se suspende, controles periódicos durante el primer año. Tras yodo radiactivo: T4 libre/T3 a los 1–2 meses. Tras tiroidectomía: calcio/PTH posoperatorios y TSH a las 6–8 semanas ya con LT4. <b>Qué medir:</b> T4 libre, T3, TSH (en fases tardías), FC, peso, síntomas oculares y, ante síntomas, biometría con diferencial y perfil hepático urgentes. <b>Meta numérica:</b> T4 libre y T3 <b>dentro del rango de referencia</b> con la dosis mínima de tionamida; FC en reposo <b>&lt;90–100 lpm</b>; remisión = eutiroidismo sostenido <b>12 meses tras suspender</b> la tionamida con TRAb normalizados ⚠ (definición operativa).</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a <b>urgencias de inmediato</b> si: sospecha de <b>tormenta tiroidea</b> — fiebre alta, taquicardia marcada (a menudo &gt;140 lpm o FA), agitación/delirio o coma, insuficiencia cardiaca, ictericia, dolor abdominal/vómito en un paciente tirotóxico. <b>Manejo hospitalario/UCI; esta ficha no desarrolla su tratamiento.</b></li>
+<li>Acudir <b>el mismo día</b> (suspender la tionamida y hacer biometría urgente) si: <b>fiebre, dolor de garganta o úlceras bucales</b> con tionamida → agranulocitosis hasta demostrar lo contrario (neutrófilos absolutos &lt;500/µL; ~0.2–0.5%, sobre todo en los primeros 3 meses). Igual con <b>ictericia, orina oscura, prurito o dolor en hipocondrio derecho</b> → hepatotoxicidad.</li>
+<li>Referir a <b>endocrinología</b> si: todo caso nuevo confirmado (al menos una valoración), embarazo con Graves, orbitopatía de cualquier grado, recaída, efectos adversos, bocio grande o con nódulos, y antes de cualquier tratamiento definitivo.</li>
+<li>Referir a <b>oftalmología urgente</b> si: disminución de visión o de visión de colores, dolor ocular intenso, ulceración corneal o proptosis rápidamente progresiva.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-514-11, <i>Enfermedad de Graves en mayores de 18 años</i>, IMSS, 2011 — ⚠ <b>antigua</b>; texto completo <b>no consultado directamente</b>.</li>
+<li>GPC SS-292-10, <i>Hipertiroidismo durante el embarazo</i>, SSA, 2010 — ⚠ <b>antigua</b>; texto completo <b>no consultado directamente</b>.</li>
+<li>Ross DS, et al. 2016 ATA Guidelines for Diagnosis and Management of Hyperthyroidism. <i>Thyroid</i>. 2016;26(10):1343–1421 (doi:10.1089/thy.2016.0229).</li>
+<li>Kahaly GJ, et al. 2018 ETA Guideline for the Management of Graves' Hyperthyroidism. <i>Eur Thyroid J</i>. 2018;7:167–186 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6140607/" target="_blank" rel="noopener">PMC</a></li>
+<li>Bartalena L, et al. EUGOGO 2021 Guidelines for Graves' Orbitopathy. <i>Eur J Endocrinol</i>. 2021;185(4):G43–G67.</li>
+<li>Seguridad de tionamidas: resúmenes basados en ATA 2016 y etiquetado FDA — ⚠ fuente secundaria: por verificar contra etiquetado vigente en México.</li></ol>
+<p><b>Nota de discrepancia:</b> (a) <b>GPC mexicanas (2010–2011) vs. ATA 2016 / ETA 2018:</b> esta ficha sigue a ATA/ETA para dosis por gravedad, duración 12–18 meses, papel de TRAb y tratamiento definitivo. (b) <b>ATA vs. ETA en dosis inicial:</b> ATA dosifica por múltiplos del LSN de T4 libre (hasta 30–40 mg); ETA expresa el rango habitual como 10–30 mg/día. La ficha presenta ambas. (c) <b>Tras la recaída:</b> la recomendación clásica es tratamiento definitivo; ETA 2018 admite además metimazol prolongado a dosis bajas — recogido como Escalón 2B.</p>
+<p><b>Disponibilidad en México:</b> metimazol, PTU, propranolol, atenolol, yodo radiactivo y selenio se dejan <b>por verificar ◐</b>.</p></div>
+`},
+{n:17,t:"Sobrepeso y obesidad exógena en el adulto",cie:"E66 (obesidad); E66.3 (sobrepeso)",nivel:"1.º (farmacoterapia y cirugía: 2.º/3.º)",pob:"Adulta",gpc:"IMSS-046-18, Diagnóstico y tratamiento del sobrepeso y la obesidad exógena (actualización 2018). Nota pediátrica: SS-025-24 ⚠ código/título exacto por verificar",guia:"AACE/ACE 2016, Endocrine Society (farmacoterapia), criterios ASMBS/IFSO 2022 para cirugía, fichas técnicas FDA de semaglutida y tirzepatida",estado:"Borrador",
+kw:"obesidad sobrepeso e66 imc orlistat semaglutida tirzepatida wegovy zepbound glp-1 cirugia bariatrica manga bypass imss-046-18 asmbs ifso",
+en10:`El tratamiento es escalonado por IMC y comorbilidades: estilo de vida siempre; fármaco si IMC ≥30 o ≥27 con comorbilidad; cirugía si IMC ≥40 o ≥35 con comorbilidad (criterio clásico/GPC) — los criterios internacionales 2022 ya la recomiendan desde IMC ≥35 sin exigir comorbilidad. La meta inicial realista es perder <b>5–10 % del peso en 6 meses</b> y mantenerlo; el error a evitar es usar productos “milagro”, anfetaminas o suspender todo al llegar a la meta (la obesidad es crónica y recidiva).`,
+body:`
+<div class="warnbox"><b>Nota de verificación global:</b> las dosis internacionales se verificaron contra las fichas técnicas FDA de semaglutida (Wegovy) y tirzepatida (Zepbound) y los criterios ASMBS/IFSO 2022. De las GPC mexicanas solo se pudo consultar en línea la guía de referencia rápida / evidencias de IMSS-046-18; el texto íntegro de SS-025-24 no se localizó en acceso abierto, por lo que todo lo atribuido a ella se marca ⚠ por verificar.</div>
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> peso, talla e <b>IMC</b>: sobrepeso 25.0–29.9; obesidad I 30.0–34.9; II 35.0–39.9; III ≥40 kg/m². Medir <b>circunferencia de cintura</b> si IMC 25–35 (la GPC la considera innecesaria con IMC &gt;35); puntos de riesgo en población mexicana ⚠ por verificar en el texto íntegro.</li>
+<li><b>Estratificación:</b> IMC + comorbilidades (DM2, HAS, dislipidemia, apnea obstructiva del sueño, esteatosis hepática/MASH, osteoartritis, enfermedad cardiovascular) + riesgo cardiovascular global. La comorbilidad baja el umbral de fármaco a IMC ≥27 y el de cirugía (ver discrepancia).</li>
+<li><b>Descarta primero:</b> hipotiroidismo, síndrome de Cushing, fármacos que engordan (glucocorticoides, algunos antipsicóticos/antidepresivos, insulina/sulfonilureas, valproato), trastorno por atracón y depresión sin tratar, apnea del sueño no diagnosticada. Laboratorio básico según GPC: glucosa/HbA1c, perfil de lípidos, TSH, función hepática.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre, en todos los escalones)</h3><ul>
+<li><b>Plan estructurado, no un consejo genérico:</b> intervención intensiva de estilo de vida con equipo multidisciplinario (medicina, nutrición, psicología, activación física), como ordena IMSS-046-18.</li>
+<li><b>Alimentación:</b> déficit calórico sostenido (habitualmente −500 a −750 kcal/día ⚠ cifra de práctica de guías internacionales); patrón tipo <b>mediterráneo o DASH</b> (la GPC recomienda mediterránea si hay riesgo cardiovascular y DASH si hay hipertensión), no dietas de moda sin supervisión.</li>
+<li><b>Actividad física:</b> progresar a ≥150 min/semana aeróbica moderada + 2 sesiones/semana de resistencia; reducir tiempo sentado; meta de pasos pactada y registrada.</li>
+<li><b>Conductual:</b> registro de peso semanal en casa, diario de alimentos, metas específicas por visita, manejo de sueño y tamizaje/tratamiento de atracón y depresión.</li>
+<li><b>Tratar en paralelo las comorbilidades</b> y valorar alternativas neutras a fármacos que engordan (sin suspender por cuenta propia).</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea</h3>
+<p><b>Se entra si:</b> IMC ≥30, o IMC ≥27 con al menos una comorbilidad relacionada con el peso, <b>y</b> respuesta insuficiente al escalón 0 (la GPC: considerar farmacoterapia si no se logra &gt;5 % de pérdida y mejoría de objetivos de salud con la intervención en estilo de vida). El fármaco es <i>adyuvante</i>, nunca sustituto del escalón 0.</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>1A (preferida según GPC 2018)</td><td><b>Orlistat</b> (inhibidor de lipasas) — la GPC IMSS-046-18 lo recomienda como fármaco de <b>primera elección</b> por beneficio en presión arterial, glucosa y lípidos</td><td><b>120 mg VO 3 veces/día</b>, con cada comida principal que contenga grasa (durante o hasta 1 h después; omitir la dosis si la comida no tiene grasa). Crónico mientras haya respuesta; reevaluar a 12 semanas</td><td>Pérdida adicional ≈2.5–3.4 kg vs. placebo a 12 meses; vigilar efectos GI</td></tr>
+<tr><td>1B (preferida en la práctica internacional actual)</td><td><b>Semaglutida</b> (agonista GLP-1) — por eficacia (≈15 % de pérdida en ensayos) hoy suele ser la primera opción farmacológica cuando hay acceso; se desarrolla en el Escalón 2 porque la GPC de 2018 no la contempla y su disponibilidad/costo en México es la limitante (◐)</td><td>Escalamiento SC semanal (tabla en Escalón 2). Crónico</td><td>Meta: ≥5 % a los ~6 meses en dosis de mantenimiento</td></tr></table>
+<ul><li><b>Si intolerancia a 1A (orlistat):</b> los efectos GI se reducen bajando la grasa de la dieta; si persisten o hay malabsorción, pasar al Escalón 2. Suplementar vitaminas liposolubles (A, D, E, K) separadas ≥2 h del orlistat.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> &lt;5 % de pérdida del peso inicial tras <b>3 meses (orlistat, a dosis plena)</b> o tras ~6 meses en dosis de mantenimiento de un GLP-1/GIP, con adherencia confirmada → cambiar de fármaco o subir de escalón; no mantener indefinidamente un fármaco que no funciona.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea (farmacoterapia de alta eficacia)</h3>
+<p><b>Se entra si:</b> fracaso/intolerancia del Escalón 1, o directamente como primera farmacoterapia (criterio internacional actual) en IMC ≥30 o ≥27 con comorbilidad, en especial con DM2, riesgo cardiovascular o apnea del sueño, si hay acceso.</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>2A</td><td><b>Semaglutida</b> SC semanal (agonista GLP-1)</td><td><b>Escalamiento cada 4 semanas:</b> sem 1–4: 0.25 mg → sem 5–8: 0.5 mg → sem 9–12: 1 mg → sem 13–16: 1.7 mg → <b>sem 17 en adelante: 2.4 mg/semana (mantenimiento recomendado; 1.7 mg si no tolera 2.4)</b>. Si una dosis no se tolera, retrasar el escalamiento 4 semanas. Crónico; si se suspende, se recupera gran parte del peso (avisar desde el inicio)</td><td>Pérdida ≈15 % a 68 semanas en ensayos (STEP-1) ⚠ porcentaje de ensayo</td></tr>
+<tr><td>2B</td><td><b>Tirzepatida</b> SC semanal (agonista dual GIP/GLP-1)</td><td><b>Inicio 2.5 mg/semana × 4 semanas</b> (dosis de inicio, <i>no</i> de mantenimiento) → 5 mg → subir en incrementos de 2.5 mg cada ≥4 semanas: 7.5 → 10 → 12.5 → <b>15 mg (máxima)</b>. Mantenimiento para peso: <b>5, 10 o 15 mg/semana</b>. Crónico</td><td>Pérdida ≈15–21 % según dosis a 72 semanas en ensayos (SURMOUNT-1) ⚠ porcentaje de ensayo</td></tr>
+<tr><td>2C</td><td>Otras opciones aprobadas en EE. UU. (disponibilidad en México ⚠ por verificar; <b>no</b> desarrollar sin registro COFEPRIS confirmado): liraglutida 3 mg SC diaria, fentermina/topiramato ER, naltrexona/bupropión ER</td><td>Según ficha técnica de cada producto</td><td>Solo con prescripción y seguimiento especializado</td></tr></table>
+<ul><li><b>Reglas de seguridad GLP-1/GIP (ficha técnica FDA):</b> contraindicados con antecedente personal o familiar de <b>carcinoma medular de tiroides</b> o <b>síndrome de neoplasia endocrina múltiple tipo 2</b>. Precaución en pancreatitis previa, gastroparesia grave y enfermedad biliar. Suspender ante sospecha de pancreatitis. Avisar al cirujano/anestesiólogo antes de procedimientos con anestesia/sedación.</li>
+<li><b>Disponibilidad en México ◐:</b> semaglutida y tirzepatida se consideran de compra externa / segundo nivel en la práctica habitual; la presentación registrada para obesidad (p. ej., Wegovy) y su estatus ante COFEPRIS ⚠ <b>no verificado</b> — no afirmar registro ni cuadro básico.</li></ul></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / cirugía bariátrica-metabólica</h3>
+<p><b>Se entra si (criterio GPC IMSS-046-18 / clásico):</b> <b>IMC ≥40</b>, o <b>IMC ≥35 con comorbilidad</b>, con fracaso del manejo integral y evaluación multidisciplinaria. La GPC indica <i>referencia para consulta y evaluación</i> a cirugía bariátrica, manteniendo los cambios de estilo de vida.</p>
+<p><b>Criterio internacional actualizado (ASMBS/IFSO 2022):</b> cirugía recomendada con <b>IMC ≥35 independientemente de comorbilidades</b>, y a considerar con <b>IMC 30–34.9 con enfermedad metabólica</b> que no logra pérdida sustancial/durable ni mejoría con métodos no quirúrgicos.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td>Manga gástrica laparoscópica</td><td>Procedimiento más frecuente; seguimiento nutricional de por vida</td></tr>
+<tr><td>3B</td><td>Bypass gástrico en Y de Roux</td><td>Mayor efecto metabólico (útil en DM2/ERGE); mayor riesgo de deficiencias</td></tr>
+<tr><td>3C</td><td>Valoración endoscópica / otras técnicas</td><td>Solo en centros especializados, según protocolo institucional ⚠</td></tr></table>
+<p><b>Antes de referir:</b> descartar contraindicaciones (trastorno psiquiátrico o por consumo no controlado, incapacidad para seguimiento de por vida), optimizar comorbilidades y documentar intentos previos — sin usar esto como barrera para negar la referencia a quien cumple criterios.</p></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>❌ Ningún fármaco para bajar de peso. <b>Semaglutida: suspender al menos 2 meses antes de un embarazo planeado</b> (vida media larga, FDA). <b>Tirzepatida:</b> puede reducir la exposición a anticonceptivos orales tras cada aumento de dosis → usar método no oral o de barrera adicional durante 4 semanas tras iniciar y tras cada escalamiento. Orlistat tampoco se recomienda. Manejo: nutrición y actividad supervisadas</td></tr>
+<tr><td>Niño / adolescente</td><td>Esta ficha <b>no aplica</b>. Usar la GPC pediátrica (SS-025-24 ⚠ por verificar): el IMC se interpreta por percentiles (sobrepeso ≥p85, obesidad ≥p95) y la farmacoterapia/cirugía son excepcionales y de tercer nivel</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Priorizar función y masa muscular sobre la cifra de peso: proteína suficiente y ejercicio de resistencia obligados si se usa GLP-1/GIP (riesgo de sarcopenia). Meta de pérdida más modesta e individualizada</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Orlistat: precaución (reportes de nefropatía por oxalato). Semaglutida/tirzepatida: sin ajuste de dosis por función renal según ficha técnica, pero el riesgo es la deshidratación por vómitos/diarrea → suspender transitoriamente en enfermedad GI aguda y vigilar creatinina</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Orlistat y GLP-1/GIP: sin ajuste formal en leve-moderada según fichas técnicas internacionales ⚠ por verificar; en hepatopatía avanzada, manejo en segundo nivel. Descartar/tratar esteatosis (MASH) como comorbilidad</td></tr>
+<tr><td>Comorbilidad: DM2</td><td>Preferir GLP-1/GIP (beneficio glucémico y cardiovascular); al iniciarlos, reducir insulina/sulfonilureas para evitar hipoglucemia. Coordinar con la ficha n.º 12 (DM2)</td></tr>
+<tr><td>Comorbilidad: apnea obstructiva del sueño</td><td>Tirzepatida tiene indicación FDA para apnea moderada-grave en adultos con obesidad; tamizar (STOP-Bang) y referir a estudio de sueño</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ <b>Anfetaminas y derivados anfetamínicos</b> y <b>“productos milagro”</b>, tés, inyecciones o suplementos sin registro: riesgo cardiovascular y psiquiátrico, rebote y daño documentado; en México han sido objeto de alertas de COFEPRIS ⚠ (verificar alerta vigente al publicar).</li>
+<li>❌ Hormona tiroidea, diuréticos, laxantes o metformina <i>como fármaco para bajar de peso</i> en personas sin su indicación propia.</li>
+<li>❌ Dietas de muy bajas calorías (&lt;800 kcal/día) o ayunos prolongados sin supervisión médica y multidisciplinaria.</li>
+<li>❌ Prescribir el fármaco sin escalón 0, sin fecha de reevaluación ni criterio de suspensión por falta de respuesta (&lt;5 %).</li>
+<li>❌ Suspender el tratamiento al llegar a la meta y dar de alta definitiva: la obesidad es enfermedad crónica; el plan de mantenimiento se pacta desde la primera visita.</li>
+<li>❌ Usar el IMC como único dato: sin cintura, comorbilidades ni contexto, se subtrata y se sobremedica.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> cada 4 semanas durante escalamiento de GLP-1/GIP y los primeros 3 meses de cualquier fármaco; luego cada 3 meses el primer año y cada 6–12 meses en mantenimiento. <b>Qué medir:</b> peso, IMC, cintura, presión arterial en cada visita; HbA1c, lípidos y función hepática/renal cada 6–12 meses o según comorbilidad; tolerancia GI y adherencia. <b>Meta numérica:</b> ≥5 % del peso inicial a los 6 meses (meta mínima clínicamente significativa), objetivo 5–10 % a 6–12 meses; con GLP-1/GIP, pérdidas de 10–15 % o más son alcanzables pero no se prometen.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Referir a <b>endocrinología / clínica de obesidad (2.º nivel)</b> si: sospecha de causa secundaria, fracaso de dos fármacos, DM2 compleja, o candidatura a cirugía.</li>
+<li>Referir a <b>cirugía bariátrica</b> si cumple criterios del Escalón 3.</li>
+<li>Referir a <b>psicología/psiquiatría</b> si: trastorno por atracón, depresión, o trastorno de la conducta alimentaria.</li>
+<li>Enviar a urgencias si: dolor abdominal intenso y persistente con fármaco GLP-1/GIP (sospecha de pancreatitis), vómitos con deshidratación, o datos de colecistitis.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-046-18 (2018) — <a href="https://uat-www.imss.gob.mx/sites/all/statics/guiasclinicas/046GRR.pdf" target="_blank" rel="noopener">Guía de Referencia Rápida</a> · <a href="https://uat-www.imss.gob.mx/sites/all/statics/guiasclinicas/046GER.pdf" target="_blank" rel="noopener">Evidencias y Recomendaciones</a></li>
+<li>Ficha técnica FDA — Wegovy (semaglutida), escalamiento 0.25→0.5→1→1.7→2.4 mg semanal.</li>
+<li>Ficha técnica FDA — Zepbound (tirzepatida), Lilly: inicio 2.5 mg, incrementos de 2.5 mg cada ≥4 semanas, mantenimiento 5/10/15 mg, máxima 15 mg — <a href="https://pi.lilly.com/us/zepbound-uspi.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>ASMBS/IFSO 2022, <i>Indications for Metabolic and Bariatric Surgery</i>.</li></ol>
+<p><b>Nota de discrepancia:</b> ① <i>Fármaco de primera línea:</i> la GPC mexicana (2018) pone al <b>orlistat</b> como primera elección; la evidencia y práctica internacional actuales ponen a los <b>agonistas GLP-1/GIP</b> por encima en eficacia. Esta ficha conserva el orden de la GPC en el Escalón 1 y coloca GLP-1/GIP como 2A/2B señalando que en la práctica actual suelen ser la primera farmacoterapia si hay acceso — <b>Daniel debe decidir el orden editorial definitivo</b>. ② <i>Cirugía:</i> GPC/clásico exige IMC ≥40 o ≥35 <b>con</b> comorbilidad; ASMBS/IFSO 2022 recomienda desde IMC ≥35 <b>sin</b> exigir comorbilidad y considerar 30–34.9 con enfermedad metabólica. En México, la referencia institucional sigue rigiéndose por el criterio clásico ⚠.</p>
+<p><b>No verificado (⚠):</b> texto íntegro de IMSS-046-18 (solo se consultó la versión de referencia rápida/evidencias), código y título exactos de SS-025-24, puntos de corte de cintura para población mexicana, registro COFEPRIS y disponibilidad en cuadro básico de semaglutida/tirzepatida para obesidad, porcentajes exactos de STEP-1/SURMOUNT-1 contra la ficha técnica vigente.</p></div>
+`},
+{n:18,t:"Insuficiencia cardiaca crónica con fracción de eyección reducida (ICFEr) en el adulto",cie:"I50 (insuficiencia cardiaca); I50.9 / I11.0 según codificación local ⚠",nivel:"1.º (inicio y titulación de pilares) / 2.º–3.º (dispositivos, terapias avanzadas)",pob:"Adulta",gpc:"ISSSTE-722 ⚠ — discrepancia de código: el encargo indica ISSSTE-722-14; las fuentes secundarias citan GPC-ISSSTE-722-15, Insuficiencia cardiaca crónica en adultos (2015) — verificar contra el Catálogo Maestro. Referencia aguda: SS-219-24 (2024, segundo nivel). Contraste nacional: Guía mexicana de IC, Sociedad Mexicana de Cardiología (Arch Cardiol Mex 2024)",guia:"ESC 2021 + actualización enfocada 2023; AHA/ACC/HFSA 2022",estado:"Borrador",
+kw:"insuficiencia cardiaca icfer i50 fevi sacubitrilo valsartan arni enalapril bisoprolol carvedilol metoprolol espironolactona eplerenona dapagliflozina empagliflozina furosemida ivabradina vericiguat digoxina hierro dai trc issste-722 esc aha acc hfsa nyha",
+en10:`Con FEVI ≤40 % hay <b>4 pilares que reducen mortalidad y se inician todos, pronto y en paralelo</b> (no uno por uno esperando meses): <b>ARNI (o IECA) + betabloqueador con evidencia + antagonista mineralocorticoide (ARM) + iSGLT2</b>, titulando a dosis meta o máxima tolerada. El diurético de asa solo trata la congestión, no cambia el pronóstico. El error a evitar: dejar al paciente años con “furosemida y enalapril” sin completar los 4 pilares ni titular.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> síntomas/signos de IC (disnea, ortopnea, disnea paroxística nocturna, fatiga, edema, ingurgitación yugular) + <b>ecocardiograma con FEVI ≤40 %</b> (= ICFEr; 41–49 % es ligeramente reducida y tiene otra lógica). Péptidos natriuréticos (BNP/NT-proBNP) apoyan el diagnóstico; ECG y Rx de tórax como complemento.</li>
+<li><b>Estratificación:</b> clase funcional <b>NYHA I–IV</b>, congestión sí/no, presión arterial, FC y ritmo (sinusal vs. FA), función renal (TFGe) y <b>potasio</b>, hierro (ferritina/TSAT), y etiología (isquémica vs. no isquémica → cambia la fuerza de la indicación de DAI).</li>
+<li><b>Descarta primero / busca la causa:</b> cardiopatía isquémica, hipertensión no controlada, valvulopatía, FA con respuesta rápida, anemia, tirotoxicosis, alcohol, fármacos (AINE, tiazolidinedionas, calcioantagonistas no dihidropiridínicos). Laboratorio base: BH, creatinina/TFGe, electrolitos (K⁺, Na⁺), ferritina y TSAT, TSH, HbA1c, función hepática.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Autocuidado estructurado:</b> pesarse a diario en ayunas y registrar; <b>avisar si +2 kg en 3 días</b>; restricción de sodio (evitar sal añadida y ultraprocesados; meta habitual &lt;5 g de sal/día ⚠ cifra a confirmar en la GPC nacional) y restricción de líquidos solo si hiponatremia o congestión refractaria, no de rutina.</li>
+<li><b>Vacunación</b> influenza anual, neumococo y COVID-19 al día (las infecciones son la primera causa de descompensación).</li>
+<li><b>Ejercicio / rehabilitación cardiaca:</b> actividad aeróbica regular según tolerancia en NYHA I–III estables; referir a rehabilitación cardiaca donde exista.</li>
+<li><b>Suspender lo que descompensa:</b> no fumar, alcohol cero o mínimo (cero si miocardiopatía alcohólica), y <b>evitar AINE</b> y automedicación.</li>
+<li><b>Tratar comorbilidades:</b> HAS, DM2, apnea del sueño, anemia/deficiencia de hierro (Escalón 2), enfermedad renal.</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea: los 4 pilares + descongestión si hay congestión</h3>
+<p><b>Se entra si:</b> FEVI ≤40 % con síntomas (NYHA II–IV), y también se consideran en NYHA I con FEVI reducida. <b>Orden actual (ESC 2021/2023 y AHA/ACC/HFSA 2022): iniciar las 4 clases en días–pocas semanas, en el orden que la presión arterial, el potasio y la función renal permitan, y titular cada 1–2 semanas.</b> No existe un “primer pilar único”: si hay que secuenciar por hipotensión, suelen tolerarse mejor primero iSGLT2 y ARM y después ARNI/IECA y betabloqueador.</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis de inicio → dosis meta (VO)</th><th>Control</th></tr>
+<tr><td>1A — Pilar 1 (preferido)</td><td><b>Sacubitrilo/valsartán (ARNI)</b></td><td>Inicio <b>49/51 mg c/12 h</b> (inicio bajo <b>24/26 mg c/12 h</b> si no tomaba IECA/ARA2, tomaba dosis bajas, TFGe &lt;30, hepatopatía moderada o hipotensión previa) → <b>meta 97/103 mg c/12 h</b>. Duplicar cada 2–4 semanas. <b>Lavado de 36 h</b> tras suspender un IECA (angioedema); no se requiere lavado tras ARA2. Crónico</td><td>Dosis meta o máxima tolerada; vigilar presión, K⁺ y creatinina</td></tr>
+<tr><td>1A alt.</td><td><b>IECA</b> si ARNI no es posible: enalapril</td><td>Inicio <b>2.5 mg c/12 h</b> → <b>meta 10–20 mg c/12 h</b> (lisinopril: 2.5–5 mg c/24 h → 20–35 mg c/24 h; ramipril: 2.5 mg c/12 h → 5 mg c/12 h). Crónico</td><td>Ídem</td></tr>
+<tr><td>1A alt. 2</td><td><b>ARA2</b> solo si intolerancia a IECA <i>y</i> a ARNI: valsartán</td><td>Inicio <b>40 mg c/12 h</b> → <b>meta 160 mg c/12 h</b> (candesartán: 4 mg c/24 h → 32 mg c/24 h). Crónico</td><td>Ídem</td></tr>
+<tr><td>1B — Pilar 2</td><td><b>Betabloqueador con evidencia</b> (solo estos tres): bisoprolol</td><td>Inicio <b>1.25 mg c/24 h</b> → <b>meta 10 mg c/24 h</b>. Crónico</td><td>Duplicar cada ~2 semanas si no hay congestión; FC en reposo ~50–60 lpm como referencia</td></tr>
+<tr><td>1B alt.</td><td>Carvedilol</td><td>Inicio <b>3.125 mg c/12 h</b> → <b>meta 25 mg c/12 h</b> (50 mg c/12 h si &gt;85 kg). Crónico</td><td>Ídem</td></tr>
+<tr><td>1B alt. 2</td><td>Succinato de metoprolol (CR/XL) — <b>no</b> tartrato</td><td>Inicio <b>12.5–25 mg c/24 h</b> → <b>meta 200 mg c/24 h</b>. Crónico</td><td>Iniciar cuando esté euvolémico o casi, nunca en choque</td></tr>
+<tr><td>1C — Pilar 3</td><td><b>ARM:</b> espironolactona</td><td>Inicio <b>25 mg c/24 h</b> → <b>meta 50 mg c/24 h</b> (eplerenona: 25 mg c/24 h → 50 mg c/24 h). Crónico</td><td>Solo si <b>K⁺ ≤5.0 mEq/L y TFGe &gt;30</b>; control de K⁺/creatinina a la semana, al mes y luego periódico</td></tr>
+<tr><td>1D — Pilar 4</td><td><b>iSGLT2:</b> dapagliflozina <b>o</b> empagliflozina</td><td><b>10 mg c/24 h → 10 mg c/24 h (sin titulación)</b>, tenga o no DM2. Crónico</td><td>Vigilar TFGe (caída inicial esperada), infecciones genitales micóticas y riesgo de cetoacidosis euglucémica en DM</td></tr>
+<tr><td>1E — Síntoma</td><td><b>Diurético de asa</b> solo si hay congestión: furosemida</td><td>Dosis habitual inicial <b>20–40 mg VO c/24 h</b>, ajustar a la <b>mínima dosis que mantenga euvolémia</b> ⚠ (la ESC no fija dosis meta: se individualiza; en descompensación aguda el manejo es IV y sigue SS-219-24)</td><td>Peso diario, edema, disnea; vigilar creatinina, K⁺, Mg²⁺</td></tr></table>
+<ul><li><b>Si intolerancia a 1A:</b> tos por IECA → ARA2 o ARNI; angioedema por IECA → no reintentar IECA, valorar ARA2/ARNI solo con especialista y tras lavado; hipotensión sintomática → revisar primero diurético y otros vasodilatadores no esenciales antes de recortar un pilar.</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> persisten síntomas NYHA II–IV tras <b>≥3 meses con los 4 pilares en dosis meta o máximas toleradas</b> (ese mismo plazo es el requisito para valorar dispositivos), o FC ≥70 lpm en ritmo sinusal pese a betabloqueador máximo (→ ivabradina), o empeoramiento reciente (→ vericiguat), o deficiencia de hierro (→ hierro IV).</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea (con los 4 pilares ya optimizados)</h3>
+<p><b>Se entra si:</b> síntomas persistentes o criterios específicos cumplidos pese al Escalón 1 optimizado.</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>2A</td><td><b>Ivabradina</b> — solo si: FEVI ≤35 %, <b>ritmo sinusal</b>, <b>FC en reposo ≥70 lpm</b> pese a betabloqueador máximo tolerado (o no tolerado), NYHA II–IV</td><td>Inicio <b>5 mg VO c/12 h</b> (2.5 mg c/12 h si defecto de conducción o riesgo de bradicardia) → <b>meta 7.5 mg VO c/12 h</b>, ajustando cada 2 semanas para FC 50–60 lpm. Crónico</td><td>Sin efecto en FA; vigilar bradicardia y fosfenos</td></tr>
+<tr><td>2B</td><td><b>Hierro IV</b> — si deficiencia de hierro: <b>ferritina &lt;100 ng/ml, o ferritina 100–299 con TSAT &lt;20 %</b>, con o sin anemia</td><td>Carboximaltosa férrica IV: dosis calculada por <b>peso y hemoglobina según ficha técnica</b> (habitualmente 500–1,000 mg IV por sesión ⚠ verificar esquema vigente y registro local); en 2.º nivel. Reevaluar hierro a los 3–6 meses</td><td>Mejora síntomas y reduce hospitalizaciones (ESC 2023); el hierro <b>oral no</b> es la vía en IC</td></tr>
+<tr><td>2C</td><td><b>Vericiguat</b> — si: FEVI &lt;45 %, NYHA II–IV y <b>empeoramiento reciente</b> (hospitalización por IC o diurético IV ambulatorio) pese a tratamiento optimizado (clase IIb)</td><td>Inicio <b>2.5 mg VO c/24 h con alimentos</b> → duplicar cada ~2 semanas: 5 mg → <b>meta 10 mg c/24 h</b>. Crónico</td><td>Vigilar hipotensión y anemia; ❌ no combinar con riociguat; teratógeno</td></tr>
+<tr><td>2D</td><td><b>Hidralazina + dinitrato de isosorbida</b> — si intolerancia a IECA/ARA2/ARNI, o como añadido en pacientes de raza negra con NYHA III–IV pese a pilares (AHA/ACC/HFSA)</td><td>Inicio <b>37.5 mg / 20 mg VO c/8 h</b> → <b>meta 75 mg / 40 mg VO c/8 h</b>. Crónico</td><td>Cefalea e hipotensión limitan; adherencia difícil por 3 tomas/día</td></tr>
+<tr><td>2E</td><td><b>Digoxina</b> — si persisten síntomas/hospitalizaciones pese a todo lo anterior, o para control de frecuencia en FA</td><td><b>0.125 mg VO c/24 h</b> (0.0625 mg en adulto mayor o ERC) ⚠ verificar nivel local; buscar nivel sérico 0.5–0.9 ng/ml. Crónico</td><td>Reduce hospitalización, no mortalidad; toxicidad si hipopotasemia o deterioro renal</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / dispositivos y terapias avanzadas</h3>
+<p><b>Se entra si:</b> FEVI sigue ≤35 % tras <b>≥3 meses</b> de tratamiento médico óptimo, o indicación de prevención secundaria. En primer nivel la tarea es <b>detectar al candidato y referir a tiempo</b>, no esperar a NYHA IV.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>DAI (desfibrilador), prevención primaria</b></td><td>FEVI ≤35 %, NYHA II–III, ≥3 meses de tratamiento óptimo y expectativa de vida &gt;1 año. ESC: clase I en etiología <b>isquémica</b> (y no dentro de los 40 días post-IAM), <b>IIa en no isquémica</b> (AHA/ACC/HFSA la da clase 1 también en no isquémica — ver discrepancia). Prevención secundaria: clase I</td></tr>
+<tr><td>3B</td><td><b>TRC (resincronización cardiaca, con o sin DAI)</b></td><td>Sintomático, <b>ritmo sinusal, FEVI ≤35 %, BRI con QRS ≥150 ms → clase I</b>. IIa: BRI con QRS 130–149 ms o no-BRI con QRS ≥150 ms. <b>No indicada con QRS &lt;130 ms</b> (ESC)</td></tr>
+<tr><td>3C</td><td>Revascularización / cirugía valvular según etiología</td><td>Valoración por equipo de corazón (Heart Team)</td></tr>
+<tr><td>3D</td><td>Terapias avanzadas: trasplante cardiaco, asistencia ventricular, cuidados paliativos</td><td>NYHA IIIb–IV refractario pese a todo lo anterior → referir <b>antes</b> del deterioro extremo; cuidados paliativos integrados en cualquier fase</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>❌ <b>Contraindicados: ARNI, IECA, ARA2, ARM (espironolactona) y vericiguat</b> (teratógenos); iSGLT2 tampoco se recomienda. Betabloqueador: valorar (metoprolol es el más usado). Manejo conjunto con cardiología y medicina materno-fetal; consejería preconcepcional</td></tr>
+<tr><td>Niño</td><td>Esta ficha <b>no aplica</b> (IC pediátrica: otras causas y dosis por kg; tercer nivel)</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Los 4 pilares también benefician al mayor: iniciar en el extremo bajo de dosis y titular más lento. No negar pilares solo por la edad</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>TFGe 30–45: iniciar pilares con dosis bajas y controles a 1–2 semanas; un aumento de creatinina ≤30 % tras IECA/ARNI suele ser aceptable. ARM: no iniciar si TFGe ≤30 o K⁺ &gt;5.0. iSGLT2: el beneficio en IC se mantiene con TFGe baja; no iniciar por IC si TFGe muy baja/diálisis según ficha técnica local ⚠</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>ARNI: inicio bajo (24/26 mg c/12 h) en insuficiencia hepática moderada; no recomendado en grave. Espironolactona útil si hay ascitis, pero vigilar K⁺ y encefalopatía. Manejo en 2.º nivel</td></tr>
+<tr><td>Comorbilidad: FA</td><td>El betabloqueador sirve también para control de frecuencia; anticoagular según riesgo (ficha n.º 19). Ivabradina <b>no</b> sirve en FA. Digoxina como apoyo</td></tr>
+<tr><td>Comorbilidad: DM2</td><td>iSGLT2 es pilar tenga o no DM2 (no titular por glucosa); al añadirlo, revisar hipoglucemiantes (riesgo de hipoglucemia y de cetoacidosis euglucémica: regla de “días de enfermedad”)</td></tr>
+<tr><td>Hiperpotasemia recurrente</td><td>No abandonar ARM/IECA-ARNI a la primera: corregir dieta y fármacos que suben K⁺, y valorar quelantes de potasio (patiromer / ciclosilicato) en 2.º nivel ⚠ disponibilidad en México por verificar</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ <b>Dejar el tratamiento en “solo diurético”</b> o en IECA sin titular durante años: es la causa más común de ICFEr subtratada.</li>
+<li>❌ Suspender el betabloqueador (o no iniciarlo) por una descompensación ya resuelta, o suspenderlo de golpe.</li>
+<li>❌ Combinar <b>IECA + ARA2</b>, o dar <b>ARNI dentro de las 36 h</b> de un IECA (angioedema).</li>
+<li>❌ Usar <b>calcioantagonistas no dihidropiridínicos (verapamilo, diltiazem)</b>, <b>AINE</b>, <b>tiazolidinedionas</b> o antiarrítmicos clase I en ICFEr: empeoran la IC.</li>
+<li>❌ Usar betabloqueadores <b>sin evidencia</b> en IC (atenolol, propranolol, tartrato de metoprolol) como si equivalieran a bisoprolol/carvedilol/succinato de metoprolol.</li>
+<li>❌ Dar hierro <b>oral</b> para la deficiencia de hierro de la IC, o no medir ferritina/TSAT nunca.</li>
+<li>❌ Retrasar la referencia a dispositivos hasta NYHA IV: la ventana del DAI/TRC es con FEVI ≤35 % tras 3 meses de tratamiento óptimo.</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> 1–2 semanas tras cada inicio o aumento de dosis de pilar (presión, peso, creatinina y K⁺); cada 1–3 meses hasta estabilidad, luego cada 3–6 meses. <b>Qué medir:</b> peso diario en casa, presión arterial y FC en cada visita, clase NYHA, congestión; creatinina/TFGe y K⁺ tras cada titulación; ferritina/TSAT y hemoglobina cada 3–6 meses; ecocardiograma de control a los 3–6 meses de optimizar. <b>Meta numérica:</b> los 4 pilares presentes, en <b>dosis meta o máxima tolerada documentada</b>; euvolémia con la mínima furosemida posible; FC en reposo ~50–60 lpm si ritmo sinusal; sin hospitalizaciones.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Referir a <b>cardiología (2.º nivel)</b> si: diagnóstico nuevo (todos deben tener valoración y ecocardiograma), candidato a DAI/TRC, síntomas pese a pilares optimizados, sospecha de etiología específica, FA nueva, o IC avanzada.</li>
+<li>Enviar a <b>urgencias</b> si (manejo agudo según SS-219-24): disnea de reposo u ortopnea franca, SpO₂ &lt;92 %, edema agudo de pulmón, hipotensión/síncope, dolor torácico, ganancia rápida de peso con empeoramiento, o signos de bajo gasto.</li>
+<li>Referir <b>urgente (días, no meses)</b> si: hospitalización reciente por IC, hipotensión que impide titular, deterioro renal progresivo o hiperpotasemia repetida.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>ESC 2021, <i>Guidelines for the diagnosis and treatment of acute and chronic heart failure</i>, Eur Heart J 2021;42:3599–3726 — Tabla 8 de dosis: <a href="https://academic.oup.com/eurheartj/article/42/36/3599/6358045" target="_blank" rel="noopener">artículo</a></li>
+<li>ESC 2023, <i>Focused update of the 2021 ESC heart failure guidelines</i>, Eur Heart J 2023;44:3627–3639 (iSGLT2 en todo el espectro de FEVI, hierro IV, titulación intensiva post-alta).</li>
+<li>AHA/ACC/HFSA 2022, <i>Guideline for the Management of Heart Failure</i>, J Am Coll Cardiol 2022;79:e263–e421.</li>
+<li>GPC SS-219-24 (2024), IC aguda — solo referencia para la descompensación.</li>
+<li>Guía mexicana de práctica clínica para IC, Sociedad Mexicana de Cardiología, Arch Cardiol Mex 2024;94(Supl 1) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11160509/" target="_blank" rel="noopener">PMC</a></li>
+<li>GPC ISSSTE-722 ⚠: código/año por verificar (el encargo indica -14; fuentes secundarias citan <b>ISSSTE-722-15, 2015</b>); no se localizó el PDF oficial en acceso abierto.</li></ol>
+<p><b>Nota de discrepancia:</b> ① <i>DAI en etiología no isquémica:</i> ESC lo deja en clase <b>IIa</b> y AHA/ACC/HFSA 2022 en clase <b>1</b>; se reportan ambas y la decisión es de cardiología. ② <i>Orden de los pilares:</i> las GPC mexicanas antiguas planteaban IECA + betabloqueador y añadir espironolactona si persistían síntomas — un esquema <b>secuencial sin ARNI ni iSGLT2</b>; ESC 2021/2023 y AHA 2022 exigen los <b>4 pilares desde el inicio y en paralelo</b>. Esta ficha sigue el criterio internacional vigente. ③ <i>TRC:</i> ESC no la indica con QRS &lt;130 ms; AHA usa umbrales desde 120 ms en BRI — se reporta el criterio ESC como principal.</p>
+<p><b>No verificado (⚠):</b> código/año exacto y contenido de la GPC ISSSTE-722, meta de sodio exacta de la guía nacional, esquema y registro local de carboximaltosa férrica, dosis/nivel meta de digoxina contra ficha técnica local, disponibilidad en cuadro básico de ARNI, iSGLT2, ivabradina y vericiguat.</p></div>
+`},
+{n:19,t:"Fibrilación auricular (control de frecuencia, control de ritmo y anticoagulación)",cie:"I48",nivel:"1.º (inicio y seguimiento) con referencia a 2.º/3.º para cardioversión programada, ablación y casos complejos",pob:"Adulta",gpc:"IMSS-014-08, Diagnóstico y tratamiento de la fibrilación auricular (2008) — ⚠ MUY DESACTUALIZADA: anterior a todos los ACOD y a los marcos ABC/AF-CARE; se usa solo como referencia histórica y manda el contraste internacional",guia:"ESC 2024 (marco AF-CARE, Eur Heart J 2024;45:3314-3414) y ACC/AHA/ACCP/HRS 2023",estado:"Borrador",
+kw:"fibrilacion auricular fa i48 apixaban rivaroxaban dabigatran edoxaban acod warfarina anticoagulacion cha2ds2-va chadsvasc has-bled diltiazem verapamilo digoxina flecainida amiodarona ablacion cardioversion imss-014-08 esc 2024 af-care",
+en10:`Confirma con ECG de 12 derivaciones. Aplica <b>AF-CARE</b>: <b>C</b>omorbilidades primero, <b>A</b>nticoagulación según riesgo (no según síntomas ni según si “se quitó”), <b>R</b>educe síntomas con control de frecuencia (meta inicial FC en reposo <b>&lt;110 lpm</b>) y/o de ritmo, <b>E</b>valuación dinámica. El error a evitar: <b>no suspender</b> el anticoagulante porque el ritmo se normalizó.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico mínimo:</b> ECG que documente FA (ritmo irregularmente irregular, sin ondas P definidas); un trazo de wearable <b>no</b> basta por sí solo.</li>
+<li><b>Clasifica el patrón</b> (primer episodio, paroxística, persistente, persistente de larga evolución, permanente) — el patrón <b>no</b> decide la anticoagulación.</li>
+<li><b>Estabilidad hemodinámica:</b> hipotensión, angina, insuficiencia cardiaca aguda o alteración del estado mental → es urgencia (ver banderas rojas).</li>
+<li><b>Estratifica riesgo tromboembólico: CHA<sub>2</sub>DS<sub>2</sub>-VA</b> (ESC 2024, sin punto por sexo) = <b>CHA<sub>2</sub>DS<sub>2</sub>-VASc</b> (ACC/AHA 2023, con punto por sexo): IC 1, HAS 1, edad 65–74 1, edad ≥75 <b>2</b>, DM 1, EVC/AIT/tromboembolia previa <b>2</b>, enfermedad vascular 1, sexo femenino 1 (solo VASc). <b>≥2 → anticoagulación oral RECOMENDADA. =1 → debe considerarse. =0 → no anticoagular</b> y re-estratificar periódicamente.</li>
+<li><b>Riesgo de sangrado (tipo HAS-BLED):</b> úsalo para <b>corregir factores modificables</b> (HAS no controlada, AINE, alcohol, INR lábil), <b>nunca</b> para negar una anticoagulación indicada.</li>
+<li><b>Busca y trata desencadenantes/causas:</b> hipertiroidismo (TSH), infección, anemia, hipoxia/SAOS, alcohol, alteraciones de K⁺/Mg²⁺, cardiopatía estructural (ecocardiograma), función renal (CrCl Cockcroft-Gault, obligatorio para dosificar ACOD).</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre) · Pilar [C] de AF-CARE</h3><ul>
+<li>Control de comorbilidades que sostienen la FA: HAS en meta, diabetes, insuficiencia cardiaca (los iSGLT2 son clase I en FA con IC, cualquier FEVI, según ESC 2024), obesidad con pérdida de peso, tratar SAOS, reducir/suspender alcohol, no fumar, actividad física regular.</li>
+<li>Educar: la anticoagulación previene EVC aunque no haya síntomas; adherencia estricta (con ACOD no hay INR que “avise” del olvido).</li>
+<li>Corregir K⁺ y Mg²⁺ antes de cualquier cardioversión.</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea: anticoagular (A) + controlar frecuencia (R)</h3>
+<p>Dos decisiones paralelas e independientes: <b>(A) anticoagular</b> y <b>(R) controlar frecuencia</b>. El control de ritmo no sustituye a ninguna.</p>
+<h3 style="margin-top:12px">1A — Anticoagulación (si CHA<sub>2</sub>DS<sub>2</sub>-VA/VASc ≥2; considerar si =1): ACOD preferidos sobre warfarina</h3>
+<table><tr><th>Fármaco</th><th>Dosis y vía</th><th>Reducción de dosis</th><th>Duración</th></tr>
+<tr><td>Apixabán ◐</td><td>5 mg VO c/12 h</td><td>2.5 mg c/12 h solo si ≥2 de: edad ≥80 años, peso ≤60 kg, creatinina ≥1.5 mg/dL</td><td>Indefinida mientras persista el riesgo</td></tr>
+<tr><td>Rivaroxabán ◐</td><td>20 mg VO c/24 h <b>con alimentos</b></td><td>15 mg c/24 h si CrCl 15–49/50 mL/min ⚠</td><td>Indefinida</td></tr>
+<tr><td>Dabigatrán ◐</td><td>150 mg VO c/12 h</td><td>110 mg c/12 h si edad ≥80 años, uso de verapamilo o alto riesgo de sangrado; contraindicado si CrCl &lt;30 mL/min (etiqueta UE) ⚠</td><td>Indefinida</td></tr>
+<tr><td>Edoxabán ◐</td><td>60 mg VO c/24 h</td><td>30 mg c/24 h si CrCl 15–50 mL/min, peso ≤60 kg o inhibidor potente de gp-P (etiqueta UE); ⚠ no usar si CrCl &gt;95 mL/min (etiqueta EE. UU.)</td><td>Indefinida</td></tr>
+<tr><td>Warfarina ✔</td><td>Dosis ajustada a <b>INR 2.0–3.0</b></td><td>Meta de tiempo en rango terapéutico (TTR) <b>&gt;70 %</b></td><td>Indefinida</td></tr></table>
+<ul><li><b>Warfarina es la opción correcta (no “de segunda”) si:</b> válvula cardiaca mecánica o estenosis mitral reumática moderada-grave (los ACOD están contraindicados), CrCl muy baja/diálisis según especialista, o imposibilidad de acceso a ACOD. Si con warfarina el TTR es &lt;70 %, ESC 2024 recomienda <b>cambiar a ACOD</b> si es elegible.</li>
+<li><b>Disponibilidad México:</b> warfarina ✔ (cuadro básico); ACOD ◐ (segundo nivel / compra externa frecuente) — <i>disponibilidad institucional exacta: por verificar en cada unidad</i>.</li>
+<li><b>Si alergia/intolerancia:</b> cambiar a otro ACOD (valorar con hematología/cardiología); si ningún ACOD es posible → warfarina.</li></ul>
+<div class="criterio"><b>Criterio para considerar fracaso (anticoagulación):</b> EVC/tromboembolia pese a anticoagulación adherente y bien dosificada (revisar primero subdosificación y adherencia), o sangrado mayor (ver escalón 3 / referencia).</div>
+<h3 style="margin-top:14px">1B — Control de frecuencia (casi todos, solo o junto a control de ritmo)</h3>
+<p><b>Meta inicial: FC en reposo &lt;110 lpm</b> (control laxo); más estricta (&lt;80 lpm) solo si persisten síntomas.</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Condición</th></tr>
+<tr><td>1A</td><td>Betabloqueador: metoprolol succinato 50–200 mg VO c/24 h, o bisoprolol 1.25–10 mg VO c/24 h (titular a FC y TA)</td><td>Útil con cualquier FEVI; cuidado en broncoespasmo</td></tr>
+<tr><td>1B</td><td>Calcioantagonista no dihidropiridínico: diltiazem LP 120–360 mg VO c/24 h, o verapamilo LP 120–360 mg VO c/24 h (titular a FC)</td><td><b>Solo si FEVI &gt;40 %</b> ❌ contraindicados en FEVI ≤40 %</td></tr>
+<tr><td>1C (añadir o alternativa)</td><td>Digoxina 0.0625–0.25 mg VO c/24 h (niveles y K⁺ vigilados ⚠)</td><td>Útil en FEVI ≤40 %, hipotensión o paciente sedentario; débil con ejercicio/estrés</td></tr></table>
+<div class="criterio"><b>Criterio para escalar:</b> FC en reposo persistentemente &gt;110 lpm o síntomas pese a dosis máximas toleradas de un agente → combinar (betabloqueador + digoxina) y/o pasar a estrategia de ritmo (escalón 2).</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea: control de ritmo</h3>
+<p><b>Se entra si:</b> síntomas persistentes pese a buen control de frecuencia, preferencia del paciente tras decisión compartida, FA de reciente diagnóstico (el control de ritmo temprano reduce eventos en poblaciones seleccionadas), insuficiencia cardiaca/taquicardiomiopatía atribuible a la FA, o fracaso/intolerancia del escalón 1.</p>
+<p><b>Regla de oro previa a cardiovertir (eléctrica o farmacológica):</b> si la FA lleva <b>&gt;24 h o duración incierta</b> → <b>≥3 semanas de anticoagulación terapéutica antes</b> (o ecocardiograma transesofágico sin trombo) y <b>≥4 semanas después</b>, y a largo plazo según CHA<sub>2</sub>DS<sub>2</sub>-VA/VASc, <b>no</b> según el éxito de la cardioversión.</p>
+<table><tr><th>Opción</th><th>Intervención / fármaco</th><th>Condición especial</th></tr>
+<tr><td>2A</td><td>Cardioversión eléctrica sincronizada (2.º/3.er nivel, sedación)</td><td>La más eficaz; de elección inmediata si inestabilidad hemodinámica (urgencias)</td></tr>
+<tr><td>2B</td><td>Flecainida 50–150 mg VO c/12 h (+ bloqueador del nodo AV); “pill-in-the-pocket” 200–300 mg VO dosis única en seleccionados</td><td><b>Solo sin cardiopatía estructural ni cardiopatía isquémica</b></td></tr>
+<tr><td>2B</td><td>Propafenona 150–300 mg VO c/8 h</td><td>Igual restricción que flecainida; interacciones CYP2D6 ⚠</td></tr>
+<tr><td>2C</td><td>Amiodarona VO: carga y mantenimiento 200 mg c/24 h (esquemas de carga según cardiología)</td><td>La más eficaz y la única segura en IC/FEVI reducida, pero la de más toxicidad (tiroides, pulmón, hígado, ojo): vigilancia periódica</td></tr>
+<tr><td>2D</td><td>Dronedarona / sotalol (según cardiología)</td><td>Sotalol: vigilar QTc y función renal ⚠; dronedarona contraindicada en IC descompensada y FA permanente</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / rescate (cardiología/electrofisiología)</h3>
+<p><b>Se entra si:</b> síntomas refractarios a fármacos, taquicardiomiopatía, FA paroxística sintomática (donde la ablación ya es opción de <b>primera línea</b> según ESC 2024, clase I/A, en decisión compartida), o necesidad de estrategia definitiva de frecuencia.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td><b>Ablación con catéter</b> (aislamiento de venas pulmonares)</td><td>3.er nivel; anticoagulación ≥2 meses pos-ablación y después según CHA<sub>2</sub>DS<sub>2</sub>-VA, no según “curación”</td></tr>
+<tr><td>3B</td><td>Ablación del nodo AV + marcapasos</td><td>Último recurso de control de frecuencia refractario; el paciente queda dependiente de marcapasos</td></tr>
+<tr><td>3C</td><td>Cierre percutáneo/quirúrgico de orejuela izquierda</td><td>Solo si contraindicación absoluta y persistente para anticoagular; decisión de equipo en 3.er nivel</td></tr>
+<tr><td>3D</td><td>Manejo de sangrado mayor con anticoagulación</td><td>Urgencias: agentes de reversión específicos (idarucizumab para dabigatrán; andexanet alfa donde esté disponible — <i>disponibilidad en México: por verificar</i>)</td></tr></table></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo</td><td>ACOD contraindicados; anticoagulación con heparina (HBPM/HNF) según cardiología y obstetricia. Control de frecuencia: betabloqueador seleccionado por obstetricia; evitar amiodarona salvo excepción</td></tr>
+<tr><td>Niño</td><td>No aplica (ficha de población adulta); FA pediátrica = referencia siempre</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Anticoagular igual si el score lo indica; <b>no</b> subdosificar ACOD fuera de criterios. Digoxina con dosis bajas y niveles ⚠</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Dosificar ACOD por <b>CrCl Cockcroft-Gault</b> (no eGFR): dabigatrán es el más dependiente de riñón (~80 % de eliminación renal) y se evita con CrCl baja; apixabán es el menos dependiente (~27 %). Reevaluar función renal al menos anual, y más seguido si CrCl ≤60</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Evitar ACOD en hepatopatía con coagulopatía asociada (Child-Pugh C, y B según fármaco); decisión con especialista</td></tr>
+<tr><td>Válvula mecánica / estenosis mitral reumática</td><td><b>Warfarina obligatoria</b>; ACOD contraindicados</td></tr>
+<tr><td>FEVI ≤40 % / IC</td><td>Betabloqueador y/o digoxina; ❌ diltiazem/verapamilo; amiodarona si se busca ritmo; ablación si taquicardiomiopatía</td></tr>
+<tr><td>FA preexcitada (WPW)</td><td>❌ No dar bloqueadores del nodo AV (betabloqueador, diltiazem, verapamilo, digoxina, adenosina): referencia urgente/electrofisiología</td></tr>
+<tr><td>Sangrado activo o cirugía próxima</td><td>Suspender anticoagulante según riesgo y vida media; reversión en sangrado mayor (escalón 3D); reinicio decidido con el equipo tratante</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ Suspender la anticoagulación porque el paciente “ya está en sinusal” o porque la ablación “fue exitosa”: la indicación es por CHA<sub>2</sub>DS<sub>2</sub>-VA/VASc.</li>
+<li>❌ Usar HAS-BLED alto como motivo para no anticoagular: úsalo para corregir factores modificables.</li>
+<li>❌ Reducir la dosis de un ACOD “por la edad” o “por precaución” sin cumplir los criterios formales: la subdosificación aumenta EVC sin reducir sangrado (clase III, ESC 2024).</li>
+<li>❌ Dar diltiazem/verapamilo con FEVI ≤40 %, ni flecainida/propafenona con cardiopatía estructural o isquémica.</li>
+<li>❌ Cardiovertir FA &gt;24 h o de duración incierta sin 3 semanas de anticoagulación previa o ETE sin trombo.</li>
+<li>❌ Usar aspirina (sola o con clopidogrel) como “sustituto” de la anticoagulación para prevenir EVC en FA.</li>
+<li>❌ Dar bloqueadores del nodo AV en FA preexcitada (WPW).</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> 1–3 meses tras iniciar/cambiar tratamiento, luego c/6–12 meses con re-estratificación dinámica (pilar [E]: CHA<sub>2</sub>DS<sub>2</sub>-VA, comorbilidades, función renal). <b>Qué medir:</b> FC en reposo, TA, síntomas, ECG, función renal (CrCl) y hemoglobina al menos anual, INR si warfarina, TSH/función hepática y pulmonar si amiodarona. <b>Meta numérica:</b> FC reposo <b>&lt;110 lpm</b>; INR <b>2.0–3.0</b> con TTR <b>&gt;70 %</b> si warfarina; CHA<sub>2</sub>DS<sub>2</sub>-VA <b>≥2 = anticoagulado</b> salvo contraindicación documentada.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a urgencias si: FA con inestabilidad hemodinámica (hipotensión, angina, IC aguda, alteración neurológica) → cardioversión eléctrica inmediata; FC muy rápida sin respuesta a tratamiento IV; signos de EVC; sangrado mayor con anticoagulación.</li>
+<li>Referir a cardiología si: primer episodio (valoración completa), síntomas refractarios, candidato a control de ritmo/ablación, FEVI reducida, sospecha de WPW, dificultad con anticoagulación (sangrado, ERC avanzada), FA en embarazo o en joven sin causa aparente.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-014-08, <i>Diagnóstico y tratamiento de la fibrilación auricular</i> (2008), catálogo de GPC de México compilado para este proyecto.</li>
+<li>ESC 2024 Guidelines for the management of atrial fibrillation (AF-CARE, CHA<sub>2</sub>DS<sub>2</sub>-VA, dosis de ACOD, metas de frecuencia), Eur Heart J 2024, doi:10.1093/eurheartj/ehae176.</li>
+<li>Dosis y ajuste renal de ACOD (apixabán, rivaroxabán, dabigatrán, edoxabán) — tablas ESC y referencias de dosificación.</li></ol>
+<p><b>Nota de discrepancia:</b> la GPC IMSS-014-08 (2008) es anterior a los ACOD y recomienda el esquema de su época (warfarina/antiagregación); esta ficha sigue ESC 2024 / ACC-AHA-HRS 2023 porque la guía mexicana <b>no está vigente en la práctica</b>. Además: ESC 2024 usa <b>CHA<sub>2</sub>DS<sub>2</sub>-VA</b> (retira el punto por sexo) mientras ACC/AHA/HRS 2023 conserva <b>CHA<sub>2</sub>DS<sub>2</sub>-VASc</b>; el umbral de acción (≥2 recomendar, =1 considerar) coincide en ambas.</p>
+<p><b>No verificado:</b> disponibilidad institucional exacta de cada ACOD en cuadro básico/IMSS por unidad; disponibilidad de andexanet alfa en México; vigencia de alguna actualización mexicana posterior a 2008 no localizada en esta revisión.</p></div>
+`},
+{n:20,t:"Osteoporosis posmenopáusica",cie:"M80.0 (con fractura patológica) / M81.0 (sin fractura patológica)",nivel:"1.º (diagnóstico, inicio y seguimiento) con referencia a 2.º para DXA, fármacos IV/SC y anabólicos",pob:"Mujeres posmenopáusicas (≥50 años)",gpc:"IMSS-673-18, Diagnóstico y tratamiento de osteoporosis en mujeres posmenopáusicas (actualización 2018) e IMSS-083-08, Diagnóstico y tratamiento de osteoporosis en el adulto (2008, general)",guia:"Endocrine Society 2019/2020 (farmacológico en posmenopausia) y AACE/ACE 2020; contraste con Clinician's Guide BHOF 2022",estado:"Borrador",
+kw:"osteoporosis m80 m81 dxa t-score frax alendronato risedronato ibandronato zoledronico denosumab romosozumab teriparatida abaloparatida raloxifeno calcio vitamina d bifosfonato imss-673-18",
+en10:`Diagnostica con <b>DXA: T-score ≤ −2.5</b> (cuello femoral, cadera total o columna lumbar) <b>o con cualquier fractura por fragilidad</b>, aunque el T-score no llegue a −2.5. Primero calcio/vitamina D y prevención de caídas; el fármaco de 1ª línea es un <b>bifosfonato oral</b>. El error a evitar: <b>suspender denosumab sin relevo</b> — el rebote causa fracturas vertebrales múltiples en meses.`,
+body:`
+<div class="ficha-sec"><h3>Antes de tratar — confirma y estratifica</h3><ul>
+<li><b>Criterio diagnóstico (cualquiera basta):</b> <b>T-score ≤ −2.5</b> en DXA de cuello femoral/cadera total/columna lumbar · <b>fractura por fragilidad</b> (vertebral o de cadera, y también pelvis, húmero proximal o antebrazo distal con masa ósea baja) · el diagnóstico persiste aunque un DXA posterior suba por arriba de −2.5.</li>
+<li><b>Masa ósea baja (osteopenia):</b> T-score entre −1.0 y −2.5 → calcula <b>FRAX</b> (versión México): trata farmacológicamente si riesgo a 10 años de fractura mayor <b>≥20 %</b> o de cadera <b>≥3 %</b> (umbrales de intervención usados en guías de EE. UU.; FRAX es específico por país y el umbral mexicano formal es <i>por verificar</i>).</li>
+<li><b>Estratifica riesgo:</b> <b>alto</b> = fractura vertebral/cadera previa, o T ≤ −2.5, o FRAX sobre umbral · <b>muy alto</b> = T ≤ −2.5 <b>con</b> fractura, T ≤ −3.0, fracturas vertebrales múltiples, fractura reciente, o FRAX mayor &gt;30 % / cadera &gt;4.5 % (criterios tipo AACE) → cambia la escalera: anabólico primero (escalón 3 desde el inicio, vía especialista).</li>
+<li><b>Descarta causas secundarias:</b> hiperparatiroidismo, hipertiroidismo, hipocalcemia/deficiencia de vitamina D, mieloma, glucocorticoides, alcohol; laboratorio básico según GPC (calcio, fósforo, fosfatasa alcalina, creatinina, 25-OH vitamina D, hemograma) y Rx/VFA si hay pérdida de talla o sospecha de fractura vertebral.</li>
+<li><b>Antes de fármaco IV/SC o denosumab:</b> calcio sérico normal y vitamina D repuesta (riesgo de hipocalcemia); valoración dental si hay factores de riesgo de osteonecrosis mandibular.</li></ul></div>
+<div class="step s0"><h3><span class="pill">ESCALÓN 0</span> No farmacológico (siempre)</h3><ul>
+<li><b>Calcio elemental total 1,000–1,200 mg/día</b> (dieta primero, suplemento solo para completar) y <b>vitamina D 800–1,000 UI/día</b>, con meta de 25-OH-D suficiente (≥20–30 ng/mL según guía; no pasar de 4,000 UI/día ni usar megabolos intermitentes).</li>
+<li>Ejercicio con carga y de resistencia, entrenamiento de equilibrio; <b>prevención de caídas</b>: revisar hipotensores/sedantes, visión, calzado, riesgos en casa.</li>
+<li>No fumar, limitar alcohol, mantener peso adecuado; revisar fármacos osteopenizantes (glucocorticoides, IBP, inhibidores de aromatasa) y optimizarlos con el médico tratante.</li></ul></div>
+<div class="step s1"><h3><span class="pill">ESCALÓN 1</span> Primera línea: bifosfonato oral</h3>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>1A (preferida)</td><td>Alendronato ✔</td><td>70 mg VO <b>1 vez por semana</b>. Reevaluar a los 5 años (ver vacaciones)</td><td>Sin nuevas fracturas; DXA estable o en aumento</td></tr>
+<tr><td>1B</td><td>Risedronato ✔</td><td>35 mg VO 1 vez por semana (o 5 mg/día). Reevaluar a los 5 años</td><td>”</td></tr>
+<tr><td>1C</td><td>Ibandronato</td><td>150 mg VO 1 vez al mes</td><td>Solo evidencia sólida en fractura <b>vertebral</b>; no preferido si el riesgo principal es cadera</td></tr></table>
+<ul><li><b>Técnica de toma (parte del tratamiento):</b> en ayunas, con un vaso lleno de agua simple, sin otros fármacos/alimentos por 30 min y <b>sin acostarse</b> en ese lapso (riesgo de esofagitis).</li>
+<li>Calcio y vitamina D del escalón 0 se mantienen con <b>todos</b> los escalones.</li>
+<li><b>Si intolerancia GI/contraindicación oral</b> (esofagitis, reflujo grave, no puede mantenerse erguida, mala adherencia): pasar a escalón 2 (zoledronato IV o denosumab).</li></ul>
+<div class="criterio"><b>Criterio para escalar:</b> fractura por fragilidad nueva tras ≥12 meses de tratamiento adherente, o pérdida de DMO mayor que el cambio mínimo significativo en DXA del mismo equipo → escalón 2/3 y re-estudio de causas secundarias.</div></div>
+<div class="step s2"><h3><span class="pill">ESCALÓN 2</span> Segunda línea: antirresortivo IV o denosumab</h3>
+<p><b>Se entra si:</b> intolerancia, contraindicación o fracaso de bifosfonato oral; mala adherencia al esquema semanal; alto riesgo con necesidad de mayor potencia; o función renal que lo favorezca (denosumab).</p>
+<table><tr><th>Opción</th><th>Fármaco</th><th>Dosis y vía</th><th>Meta / control</th></tr>
+<tr><td>2A</td><td>Ácido zoledrónico ◐</td><td>5 mg IV <b>1 vez al año</b> (infusión ≥15 min). Reevaluar a los 3 años</td><td>Sin nuevas fracturas; DXA c/1–2 años. Requiere calcio/vitamina D repuestos y función renal aceptable ⚠ (evitar si CrCl &lt;35)</td></tr>
+<tr><td>2B</td><td>Denosumab ◐</td><td>60 mg SC <b>c/6 meses, sin retrasos</b>. Continuo; reevaluar riesgo a los 5–10 años</td><td><b>Sin vacaciones posibles</b> (ver “qué NO hacer”); no requiere ajuste renal, pero vigilar calcio, sobre todo en ERC ⚠</td></tr></table></div>
+<div class="step s3"><h3><span class="pill">ESCALÓN 3</span> Tercera línea / muy alto riesgo: anabólico primero (especialista)</h3>
+<p><b>Se entra si:</b> riesgo <b>muy alto</b> desde el diagnóstico (T ≤ −3.0, fractura vertebral múltiple o reciente con T ≤ −2.5, FRAX muy elevado), fracturas pese a antirresortivo bien llevado, o pérdida ósea acelerada. La secuencia ganadora es <b>anabólico primero y antirresortivo después para consolidar</b>, no al revés.</p>
+<table><tr><th>Opción</th><th>Intervención</th><th>Condición especial</th></tr>
+<tr><td>3A</td><td>Romosozumab ◐ — 210 mg SC mensual (2 inyecciones de 105 mg) × <b>12 meses máximo</b></td><td>Precaución cardiovascular: evitar si IAM/EVC en el año previo (advertencia de ficha técnica); al terminar → antirresortivo obligatorio</td></tr>
+<tr><td>3B</td><td>Teriparatida ◐ — 20 µg SC diario, hasta <b>24 meses</b> en la vida</td><td>Al terminar → antirresortivo obligatorio para conservar lo ganado</td></tr>
+<tr><td>3C</td><td>Abaloparatida ◐ — 80 µg SC diario, hasta <b>24 meses</b></td><td><i>Disponibilidad en México: por verificar</i>; al terminar → antirresortivo</td></tr>
+<tr><td>3D</td><td>Raloxifeno 60 mg VO c/24 h — alternativa nicho, no rescate</td><td>Solo si el riesgo dominante es vertebral y hay beneficio mamario; no protege cadera; riesgo tromboembólico ⚠</td></tr></table>
+<h3 style="margin-top:14px">Duración y “vacaciones farmacológicas” (solo bifosfonatos)</h3>
+<ul><li>Tras <b>5 años de bifosfonato oral</b> o <b>3 años de zoledronato IV</b>: si el riesgo ya es bajo-moderado (sin fracturas recientes, T-score &gt; −2.5), puede hacerse <b>pausa vigilada</b> con DXA y reevaluación c/1–2 años; si el riesgo sigue alto, continuar (hasta 10 años oral / 6 años IV según guías) o cambiar de clase.</li>
+<li><b>Denosumab, teriparatida, abaloparatida y romosozumab NO tienen vacaciones:</b> al suspenderlos se pierde lo ganado (y con denosumab hay rebote); toda suspensión exige relevo antirresortivo programado.</li></ul></div>
+<div class="ficha-sec"><h3>Situaciones que cambian la elección</h3><table>
+<tr><th>Situación</th><th>Qué cambia</th></tr>
+<tr><td>Embarazo / lactancia</td><td>No aplica por definición (posmenopausia); osteoporosis en mujer premenopáusica = buscar causa secundaria y referir</td></tr>
+<tr><td>Niño</td><td>No aplica</td></tr>
+<tr><td>Adulto mayor / fragilidad</td><td>Priorizar prevención de caídas y fármacos de administración simple (zoledronato anual o denosumab semestral si la adherencia oral es mala); corregir vitamina D antes de cualquier potente</td></tr>
+<tr><td>Insuficiencia renal ⚠</td><td>Bifosfonatos: evitar con CrCl &lt;30–35 mL/min. Denosumab no se ajusta por riñón pero el riesgo de <b>hipocalcemia grave</b> sube en ERC avanzada: calcio y vitamina D verificados y vigilancia estrecha</td></tr>
+<tr><td>Insuficiencia hepática ⚠</td><td>Sin ajuste clásico descrito para bifosfonatos/denosumab; decisión individual — <i>detalle por verificar en ficha técnica</i></td></tr>
+<tr><td>Glucocorticoides crónicos</td><td>Es osteoporosis secundaria: umbrales de tratamiento más tempranos y su propia GPC; no usar esta ficha como única guía</td></tr>
+<tr><td>Riesgo de osteonecrosis mandibular / cirugía dental mayor</td><td>Valoración dental previa a zoledronato/denosumab; coordinar tiempos con odontología</td></tr>
+<tr><td>Fractura de cadera reciente</td><td>Inicio precoz tras cirugía y programa de prevención secundaria de fracturas; referencia a ortopedia/metabolismo óseo</td></tr></table></div>
+<div class="ficha-sec nohacer"><h3>Qué NO hacer</h3><ul>
+<li>❌ <b>Suspender o retrasar denosumab sin relevo:</b> meses después de la dosis omitida hay rebote de resorción con <b>fracturas vertebrales múltiples</b>; al dejarlo, dar bifosfonato.</li>
+<li>❌ Cambiar de denosumab a teriparatida como “relevo”: se ha descrito pérdida de DMO de cadera; el relevo correcto es un bifosfonato.</li>
+<li>❌ Tratar solo con calcio/vitamina D a una paciente con T ≤ −2.5 o fractura por fragilidad: son coadyuvantes, no el tratamiento.</li>
+<li>❌ Dar bifosfonato oral sin enseñar la técnica de toma, o a quien no puede mantenerse erguida 30 min.</li>
+<li>❌ Diagnosticar/excluir osteoporosis con radiografía simple: el estándar es DXA (la Rx sirve para buscar fractura vertebral).</li>
+<li>❌ Repetir DXA antes de 12 meses para “ver si ya funcionó”: los cambios reales tardan 1–2 años y deben medirse en el mismo equipo.</li>
+<li>❌ Usar terapia hormonal sistémica <i>solo</i> para tratar osteoporosis establecida en &gt;60 años (la GPC mexicana ya lo desaconseja por riesgos en uso prolongado).</li></ul></div>
+<div class="ficha-sec"><h3>Seguimiento</h3>
+<p><b>Revisar en:</b> clínica c/6–12 meses (adherencia, caídas, fracturas nuevas, talla). <b>Qué medir:</b> DXA (mismo equipo) a los <b>1–2 años</b> de iniciado/cambiado el fármaco y luego c/2 años, 25-OH-D y calcio si aplica, talla en cada visita, FRAX recalculado al reevaluar. <b>Meta numérica:</b> <b>cero fracturas nuevas por fragilidad</b>, DMO estable o en aumento, 25-OH-D suficiente, y decisiones de pausa/cambio documentadas a los <b>5 años (oral) / 3 años (IV)</b>.</p></div>
+<div class="ficha-sec redflags"><h3>🚩 Banderas rojas y criterios de referencia</h3><ul>
+<li>Enviar a urgencias si: fractura de cadera o vertebral con déficit neurológico/dolor incontrolable, hipocalcemia sintomática tras fármaco IV/SC.</li>
+<li>Referir a endocrinología/reumatología/metabolismo óseo si: riesgo muy alto (candidata a anabólico), fracturas pese a tratamiento, sospecha de causa secundaria, ERC avanzada, inicio premenopáusico, pérdida de talla progresiva o fracturas vertebrales múltiples.</li></ul></div>
+<div class="ficha-sec"><h3>Fuentes y nota de discrepancia</h3><ol>
+<li>GPC IMSS-673-18, <i>Osteoporosis en mujeres posmenopáusicas</i> (CENETEC, actualización 2018), guía de referencia rápida: <a href="https://uat-www.imss.gob.mx/sites/all/statics/guiasclinicas/673GER.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>GPC IMSS-083-08, <i>Osteoporosis en el adulto</i> (2008), catálogo de GPC de México compilado para este proyecto.</li>
+<li>Endocrine Society / AACE y Clinician's Guide BHOF 2022 (criterios de tratamiento: T ≤ −2.5, fractura por fragilidad, FRAX ≥20 % / ≥3 %; secuencia y relevo tras denosumab/anabólicos).</li></ol>
+<p><b>Nota de discrepancia:</b> la GPC mexicana (2018) es sólida en diagnóstico y bifosfonatos, pero la estratificación por <b>riesgo muy alto con anabólico primero</b> y las reglas modernas de relevo tras denosumab vienen de Endocrine Society/AACE/BHOF más recientes; esta ficha sigue el contraste internacional en esos puntos y lo declara. Además, raloxifeno y tibolona aparecen con más peso en materiales mexicanos antiguos que en las guías internacionales actuales, donde quedan como opciones nicho.</p>
+<p><b>No verificado:</b> umbral FRAX formal de intervención propio de México (se citan los umbrales de EE. UU. 20 %/3 %); disponibilidad y registro vigente en México de abaloparatida y romosozumab por institución; disponibilidad institucional exacta (✔/◐) de zoledronato y denosumab en IMSS.</p></div>
+`}
+];
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+var grid=document.getElementById("grid"),countEl=document.getElementById("count"),emptyEl=document.getElementById("empty");
+function cardHtml(f){
+  var plain=f.en10.replace(/<[^>]+>/g,"");
+  if(plain.length>210)plain=plain.slice(0,210)+"…";
+  return '<button class="card" data-n="'+f.n+'" aria-label="Abrir ficha '+f.n+': '+f.t+'">'
+    +'<span class="num">FICHA '+f.n+' · CIE-10 '+f.cie+'</span><h3>'+f.t+'</h3>'
+    +'<span class="desc">'+plain+'</span>'
+    +'<span class="tags"><span class="tag gpc">'+f.gpc.split(",")[0].split("—")[0]+'</span><span class="tag">'+f.estado+'</span></span>'
+    +'<span class="go">Abrir ficha completa →</span></button>';
+}
+function renderGrid(list){
+  grid.innerHTML=list.map(cardHtml).join("");
+  countEl.textContent=list.length+" de 10 fichas";
+  emptyEl.style.display=list.length?"none":"block";
+  var cards=grid.querySelectorAll(".card");
+  for(var i=0;i<cards.length;i++){cards[i].addEventListener("click",function(){openFicha(parseInt(this.getAttribute("data-n"),10));});}
+}
+renderGrid(FICHAS);
+document.getElementById("q").addEventListener("input",function(){
+  var q=norm(this.value.trim());
+  if(!q){renderGrid(FICHAS);return;}
+  var terms=q.split(/\s+/);
+  renderGrid(FICHAS.filter(function(f){
+    var hay=norm(f.t+" "+f.cie+" "+f.gpc+" "+f.guia+" "+f.kw);
+    return terms.every(function(t){return hay.indexOf(t)>-1;});
+  }));
+});
+function openFicha(n){
+  var f=null;for(var i=0;i<FICHAS.length;i++){if(FICHAS[i].n===n)f=FICHAS[i];}
+  if(!f)return;
+  var h='<div class="detail-head"><span class="num">FICHA '+f.n+' · BLOQUE B — CRÓNICAS CARDIOMETABÓLICAS Y ENDOCRINAS</span><h2>'+f.t+'</h2></div>'
+   +'<div class="draft-banner small"><span aria-hidden="true">⚠</span><span>BORRADOR — Pendiente de revisión. No sustituye el juicio clínico ni la GPC original.</span></div>'
+   +'<div class="meta-grid">'
+   +'<div class="meta"><span>CIE-10</span>'+f.cie+'</div>'
+   +'<div class="meta"><span>Nivel de atención</span>'+f.nivel+'</div>'
+   +'<div class="meta"><span>Población</span>'+f.pob+'</div>'
+   +'<div class="meta"><span>Estado</span>'+f.estado+'</div>'
+   +'<div class="meta"><span>GPC México</span>'+f.gpc+'</div>'
+   +'<div class="meta"><span>Guía internacional</span>'+f.guia+'</div>'
+   +'<div class="meta"><span>Elaborada / Revisar antes de</span>17 dic 2026 / 17 dic 2027</div>'
+   +'</div>'
+   +'<div class="en10"><h3>En 10 segundos</h3><p style="margin:0">'+f.en10+'</p></div>'
+   +f.body
+   +'<button class="backbtn" onclick="closeFicha()">← Volver al índice</button>';
+  document.getElementById("detail-body").innerHTML=h;
+  document.getElementById("home").style.display="none";
+  document.getElementById("detail").style.display="block";
+  window.scrollTo(0,0);
+}
+function closeFicha(){
+  document.getElementById("detail").style.display="none";
+  document.getElementById("home").style.display="block";
+  window.scrollTo(0,0);
+}
+document.getElementById("back").addEventListener("click",closeFicha);
+</script>
+</body>
+</html>

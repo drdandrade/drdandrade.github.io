@@ -29,3 +29,7 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 **[Derecho Sanitario y Médico](/recomendaciones/derecho-sanitario-y-medico/)**: aplicación interactiva en formato de juego, con ruta de lecciones y preguntas para aprender el marco jurídico sanitario y médico mexicano con su fundamento legal.
 
 **[Juego interactivo CellGemma y CAR-T](/recomendaciones/cellgemma-car-t/)**: juego interactivo para explorar CellGemma y la terapia celular CAR-T: misión, hacer visible lo invisible.
+
+## Escalera Terapéutica
+
+**[Escalera Terapéutica](/recomendaciones/escalera-terapeutica/)**: referencia en español del orden de tratamientos por diagnóstico: para cada condición, qué va en 1ª línea, 2ª línea y 3ª línea, cuándo escalar, qué no hacer y cuáles son los criterios de referencia. Está basada en las Guías de Práctica Clínica de México, contrastadas con las guías internacionales vigentes. Ya incluye las primeras 10 fichas del Bloque B (crónicas): hipertensión arterial, diabetes mellitus tipo 1 y tipo 2, dislipidemia, hipotiroidismo, hipertiroidismo / enfermedad de Graves, sobrepeso y obesidad, insuficiencia cardiaca, fibrilación auricular y osteoporosis. *Estado: borrador en revisión.*
