@@ -6,7 +6,7 @@ nav: false
 nav_order: 15
 ---
 
-Materiales y recursos de estudio recomendados, organizados en dos subapartados:
+Materiales y recursos de estudio recomendados, organizados en dos subapartados y aplicaciones interactivas propias:
 
 ## Material de estudio de Medicina
 
@@ -15,3 +15,17 @@ Materiales y recursos de estudio recomendados, organizados en dos subapartados:
 ## Material de estudio de Derecho
 
 **[Material de estudio de Derecho](/recomendaciones/material-derecho/)**: recursos interactivos de aprendizaje para las 63 materias de la Licenciatura en Derecho del Plan 2125 (SUAyED, UNAM), filtrables por materia y tipo de recurso.
+
+## Aprende a interpretar OCT de oftalmología
+
+Dos aplicaciones interactivas propias para aprender a interpretar la tomografía de coherencia óptica (OCT) desde cero:
+
+**[OCT desde Cero — Ruta tipo Duolingo](/recomendaciones/oct-ruta-duolingo/)**: ruta de aprendizaje por niveles con 16 lecciones, desde qué es el OCT y las capas de la retina hasta las principales patologías maculares, con quizzes y retroalimentación inmediata.
+
+**[OCT Clínico — Atlas y Casos](/recomendaciones/oct-atlas-casos/)**: consola de lectura clínica con explorador interactivo de capas, atlas comparativo de 7 patologías, 5 casos clínicos resueltos paso a paso y examen cronometrado.
+
+## Más aplicaciones interactivas
+
+**[Derecho Sanitario y Médico](/recomendaciones/derecho-sanitario-y-medico/)**: aplicación interactiva en formato de juego, con ruta de lecciones y preguntas para aprender el marco jurídico sanitario y médico mexicano con su fundamento legal.
+
+**[Juego interactivo CellGemma y CAR-T](/recomendaciones/cellgemma-car-t/)**: juego interactivo para explorar CellGemma y la terapia celular CAR-T: misión, hacer visible lo invisible.
