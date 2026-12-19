@@ -21,6 +21,8 @@ profiles:
     more_info: >
       <p>Universidad de la Salud del Estado de Puebla</p>
       <p>Embajadora, Connectomics Research Competition 2026–2027 (Oxford · Cambridge · Toronto)</p>
+      <p><a href="mailto:240222050@usalud.edu.mx">240222050@usalud.edu.mx</a></p>
+      <p><a href="https://www.linkedin.com/in/lisseth-calva-alonso-421418402/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
   - align: right
     content: about_megan.md
     more_info: >
