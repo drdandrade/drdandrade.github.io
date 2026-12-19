@@ -262,5 +262,6 @@ var quiz=[
 var box=document.getElementById('quizBox'),answered=0,score=0;
 quiz.forEach(function(item,qi){var d=document.createElement('div');d.className='quizQ';d.innerHTML='<b>'+(qi+1)+'. '+item.q+'</b>';var opts=document.createElement('div');opts.className='opts';item.o.forEach(function(txt,oi){var btn=document.createElement('button');btn.className='opt';btn.textContent=txt;btn.addEventListener('click',function(){if(d.dataset.done)return;d.dataset.done='1';answered++;if(oi===item.a){btn.classList.add('correct');score++;}else{btn.classList.add('wrong');opts.children[item.a].classList.add('correct');}d.querySelector('.fb').classList.add('show');document.getElementById('quizScore').textContent='Puntuación: '+score+' / '+quiz.length+(answered===quiz.length?(score>=5?' — Excelente: dominas los mecanismos celulares innatos.':' — Repasa burst, inflamasoma y NK y reintenta recargando la página.'):'');});opts.appendChild(btn);});d.appendChild(opts);var fb=document.createElement('p');fb.className='fb';fb.textContent=item.f;d.appendChild(fb);box.appendChild(d);});
 </script>
+<div style="text-align:right;padding:10px 16px 14px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;color:#978cae">Versión en revisión</div>
 </body>
 </html>
