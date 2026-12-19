@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Janeway Cap. 9: Inmunidad mediada por células T</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4;
+        --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+        --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+        --c1:#e14b3a; --c1-soft:#fdecea;
+        --c2:#c77400; --c2f:#e08a00; --c2-soft:#fef3e2;
+        --c3:#6d4bd8; --c3-soft:#efeafd;
+        --c4:#078475; --c4-soft:#e0f4f1;
+        /* aliases mapped onto the category system */
+        --ink2:var(--muted);
+        --violet:var(--c3); --violet-soft:var(--c3-soft);
+        --teal:var(--c4); --teal-soft:var(--c4-soft);
+        --coral:var(--c1); --coral-soft:var(--c1-soft);
+        --amber:var(--c2); --amber-soft:var(--c2-soft);
+        --green:var(--c4); --green-soft:var(--c4-soft);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c;
+          --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+          --accent:#ffffff;
+          --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg);
+        color:var(--ink);
+        font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        line-height:1.6; font-size:16px;
+      }
+      h1,h2,h3{font-family:"Archivo","Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+      /* ---------- hero ---------- */
+      .hero{background:var(--navy);color:#ffffff;padding:36px 0 30px}
+      .hero-inner{max-width:1060px;margin:0 auto;padding:0 18px}
+      .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+      .badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+        letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+        background:var(--surface);color:var(--muted)}
+      .badge b{color:var(--accent)}
+      .badge.area{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+      .badge.area b{color:inherit}
+      .hero .badge{background:#182a40;border-color:#35506e;color:#d6e2ef}
+      .hero .badge b{color:#ffffff}
+      .hero .badge.area{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+      .hero .badge.area b{color:inherit}
+      .hero h1{font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;font-weight:900;color:#ffffff}
+      .hero h1 .l2{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;color:var(--yellow)}
+      .hero h1 em{font-style:italic}
+      .hero .lede{font-size:clamp(1.02rem,2.4vw,1.2rem);color:#d6e2ef;max-width:46rem;margin:0 0 22px}
+      .chapnav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px;background:#0b1624;
+        border:1px solid #35506e;border-radius:24px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+      .chapnav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;
+        background:#182a40;border:1px solid #35506e;color:#ffffff;text-decoration:none;
+        font-size:.9rem;font-weight:600}
+      .chapnav a:hover{border-color:var(--yellow);color:var(--yellow)}
+      /* ---------- sections ---------- */
+      section{margin-top:44px}
+      .sec-head{margin-bottom:16px}
+      .kicker{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+      .sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+      .sec-head p{color:var(--muted);margin:0;max-width:44rem}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      #linea .card,#diferenciacion .card,#macrofago .card,#cd8 .card{border-radius:24px}
+      .grid{display:grid;gap:14px}
+      .grid.c2{grid-template-columns:repeat(2,1fr)}
+      .grid.c4{grid-template-columns:repeat(4,1fr)}
+      @media (max-width:860px){.grid.c4{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:560px){.grid.c2,.grid.c4{grid-template-columns:1fr}}
+      .idea{border-top:6px solid var(--violet)}
+      .idea.t{border-top-color:var(--teal)} .idea.c{border-top-color:var(--coral)} .idea.a{border-top-color:var(--amber)}
+      .idea h3{margin:0 0 6px;font-size:1.08rem}
+      .idea p{margin:0;color:var(--ink2);font-size:.95rem}
+      .idea .num{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
+      /* route */
+      .route{display:grid;gap:0}
+      .route .step{display:flex;gap:14px;padding:14px 4px;border-bottom:1px dashed var(--line)}
+      .route .step:last-child{border-bottom:none}
+      .route .dot{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--violet-soft);
+        color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+      .route h3{margin:2px 0 3px;font-size:1.02rem}
+      .route p{margin:0;color:var(--ink2);font-size:.94rem}
+      /* ---------- controls ---------- */
+      .btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:10px 18px;font-size:.98rem;font-weight:700;cursor:pointer;min-height:44px}
+      .btn:hover{border-color:var(--accent)}
+      .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+      .btn:disabled{opacity:.45;cursor:default}
+      .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      input[type=range]{width:100%;accent-color:var(--accent);height:36px}
+      .chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:9px 16px;font-size:.95rem;font-weight:700;cursor:pointer;min-height:44px}
+      .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+      .chip.teal[aria-pressed="true"]{background:var(--c4);border-color:var(--c4);color:#fff}
+      .readout{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+      .stat{flex:1 1 130px;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:10px 14px}
+      .stat .k{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+      .stat .v{font-size:1.35rem;font-weight:800;line-height:1.2}
+      .stat .v small{font-size:.85rem;font-weight:600;color:var(--ink2)}
+      .phase{display:inline-block;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-size:.9rem}
+      .note{border-radius:20px;padding:12px 16px;font-size:.95rem;margin-top:14px}
+      .note.v{background:var(--violet-soft)} .note.t{background:var(--teal-soft)}
+      .note.c{background:var(--coral-soft)} .note.g{background:var(--green-soft)} .note.a{background:var(--amber-soft)}
+      .note p{margin:0}
+      svg text{font-family:inherit}
+      /* differentiation result */
+      .subset-hero{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+      .subset-badge{flex:0 0 auto;width:86px;height:86px;border-radius:20px;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+      .subset-badge .big{font-size:1.5rem}
+      .subset-badge .small{font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;opacity:.9}
+      dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;font-size:.95rem}
+      dl.facts dt{font-weight:800;color:var(--ink2)}
+      dl.facts dd{margin:0}
+      /* macrophage sim */
+      .dots{display:flex;flex-wrap:wrap;gap:4px;min-height:56px;align-content:flex-start;margin-top:8px}
+      .dots i{width:13px;height:13px;border-radius:50%;background:var(--coral);display:block}
+      .dots i.dead{background:var(--line)}
+      .bar{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:6px}
+      .bar > div{height:100%;border-radius:999px;transition:width .5s ease}
+      /* CD8 stage */
+      .stagebox{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:10px}
+      .stagebox svg{width:100%;height:auto;display:block}
+      .stepdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+      .stepdots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+      .stepdots i.on{background:var(--violet)}
+      /* subset cards */
+      .subcard h3{margin:0 0 2px;font-size:1.15rem}
+      .subcard .tf{font-weight:800;font-size:.85rem}
+      .subcard p{margin:6px 0 0;color:var(--ink2);font-size:.93rem}
+      .subcard .cyto{font-size:.9rem;color:var(--ink);margin-top:8px}
+      .subcard .cyto b{color:var(--ink2);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;display:block}
+      /* quiz */
+      .q{border-bottom:1px dashed var(--line);padding:18px 0}
+      .q:first-of-type{padding-top:4px}.q:last-of-type{border-bottom:none}
+      .q h3{margin:0 0 10px;font-size:1.02rem;font-family:inherit;font-weight:700}
+      .opts{display:grid;gap:8px}
+      .opt{text-align:left;appearance:none;border:1px solid var(--line);background:var(--surface);
+        border-radius:18px;padding:11px 14px;font-size:.96rem;cursor:pointer;color:var(--ink);min-height:44px;width:100%}
+      .opt:hover{border-color:var(--accent)}
+      .opt.right{border-color:var(--green);background:var(--green-soft);font-weight:700}
+      .opt.wrong{border-color:var(--coral);background:var(--coral-soft)}
+      .opt:disabled{cursor:default;opacity:.92}
+      .fb{margin-top:10px;font-size:.94rem;display:none}
+      .fb.show{display:block}
+      .fb.ok{color:var(--green)} .fb.bad{color:var(--coral)}
+      .score{font-weight:800;font-size:1.05rem}
+      footer{background:var(--navy);color:#cbd8e6;margin-top:52px;padding:28px 0 32px;font-size:.9rem}
+      .foot-inner{max-width:1060px;margin:0 auto;padding:0 18px}
+      footer .badges{margin-bottom:10px}
+      footer .badge{background:#182a40;border-color:#35506e;color:#cbd8e6}
+      footer .badge b{color:#ffffff}
+      footer .badge.area{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+      footer .badge.area b{color:inherit}
+      footer p{margin:0;max-width:60rem}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{transition:none !important;animation:none !important}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badges">
+          <span class="badge area">Área · <b>Inmuno Interactiva</b></span>
+          <span class="badge">Serie Janeway · <b>Immunobiology, 10.ª ed.</b></span>
+          <span class="badge">Capítulo 9 · <b>T Cell-Mediated Immunity</b></span>
+        </div>
+        <h1>Inmunidad mediada<br /><span class="l2">por <em>células T</em></span></h1>
+        <p class="lede">
+          Un linfocito T virgen que por fin encuentra su antígeno no se limita a «activarse»:
+          se clona por miles, elige un oficio según las citocinas que lo rodean y sale a los tejidos
+          a matar células infectadas, encender macrófagos o coordinar a otras células. Este capítulo
+          es la historia completa de ese viaje — y aquí la vas a recorrer moviendo las piezas tú.
+        </p>
+        <nav class="chapnav" aria-label="Secciones de la app">
+          <a href="#panorama">Panorama del capítulo</a>
+          <a href="#linea">La respuesta en el tiempo</a>
+          <a href="#diferenciacion">Laboratorio de diferenciación</a>
+          <a href="#macrofago">TH1 y el macrófago</a>
+          <a href="#cd8">CD8: matar con precisión</a>
+          <a href="#subconjuntos">Los subconjuntos</a>
+          <a href="#quiz">Pon a prueba lo aprendido</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- ================= PANORAMA ================= -->
+      <section id="panorama">
+        <div class="sec-head">
+          <span class="kicker">Panorama del capítulo</span>
+          <h2>El capítulo en cuatro ideas</h2>
+          <p>Si solo te quedaras con esto, ya tendrías el mapa mental del capítulo 9. Todo lo demás de la página es estas cuatro ideas puestas en movimiento.</p>
+        </div>
+        <div class="grid c4">
+          <div class="card idea">
+            <span class="num">Idea 1</span>
+            <h3>Del ganglio al tejido</h3>
+            <p>Las células dendríticas presentan el antígeno en el ganglio linfático; los T efectores que nacen ahí cambian sus moléculas de adhesión y quimiocinas para <strong>salir a los tejidos periféricos</strong>, donde ya no necesitan coestimulación para actuar.</p>
+          </div>
+          <div class="card idea t">
+            <span class="num">Idea 2</span>
+            <h3>Las citocinas eligen el oficio</h3>
+            <p>Un CD4 virgen puede volverse TH1, TH2, TH17, TFH o Treg. Lo decide el <strong>cóctel de citocinas</strong> presente al activarse, que enciende un factor de transcripción maestro (T-bet, GATA3, RORγt, Bcl6, FoxP3).</p>
+          </div>
+          <div class="card idea c">
+            <span class="num">Idea 3</span>
+            <h3>Cada efector, una tarea</h3>
+            <p>TH1 activa macrófagos para matar patógenos intracelulares; TH2 combate helmintos; TH17 recluta neutrófilos contra bacterias y hongos extracelulares; TFH ayuda al linfocito B; el CD8 <strong>mata directamente</strong> la célula infectada.</p>
+          </div>
+          <div class="card idea a">
+            <span class="num">Idea 4</span>
+            <h3>Expansión, contracción, memoria</h3>
+            <p>Tras el pico de la respuesta, ~90–95&nbsp;% de los efectores muere por apoptosis. Los supervivientes forman la <strong>memoria</strong>: células centrales, efectoras y residentes en tejidos, listas para responder más rápido la próxima vez.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 6px">La ruta del capítulo, paso a paso</h3>
+          <div class="route">
+            <div class="step"><div class="dot">1</div><div>
+              <h3>Imprimación (priming) en el ganglio</h3>
+              <p>La célula dendrítica madura presenta péptido–MHC al T virgen con coestimulación CD80/86–CD28 e IL-2: arranca la expansión clonal.</p>
+            </div></div>
+            <div class="step"><div class="dot">2</div><div>
+              <h3>Diferenciación del CD4</h3>
+              <p>Las citocinas del entorno (IL-12, IL-4, IL-6 + TGF-β, IL-21…) polarizan al CD4 hacia el subconjunto que mejor combate al tipo de patógeno detectado.</p>
+            </div></div>
+            <div class="step"><div class="dot">3</div><div>
+              <h3>Salida y entrada a los tejidos</h3>
+              <p>El efector pierde CCR7/CD62L y gana integrinas (VLA-4, LFA-1) y receptores de quimiocinas inflamatorias: entra al tejido infectado cruzando el endotelio activado.</p>
+            </div></div>
+            <div class="step"><div class="dot">4</div><div>
+              <h3>Funciones efectoras</h3>
+              <p>CD8 citotóxico (perforina y granzimas), TH1 que activa al macrófago (IFN-γ + CD40L), TH2, TH17 y TFH cumplen su programa en el sitio de infección.</p>
+            </div></div>
+            <div class="step"><div class="dot">5</div><div>
+              <h3>Resolución y memoria</h3>
+              <p>Eliminado el patógeno, la contracción poda la población efectora y quedan células de memoria de larga vida, incluidas las residentes (TRM) que vigilan las barreras.</p>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LÍNEA DE TIEMPO ================= -->
+      <section id="linea">
+        <div class="sec-head">
+          <span class="kicker">Simulador 1</span>
+          <h2>Simulador 1 · La respuesta T en el tiempo</h2>
+          <p>Arrastra el deslizador por los días de una respuesta primaria y observa cómo crece, se contrae y perdura la población de linfocitos T específicos de un antígeno (escala logarítmica, valores ilustrativos del orden de magnitud descrito en el capítulo).</p>
+        </div>
+        <div class="card">
+          <svg id="curveSvg" viewBox="0 0 640 240" role="img" aria-label="Curva de expansión, contracción y memoria de linfocitos T">
+            <line x1="52" y1="200" x2="620" y2="200" stroke="var(--line)" stroke-width="2"/>
+            <line x1="52" y1="30" x2="52" y2="200" stroke="var(--line)" stroke-width="2"/>
+            <text x="10" y="40" fill="var(--ink2)" font-size="12">10⁵</text>
+            <text x="10" y="105" fill="var(--ink2)" font-size="12">10³</text>
+            <text x="16" y="170" fill="var(--ink2)" font-size="12">10¹</text>
+            <text x="52" y="222" fill="var(--ink2)" font-size="12">día 0</text>
+            <text x="300" y="222" fill="var(--ink2)" font-size="12">día 30</text>
+            <text x="560" y="222" fill="var(--ink2)" font-size="12">día 60</text>
+            <path id="curvePath" fill="none" stroke="var(--violet)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle id="curveDot" r="8" fill="var(--teal)" stroke="var(--surface)" stroke-width="3"/>
+          </svg>
+          <label for="dayRange" style="font-weight:700">Día desde el encuentro con el antígeno: <span id="dayLabel">0</span></label>
+          <input type="range" id="dayRange" min="0" max="60" step="1" value="0" />
+          <div class="readout">
+            <div class="stat"><div class="k">Fase</div><div class="v"><span class="phase" id="phaseLabel">Latencia</span></div></div>
+            <div class="stat"><div class="k">T específicos (aprox.)</div><div class="v" id="cellCount">~100</div></div>
+            <div class="stat"><div class="k">Qué está pasando</div><div class="v" style="font-size:1rem;font-weight:600" id="phaseText">Los precursores vírgenes son escasos: quizá 1 de cada 10⁵–10⁶ linfocitos reconoce este antígeno.</div></div>
+          </div>
+          <div class="note v"><p><strong>La idea del capítulo:</strong> en el pico (días 7–8) un solo clon puede multiplicarse más de 1&nbsp;000 veces; en la contracción muere la gran mayoría, y la memoria que queda es numéricamente pequeña pero cualitativamente distinta: responde en horas, no en días.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= DIFERENCIACIÓN ================= -->
+      <section id="diferenciacion">
+        <div class="sec-head">
+          <span class="kicker">Simulador 2</span>
+          <h2>Simulador 2 · Laboratorio de diferenciación CD4</h2>
+          <p>Un linfocito CD4 virgen acaba de activarse en el ganglio. Tú controlas el cóctel de citocinas que lo baña en ese momento: enciende y apaga citocinas y mira qué subconjunto efector se produce, con su factor de transcripción maestro y su firma funcional.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px">El cóctel de citocinas</h3>
+          <div class="btnrow" style="margin-top:0" role="group" aria-label="Citocinas presentes">
+            <button class="chip" data-cyto="il12" aria-pressed="false">IL-12</button>
+            <button class="chip" data-cyto="il4" aria-pressed="false">IL-4</button>
+            <button class="chip" data-cyto="il6" aria-pressed="false">IL-6</button>
+            <button class="chip" data-cyto="tgfb" aria-pressed="false">TGF-β</button>
+            <button class="chip" data-cyto="il21" aria-pressed="false">IL-21</button>
+            <button class="chip" data-cyto="il2" aria-pressed="false">IL-2 alta</button>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="presetBacteria">Escenario: bacteria intracelular</button>
+            <button class="btn" id="presetHelminto">Escenario: helminto</button>
+            <button class="btn" id="presetHongo">Escenario: hongo / bacteria extracelular</button>
+            <button class="btn" id="presetReset">Limpiar el cóctel</button>
+          </div>
+          <hr style="border:none;border-top:1px dashed var(--line);margin:20px 0" />
+          <div class="subset-hero">
+            <div class="subset-badge" id="subBadge" style="background:#8a93a6">
+              <span class="big" id="subBadgeBig">TH0</span>
+              <span class="small">subconjunto</span>
+            </div>
+            <div style="flex:1 1 260px">
+              <h3 id="subName" style="margin:0;font-size:1.3rem">Sin polarizar (TH0)</h3>
+              <p id="subDesc" style="margin:4px 0 0;color:var(--ink2)">Todavía no hay una señal polarizante dominante. El CD4 virgen produce sobre todo IL-2 y espera instrucciones: las citocinas del entorno decidirán su destino.</p>
+              <dl class="facts">
+                <dt>Factor maestro</dt><dd id="subTF">— (ninguno dominante)</dd>
+                <dt>Citocinas que produce</dt><dd id="subCyto">IL-2</dd>
+                <dt>Su trabajo</dt><dd id="subJob">Esperar la señal polarizante de la inmunidad innata y de la célula dendrítica.</dd>
+                <dt>Si falla o sobra…</dt><dd id="subRisk">Sin polarización adecuada, la respuesta efectora llega tarde o con el programa equivocado.</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="note a" id="subNote"><p><strong>Regla de oro del capítulo:</strong> la inmunidad innata «lee» el tipo de patógeno y traduce esa lectura a citocinas; el CD4 solo obedece. Por eso el mismo linfocito virgen puede acabar en oficios tan distintos.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= MACRÓFAGO ================= -->
+      <section id="macrofago">
+        <div class="sec-head">
+          <span class="kicker">Simulador 3</span>
+          <h2>Simulador 3 · TH1 enciende al macrófago</h2>
+          <p>Un macrófago ha fagocitado bacterias que sobreviven dentro de sus fagosomas (piensa en <em>Mycobacterium tuberculosis</em>). Solo no puede matarlas. El TH1 lo activa con <strong>dos señales</strong>: IFN-γ y el contacto CD40L–CD40. Prueba qué pasa con cada combinación, ronda a ronda.</p>
+        </div>
+        <div class="card">
+          <div class="btnrow" style="margin-top:0" role="group" aria-label="Señales del TH1">
+            <button class="chip teal" id="tglIfn" aria-pressed="false">Señal 1 · IFN-γ</button>
+            <button class="chip teal" id="tglCd40" aria-pressed="false">Señal 2 · CD40L–CD40</button>
+          </div>
+          <div class="readout">
+            <div class="stat"><div class="k">Bacterias vivas</div><div class="v" id="bactCount">80</div></div>
+            <div class="stat"><div class="k">Estado del macrófago</div><div class="v" style="font-size:1.05rem" id="macroState">En reposo</div></div>
+            <div class="stat"><div class="k">Ronda</div><div class="v" id="roundCount">0</div></div>
+          </div>
+          <div class="k" style="font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)">Carga bacteriana intracelular</div>
+          <div class="bar"><div id="bactBar" style="width:40%;background:var(--coral)"></div></div>
+          <div class="dots" id="bactDots" aria-hidden="true"></div>
+          <div class="btnrow">
+            <button class="btn primary" id="btnRound">Avanzar una ronda</button>
+            <button class="btn" id="btnMacroReset">Reiniciar simulación</button>
+          </div>
+          <div class="note t" id="macroNote"><p>Sin señales del TH1, las bacterias intracelulares se multiplican dentro del macrófago: la fagocitosis por sí sola no basta contra patógenos que bloquean la fusión fagosoma–lisosoma.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= CD8 ================= -->
+      <section id="cd8">
+        <div class="sec-head">
+          <span class="kicker">Simulador 4</span>
+          <h2>Simulador 4 · CD8 citotóxico: matar con precisión</h2>
+          <p>El linfocito T citotóxico reconoce péptido–MHC clase I en una célula infectada por virus y la elimina sin dañar a las vecinas. Avanza paso a paso (o dale reproducir) y observa la sinapsis citotóxica.</p>
+        </div>
+        <div class="card">
+          <div class="stagebox">
+            <svg id="cd8Svg" viewBox="0 0 640 260" role="img" aria-label="Sinapsis citotóxica entre un linfocito CD8 y una célula infectada">
+              <!-- target cell -->
+              <g id="targetCell">
+                <circle id="targetBody" cx="430" cy="130" r="88" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+                <circle cx="430" cy="130" r="34" fill="var(--surface)" stroke="var(--amber)" stroke-width="2"/>
+                <text x="430" y="126" text-anchor="middle" fill="var(--ink2)" font-size="12">núcleo</text>
+                <text x="430" y="242" text-anchor="middle" fill="var(--ink2)" font-size="13" font-weight="700">célula infectada (péptido–MHC I)</text>
+                <g id="virusDots" fill="var(--coral)">
+                  <circle cx="392" cy="88" r="6"/><circle cx="470" cy="92" r="6"/><circle cx="478" cy="168" r="6"/><circle cx="388" cy="172" r="6"/>
+                </g>
+                <g id="blebs" fill="none" stroke="var(--coral)" stroke-width="3" opacity="0">
+                  <circle cx="352" cy="70" r="12"/><circle cx="512" cy="66" r="14"/><circle cx="520" cy="196" r="12"/><circle cx="346" cy="198" r="10"/>
+                </g>
+              </g>
+              <!-- CTL -->
+              <g id="ctlCell">
+                <circle cx="150" cy="130" r="62" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="3"/>
+                <circle cx="150" cy="130" r="24" fill="var(--surface)" stroke="var(--violet)" stroke-width="2"/>
+                <text x="150" y="226" text-anchor="middle" fill="var(--ink2)" font-size="13" font-weight="700">linfocito T CD8</text>
+                <g id="granules" fill="var(--violet)">
+                  <circle class="gr" cx="128" cy="104" r="6"/><circle class="gr" cx="168" cy="100" r="6"/>
+                  <circle class="gr" cx="176" cy="140" r="6"/><circle class="gr" cx="126" cy="152" r="6"/>
+                  <circle class="gr" cx="152" cy="168" r="6"/>
+                </g>
+              </g>
+              <!-- perforin pores -->
+              <g id="pores" stroke="var(--teal)" stroke-width="5" stroke-linecap="round" opacity="0">
+                <line x1="330" y1="96" x2="330" y2="118"/><line x1="322" y1="130" x2="322" y2="152"/><line x1="330" y1="156" x2="330" y2="178"/>
+              </g>
+            </svg>
+            <div class="stepdots" id="cd8Dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <h3 id="cd8Title" style="margin:16px 0 4px">Paso 1 · Reconocimiento específico</h3>
+          <p id="cd8Text" style="margin:0;color:var(--ink2)">El TCR del CD8 reconoce el péptido viral presentado por MHC clase I. LFA-1 se une a ICAM-1 y la pareja forma una sinapsis inmunitaria estable y polarizada: la muerte será quirúrgica, no a ciegas.</p>
+          <div class="btnrow">
+            <button class="btn" id="cd8Prev">← Paso anterior</button>
+            <button class="btn primary" id="cd8Next">Paso siguiente →</button>
+            <button class="btn" id="cd8Play">▶ Reproducir todo</button>
+          </div>
+          <div class="note v"><p><strong>Segunda vía de muerte:</strong> además de perforina/granzimas, el CD8 puede unir <strong>FasL a Fas (CD95)</strong> en la célula diana y disparar la misma cascada de caspasas. Y un detalle elegante del capítulo: la perforina necesita entrar con la granzima; por separado, ninguna mata bien.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= SUBCONJUNTOS ================= -->
+      <section id="subconjuntos">
+        <div class="sec-head">
+          <span class="kicker">Los subconjuntos</span>
+          <h2>Los subconjuntos CD4, de un vistazo</h2>
+          <p>La tabla mental que el capítulo construye poco a poco: quién los induce, quién los dirige, qué secretan y contra qué pelean.</p>
+        </div>
+        <div class="grid c2">
+          <div class="card subcard" style="border-top:6px solid var(--c4)">
+            <h3>TH1</h3><div class="tf" style="color:var(--teal)">T-bet · inducido por IL-12 e IFN-γ</div>
+            <p>El especialista en patógenos <strong>intracelulares</strong>: activa macrófagos, ayuda a producir IgG opsonizante y sostiene la inmunidad celular.</p>
+            <div class="cyto"><b>Secreta</b>IFN-γ, TNF, IL-2</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Defectos del eje IL-12/IFN-γ → infecciones por micobacterias y <em>Salmonella</em>.</div>
+          </div>
+          <div class="card subcard" style="border-top:6px solid var(--c3)">
+            <h3>TH2</h3><div class="tf" style="color:var(--violet)">GATA3 · inducido por IL-4</div>
+            <p>El especialista en <strong>helmintos</strong> y barreras mucosas: recluta eosinófilos y mastocitos y promueve IgE. Desregulado, es el motor de la alergia.</p>
+            <div class="cyto"><b>Secreta</b>IL-4, IL-5, IL-13</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Asma y dermatitis atópica: exceso de programa TH2.</div>
+          </div>
+          <div class="card subcard" style="border-top:6px solid var(--c1)">
+            <h3>TH17</h3><div class="tf" style="color:var(--coral)">RORγt · inducido por IL-6 + TGF-β (+ IL-23)</div>
+            <p>El reclutador de <strong>neutrófilos</strong> en piel y mucosas contra bacterias y hongos extracelulares; refuerza la barrera epitelial.</p>
+            <div class="cyto"><b>Secreta</b>IL-17A/F, IL-22</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Defectos de IL-17 → candidiasis mucocutánea crónica; exceso → psoriasis y otras autoinmunidades.</div>
+          </div>
+          <div class="card subcard" style="border-top:6px solid var(--c2f)">
+            <h3>TFH</h3><div class="tf" style="color:var(--amber)">Bcl6 · inducido por IL-6 e IL-21</div>
+            <p>El ayudante del <strong>centro germinal</strong>: con CXCR5 migra al folículo y entrega IL-21 y CD40L al linfocito B para maduración de afinidad y cambio de clase.</p>
+            <div class="cyto"><b>Secreta</b>IL-21, IL-4</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Sin TFH no hay anticuerpos de alta afinidad ni memoria B duradera.</div>
+          </div>
+          <div class="card subcard" style="border-top:6px solid var(--c4)">
+            <h3>Treg</h3><div class="tf" style="color:var(--green)">FoxP3 · tímico (tTreg) o inducido por TGF-β (pTreg)</div>
+            <p>El freno del sistema: suprime a los efectores con IL-10, TGF-β y consumo de IL-2 vía CD25, y mantiene la tolerancia a lo propio.</p>
+            <div class="cyto"><b>Secreta</b>IL-10, TGF-β</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Mutaciones en FOXP3 → síndrome IPEX, autoinmunidad multisistémica desde el nacimiento.</div>
+          </div>
+          <div class="card subcard" style="border-top:6px solid var(--muted)">
+            <h3>CD8 citotóxico (CTL)</h3><div class="tf" style="color:var(--ink2)">Eomes / T-bet · reconoce péptido–MHC I</div>
+            <p>El ejecutor: mata células infectadas por virus o tumorales con perforina, granzimas y FasL, y secreta IFN-γ y TNF.</p>
+            <div class="cyto"><b>Armas</b>Perforina, granzima B, FasL</div>
+            <div class="cyto"><b>Ejemplo clínico</b>Defectos de perforina → linfohistiocitosis hemofagocítica familiar.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="quiz">
+        <div class="sec-head">
+          <span class="kicker">Pon a prueba lo aprendido</span>
+          <h2>Comprueba el capítulo</h2>
+          <p>Seis preguntas en el espíritu del Janeway: mecanismo primero, memoria después. Responde y recibe la explicación al instante.</p>
+        </div>
+        <div class="card">
+          <p class="score" id="scoreLine">Puntuación: 0 / 6</p>
+          <div id="quizBox"></div>
+          <div class="btnrow">
+            <button class="btn" id="quizReset">Reiniciar el quiz</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="badges">
+          <span class="badge area">Área · <b>Inmuno Interactiva</b></span>
+          <span class="badge">Basado en <b>Janeway's Immunobiology, 10.ª edición — Capítulo 9: T Cell-Mediated Immunity</b></span>
+        </div>
+        <p>Material de estudio interactivo. Los valores numéricos de las simulaciones son ilustrativos del orden de magnitud y de la lógica del mecanismo descritos en el capítulo; las decisiones clínicas reales se basan en la valoración integral del paciente.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+
+        /* ============ SIM 1: línea de tiempo ============ */
+        var dayRange=$("dayRange"), dayLabel=$("dayLabel"), phaseLabel=$("phaseLabel"),
+            cellCount=$("cellCount"), phaseText=$("phaseText"),
+            curvePath=$("curvePath"), curveDot=$("curveDot");
+
+        function cellsAt(day){
+          // piecewise model (log10 of cell count)
+          var log;
+          if(day<=1){ log = 2 + day*0.4; }
+          else if(day<=8){ log = 2.4 + (day-1)*(2.9/7); }        // expansion to ~10^5.3
+          else if(day<=30){ log = 5.3 - (day-8)*(1.6/22); }        // contraction
+          else { log = 3.7 - (day-30)*0.004; }                    // memory plateau
+          return log;
+        }
+        function fmtCells(log){
+          var n=Math.pow(10,log);
+          if(n>=1000) return "~"+Math.round(n).toLocaleString("es-MX");
+          return "~"+Math.round(n);
+        }
+        function phaseAt(day){
+          if(day<2) return ["Latencia","Las células dendríticas migran al ganglio y presentan el antígeno; los precursores vírgenes específicos son todavía muy escasos."];
+          if(day<8) return ["Expansión clonal","División cada pocas horas impulsada por IL-2: el clon crece de forma explosiva y sus células se diferencian a efectoras."];
+          if(day<15) return ["Pico y acción efectora","Los efectores salen a los tejidos: CD8 citotóxicos y CD4 polarizados combaten la infección en el sitio."];
+          if(day<35) return ["Contracción","Resuelto el estímulo, ~90–95 % de los efectores muere por apoptosis (vía Bim) al caer la IL-2 y la coestimulación."];
+          return ["Memoria","Queda una población pequeña y longeva: memoria central (ganglios), efectora (tejidos) y residente (TRM), con respuesta secundaria mucho más rápida."];
+        }
+        function buildCurve(){
+          var pts=[];
+          for(var d=0; d<=60; d+=1.5){
+            var x = 52 + (d/60)*568;
+            var y = 200 - ((cellsAt(d)-1)/4.6)*170;
+            pts.push((d===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1));
+          }
+          curvePath.setAttribute("d", pts.join(" "));
+        }
+        function updateDay(){
+          var day=parseInt(dayRange.value,10);
+          dayLabel.textContent=day;
+          var log=cellsAt(day);
+          cellCount.textContent=fmtCells(log);
+          var ph=phaseAt(day);
+          phaseLabel.textContent=ph[0];
+          phaseText.textContent=ph[1];
+          var x=52+(day/60)*568, y=200-((log-1)/4.6)*170;
+          curveDot.setAttribute("cx",x); curveDot.setAttribute("cy",y);
+        }
+        buildCurve(); updateDay();
+        dayRange.addEventListener("input", updateDay);
+
+        /* ============ SIM 2: diferenciación ============ */
+        var cytoState={il12:false,il4:false,il6:false,tgfb:false,il21:false,il2:false};
+        var chips=document.querySelectorAll("[data-cyto]");
+        function setChips(){
+          chips.forEach(function(ch){
+            ch.setAttribute("aria-pressed", cytoState[ch.getAttribute("data-cyto")] ? "true":"false");
+          });
+        }
+        var SUBSETS={
+          th0:{name:"Sin polarizar (TH0)",color:"#8a93a6",badge:"TH0",
+            desc:"Todavía no hay una señal polarizante dominante. El CD4 virgen produce sobre todo IL-2 y espera instrucciones: las citocinas del entorno decidirán su destino.",
+            tf:"— (ninguno dominante)", cyto:"IL-2",
+            job:"Esperar la señal polarizante de la inmunidad innata y de la célula dendrítica.",
+            risk:"Sin polarización adecuada, la respuesta efectora llega tarde o con el programa equivocado para ese patógeno.",
+            note:"<strong>Regla de oro del capítulo:</strong> la inmunidad innata «lee» el tipo de patógeno y traduce esa lectura a citocinas; el CD4 solo obedece. Enciende alguna citocina y observa."},
+          th1:{name:"TH1 — inmunidad celular",color:"#078475",badge:"TH1",
+            desc:"La IL-12 de la célula dendrítica (reforzada por IFN-γ) polariza al CD4 hacia TH1: el programa contra patógenos que viven dentro de las células.",
+            tf:"T-bet", cyto:"IFN-γ, TNF, IL-2",
+            job:"Activar macrófagos (IFN-γ + CD40L) para matar patógenos intracelulares y apoyar IgG opsonizante.",
+            risk:"Su defecto (eje IL-12/IFN-γ) causa infecciones por micobacterias; su exceso alimenta inflamación crónica y autoinmunidad.",
+            note:"<strong>Por qué funciona:</strong> IL-12 → STAT4 → T-bet, y T-bet reprime los programas TH2 y TH17. Cada factor maestro bloquea a los rivales: la decisión es casi excluyente."},
+          th2:{name:"TH2 — respuesta a helmintos",color:"#6d4bd8",badge:"TH2",
+            desc:"La IL-4 (de mastocitos, basófilos y otros TH2) polariza hacia TH2: el programa de las barreras y los parásitos demasiado grandes para fagocitar.",
+            tf:"GATA3", cyto:"IL-4, IL-5, IL-13",
+            job:"Reclutar eosinófilos (IL-5), promover IgE y moco (IL-4/IL-13) para expulsar helmintos de las mucosas.",
+            risk:"El mismo programa, dirigido contra antígenos inocuos, produce alergia y asma.",
+            note:"<strong>Detalle fino:</strong> IL-4 → STAT6 → GATA3, y la propia IL-4 que secreta el TH2 refuerza el programa en sus vecinos: un bucle de retroalimentación positiva."},
+          th17:{name:"TH17 — defensa de barreras",color:"#e14b3a",badge:"TH17",
+            desc:"IL-6 junto con TGF-β (y luego IL-23 para estabilizar) genera TH17: el programa de piel y mucosas contra bacterias y hongos extracelulares.",
+            tf:"RORγt", cyto:"IL-17A, IL-17F, IL-22",
+            job:"Reclutar neutrófilos vía IL-17 y reforzar la barrera epitelial con IL-22 y péptidos antimicrobianos.",
+            risk:"Defectos de IL-17 → candidiasis mucocutánea; exceso de TH17 → psoriasis, artritis y otras enfermedades autoinmunes.",
+            note:"<strong>La paradoja del TGF-β:</strong> solo, favorece Treg; acompañado de IL-6, la balanza cae a TH17. El contexto, no la citocina aislada, decide."},
+          tfh:{name:"TFH — ayuda al linfocito B",color:"#e08a00",badge:"TFH",
+            desc:"IL-21 e IL-6 empujan el programa folicular: el TFH expresa CXCR5, migra al folículo y se convierte en el socio indispensable del linfocito B.",
+            tf:"Bcl6", cyto:"IL-21, IL-4",
+            job:"En el centro germinal: selección de B de alta afinidad, cambio de clase y generación de células plasmáticas y memoria B.",
+            risk:"Sin TFH, los anticuerpos son de baja afinidad y corta vida; su desregulación se asocia a autoinmunidad humoral.",
+            note:"<strong>Conexión entre capítulos:</strong> el TFH es el puente entre este capítulo y la respuesta humoral: sin ayuda T no hay centro germinal maduro."},
+          treg:{name:"Treg inducido — el freno periférico",color:"#101c2c",badge:"Treg",
+            desc:"TGF-β sin IL-6, con IL-2 abundante, induce FoxP3 fuera del timo: nace un regulador periférico (pTreg) especializado en apagar respuestas innecesarias.",
+            tf:"FoxP3", cyto:"IL-10, TGF-β (y consumo de IL-2 vía CD25)",
+            job:"Suprimir efectores en mucosas y tejidos, mantener tolerancia a antígenos inocuos y a lo propio.",
+            risk:"Si FoxP3 falla por completo (IPEX), la autoinmunidad multisistémica aparece desde los primeros meses de vida.",
+            note:"<strong>Mismo ingrediente, destino opuesto:</strong> TGF-β + IL-6 = TH17 (atacar); TGF-β + IL-2 sin IL-6 = Treg (frenar). Por eso el laboratorio premia las combinaciones, no las citocinas sueltas."}
+        };
+        function resolveSubset(){
+          var s=cytoState;
+          if(s.il6 && s.tgfb) return SUBSETS.th17;
+          if(s.tgfb && s.il2 && !s.il6) return SUBSETS.treg;
+          if(s.il21 || (s.il6 && !s.tgfb)) return SUBSETS.tfh;
+          if(s.il12) return SUBSETS.th1;
+          if(s.il4) return SUBSETS.th2;
+          if(s.tgfb) return SUBSETS.treg;
+          return SUBSETS.th0;
+        }
+        function renderSubset(){
+          var r=resolveSubset();
+          $("subBadge").style.background=r.color;
+          $("subBadgeBig").textContent=r.badge;
+          $("subName").textContent=r.name;
+          $("subDesc").textContent=r.desc;
+          $("subTF").textContent=r.tf;
+          $("subCyto").textContent=r.cyto;
+          $("subJob").textContent=r.job;
+          $("subRisk").textContent=r.risk;
+          $("subNote").innerHTML="<p>"+r.note+"</p>";
+        }
+        chips.forEach(function(ch){
+          ch.addEventListener("click", function(){
+            var k=ch.getAttribute("data-cyto");
+            cytoState[k]=!cytoState[k];
+            setChips(); renderSubset();
+          });
+        });
+        function setPreset(obj){
+          Object.keys(cytoState).forEach(function(k){ cytoState[k]=!!obj[k]; });
+          setChips(); renderSubset();
+        }
+        $("presetBacteria").addEventListener("click", function(){ setPreset({il12:true}); });
+        $("presetHelminto").addEventListener("click", function(){ setPreset({il4:true}); });
+        $("presetHongo").addEventListener("click", function(){ setPreset({il6:true, tgfb:true}); });
+        $("presetReset").addEventListener("click", function(){ setPreset({}); });
+        setChips(); renderSubset();
+
+        /* ============ SIM 3: macrófago ============ */
+        var bact=80, round=0, ifn=false, cd40=false;
+        function renderDots(){
+          var box=$("bactDots"); box.innerHTML="";
+          var shown=Math.min(bact,120);
+          for(var i=0;i<shown;i++){ var d=document.createElement("i"); box.appendChild(d); }
+        }
+        function renderMacro(msg){
+          $("bactCount").textContent=bact;
+          $("roundCount").textContent=round;
+          $("bactBar").style.width=Math.min(100, bact/2)+"%";
+          $("macroState").textContent = (ifn&&cd40) ? "Activado clásico (M1)" : (ifn||cd40) ? "Parcialmente activado" : "En reposo";
+          if(msg) $("macroNote").innerHTML="<p>"+msg+"</p>";
+          renderDots();
+        }
+        function toggleBtn(btn, val){ btn.setAttribute("aria-pressed", val?"true":"false"); }
+        $("tglIfn").addEventListener("click", function(){ ifn=!ifn; toggleBtn(this, ifn); renderMacro(); });
+        $("tglCd40").addEventListener("click", function(){ cd40=!cd40; toggleBtn(this, cd40); renderMacro(); });
+        $("btnRound").addEventListener("click", function(){
+          round++;
+          var msg;
+          if(ifn && cd40){
+            bact=Math.max(0, Math.round(bact*0.3));
+            msg="Con <strong>ambas señales</strong>, el macrófago fusiona fagosoma y lisosoma, produce especies reactivas de oxígeno y nitrógeno y destruye las bacterias: la carga cae en picado. Así se forman y mantienen los granulomas que contienen a <em>M. tuberculosis</em>.";
+          } else if(ifn){
+            bact=Math.round(bact*0.75);
+            msg="Solo IFN-γ: el macrófago mejora algo su maquinaria microbicida, pero sin la segunda señal la activación es incompleta y las bacterias resisten.";
+          } else if(cd40){
+            bact=Math.round(bact*0.85);
+            msg="Solo CD40L–CD40: hay más TNF y algo de activación, pero sin IFN-γ la destrucción intracelular sigue siendo insuficiente.";
+          } else {
+            bact=Math.min(200, Math.round(bact*1.4));
+            msg="Sin señales del TH1, las bacterias se multiplican dentro del macrófago: la fagocitosis sola no basta contra patógenos intracelulares adaptados.";
+          }
+          if(bact<=2 && ifn && cd40){ msg="<strong>Infección controlada.</strong> La doble señal TH1 (IFN-γ + CD40L) es exactamente lo que falla en los defectos del eje IL-12/IFN-γ: esos pacientes sufren infecciones micobacterianas graves con gérmenes que en otros serían inofensivos."; }
+          renderMacro(msg);
+        });
+        $("btnMacroReset").addEventListener("click", function(){
+          bact=80; round=0; ifn=false; cd40=false;
+          toggleBtn($("tglIfn"),false); toggleBtn($("tglCd40"),false);
+          renderMacro("Sin señales del TH1, las bacterias intracelulares se multiplican dentro del macrófago: la fagocitosis por sí sola no basta contra patógenos que bloquean la fusión fagosoma–lisosoma.");
+        });
+        renderMacro();
+
+        /* ============ SIM 4: CD8 ============ */
+        var cd8Steps=[
+          {t:"Paso 1 · Reconocimiento específico",
+           x:"El TCR del CD8 reconoce el péptido viral presentado por MHC clase I. LFA-1 se une a ICAM-1 y la pareja forma una sinapsis inmunitaria estable y polarizada: la muerte será quirúrgica, no a ciegas.",
+           apply:function(g){ g.granules.setAttribute("transform","translate(0,0)"); g.pores.setAttribute("opacity","0"); g.blebs.setAttribute("opacity","0"); g.target.setAttribute("opacity","1"); g.virus.setAttribute("opacity","1"); }},
+          {t:"Paso 2 · Polarización de los gránulos",
+           x:"El centrosoma del CD8 se reorienta hacia la sinapsis y los gránulos citotóxicos se alinean: perforina y granzimas se liberarán solo hacia la célula diana, protegiendo a las vecinas.",
+           apply:function(g){ g.granules.setAttribute("transform","translate(38,-6)"); }},
+          {t:"Paso 3 · Perforina abre la puerta",
+           x:"La perforina liberada se polimeriza en la membrana de la célula infectada formando poros. Por sí sola haría poco daño: su verdadero papel es dejar pasar a las granzimas al citosol.",
+           apply:function(g){ g.pores.setAttribute("opacity","1"); }},
+          {t:"Paso 4 · Granzimas encienden la apoptosis",
+           x:"La granzima B entra y activa directamente las caspasas y la proteína Bid: la célula infectada inicia su apoptosis ordenada — fragmenta su DNA y expone fosfatidilserina para ser retirada por fagocitos.",
+           apply:function(g){ g.target.setAttribute("opacity","0.75"); }},
+          {t:"Paso 5 · Muerte limpia y CD8 listo para otra",
+           x:"La célula infectada muere en vesículas apoptóticas sin derramar su contenido (sin inflamación innecesaria) y el virus pierde su fábrica. El CD8 se desprende y puede matar de nuevo: un solo CTL elimina muchas dianas en serie.",
+           apply:function(g){ g.blebs.setAttribute("opacity","1"); g.virus.setAttribute("opacity","0.25"); g.target.setAttribute("opacity","0.55"); g.granules.setAttribute("transform","translate(0,0)"); }}
+        ];
+        var cd8Idx=0, cd8Timer=null;
+        var cd8G={ granules:$("granules"), pores:$("pores"), blebs:$("blebs"), target:$("targetBody"), virus:$("virusDots") };
+        function renderCd8(){
+          // reset visual state, then apply steps cumulatively
+          cd8G.granules.setAttribute("transform","translate(0,0)");
+          cd8G.pores.setAttribute("opacity","0"); cd8G.blebs.setAttribute("opacity","0");
+          cd8G.target.setAttribute("opacity","1"); cd8G.virus.setAttribute("opacity","1");
+          for(var i=0;i<=cd8Idx;i++){ cd8Steps[i].apply(cd8G); }
+          $("cd8Title").textContent=cd8Steps[cd8Idx].t;
+          $("cd8Text").textContent=cd8Steps[cd8Idx].x;
+          var dots=$("cd8Dots").children;
+          for(var j=0;j<dots.length;j++){ dots[j].className = j<=cd8Idx ? "on":""; }
+          $("cd8Prev").disabled = cd8Idx===0;
+          $("cd8Next").disabled = cd8Idx===cd8Steps.length-1;
+        }
+        $("cd8Next").addEventListener("click", function(){ if(cd8Idx<cd8Steps.length-1){ cd8Idx++; renderCd8(); } });
+        $("cd8Prev").addEventListener("click", function(){ if(cd8Idx>0){ cd8Idx--; renderCd8(); } });
+        $("cd8Play").addEventListener("click", function(){
+          if(cd8Timer){ clearInterval(cd8Timer); cd8Timer=null; this.textContent="▶ Reproducir todo"; return; }
+          cd8Idx=0; renderCd8();
+          var btn=this; btn.textContent="⏸ Detener";
+          cd8Timer=setInterval(function(){
+            if(cd8Idx<cd8Steps.length-1){ cd8Idx++; renderCd8(); }
+            else { clearInterval(cd8Timer); cd8Timer=null; btn.textContent="▶ Reproducir todo"; }
+          }, 2100);
+        });
+        renderCd8();
+
+        /* ============ QUIZ ============ */
+        var QUESTIONS=[
+          {q:"Una célula dendrítica presenta IL-12 en abundancia al activar a un CD4 virgen. ¿Qué subconjunto se favorece y qué factor lo dirige?",
+           opts:["TH2, dirigido por GATA3","TH1, dirigido por T-bet","TH17, dirigido por RORγt","Treg, dirigido por FoxP3"], right:1,
+           fb:"IL-12 → STAT4 → T-bet: nace el TH1, productor de IFN-γ y activador de macrófagos contra patógenos intracelulares."},
+          {q:"¿Qué combinación de citocinas produce TH17?",
+           opts:["IL-4 sola","IL-12 + IFN-γ","IL-6 + TGF-β (con IL-23 de apoyo)","TGF-β + IL-2 sin IL-6"], right:2,
+           fb:"IL-6 + TGF-β enciende RORγt. El mismo TGF-β, pero con IL-2 y sin IL-6, habría producido un Treg inducido: el contexto manda."},
+          {q:"En la activación clásica del macrófago por el TH1, las dos señales clave son…",
+           opts:["IL-4 e IL-13","IFN-γ y CD40L–CD40","IL-17 e IL-22","Perforina y granzima B"], right:1,
+           fb:"IFN-γ (citocina) más el contacto CD40L–CD40 (señal de membrana). Juntas disparan la maquinaria microbicida; por separado, rinden poco — como viste en el simulador."},
+          {q:"¿Cuál es el papel principal de la perforina en la citotoxicidad CD8?",
+           opts:["Activar directamente las caspasas de la diana","Formar poros que permiten la entrada de las granzimas","Bloquear la replicación viral en el núcleo","Opsonizar la célula infectada"], right:1,
+           fb:"La perforina abre la puerta; quien ejecuta la apoptosis es la granzima B, activando caspasas y Bid. Sin perforina (HLH familiar) el sistema falla por completo."},
+          {q:"Tras eliminar el patógeno, ¿qué ocurre con la población de T efectores?",
+           opts:["Todos se convierten en células de memoria","~90–95 % muere por apoptosis y una minoría forma la memoria","Se quedan en el tejido indefinidamente","Vuelven a ser linfocitos vírgenes"], right:1,
+           fb:"Es la fase de contracción: al caer IL-2 y la coestimulación, la vía intrínseca (Bim) elimina a la gran mayoría. Los supervivientes son la memoria."},
+          {q:"Un paciente con mutación en FOXP3 desarrolla autoinmunidad grave desde el nacimiento (IPEX). ¿Qué población falta?",
+           opts:["Los linfocitos T reguladores","Los TH17","Los linfocitos B de memoria","Los CD8 citotóxicos"], right:0,
+           fb:"FoxP3 es el factor maestro de los Treg. Sin freno regulador, los efectores atacan tejidos propios en varios órganos a la vez."}
+        ];
+        var answered={}, score=0;
+        function renderQuiz(){
+          var box=$("quizBox"); box.innerHTML=""; answered={}; score=0;
+          $("scoreLine").textContent="Puntuación: 0 / "+QUESTIONS.length;
+          QUESTIONS.forEach(function(item, qi){
+            var div=document.createElement("div"); div.className="q";
+            var h=document.createElement("h3"); h.textContent=(qi+1)+". "+item.q; div.appendChild(h);
+            var opts=document.createElement("div"); opts.className="opts";
+            item.opts.forEach(function(opt, oi){
+              var b=document.createElement("button"); b.className="opt"; b.textContent=opt;
+              b.addEventListener("click", function(){
+                if(answered[qi]) return;
+                answered[qi]=true;
+                var buttons=opts.querySelectorAll(".opt");
+                buttons.forEach(function(bb, bi){
+                  bb.disabled=true;
+                  if(bi===item.right) bb.classList.add("right");
+                });
+                var fb=div.querySelector(".fb");
+                if(oi===item.right){ score++; b.classList.add("right"); fb.className="fb show ok"; fb.textContent="✔ Correcto. "+item.fb; }
+                else { b.classList.add("wrong"); fb.className="fb show bad"; fb.textContent="✘ No exactamente. "+item.fb; }
+                $("scoreLine").textContent="Puntuación: "+score+" / "+QUESTIONS.length+(Object.keys(answered).length===QUESTIONS.length ? (score===QUESTIONS.length ? " — Capítulo dominado." : " — Repasa los simuladores y vuelve a intentarlo.") : "");
+              });
+              opts.appendChild(b);
+            });
+            div.appendChild(opts);
+            var fb=document.createElement("div"); fb.className="fb"; div.appendChild(fb);
+            box.appendChild(div);
+          });
+        }
+        $("quizReset").addEventListener("click", renderQuiz);
+        renderQuiz();
+      })();
+    </script>
+  </body>
+</html>

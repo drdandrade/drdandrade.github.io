@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MHC I vs II: la fábrica de presentación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#f4f6f8;
+        --surface:#ffffff;
+        --surface2:#eef1f4;
+        --ink:#131a22;
+        --muted:#5b6b7c;
+        --line:#dde3e9;
+        --navy:#101c2c;
+        --accent:#101c2c;
+        --on-accent:#ffffff;
+        --yellow:#ffd166;
+        --i:#e14b3a;          /* MHC I · categoría 1 */
+        --i-soft:#fdecea;
+        --ii:#078475;         /* MHC II · categoría 4 */
+        --ii-soft:#e0f4f1;
+        --amber:#e08a00;
+        --amber-text:#c77400;
+        --amber-soft:#fef3e2;
+        --good:#078475;
+        --good-soft:#e0f4f1;
+        --bad:#e14b3a;
+        --bad-soft:#fdecea;
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d;
+          --surface:#16202e;
+          --surface2:#1c2a3c;
+          --ink:#eef2f6;
+          --muted:#9fb0c3;
+          --line:#2a3a4e;
+          --accent:#ffffff;
+          --on-accent:#101c2c;
+          --i-soft:#3a1e1a;
+          --ii-soft:#10332f;
+          --amber-soft:#382a12;
+          --good-soft:#10332f;
+          --bad-soft:#3a1e1a;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Manrope", system-ui, sans-serif; font-size:16.5px; line-height:1.6;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 18px 64px; }
+      h1,h2,h3{ font-family:"Archivo","Manrope",sans-serif; line-height:1.12; margin:0; }
+      .mono{ font-family:"Manrope",sans-serif; font-weight:700; }
+
+      /* ---------- HERO ---------- */
+      .hero{ background:var(--navy); color:#ffffff; padding:44px 0 42px; }
+      .hero-inner{ max-width:1060px; margin:0 auto; padding:0 18px; }
+      .hero-top{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+      .tag{
+        font-size:.78rem; font-weight:800;
+        letter-spacing:.08em; text-transform:uppercase;
+        border:1px solid #35506e; border-radius:999px; padding:6px 12px; color:#d6e2ef;
+        background:#182a40;
+      }
+      .tag.badge{ background:var(--yellow); border-color:var(--yellow); color:var(--navy); }
+      .tag.i{ color:#ff9d8a; border-color:var(--i); }
+      .tag.ii{ color:#4fd8c3; border-color:var(--ii); }
+      h1{ font-size:clamp(1.9rem,8vw,5.2rem); font-weight:900; line-height:.95; letter-spacing:-.02em; color:#ffffff; }
+      h1 .vs{ color:#9fb0c3; font-weight:500; }
+      h1 .c1{ color:var(--i); } h1 .c2{ color:#2bb39f; }
+      h1 .h1-sub{
+        display:block; font-family:"Lora",serif; font-style:italic; font-weight:600;
+        color:var(--yellow); letter-spacing:0; line-height:1.08; font-size:.52em; margin-top:10px;
+      }
+      .lede{ font-size:clamp(1.05rem,2.4vw,1.25rem); color:#d6e2ef; max-width:46rem; margin:18px 0 0; }
+      .lede strong{ color:#ffffff; }
+      .hero-duel{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px; box-shadow:0 20px 50px rgba(0,0,0,.35); border-radius:var(--radius); }
+      .duel-card{ border-radius:var(--radius); padding:20px; border:1px solid var(--line); border-top:6px solid var(--line); background:var(--surface); color:var(--ink); }
+      .duel-card.i{ border-top-color:var(--i); } .duel-card.ii{ border-top-color:var(--ii); }
+      .duel-card h3{ font-size:1.35rem; font-weight:800; margin-bottom:4px; }
+      .duel-card.i h3{ color:var(--i); } .duel-card.ii h3{ color:var(--ii); }
+      .duel-card .origin{ font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+      .duel-card p{ margin:10px 0 0; font-size:.98rem; }
+      .duel-card .reads{ margin-top:12px; display:inline-block; font-weight:700; font-size:.92rem; padding:6px 12px; border-radius:999px; }
+      .duel-card.i .reads{ background:var(--i-soft); color:var(--i); }
+      .duel-card.ii .reads{ background:var(--ii-soft); color:var(--ii); }
+      @media (max-width:640px){ .hero-duel{ grid-template-columns:1fr; } }
+
+      .navchips{ display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; }
+      .navchips a{
+        display:inline-flex; align-items:center; min-height:2.25rem; padding:6px 14px;
+        border-radius:999px; background:#182a40; border:1px solid #35506e;
+        color:#ffffff; text-decoration:none; font-weight:700; font-size:.92rem;
+      }
+      .navchips a:hover{ border-color:#9fb0c3; }
+
+      /* ---------- SECTIONS ---------- */
+      section{ margin-top:52px; }
+      .sec-head{ margin-bottom:18px; }
+      .sec-kicker{ font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .sec-head h2{ font-size:clamp(1.55rem,4vw,2.15rem); font-weight:800; margin-top:6px; }
+      .sec-head p{ color:var(--muted); max-width:44rem; margin:8px 0 0; }
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:22px; }
+      @media (max-width:640px){ .panel{ padding:16px; } }
+
+      /* ---------- SIMULATOR ---------- */
+      .cargo-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:18px; }
+      @media (max-width:640px){ .cargo-grid{ grid-template-columns:1fr; } }
+      .cargo{
+        text-align:left; border:1px solid var(--line); background:var(--surface2); border-radius:var(--radius);
+        padding:14px 16px; cursor:pointer; font:inherit; color:var(--ink); width:100%;
+      }
+      .cargo:hover{ border-color:var(--muted); }
+      .cargo.sel-i{ border-color:var(--i); background:var(--i-soft); }
+      .cargo.sel-ii{ border-color:var(--ii); background:var(--ii-soft); }
+      .cargo .cargo-name{ font-weight:700; display:block; }
+      .cargo .cargo-sub{ font-size:.88rem; color:var(--muted); display:block; margin-top:2px; }
+      .cargo .cargo-route{ font-size:.75rem; font-weight:800; letter-spacing:.04em; margin-top:8px; display:inline-block; padding:3px 9px; border-radius:999px; background:var(--surface); border:1px solid var(--line); }
+      .cargo.sel-i .cargo-route{ color:var(--i); border-color:var(--i); }
+      .cargo.sel-ii .cargo-route{ color:var(--ii); border-color:var(--ii); }
+
+      .track{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:20px 0 6px; }
+      @media (max-width:760px){ .track{ grid-template-columns:repeat(2,1fr); } .track .station:last-child{ grid-column:1 / -1; } }
+      .station{
+        border:1px dashed var(--line); border-radius:var(--radius); padding:12px 10px 14px; text-align:center;
+        background:var(--surface2); position:relative; min-height:118px;
+        display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px;
+        transition:border-color .3s, background .3s, transform .3s;
+      }
+      .station .st-num{ font-size:.72rem; font-weight:800; letter-spacing:.06em; color:var(--muted); }
+      .station .st-icon{ width:40px; height:40px; }
+      .station .st-name{ font-weight:700; font-size:.92rem; line-height:1.25; }
+      .station .st-slot{ min-height:26px; display:flex; align-items:center; justify-content:center; }
+      .station.active{ border-style:solid; transform:translateY(-3px); }
+      .track.mode-i .station.active{ border-color:var(--i); background:var(--i-soft); }
+      .track.mode-ii .station.active{ border-color:var(--ii); background:var(--ii-soft); }
+      .station.done{ border-style:solid; border-color:var(--line); opacity:.75; }
+      .peptide-token{
+        display:inline-flex; align-items:center; gap:6px;
+        font-size:.72rem; font-weight:800; letter-spacing:.04em; padding:4px 10px; border-radius:999px; color:#fff;
+      }
+      .track.mode-i .peptide-token{ background:var(--i); }
+      .track.mode-ii .peptide-token{ background:var(--ii); }
+      .sim-controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+      .btn{
+        font:inherit; font-weight:700; cursor:pointer; border-radius:999px; border:1px solid var(--accent);
+        background:var(--accent); color:var(--on-accent); padding:9px 18px; min-height:2.75rem;
+      }
+      .btn.ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+      .btn.ghost:hover{ border-color:var(--muted); }
+      .btn.small{ padding:6px 14px; min-height:2.4rem; font-size:.92rem; }
+      .btn:disabled{ opacity:.45; cursor:default; }
+      .sim-readout{
+        margin-top:16px; border-radius:var(--radius); padding:16px 18px; background:var(--surface2); border:1px solid var(--line);
+        min-height:96px;
+      }
+      .sim-readout .ro-title{ font-weight:800; font-size:1.05rem; margin-bottom:4px; }
+      .sim-readout p{ margin:0; color:var(--muted); }
+      .sim-readout p strong{ color:var(--ink); }
+      .progress-dots{ display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+      .progress-dots span{ width:26px; height:6px; border-radius:99px; background:var(--line); }
+      .progress-dots span.on-i{ background:var(--i); }
+      .progress-dots span.on-ii{ background:var(--ii); }
+
+      .cross-note{
+        margin-top:16px; border-radius:var(--radius); padding:14px 16px; background:var(--amber-soft);
+        border:1px dashed var(--amber); font-size:.95rem;
+      }
+      .cross-note strong{ color:var(--amber-text); }
+      @media (prefers-color-scheme: dark){ .cross-note strong{ color:var(--amber); } }
+
+      /* ---------- SLIDER GROOVE ---------- */
+      .groove-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+      @media (max-width:640px){ .groove-grid{ grid-template-columns:1fr; } }
+      .groove-card{ border:1px solid var(--line); border-top:6px solid var(--line); border-radius:var(--radius); padding:16px; background:var(--surface2); }
+      .groove-card.i{ border-top-color:var(--i); } .groove-card.ii{ border-top-color:var(--ii); }
+      .groove-card h3{ font-size:1.05rem; font-weight:800; margin-bottom:2px; }
+      .groove-card .g-sub{ font-size:.85rem; color:var(--muted); margin-bottom:12px; }
+      .groove-visual{ position:relative; height:64px; display:flex; align-items:center; }
+      .groove-track{
+        position:relative; width:100%; height:26px; border-radius:8px; background:var(--surface);
+        border:1px solid var(--line); overflow:visible;
+      }
+      .groove-card.i .groove-track{ border-color:var(--i); }
+      .groove-card.ii .groove-track{ border-color:var(--ii); }
+      .groove-track .cap{ position:absolute; top:-7px; width:8px; height:36px; border-radius:4px; background:var(--i); }
+      .groove-track .cap.left{ left:-4px; } .groove-track .cap.right{ right:-4px; }
+      .groove-card.ii .groove-track .cap{ display:none; }
+      .pep-bar{
+        position:absolute; top:50%; transform:translateY(-50%); height:14px; border-radius:7px;
+        display:flex; gap:2px; padding:0 2px; align-items:center; transition:left .15s, width .15s;
+      }
+      .pep-bar i{ display:block; width:9px; height:9px; border-radius:50%; flex:none; }
+      .groove-card.i .pep-bar i{ background:var(--i); }
+      .groove-card.ii .pep-bar i{ background:var(--ii); }
+      .verdict{ margin-top:12px; font-weight:700; font-size:.95rem; min-height:1.5em; }
+      .verdict.ok{ color:var(--good); } .verdict.no{ color:var(--bad); }
+      .slider-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+      .slider-row input[type="range"]{ flex:1 1 220px; accent-color:var(--i); height:2.5rem; }
+      .aa-badge{
+        font-weight:800; font-size:1.05rem;
+        background:var(--accent); color:var(--on-accent); border-radius:999px; padding:8px 14px; min-width:104px; text-align:center;
+      }
+
+      /* ---------- ORDER GAME ---------- */
+      .game-meta{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+      .score-pill{ font-weight:700; font-size:.9rem; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+      .route-target{ font-weight:800; font-size:1.05rem; }
+      .route-target.i{ color:var(--i); } .route-target.ii{ color:var(--ii); }
+      .pool{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+      .chip{
+        font:inherit; font-size:.93rem; font-weight:600; cursor:pointer; text-align:left;
+        border:1px solid var(--line); background:var(--surface2); color:var(--ink);
+        border-radius:999px; padding:10px 14px; min-height:2.75rem;
+      }
+      .chip:hover{ border-color:var(--muted); }
+      .chip.used{ opacity:.35; pointer-events:none; }
+      .built-label{ font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:8px; }
+      .built{ display:flex; flex-direction:column; gap:8px; min-height:60px; border:1px dashed var(--line); border-radius:var(--radius); padding:12px; background:var(--surface2); }
+      .built .empty-msg{ color:var(--muted); font-size:.92rem; }
+      .placed{
+        display:flex; align-items:center; gap:10px; font:inherit; font-size:.95rem; font-weight:600; text-align:left;
+        border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:10px 14px; cursor:pointer; width:100%;
+      }
+      .placed .pos{ font-weight:800; font-size:.8rem; background:var(--ink); color:var(--bg); border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; flex:none; }
+      .placed.correct{ border-color:var(--good); background:var(--good-soft); }
+      .placed.wrong{ border-color:var(--bad); background:var(--bad-soft); }
+      .feedback{ margin-top:14px; font-weight:600; min-height:1.5em; }
+      .feedback.ok{ color:var(--good); } .feedback.no{ color:var(--bad); }
+
+      /* ---------- SORTER ---------- */
+      .sort-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+      @media (max-width:640px){ .sort-grid{ grid-template-columns:1fr; } }
+      .sort-card{ border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--surface2); }
+      .sort-card p{ margin:0 0 12px; font-weight:600; }
+      .sort-card .sort-btns{ display:flex; gap:8px; }
+      .sort-btn{
+        flex:1; font:inherit; font-weight:700; cursor:pointer; border-radius:999px; padding:8px 10px; min-height:2.6rem;
+        border:1px solid var(--line); background:var(--surface); color:var(--ink);
+      }
+      .sort-btn.i:hover{ border-color:var(--i); color:var(--i); }
+      .sort-btn.ii:hover{ border-color:var(--ii); color:var(--ii); }
+      .sort-card.done-i{ border-color:var(--i); background:var(--i-soft); }
+      .sort-card.done-ii{ border-color:var(--ii); background:var(--ii-soft); }
+      .sort-card .sort-result{ font-size:.88rem; font-weight:700; margin-top:10px; display:none; }
+      .sort-card.done-i .sort-result, .sort-card.done-ii .sort-result{ display:block; }
+      .sort-card.missed{ border-color:var(--bad); }
+      @media (prefers-reduced-motion: no-preference){
+        .sort-card.missed{ animation:shake .3s ease-in-out 2; }
+        @keyframes shake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
+      }
+
+      /* ---------- COMPARE TABLE ---------- */
+      .cmp{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--surface); }
+      .cmp-row{ display:grid; grid-template-columns:170px 1fr 1fr; }
+      .cmp-row > div{ padding:13px 16px; border-bottom:1px solid var(--line); }
+      .cmp-row:last-child > div{ border-bottom:none; }
+      .cmp-row .cmp-label{ font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--surface2); }
+      .cmp-row .cmp-i{ background:var(--i-soft); }
+      .cmp-row .cmp-ii{ background:var(--ii-soft); }
+      .cmp-head > div{ font-family:"Archivo",sans-serif; font-weight:800; font-size:1.05rem; }
+      .cmp-head .cmp-i{ color:var(--i); } .cmp-head .cmp-ii{ color:var(--ii); }
+      @media (max-width:640px){
+        .cmp-row{ grid-template-columns:1fr; }
+        .cmp-row > div{ border-bottom:none; padding:8px 16px; }
+        .cmp-row{ border-bottom:1px solid var(--line); padding:8px 0; }
+        .cmp-row:last-child{ border-bottom:none; }
+        .cmp-row .cmp-label{ background:transparent; padding-bottom:0; }
+        .cmp-head{ display:none; }
+        .cmp-row .cmp-i::before{ content:"MHC I — "; font-weight:800; color:var(--i); }
+        .cmp-row .cmp-ii::before{ content:"MHC II — "; font-weight:800; color:var(--ii); }
+      }
+
+      /* ---------- CASES ---------- */
+      .case-card{ border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--surface); margin-bottom:14px; }
+      .case-card .case-tag{ font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--amber-text); }
+      @media (prefers-color-scheme: dark){ .case-card .case-tag{ color:var(--amber); } }
+      .case-card h3{ font-size:1.15rem; font-weight:800; margin:6px 0 8px; }
+      .case-card .case-body{ color:var(--muted); margin:0 0 14px; }
+      .case-card .case-body strong{ color:var(--ink); }
+      .opt{
+        display:block; width:100%; text-align:left; font:inherit; font-weight:600; cursor:pointer;
+        border:1px solid var(--line); background:var(--surface2); color:var(--ink);
+        border-radius:999px; padding:11px 14px; margin-bottom:8px; min-height:2.75rem;
+      }
+      .opt:hover{ border-color:var(--muted); }
+      .opt.right{ border-color:var(--good); background:var(--good-soft); }
+      .opt.wrongpick{ border-color:var(--bad); background:var(--bad-soft); }
+      .case-explain{ display:none; margin-top:12px; border-radius:var(--radius); background:var(--surface2); border:1px solid var(--line); padding:14px 16px; font-size:.95rem; }
+      .case-explain.show{ display:block; }
+      .case-explain strong{ color:var(--ink); }
+
+      /* ---------- 30 SECONDS ---------- */
+      .script-card{
+        border-radius:20px; padding:24px; color:#fff;
+        background:var(--navy);
+      }
+      .script-card .sec-kicker{ color:#9fb0c3; }
+      .script-card h2{ color:#fff; margin-top:6px; font-size:clamp(1.5rem,4vw,2rem); font-weight:800; }
+      .script-card .script-text{ font-size:clamp(1.05rem,2.6vw,1.3rem); line-height:1.6; margin:16px 0 0; max-width:44rem; }
+      .script-card .script-text em{ color:var(--yellow); font-style:normal; font-weight:700; }
+      .script-card .hook{ margin-top:18px; display:inline-block; background:#182a40; border:1px solid #35506e; border-radius:999px; padding:10px 16px; font-weight:700; }
+
+      /* ---------- FOOTER ---------- */
+      footer{ background:var(--navy); color:#cbd8e6; font-size:.9rem; margin-top:64px; }
+      .foot-inner{ max-width:1060px; margin:0 auto; padding:26px 18px 30px; }
+      footer strong{ color:#ffffff; }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <span class="tag badge">Inmuno Interactiva</span>
+          <span class="tag i">Ruta endógena</span>
+          <span class="tag ii">Ruta exógena</span>
+        </div>
+        <h1>MHC I <span class="vs">vs</span> <span class="c1">MHC&nbsp;I</span>… no: <span class="c2">MHC&nbsp;II</span>, <span class="h1-sub">la fábrica de presentación</span></h1>
+        <p class="lede">Toda célula es una fábrica que exhibe muestras de lo que lleva dentro (o de lo que se comió) en la vitrina de su membrana. <strong>El truco está en la línea de producción:</strong> según de dónde venga el antígeno, el péptido viaja por una ruta distinta, sale en un MHC distinto y lo lee un linfocito distinto. Recorre ambas líneas, arma las rutas tú mismo y rompe la fábrica como lo hacen las enfermedades reales.</p>
+
+        <div class="hero-duel">
+          <div class="duel-card i">
+            <span class="origin">Lo de adentro · endógeno</span>
+            <h3>MHC clase I</h3>
+            <p>Presenta péptidos de proteínas hechas <strong>dentro</strong> de la célula: virus replicándose, proteínas propias dañadas, antígenos tumorales. Está en <strong>todas las células nucleadas</strong>.</p>
+            <span class="reads">Lo lee el linfocito T CD8 → mata la célula</span>
+          </div>
+          <div class="duel-card ii">
+            <span class="origin">Lo de afuera · exógeno</span>
+            <h3>MHC clase II</h3>
+            <p>Presenta péptidos de material que la célula <strong>capturó de fuera</strong>: bacterias fagocitadas, toxinas endocitadas. Solo lo tienen las <strong>células presentadoras profesionales</strong>: dendríticas, macrófagos y linfocitos B.</p>
+            <span class="reads">Lo lee el linfocito T CD4 → coordina la respuesta</span>
+          </div>
+        </div>
+
+        <nav class="navchips" aria-label="Secciones">
+          <a href="#fabrica">🏭 La fábrica en vivo</a>
+          <a href="#surco">📏 El surco y el péptido</a>
+          <a href="#ruta">🧩 Arma la ruta</a>
+          <a href="#clasifica">🗂️ Clasifica</a>
+          <a href="#tabla">⚖️ Frente a frente</a>
+          <a href="#casos">🩺 Reto clínico</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- SIMULATOR -->
+      <section id="fabrica">
+        <div class="sec-head">
+          <span class="sec-kicker">Simulador · Animación paso a paso</span>
+          <h2>La fábrica en vivo</h2>
+          <p>Elige una carga y pon en marcha la línea de producción. Fíjate en que las dos rutas <strong>casi nunca se cruzan</strong>: cada una tiene sus máquinas, su sala de carga y su cliente final (la única excepción es la presentación cruzada, abajo).</p>
+        </div>
+        <div class="panel">
+          <div class="cargo-grid" id="cargoGrid" role="group" aria-label="Elige la carga"></div>
+
+          <div class="track-wrap" id="trackWrap">
+            <div class="track mode-i" id="track"></div>
+          </div>
+
+          <div class="sim-controls">
+            <button class="btn" id="playBtn" type="button">▶ Poner en marcha</button>
+            <button class="btn ghost" id="stepBtn" type="button">Paso siguiente →</button>
+            <button class="btn ghost" id="resetBtn" type="button">↺ Reiniciar</button>
+          </div>
+
+          <div class="sim-readout" aria-live="polite">
+            <div class="ro-title" id="roTitle">Línea detenida</div>
+            <p id="roText">Elige una carga y pulsa «Poner en marcha» para ver cómo viaja el péptido hasta la membrana.</p>
+            <div class="progress-dots" id="progressDots"></div>
+          </div>
+
+          <div class="cross-note">
+            <strong>El truco de la fábrica — presentación cruzada:</strong> las células dendríticas tienen una línea especial: pueden tomar antígenos de <em>fuera</em> y cargarlos en MHC I. Gracias a eso pueden activar CD8 contra virus que ni siquiera las infectaron a ellas. Es la excepción que permite arrancar la respuesta citotóxica.
+          </div>
+        </div>
+      </section>
+
+      <!-- GROOVE SLIDER -->
+      <section id="surco">
+        <div class="sec-head">
+          <span class="sec-kicker">Interactivo · Slider</span>
+          <h2>El surco manda: ¿cuánto mide tu péptido?</h2>
+          <p>Mueve el slider y cambia el tamaño del péptido. El surco del MHC I está <strong>cerrado en los extremos</strong> (como un hot dog): solo caben péptidos cortos y precisos. El del MHC II está <strong>abierto</strong>: el péptido puede sobresalir por ambos lados.</p>
+        </div>
+        <div class="panel">
+          <div class="slider-row">
+            <label for="aaSlider" style="font-weight:700;">Longitud del péptido</label>
+            <input type="range" id="aaSlider" min="5" max="30" value="9" step="1" aria-label="Longitud del péptido en aminoácidos" />
+            <span class="aa-badge" id="aaBadge">9 aa</span>
+          </div>
+          <div class="groove-grid">
+            <div class="groove-card i">
+              <h3>MHC I — surco cerrado</h3>
+              <div class="g-sub">Extremos tapados · óptimo: 8–10 aminoácidos</div>
+              <div class="groove-visual">
+                <div class="groove-track"><span class="cap left"></span><span class="cap right"></span><div class="pep-bar" id="pepI"></div></div>
+              </div>
+              <div class="verdict" id="verdictI"></div>
+            </div>
+            <div class="groove-card ii">
+              <h3>MHC II — surco abierto</h3>
+              <div class="g-sub">Extremos abiertos · óptimo: 13–25 aminoácidos</div>
+              <div class="groove-visual">
+                <div class="groove-track"><div class="pep-bar" id="pepII"></div></div>
+              </div>
+              <div class="verdict" id="verdictII"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDER GAME -->
+      <section id="ruta">
+        <div class="sec-head">
+          <span class="sec-kicker">Juego · Ordena la línea de producción</span>
+          <h2>Arma la ruta</h2>
+          <p>Las estaciones llegaron desordenadas. Toca las tarjetas en el orden correcto para reconstruir la ruta. Si te equivocas, toca una tarjeta colocada para devolverla.</p>
+        </div>
+        <div class="panel">
+          <div class="game-meta">
+            <span class="route-target i" id="routeTarget">Ruta objetivo: MHC I</span>
+            <span class="score-pill" id="orderScore">Aciertos: 0 / 0 rondas</span>
+            <button class="btn small ghost" id="newRoundBtn" type="button">↻ Nueva ronda</button>
+          </div>
+          <div class="pool" id="pool"></div>
+          <div class="built-label">Tu ruta (en orden de producción)</div>
+          <div class="built" id="built"><span class="empty-msg">Toca las estaciones de arriba para colocarlas aquí…</span></div>
+          <div class="sim-controls">
+            <button class="btn" id="checkBtn" type="button">Comprobar ruta</button>
+          </div>
+          <div class="feedback" id="orderFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SORTER -->
+      <section id="clasifica">
+        <div class="sec-head">
+          <span class="sec-kicker">Juego · Clasificación rápida</span>
+          <h2>¿De quién es esto?</h2>
+          <p>Cada dato pertenece a una sola clase de MHC. Clasifícalos todos: la fábrica no admite piezas en el cajón equivocado.</p>
+        </div>
+        <div class="panel">
+          <div class="game-meta">
+            <span class="score-pill" id="sortScore">Clasificados: 0 / 10</span>
+          </div>
+          <div class="sort-grid" id="sortGrid"></div>
+          <div class="feedback" id="sortFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- COMPARE -->
+      <section id="tabla">
+        <div class="sec-head">
+          <span class="sec-kicker">Resumen visual</span>
+          <h2>Frente a frente</h2>
+          <p>Todo lo que jugaste, en una sola tabla. Si solo recuerdas una fila, que sea la primera: <strong>el origen del antígeno lo decide todo</strong>.</p>
+        </div>
+        <div class="cmp" role="table" aria-label="Comparación MHC I y MHC II">
+          <div class="cmp-row cmp-head"><div class="cmp-label"></div><div class="cmp-i">MHC clase I</div><div class="cmp-ii">MHC clase II</div></div>
+          <div class="cmp-row"><div class="cmp-label">Origen del antígeno</div><div class="cmp-i">Endógeno: proteínas del citosol (virus, tumor, propias)</div><div class="cmp-ii">Exógeno: material capturado de fuera (bacterias, toxinas)</div></div>
+          <div class="cmp-row"><div class="cmp-label">¿Quién lo expresa?</div><div class="cmp-i">Todas las células nucleadas</div><div class="cmp-ii">Solo APC profesionales: dendríticas, macrófagos, linfocitos B</div></div>
+          <div class="cmp-row"><div class="cmp-label">Sala de carga</div><div class="cmp-i">Retículo endoplásmico</div><div class="cmp-ii">Endosoma / compartimento MIIC</div></div>
+          <div class="cmp-row"><div class="cmp-label">Máquinas clave</div><div class="cmp-i">Proteasoma, TAP, tapasina, calreticulina</div><div class="cmp-ii">Lisozima endosomal, cadena invariante, CLIP, HLA-DM</div></div>
+          <div class="cmp-row"><div class="cmp-label">Péptido</div><div class="cmp-i">8–10 aa · surco cerrado</div><div class="cmp-ii">13–25 aa · surco abierto</div></div>
+          <div class="cmp-row"><div class="cmp-label">Estructura</div><div class="cmp-i">Cadena α + β2-microglobulina</div><div class="cmp-ii">Cadena α + cadena β (ambas de membrana)</div></div>
+          <div class="cmp-row"><div class="cmp-label">Lo lee…</div><div class="cmp-i">Linfocito T CD8 (citotóxico)</div><div class="cmp-ii">Linfocito T CD4 (cooperador)</div></div>
+          <div class="cmp-row"><div class="cmp-label">Orden que da</div><div class="cmp-i">«Esta célula está infectada: mátala»</div><div class="cmp-ii">«Hay un invasor fuera: coordina el ataque»</div></div>
+        </div>
+      </section>
+
+      <!-- CASES -->
+      <section id="casos">
+        <div class="sec-head">
+          <span class="sec-kicker">Reto clínico · Cuando la fábrica se rompe</span>
+          <h2>¿Qué estación falló?</h2>
+          <p>Las inmunodeficiencias reales son averías concretas de esta línea de producción. Lee el caso y localiza la avería.</p>
+        </div>
+        <div id="caseList"></div>
+      </section>
+
+      <!-- 30 SECONDS -->
+      <section id="treinta">
+        <div class="script-card">
+          <span class="sec-kicker">Modo redes · Explícalo en 30 segundos</span>
+          <h2>El guion para contarlo</h2>
+          <p class="script-text">«Imagina que cada célula tiene una vitrina. Si el problema está <em>dentro</em> —un virus, un tumor—, la célula corta sus propias proteínas en el proteasoma, las sube al MHC clase I y el linfocito <em>CD8</em> viene a demoler el local. Si el problema vino de <em>fuera</em> —una bacteria—, solo las células presentadoras profesionales la fagocitan, la desarman en el lisosoma, la suben al MHC clase II y el linfocito <em>CD4</em> organiza al equipo. <em>Adentro → I → CD8 mata. Afuera → II → CD4 coordina.</em>»</p>
+          <span class="hook">Regla de oro: el origen del antígeno decide la ruta, el MHC y el linfocito.</span>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <div class="foot-inner">
+        Parte de <strong>Inmuno Interactiva</strong>, la serie de aplicaciones interactivas de inmunología. Material educativo: procesamiento y presentación de antígenos por MHC clase I y II. Pensado para estudiantes de medicina y ciencias de la salud; no sustituye la clase ni el libro de texto — es la fábrica donde practicar antes de entrar a ella.
+      </div>
+    </footer>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ============ DATA ============ */
+      var CARGOS = [
+        {
+          id:"virus", route:"I",
+          name:"Virus replicándose en el citosol",
+          sub:"Una célula infectada fabrica proteínas virales en su interior.",
+          stations:[
+            {icon:"proteasome", name:"Proteasoma", title:"Estación 1 · El proteasoma desarma",
+             text:"El proteasoma (y el inmunoproteasoma, inducido por IFN-γ) corta las proteínas virales del citosol en péptidos de 8–10 aminoácidos. <strong>Lo que nace dentro, se procesa dentro.</strong>"},
+            {icon:"tap", name:"Transportador TAP", title:"Estación 2 · TAP: la puerta al retículo",
+             text:"El transportador TAP bombea los péptidos del citosol al interior del retículo endoplásmico, gastando ATP. <strong>Sin TAP no hay carga</strong>: por eso varios virus (como el herpes simple, con su proteína ICP47) bloquean TAP para volverse invisibles."},
+            {icon:"er", name:"Retículo endoplásmico", title:"Estación 3 · Sala de carga: el retículo",
+             text:"En el RE, el MHC I recién nacido espera estabilizado por calnexina, calreticulina, ERp57 y <strong>tapasina</strong>, que lo mantiene junto a TAP hasta que entra un péptido de alta afinidad. Solo entonces el complejo es estable."},
+            {icon:"golgi", name:"Aparato de Golgi", title:"Estación 4 · Acabado en el Golgi",
+             text:"El complejo péptido–MHC I sale del RE en una vesícula, pasa por el aparato de Golgi (donde maduran sus azúcares) y sigue hacia la superficie. Un MHC I vacío o mal cargado <strong>no pasa el control de calidad</strong>: se degrada."},
+            {icon:"surface8", name:"Membrana → CD8", title:"Estación 5 · Vitrina: lo lee CD8",
+             text:"El MHC I queda exhibido en la membrana de <strong>todas las células nucleadas</strong>. Si un linfocito T CD8 reconoce el péptido viral, mata la célula infectada. La fábrica entera existe para esta inspección."}
+          ]
+        },
+        {
+          id:"tumor", route:"I",
+          name:"Proteína propia mutada (célula tumoral)",
+          sub:"Una célula transformada produce una proteína anormal que nunca debió existir.",
+          stations:[
+            {icon:"proteasome", name:"Proteasoma", title:"Estación 1 · El proteasoma desarma",
+             text:"Las proteínas mutadas del tumor también pasan por el proteasoma: la ruta endógena no distingue «propio» de «extraño», corta <strong>todo lo que hay en el citosol</strong>. La discriminación ocurre después, en el repertorio de linfocitos T."},
+            {icon:"tap", name:"Transportador TAP", title:"Estación 2 · TAP: la puerta al retículo",
+             text:"TAP introduce los péptidos tumorales al RE. Muchos tumores <strong>apagan TAP o el MHC I</strong> para esconderse de CD8… y al hacerlo se vuelven visibles para las células NK, que atacan justo a las células que perdieron su MHC I."},
+            {icon:"er", name:"Retículo endoplásmico", title:"Estación 3 · Sala de carga: el retículo",
+             text:"El péptido mutado (un neoantígeno) se carga en el MHC I con ayuda de tapasina y calreticulina. Es el mismo mecanismo de siempre: lo único nuevo es <strong>el contenido del péptido</strong>."},
+            {icon:"golgi", name:"Aparato de Golgi", title:"Estación 4 · Acabado en el Golgi",
+             text:"El complejo viaja por el Golgi hacia la membrana. La inmunoterapia moderna (vacunas de neoantígenos, inhibidores de checkpoints) intenta aprovechar justo esta vitrina."},
+            {icon:"surface8", name:"Membrana → CD8", title:"Estación 5 · Vitrina: lo lee CD8",
+             text:"Si un CD8 reconoce el neoantígeno, destruye la célula tumoral. Por eso el cáncer que pierde la vía MHC I escapa de CD8: <strong>cerrar la vitrina es una estrategia de evasión</strong>."}
+          ]
+        },
+        {
+          id:"bacteria", route:"II",
+          name:"Bacteria fagocitada por un macrófago",
+          sub:"Un macrófago se come una bacteria extracelular y debe reportarla.",
+          stations:[
+            {icon:"phago", name:"Fagocitosis", title:"Estación 1 · La bacteria entra en una vesícula",
+             text:"El macrófago engloba la bacteria en un fagosoma. Fíjate: la bacteria <strong>nunca toca el citosol</strong>; vive y muere dentro de vesículas. Esa es la clave de toda la ruta exógena."},
+            {icon:"lyso", name:"Fagolisosoma", title:"Estación 2 · El lisosoma la desarma",
+             text:"El fagosoma se fusiona con lisosomas: pH ácido, catepsinas y proteasas endosomales cortan las proteínas bacterianas en péptidos largos, de 13–25 aminoácidos."},
+            {icon:"invariant", name:"Cadena invariante", title:"Estación 3 · Mientras tanto, en el RE…",
+             text:"El MHC II nace en el retículo endoplásmico con su surco <strong>bloqueado por la cadena invariante (Ii)</strong>. Así no puede cargarse con péptidos del RE (esos son territorio del MHC I) y la cadena lo guía hacia los endosomas."},
+            {icon:"clip", name:"CLIP y HLA-DM", title:"Estación 4 · Intercambio en el endosoma",
+             text:"En el endosoma tardío (compartimento MIIC), las proteasas recortan la cadena invariante y dejan solo un fragmento en el surco: <strong>CLIP</strong>. Entonces <strong>HLA-DM</strong> expulsa CLIP y mete el péptido bacteriano de mejor afinidad."},
+            {icon:"surface4", name:"Membrana → CD4", title:"Estación 5 · Vitrina: lo lee CD4",
+             text:"El MHC II llega a la membrana solo de las APC profesionales. Un linfocito T CD4 lo reconoce y se activa: libera citocinas, ayuda al linfocito B y le da al macrófago la orden de matar mejor (vía IFN-γ). <strong>CD4 coordina; no demuele.</strong>"}
+          ]
+        },
+        {
+          id:"toxina", route:"II",
+          name:"Toxina capturada por un linfocito B",
+          sub:"Un linfocito B endocita el antígeno que reconoció su BCR y pide ayuda.",
+          stations:[
+            {icon:"phago", name:"Endocitosis vía BCR", title:"Estación 1 · El BCR pesca el antígeno",
+             text:"El linfocito B captura la toxina con su receptor (BCR), específico para ella, y la internaliza en endosomas. Captura poco antígeno pero <strong>exactamente el suyo</strong>: por eso el B es una APC tan eficiente."},
+            {icon:"lyso", name:"Endosoma ácido", title:"Estación 2 · Degradación endosomal",
+             text:"En los endosomas, las proteasas ácidas cortan la toxina en péptidos. Nada pasa por el proteasoma ni por TAP: esta mercancía jamás entra al citosol."},
+            {icon:"invariant", name:"Cadena invariante", title:"Estación 3 · Mientras tanto, en el RE…",
+             text:"El MHC II del linfocito B también nace bloqueado por la cadena invariante, que protege el surco y lo dirige a los endosomas donde espera la toxina degradada."},
+            {icon:"clip", name:"CLIP y HLA-DM", title:"Estación 4 · Intercambio en el endosoma",
+             text:"CLIP sale del surco gracias a HLA-DM y entra el péptido de la toxina. El linfocito B ya tiene en su vitrina <strong>la muestra exacta</strong> de lo que capturó su BCR."},
+            {icon:"surface4", name:"Membrana → CD4", title:"Estación 5 · Vitrina: pide ayuda a CD4",
+             text:"Un CD4 cooperador (Tfh) reconoce el péptido–MHC II y devuelve la ayuda: CD40L e IL-21. Resultado: el linfocito B entra al centro germinal, cambia de clase y produce anticuerpos de alta afinidad contra la toxina. <strong>Así se conectan la captura y la ayuda.</strong>"}
+          ]
+        }
+      ];
+
+      var ICONS = {
+        proteasome:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><line x1="10" y1="18" x2="38" y2="18" stroke="currentColor" stroke-width="3"/><line x1="10" y1="30" x2="38" y2="30" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg>',
+        tap:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><rect x="6" y="20" width="36" height="8" rx="4" fill="currentColor" opacity=".35"/><circle cx="16" cy="24" r="5" fill="currentColor"/><path d="M26 24h10M32 18l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+        er:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><path d="M8 14c8-6 24-6 32 0M8 24c8-6 24-6 32 0M8 34c8-6 24-6 32 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>',
+        golgi:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><path d="M10 12c6 4 22 4 28 0M8 22c7 5 25 5 32 0M10 32c6 4 22 4 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="36" r="4" fill="currentColor"/></svg>',
+        surface8:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><line x1="4" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 38V24M30 38V24M18 24c0-5 12-5 12 0" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="15" r="4" fill="currentColor"/><text x="24" y="47" text-anchor="middle" font-size="8" fill="currentColor" font-family="monospace"></text></svg>',
+        surface4:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><line x1="4" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 38V24M30 38V24M18 24c0-5 12-5 12 0" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="15" r="4" fill="currentColor"/></svg>',
+        phago:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="currentColor"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+        lyso:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="19" cy="20" r="2.6" fill="currentColor"/><circle cx="28" cy="27" r="2.6" fill="currentColor"/><circle cx="27" cy="17" r="2" fill="currentColor"/><circle cx="18" cy="29" r="2" fill="currentColor"/></svg>',
+        invariant:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><path d="M12 34V20c0-6 24-6 24 0v14" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="32" width="28" height="6" rx="3" fill="currentColor"/><rect x="20" y="10" width="8" height="10" rx="2" fill="currentColor"/></svg>',
+        clip:'<svg viewBox="0 0 48 48" class="st-icon" aria-hidden="true"><path d="M10 30c6-8 22-8 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 14l8 8M34 14l-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="30" r="3.5" fill="currentColor"/></svg>'
+      };
+
+      /* ============ SIMULATOR ============ */
+      var cargoGrid = document.getElementById("cargoGrid");
+      var track = document.getElementById("track");
+      var trackWrap = document.getElementById("trackWrap");
+      var roTitle = document.getElementById("roTitle");
+      var roText = document.getElementById("roText");
+      var dots = document.getElementById("progressDots");
+      var playBtn = document.getElementById("playBtn");
+      var stepBtn = document.getElementById("stepBtn");
+      var resetBtn = document.getElementById("resetBtn");
+
+      var currentCargo = CARGOS[0];
+      var step = -1;
+      var timer = null;
+      var playing = false;
+
+      CARGOS.forEach(function(c, idx){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cargo" + (idx === 0 ? " sel-i" : "");
+        b.innerHTML = '<span class="cargo-name">' + c.name + '</span>' +
+                      '<span class="cargo-sub">' + c.sub + '</span>' +
+                      '<span class="cargo-route">Ruta ' + (c.route === "I" ? "MHC I · endógena" : "MHC II · exógena") + '</span>';
+        b.addEventListener("click", function(){ selectCargo(c, b); });
+        cargoGrid.appendChild(b);
+      });
+
+      function selectCargo(c, btn){
+        stopPlay();
+        currentCargo = c;
+        step = -1;
+        Array.prototype.forEach.call(cargoGrid.children, function(el){ el.classList.remove("sel-i","sel-ii"); });
+        btn.classList.add(c.route === "I" ? "sel-i" : "sel-ii");
+        buildTrack();
+        roTitle.textContent = "Línea detenida · Ruta MHC " + c.route;
+        roText.innerHTML = "Carga lista: <strong>" + c.name + "</strong>. Pulsa «Poner en marcha» o avanza paso a paso.";
+      }
+
+      function buildTrack(){
+        track.className = "track " + (currentCargo.route === "I" ? "mode-i" : "mode-ii");
+        track.innerHTML = "";
+        currentCargo.stations.forEach(function(s, i){
+          var d = document.createElement("div");
+          d.className = "station";
+          d.innerHTML = '<span class="st-num">ESTACIÓN ' + (i+1) + ' / ' + currentCargo.stations.length + '</span>' +
+                        '<span style="color:var(--muted)">' + (ICONS[s.icon] || "") + '</span>' +
+                        '<span class="st-name">' + s.name + '</span>' +
+                        '<span class="st-slot"></span>';
+          track.appendChild(d);
+        });
+        dots.innerHTML = "";
+        currentCargo.stations.forEach(function(){
+          var sp = document.createElement("span");
+          dots.appendChild(sp);
+        });
+      }
+
+      function showStep(i){
+        step = i;
+        var stations = track.children;
+        for (var k = 0; k < stations.length; k++){
+          stations[k].classList.toggle("active", k === i);
+          stations[k].classList.toggle("done", k < i);
+          stations[k].querySelector(".st-slot").innerHTML = "";
+          dots.children[k].className = k <= i ? (currentCargo.route === "I" ? "on-i" : "on-ii") : "";
+        }
+        var token = document.createElement("span");
+        token.className = "peptide-token";
+        token.textContent = "● péptido";
+        stations[i].querySelector(".st-slot").appendChild(token);
+        var s = currentCargo.stations[i];
+        roTitle.textContent = s.title;
+        roText.innerHTML = s.text;
+        if (i === currentCargo.stations.length - 1){
+          stopPlay();
+          playBtn.textContent = "↺ Ver de nuevo";
+        }
+      }
+
+      function nextStep(){
+        if (step >= currentCargo.stations.length - 1){ stopPlay(); return; }
+        showStep(step + 1);
+      }
+      function stopPlay(){
+        playing = false;
+        if (timer){ clearInterval(timer); timer = null; }
+        if (step < currentCargo.stations.length - 1) playBtn.textContent = "▶ Poner en marcha";
+      }
+      playBtn.addEventListener("click", function(){
+        if (playing){ stopPlay(); playBtn.textContent = "▶ Continuar"; return; }
+        if (step >= currentCargo.stations.length - 1){ showStep(-1 + 1); step = -1; buildTrack(); }
+        playing = true;
+        playBtn.textContent = "⏸ Pausar";
+        nextStep();
+        timer = setInterval(function(){
+          if (step >= currentCargo.stations.length - 1){ stopPlay(); return; }
+          nextStep();
+        }, 3400);
+      });
+      stepBtn.addEventListener("click", function(){ stopPlay(); if (step >= currentCargo.stations.length - 1){ buildTrack(); step = -1; } nextStep(); });
+      resetBtn.addEventListener("click", function(){ stopPlay(); step = -1; buildTrack(); playBtn.textContent = "▶ Poner en marcha"; roTitle.textContent = "Línea detenida · Ruta MHC " + currentCargo.route; roText.innerHTML = "Carga lista: <strong>" + currentCargo.name + "</strong>. Pulsa «Poner en marcha» o avanza paso a paso."; });
+
+      buildTrack();
+
+      /* ============ GROOVE SLIDER ============ */
+      var aaSlider = document.getElementById("aaSlider");
+      var aaBadge = document.getElementById("aaBadge");
+      var pepI = document.getElementById("pepI");
+      var pepII = document.getElementById("pepII");
+      var verdictI = document.getElementById("verdictI");
+      var verdictII = document.getElementById("verdictII");
+
+      function renderGroove(){
+        var n = parseInt(aaSlider.value, 10);
+        aaBadge.textContent = n + " aa";
+        [pepI, pepII].forEach(function(bar){
+          bar.innerHTML = "";
+          for (var i = 0; i < n; i++){ bar.appendChild(document.createElement("i")); }
+          var w = Math.min(n * 11 + 4, 340);
+          bar.style.width = w + "px";
+          bar.style.left = "50%";
+          bar.style.marginLeft = (-w/2) + "px";
+        });
+        var fitI = n >= 8 && n <= 10;
+        var fitII = n >= 13;
+        verdictI.textContent = fitI ? "✓ Encaja perfecto: es el tamaño clásico del MHC I."
+          : (n < 8 ? "✗ Demasiado corto: no ancla en los extremos cerrados." : "✗ Demasiado largo: los extremos cerrados no lo dejan entrar.");
+        verdictI.className = "verdict " + (fitI ? "ok" : "no");
+        verdictII.textContent = fitII ? "✓ Encaja: sobresale por los extremos abiertos y no pasa nada."
+          : "✗ Muy corto para el MHC II: no hace suficientes contactos (óptimo 13–25 aa).";
+        verdictII.className = "verdict " + (fitII ? "ok" : "no");
+      }
+      aaSlider.addEventListener("input", renderGroove);
+      renderGroove();
+
+      /* ============ ORDER GAME ============ */
+      var ROUTES = {
+        I: {
+          label: "Ruta objetivo: MHC I (endógena)",
+          steps: [
+            "El proteasoma corta la proteína del citosol en péptidos",
+            "TAP bombea los péptidos al retículo endoplásmico",
+            "Tapasina ayuda a cargar el péptido en el MHC I",
+            "El complejo péptido–MHC I pasa por el aparato de Golgi",
+            "El MHC I llega a la membrana y lo inspecciona CD8"
+          ]
+        },
+        II: {
+          label: "Ruta objetivo: MHC II (exógena)",
+          steps: [
+            "La célula fagocita (o endocita) el antígeno de fuera",
+            "El fagolisosoma degrada el antígeno en péptidos largos",
+            "En el RE, la cadena invariante bloquea el surco del MHC II",
+            "En el endosoma solo queda el fragmento CLIP en el surco",
+            "HLA-DM intercambia CLIP por el péptido del antígeno",
+            "El MHC II llega a la membrana y lo inspecciona CD4"
+          ]
+        }
+      };
+      var pool = document.getElementById("pool");
+      var built = document.getElementById("built");
+      var routeTarget = document.getElementById("routeTarget");
+      var orderScore = document.getElementById("orderScore");
+      var orderFeedback = document.getElementById("orderFeedback");
+      var checkBtn = document.getElementById("checkBtn");
+      var gameRoute = "I";
+      var placedOrder = [];
+      var roundsWon = 0, roundsPlayed = 0;
+
+      function shuffle(a){
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function newRound(forceRoute){
+        gameRoute = forceRoute || (Math.random() < 0.5 ? "I" : "II");
+        placedOrder = [];
+        routeTarget.textContent = ROUTES[gameRoute].label;
+        routeTarget.className = "route-target " + (gameRoute === "I" ? "i" : "ii");
+        orderFeedback.textContent = "";
+        orderFeedback.className = "feedback";
+        pool.innerHTML = "";
+        var steps = shuffle(ROUTES[gameRoute].steps.slice());
+        steps.forEach(function(txt){
+          var c = document.createElement("button");
+          c.type = "button"; c.className = "chip"; c.textContent = txt;
+          c.addEventListener("click", function(){ placeChip(c, txt); });
+          pool.appendChild(c);
+        });
+        renderBuilt();
+      }
+      function placeChip(chipEl, txt){
+        chipEl.classList.add("used");
+        placedOrder.push({ txt: txt, el: chipEl });
+        renderBuilt();
+      }
+      function renderBuilt(){
+        built.innerHTML = "";
+        if (!placedOrder.length){
+          built.innerHTML = '<span class="empty-msg">Toca las estaciones de arriba para colocarlas aquí…</span>';
+          return;
+        }
+        placedOrder.forEach(function(item, idx){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "placed";
+          b.innerHTML = '<span class="pos">' + (idx + 1) + '</span><span>' + item.txt + '</span>';
+          b.title = "Toca para devolver esta estación";
+          b.addEventListener("click", function(){
+            placedOrder.splice(idx, 1);
+            item.el.classList.remove("used");
+            renderBuilt();
+          });
+          built.appendChild(b);
+        });
+      }
+      checkBtn.addEventListener("click", function(){
+        var correct = ROUTES[gameRoute].steps;
+        if (placedOrder.length < correct.length){
+          orderFeedback.textContent = "Aún faltan estaciones: coloca las " + correct.length + " antes de comprobar.";
+          orderFeedback.className = "feedback no";
+          return;
+        }
+        var good = 0;
+        Array.prototype.forEach.call(built.children, function(el, idx){
+          var ok = placedOrder[idx].txt === correct[idx];
+          el.classList.add(ok ? "correct" : "wrong");
+          if (ok) good++;
+        });
+        roundsPlayed++;
+        if (good === correct.length){
+          roundsWon++;
+          orderFeedback.textContent = "🏭 ¡Línea de producción perfecta! La ruta MHC " + gameRoute + " quedó armada sin errores. Pulsa «Nueva ronda» para la otra ruta.";
+          orderFeedback.className = "feedback ok";
+        } else {
+          orderFeedback.textContent = good + " de " + correct.length + " estaciones en su sitio. Las marcadas en rojo van en otro lugar de la línea: tócalas para devolverlas y reintenta.";
+          orderFeedback.className = "feedback no";
+        }
+        orderScore.textContent = "Aciertos: " + roundsWon + " / " + roundsPlayed + " rondas";
+      });
+      document.getElementById("newRoundBtn").addEventListener("click", function(){ newRound(); });
+      newRound("I");
+
+      /* ============ SORTER ============ */
+      var SORT_ITEMS = [
+        { t:"Está en todas las células nucleadas del cuerpo", r:"I", why:"El MHC I vigila el interior de cada célula nucleada." },
+        { t:"Solo lo expresan dendríticas, macrófagos y linfocitos B", r:"II", why:"El MHC II es exclusivo de las APC profesionales." },
+        { t:"Su péptido típico mide 8–10 aminoácidos", r:"I", why:"Surco cerrado = péptidos cortos y precisos." },
+        { t:"Su péptido típico mide 13–25 aminoácidos", r:"II", why:"Surco abierto = péptidos largos que sobresalen." },
+        { t:"Necesita a TAP y a la tapasina para cargarse", r:"I", why:"TAP y tapasina son maquinaria de la ruta endógena." },
+        { t:"Nace bloqueado por la cadena invariante y usa CLIP", r:"II", why:"La cadena invariante y CLIP son exclusivos de la ruta exógena." },
+        { t:"Su pareja de cadena es la β2-microglobulina", r:"I", why:"El MHC I = cadena α + β2-microglobulina." },
+        { t:"HLA-DM decide qué péptido lleva", r:"II", why:"HLA-DM expulsa CLIP en el endosoma y edita el péptido." },
+        { t:"Lo reconoce el correceptor CD8", r:"I", why:"CD8 se une al MHC I; CD4, al MHC II." },
+        { t:"Lo reconoce el correceptor CD4", r:"II", why:"CD4 se une al MHC II; CD8, al MHC I." }
+      ];
+      var sortGrid = document.getElementById("sortGrid");
+      var sortScore = document.getElementById("sortScore");
+      var sortFeedback = document.getElementById("sortFeedback");
+      var sortedCount = 0;
+
+      shuffle(SORT_ITEMS.slice()).forEach(function(item){
+        var card = document.createElement("div");
+        card.className = "sort-card";
+        card.innerHTML = "<p>" + item.t + "</p>" +
+          '<div class="sort-btns">' +
+            '<button type="button" class="sort-btn i">MHC I</button>' +
+            '<button type="button" class="sort-btn ii">MHC II</button>' +
+          "</div>" +
+          '<div class="sort-result"></div>';
+        var btns = card.querySelectorAll(".sort-btn");
+        btns.forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var pick = btn.classList.contains("i") ? "I" : "II";
+            if (pick === item.r){
+              card.classList.remove("missed");
+              card.classList.add(item.r === "I" ? "done-i" : "done-ii");
+              card.querySelector(".sort-result").textContent = "✓ MHC " + item.r + " — " + item.why;
+              btns.forEach(function(b){ b.disabled = true; });
+              sortedCount++;
+              sortScore.textContent = "Clasificados: " + sortedCount + " / " + SORT_ITEMS.length;
+              if (sortedCount === SORT_ITEMS.length){
+                sortFeedback.textContent = "🎉 Fábrica ordenada: clasificaste las 10 piezas sin dejar ninguna en el cajón equivocado.";
+                sortFeedback.className = "feedback ok";
+              }
+            } else {
+              card.classList.add("missed");
+              setTimeout(function(){ card.classList.remove("missed"); }, 700);
+              card.querySelector(".sort-result").style.display = "block";
+              card.querySelector(".sort-result").textContent = "✗ Ese no es su cajón. Pista: " + item.why;
+            }
+          });
+        });
+        sortGrid.appendChild(card);
+      });
+
+      /* ============ CASES ============ */
+      var CASES = [
+        {
+          tag:"Caso 1 · La vitrina vacía",
+          title:"Infecciones respiratorias bacterianas que no paran",
+          body:"Niño con infecciones bacterianas respiratorias recurrentes y granulomas en la piel. El laboratorio reporta linfocitos NK aumentados y, en citometría, <strong>células con MHC I casi ausente en la superficie</strong>, aunque la cadena α se produce. ¿Qué estación de la ruta I falló?",
+          options:["El proteasoma no corta las proteínas","El transportador TAP no mete péptidos al retículo","HLA-DM no intercambia CLIP"],
+          answer:1,
+          explain:"<strong>Deficiencia de TAP (síndrome del linfocito desnudo tipo I).</strong> Sin TAP, los péptidos nunca entran al RE, el MHC I no se estabiliza y no llega a la membrana. Sin vitrina no hay inspección CD8 eficaz, y las NK —que atacan células sin MHC I— quedan crónicamente activadas. HLA-DM es de la ruta II: ni siquiera participa aquí."
+        },
+        {
+          tag:"Caso 2 · La fábrica sin gerente",
+          title:"Un bebé que no produce MHC II en ninguna APC",
+          body:"Lactante con infecciones graves y diarrea crónica. Sus linfocitos B y dendríticas <strong>no expresan MHC II en absoluto</strong> y sus CD4 están muy bajos. Los genes de HLA-DP, DQ y DR son normales. ¿Dónde está la avería?",
+          options:["Mutación en el transactivador CIITA","Mutación en la cadena invariante","Deficiencia de tapasina"],
+          answer:0,
+          explain:"<strong>Síndrome del linfocito desnudo tipo II por mutación en CIITA</strong> (o en factores RFX). CIITA es el interruptor maestro que enciende los genes del MHC II: los genes están intactos, pero nadie los prende. Sin MHC II no hay selección ni activación de CD4. La tapasina, otra vez, es maquinaria de la ruta I."
+        },
+        {
+          tag:"Caso 3 · El saboteador interno",
+          title:"Un virus que apaga una sola máquina",
+          body:"El virus del herpes simple produce la proteína <strong>ICP47</strong>, que se une a TAP y lo bloquea. La célula infectada tiene proteasoma normal y MHC I normal en el RE… pero casi nada llega a la membrana. ¿Qué consigue el virus con este sabotaje?",
+          options:["Que el MHC II presente antígenos virales a CD4","Que CD8 no vea los péptidos virales y no mate la célula","Que las NK destruyan la célula más rápido"],
+          answer:1,
+          explain:"<strong>Evasión de la ruta I.</strong> Al bloquear TAP, los péptidos virales no se cargan y el MHC I sale vacío o no sale: el CD8 pasa de largo y la célula infectada sobrevive para seguir produciendo virus. Es la prueba viviente de que TAP es la puerta obligada de la ruta endógena. (Dato fino: perder MHC I debería atraer a las NK, y el herpes también dedica proteínas a engañarlas.)"
+        }
+      ];
+      var caseList = document.getElementById("caseList");
+      CASES.forEach(function(c){
+        var card = document.createElement("div");
+        card.className = "case-card";
+        var html = '<span class="case-tag">' + c.tag + '</span><h3>' + c.title + '</h3><p class="case-body">' + c.body + '</p>';
+        c.options.forEach(function(op, i){ html += '<button type="button" class="opt" data-i="' + i + '">' + op + '</button>'; });
+        html += '<div class="case-explain">' + c.explain + '</div>';
+        card.innerHTML = html;
+        var opts = card.querySelectorAll(".opt");
+        var explain = card.querySelector(".case-explain");
+        opts.forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var pick = parseInt(btn.getAttribute("data-i"), 10);
+            opts.forEach(function(b){ b.disabled = true; });
+            opts[c.answer].classList.add("right");
+            if (pick !== c.answer) btn.classList.add("wrongpick");
+            explain.classList.add("show");
+          });
+        });
+        caseList.appendChild(card);
+      });
+    })();
+    </script>
+  </body>
+</html>

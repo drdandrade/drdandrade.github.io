@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Selección tímica: sobrevive al timo — Janeway Cap. 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+  --c1:#e14b3a; --c1-soft:#fdecea; --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+  --c3:#6d4bd8; --c3-soft:#efeafd; --c4:#078475; --c4-soft:#e0f4f1;
+  --cortex:var(--c3); --cortex-soft:var(--c3-soft); --medulla:var(--c2); --medulla-soft:var(--c2-soft);
+  --teal:var(--c4); --teal-soft:var(--c4-soft); --rose:var(--c1); --rose-soft:var(--c1-soft); --slate-soft:var(--surface2);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff;
+  --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f; --slate-soft:#1c2a3c; }
+  .tag.cortex{color:#b7a6f5}.tag.medulla{color:#f0b45a}.tag.blood{color:#ff9a8a}.tag.out{color:#5fd3c0}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.15;margin:0}
+h2{font-weight:800;font-size:clamp(1.45rem,3.6vw,2.1rem);letter-spacing:-.01em}
+h3{font-weight:700}
+a{color:var(--accent)}
+button,[role="button"],select,input[type="range"]{min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.series-banner{margin:0;background:#182a40;color:#fff;border:1px solid #35506e;border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.series-banner .series-mark{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:1.35rem}
+.series-banner .series-name{font-family:"Archivo",system-ui,sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.series-banner .series-sub{font-size:.82rem;opacity:.88}
+.series-banner .series-area{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:#101c2c;border:1px solid var(--yellow);border-radius:999px;padding:6px 12px}
+@media(max-width:600px){.series-banner .series-area{margin-left:0}}
+.hero-band{background:var(--navy);color:#fff;padding:18px 0 36px}
+.band-in{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+.pill{border:1px solid #35506e;background:#182a40;color:#d6e2ef;border-radius:999px;padding:7px 12px}
+.pill.violet{background:var(--yellow);color:#101c2c;border-color:var(--yellow);font-weight:800}
+.hero{padding:26px 0 4px}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#fff}
+.hero h1 em{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;color:var(--yellow)}
+.lede{font-size:1.08rem;color:#d6e2ef;max-width:720px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#182a40;border:1px solid #35506e;border-radius:var(--radius);padding:14px;color:#fff}
+.stat b{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:1.5rem;color:var(--yellow)}
+.stat span{font-size:.82rem;color:#b9c9da}
+section{margin-top:38px}
+.sec-head{margin-bottom:14px}
+.sec-num{display:block;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid3>.card:nth-child(1){border-top:6px solid var(--c1)}
+.grid3>.card:nth-child(2){border-top:6px solid var(--c3)}
+.grid3>.card:nth-child(3){border-top:6px solid var(--c2-fill)}
+.grid2>.card:nth-child(1){border-top:6px solid var(--c3)}
+.grid2>.card:nth-child(2){border-top:6px solid var(--c4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+/* Journey */
+.journey{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:760px){.journey{grid-template-columns:1fr}}
+.stage-btns{display:flex;flex-direction:column;gap:8px}
+.stage-btn{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.stage-btn small{display:block;color:var(--muted);font-weight:400}
+.stage-btn.active{border-color:var(--cortex);background:var(--cortex-soft)}
+.stage-btn b{font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.tag.cortex{background:var(--cortex-soft);color:var(--cortex)} .tag.medulla{background:var(--medulla-soft);color:var(--medulla)}
+.tag.blood{background:var(--rose-soft);color:var(--rose)} .tag.out{background:var(--teal-soft);color:var(--teal)}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:5px 0}
+/* Game */
+.game{background:var(--navy);color:#eef2f6;border-radius:24px;padding:22px;border:1px solid var(--navy)}
+.game h3{color:#fff} .game .muted{color:#aebfd2}
+.zones{display:flex;border-radius:12px;overflow:hidden;height:56px;margin:16px 0 6px;border:2px solid rgba(255,255,255,.25);position:relative}
+.zone{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;font-weight:700;line-height:1.2;padding:4px;overflow:hidden}
+.z-neglect{background:#475569;color:#fff;width:24%} .z-pos{background:var(--c4);color:#fff;width:38%}
+.z-treg{background:var(--c3);color:#fff;width:20%} .z-neg{background:var(--c1);color:#fff;width:18%}
+.marker{position:absolute;top:-8px;width:4px;height:72px;background:var(--yellow);border-radius:2px;box-shadow:0 0 0 2px #101c2c;transition:left .3s;z-index:2}
+input[type=range]{width:100%;accent-color:var(--yellow);height:44px;cursor:pointer}
+.aff-read{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.aff-big{font-family:"Archivo",system-ui,sans-serif;font-size:2rem;font-weight:800;color:var(--yellow)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.seg button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--yellow);color:#101c2c;border-color:var(--yellow)}
+.btn{border:none;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.btn.primary{background:var(--yellow);color:#101c2c} .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:inherit}
+.btn.light{border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.fate{border-radius:14px;padding:16px;margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);min-height:110px}
+.fate h4{margin:0 0 6px;font-size:1.1rem}
+.scoreboard{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.score{flex:1;min-width:110px;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;text-align:center}
+.score b{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:1.35rem}
+.score span{font-size:.75rem;opacity:.85}
+.cohort{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
+.dot{aspect-ratio:1;border-radius:50%;background:#64748b;transition:background .2s}
+.dot.pos{background:#34c3a5}.dot.neg{background:#ff7a6b}.dot.neglect{background:#64748b}.dot.treg{background:#a78bfa}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;margin-top:10px}
+/* AIRE */
+.aire-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.aire-list{grid-template-columns:1fr}}
+.aire-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.switch-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.switch-row button{border-radius:999px}
+/* Cases & quiz */
+.case-q{font-weight:600}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer;min-height:48px}
+.opt.correct{border-color:var(--teal);background:var(--teal-soft)}
+.opt.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.feedback{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.95rem;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--teal-soft)} .feedback.bad{background:var(--rose-soft)}
+details{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:4px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.foot-band{background:var(--navy);color:#cbd8e6;margin-top:48px;padding:26px 0 max(env(safe-area-inset-bottom,0px),26px)}
+.foot{margin:0;font-size:.85rem;color:#cbd8e6}
+.foot strong{color:#fff}
+.kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--surface2);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<header class="hero-band">
+<div class="band-in">
+
+<div class="series-banner" role="banner" aria-label="Serie Inmuno Interactiva">
+  <span class="series-mark" aria-hidden="true">🧬</span>
+  <span><span class="series-name">Inmuno Interactiva</span><br><span class="series-sub">Serie de aplicaciones interactivas de inmunología — aprende jugando, simulando y decidiendo</span></span>
+  <span class="series-area">Área · Inmunología</span>
+</div>
+
+<div class="topbar">
+  <span class="pill violet">Janeway · Capítulo 8</span>
+  <span class="pill">The Development of B and T Lymphocytes</span>
+  <span class="pill">Janeway's Immunobiology · 10ª ed.</span>
+</div>
+
+<div class="hero">
+  <h1>Selección tímica:<br><em>sobrevive al timo</em></h1>
+  <p class="lede">El timo es un examen con una tasa de reprobación brutal. Cada timocito llega con un receptor (TCR) generado al azar y debe demostrar dos cosas contradictorias: que <strong>sí reconoce</strong> al MHC propio… pero que <strong>no reconoce demasiado</strong> a lo propio. En esta app recorres ese viaje — corteza, médula, AIRE y Treg — y pones la afinidad a prueba tú mismo.</p>
+  <div class="stats">
+    <div class="stat"><b>~95–98%</b><span>de los timocitos muere en el timo y nunca sale</span></div>
+    <div class="stat"><b>2 filtros</b><span>selección positiva (corteza) y negativa (médula)</span></div>
+    <div class="stat"><b>1 ventana</b><span>de afinidad intermedia permite sobrevivir</span></div>
+    <div class="stat"><b>AIRE</b><span>hace que la médula exprese antígenos de todo el cuerpo</span></div>
+  </div>
+</div>
+</div>
+</header>
+<div class="wrap">
+
+<!-- 1 OVERVIEW -->
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><div>
+    <h2>El capítulo 8 en una mirada</h2>
+    <p>Janeway dedica el capítulo 8 al desarrollo de linfocitos B y T. La mitad T ocurre en el timo, en etapas definidas por CD4 y CD8, con tres grandes puntos de control.</p>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><span class="tag blood">Entrada</span><h3 style="margin:8px 0">Doble negativos (DN)</h3><p>Los progenitores llegan desde la médula ósea sin CD4 ni CD8. Reordenan la cadena <strong>β del TCR</strong>; quien lo logra pasa la <strong>selección β</strong>, expresa el pre-TCR, prolifera y se vuelve doble positivo. Quien no, muere.</p></div>
+    <div class="card"><span class="tag cortex">Corteza</span><h3 style="margin:8px 0">Doble positivos (DP)</h3><p>Reordenan la cadena α y prueban su TCR contra péptido propio–MHC en células epiteliales corticales (<strong>cTEC</strong>). Es la <strong>selección positiva</strong>: solo sobrevive quien reconoce al MHC propio con afinidad útil. Ahí se fija la <strong>restricción por MHC</strong>.</p></div>
+    <div class="card"><span class="tag medulla">Médula</span><h3 style="margin:8px 0">Simples positivos (SP)</h3><p>Ya como CD4⁺ o CD8⁺, migran a la médula (CCR7 → CCL19/CCL21). Ahí enfrentan la <strong>selección negativa</strong> ante células epiteliales medulares (<strong>mTEC</strong>) y dendríticas: si su TCR se une fuerte a lo propio, son eliminados… o desviados a <strong>Treg</strong>.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>La idea central: el modelo de afinidad</h3>
+    <p>El destino de un timocito DP depende de la <strong>intensidad de la señal</strong> que recibe su TCR al ver péptido propio–MHC:</p>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Señal del TCR</th><th>Destino</th><th>Mecanismo (Janeway, Cap. 8)</th></tr>
+      <tr><td><strong>Nula o casi nula</strong></td><td>☠️ Muerte por abandono</td><td>Sin señal de supervivencia, el timocito entra en apoptosis. Es el destino más frecuente.</td></tr>
+      <tr><td><strong>Débil / intermedia</strong></td><td>✅ Selección positiva</td><td>Sobrevive, se compromete a linaje CD4 o CD8 y sigue a la médula.</td></tr>
+      <tr><td><strong>Fuerte, justo bajo el umbral</strong></td><td>🟣 Selección agonista → Treg</td><td>Una fracción se desvía a linfocito T regulador FoxP3⁺: la afinidad “peligrosa” se recicla como supresión.</td></tr>
+      <tr><td><strong>Muy fuerte</strong></td><td>🛑 Selección negativa</td><td>Deleción clonal por apoptosis (Bim): el clon autorreactivo se elimina antes de salir.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- 2 JOURNEY -->
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><div>
+    <h2>El viaje del timocito</h2>
+    <p>Toca cada etapa para ver dónde ocurre, qué se prueba y qué puede salir mal. Es el recorrido completo de la sección de desarrollo T del capítulo 8.</p>
+  </div></div>
+  <div class="card journey">
+    <div class="stage-btns" id="stageBtns"></div>
+    <div id="stageDetail"></div>
+  </div>
+</section>
+
+<!-- 3 GAME -->
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><div>
+    <h2>El minijuego: pon a prueba un timocito</h2>
+    <p>Mueve el slider de afinidad del TCR por el péptido propio–MHC, elige el linaje y envía al timocito. Después simula una cohorte completa y comprueba por qué sobrevive tan poca gente.</p>
+  </div></div>
+  <div class="game">
+    <h3>🎯 Sobrevive al timo</h3>
+    <p class="muted">Afinidad del TCR por el complejo péptido propio–MHC que presenta la célula epitelial tímica:</p>
+    <div class="zones">
+      <div class="zone z-neglect">ABANDONO<br>☠️</div>
+      <div class="zone z-pos">POSITIVA ✅</div>
+      <div class="zone z-treg">TREG<br>🟣</div>
+      <div class="zone z-neg">NEGATIVA<br>🛑</div>
+      <div class="marker" id="marker" style="left:40%"></div>
+    </div>
+    <div class="aff-read"><span>Afinidad del TCR</span><span class="aff-big"><span id="affVal">40</span><small style="font-size:.9rem"> / 100</small></span></div>
+    <input type="range" id="affSlider" min="0" max="100" value="40" aria-label="Afinidad del TCR"/>
+    <p class="muted" style="margin:2px 0 0">Linaje según el MHC que reconoce (restricción por MHC):</p>
+    <div class="seg" id="lineageSeg">
+      <button type="button" data-lin="CD8" class="on">Reconoce MHC I → CD8⁺</button>
+      <button type="button" data-lin="CD4">Reconoce MHC II → CD4⁺</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="sendBtn" type="button">Enviar timocito al examen →</button>
+      <button class="btn ghost" id="randomBtn" type="button">TCR al azar 🎲</button>
+    </div>
+    <div class="fate" id="fateBox">
+      <h4>A la espera del primer timocito…</h4>
+      <p class="muted" style="margin:0">Ajusta la afinidad y envíalo. Recuerda: el TCR real se genera por recombinación al azar — por eso la mayoría de los timocitos no cae en la ventana útil.</p>
+    </div>
+    <div class="scoreboard">
+      <div class="score"><b id="scSent">0</b><span>enviados</span></div>
+      <div class="score"><b id="scAlive">0</b><span>egresan (SP naive)</span></div>
+      <div class="score"><b id="scTreg">0</b><span>desviados a Treg</span></div>
+      <div class="score"><b id="scDead">0</b><span>eliminados</span></div>
+    </div>
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,.2);margin:22px 0">
+    <h3>Simula la cohorte completa: 100 timocitos</h3>
+    <p class="muted">Con TCR generados al azar (como ocurre in vivo), ¿cuántos esperas que salgan? Ejecuta la simulación y compara con el ~2–5% real.</p>
+    <button class="btn primary" id="cohortBtn" type="button">▶ Simular 100 timocitos</button>
+    <div class="cohort" id="cohortGrid"></div>
+    <div class="legend"><span>⚫ Abandono</span><span>🟢 Selección positiva</span><span>🟣 Treg</span><span>🔴 Selección negativa</span></div>
+    <p id="cohortMsg" class="muted" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- 4 AIRE -->
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><div>
+    <h2>AIRE: la médula que finge ser todo el cuerpo</h2>
+    <p>¿Cómo puede el timo probar autorreactividad contra proteínas que solo existen en el páncreas o la tiroides? Las mTEC las expresan ahí mismo gracias al regulador transcripcional <strong>AIRE</strong> (y en parte a Fezf2): son los antígenos restringidos a tejidos (TRA).</p>
+  </div></div>
+  <div class="card">
+    <div class="switch-row">
+      <strong>Estado de AIRE en las mTEC:</strong>
+      <button class="btn light" id="aireOn" type="button" style="border-color:var(--teal)">AIRE funcional ✅</button>
+      <button class="btn light" id="aireOff" type="button">AIRE mutado ✖ (APECED)</button>
+    </div>
+    <div class="aire-list" id="aireList"></div>
+    <div class="feedback" id="aireFeedback"></div>
+  </div>
+</section>
+
+<!-- 5 LINEAGE -->
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><div>
+    <h2>¿CD4 o CD8? El compromiso de linaje</h2>
+    <p>La selección positiva también decide el linaje. Janeway lo explica con el <strong>modelo cinético de señalización</strong>: no basta qué MHC reconoces, importa cuánto dura la señal.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="card"><h3>Señal persistente → CD4⁺</h3><p>Si el TCR reconoce <strong>MHC clase II</strong>, la señal se mantiene. Se induce el factor de transcripción <strong>ThPOK</strong>, que reprime el programa CD8 y fija el linaje cooperador (helper).</p></div>
+    <div class="card"><h3>Señal interrumpida → CD8⁺</h3><p>Si el TCR reconoce <strong>MHC clase I</strong>, la señal se interrumpe al bajar CD8 transitoriamente; las citocinas (IL-7) reactivan el programa con <strong>Runx3</strong>, que silencia CD4 y fija el linaje citotóxico.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Antes de todo eso: la selección β</h3>
+    <p>El primer examen ni siquiera usa el TCR completo. En la etapa DN3, el timocito reordena su cadena β; si es productiva, se empareja con la cadena sustituta <strong>pre-Tα</strong> formando el <strong>pre-TCR</strong>, que señaliza sin necesidad de ligando: el timocito prolifera, detiene el reordenamiento de la otra β (<strong>exclusión alélica</strong>) y avanza a DP para reordenar la cadena α. Sin β funcional, no hay linaje T αβ.</p>
+  </div>
+</section>
+
+<!-- 6 CASES -->
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><div>
+    <h2>Cuando el timo falla: casos clínicos</h2>
+    <p>Cada caso rompe una pieza distinta del capítulo 8. Elige el mecanismo correcto.</p>
+  </div></div>
+  <div id="cases"></div>
+</section>
+
+<!-- 7 QUIZ -->
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><div>
+    <h2>Autoevaluación rápida</h2>
+    <p>Cinco preguntas de repaso del capítulo. <span id="quizScore" style="font-weight:700"></span></p>
+  </div></div>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <div class="card">
+    <h3>Resumen para llevarte</h3>
+    <ul class="tight">
+      <li><strong>Corteza = selección positiva</strong> (cTEC): sobrevive solo quien reconoce MHC propio → restricción por MHC y compromiso CD4/CD8.</li>
+      <li><strong>Médula = selección negativa</strong> (mTEC + dendríticas): muere quien reconoce lo propio con alta afinidad → tolerancia central.</li>
+      <li><strong>Sin señal = muerte por abandono</strong>: es el destino mayoritario y explica la enorme mortalidad tímica.</li>
+      <li><strong>AIRE</strong> permite expresar TRA en la médula; su falla causa <strong>APECED</strong>, autoinmunidad multiorgánica.</li>
+      <li><strong>Señal fuerte subumbral → Treg FoxP3⁺</strong>: la selección agonista convierte riesgo en regulación.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<footer class="foot-band"><div class="band-in">
+  <p class="foot">App de la serie <strong>Inmuno Interactiva</strong> · Contenido alineado con <em>Janeway's Immunobiology</em>, 10ª edición, Capítulo 8: “The Development of B and T Lymphocytes” (selección positiva y negativa, muerte por abandono, AIRE, selección de Treg). Material educativo; los umbrales del minijuego son una simplificación didáctica del modelo de afinidad.</p>
+</div></footer>
+<script>
+(function(){
+"use strict";
+/* ---------- Journey ---------- */
+var stages=[
+ {n:"1 · DN1–DN2",s:"Llegada y compromiso",tag:"blood",tagT:"Unión corticomedular",body:"<p>Los progenitores linfoides entran al timo por vénulas de endotelio alto cerca de la unión corticomedular. Todavía no expresan TCR, CD4 ni CD8: son <strong>doble negativos</strong>.</p><ul class='tight'><li>La señalización por <strong>Notch1</strong> (ligando DLL4 en el epitelio tímico) los compromete al linaje T y apaga el potencial B/NK.</li><li>Empiezan a reordenar los genes de la cadena β del TCR (segmentos V, D, J).</li></ul>"},
+ {n:"2 · DN3",s:"Selección β",tag:"blood",tagT:"Corteza subcapsular",body:"<p>El primer gran examen. Si el reordenamiento de la cadena <strong>β</strong> es productivo:</p><ul class='tight'><li>β + <strong>pre-Tα</strong> + CD3 forman el <strong>pre-TCR</strong>, que señaliza de forma autónoma.</li><li>Consecuencias: supervivencia, <strong>proliferación</strong>, exclusión alélica de β y progresión a DN4/DP.</li><li>Si el reordenamiento falla en ambos alelos → apoptosis. Aquí se pierde ya una fracción importante.</li></ul>"},
+ {n:"3 · DP",s:"Selección positiva",tag:"cortex",tagT:"Corteza · cTEC",body:"<p>El timocito expresa CD4 y CD8 (<strong>doble positivo</strong>) y reordena la cadena <strong>α</strong> — con varios intentos posibles, porque α no tiene exclusión alélica estricta.</p><ul class='tight'><li>Las <strong>cTEC</strong> presentan péptidos propios en MHC I y II (con proteasas especiales: catepsina L y timoproteasoma β5t, que generan un repertorio peptídico cortical único).</li><li>Señal débil/intermedia → <strong>selección positiva</strong>: sobrevive y queda restringido por el MHC propio.</li><li>Sin señal en ~3–4 días → <strong>muerte por abandono</strong>.</li></ul>"},
+ {n:"4 · SP temprano",s:"Compromiso de linaje",tag:"cortex",tagT:"Corteza → médula",body:"<p>El superviviente apaga uno de los dos correceptores:</p><ul class='tight'><li>MHC II + señal persistente → <strong>ThPOK</strong> → linaje <strong>CD4⁺</strong>.</li><li>MHC I + señal interrumpida → <strong>Runx3</strong> → linaje <strong>CD8⁺</strong>.</li><li>Expresa <strong>CCR7</strong> y migra hacia la médula siguiendo CCL19/CCL21.</li></ul>"},
+ {n:"5 · SP medular",s:"Selección negativa y Treg",tag:"medulla",tagT:"Médula · mTEC + DC",body:"<p>Durante ~4–5 días en la médula, el timocito SP se prueba contra el repertorio propio más completo del organismo:</p><ul class='tight'><li>Las <strong>mTEC</strong> expresan TRA gracias a <strong>AIRE</strong> y Fezf2; las <strong>células dendríticas tímicas</strong> presentan antígenos propios y capturados de la periferia.</li><li>Afinidad muy alta → <strong>deleción</strong> (selección negativa, apoptosis dependiente de Bim).</li><li>Afinidad alta subumbral en CD4⁺ → desviación a <strong>Treg FoxP3⁺</strong> (selección agonista).</li></ul>"},
+ {n:"6 · Egreso",s:"Salida a la periferia",tag:"out",tagT:"S1P · Sangre",body:"<p>Solo alrededor del <strong>2–5% de los timocitos generados</strong> supera todos los filtros.</p><ul class='tight'><li>El SP maduro expresa el receptor <strong>S1PR1</strong> y sale siguiendo el gradiente de esfingosina-1-fosfato hacia la sangre.</li><li>Egresa como linfocito T <strong>naive</strong>: autorrestringido por MHC, tolerante a lo propio… y listo para el capítulo de activación.</li></ul>"}
+];
+var btns=document.getElementById('stageBtns'), det=document.getElementById('stageDetail');
+stages.forEach(function(st,i){
+  var b=document.createElement('button'); b.type='button'; b.className='stage-btn'+(i===0?' active':'');
+  b.innerHTML='<b>'+st.n+'</b><small>'+st.s+'</small>';
+  b.addEventListener('click',function(){
+    btns.querySelectorAll('.stage-btn').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active'); showStage(i);
+  });
+  btns.appendChild(b);
+});
+function showStage(i){ var st=stages[i];
+  det.innerHTML='<span class="tag '+st.tag+'">'+st.tagT+'</span><h3 style="margin:10px 0 6px">'+st.n+' — '+st.s+'</h3>'+st.body;
+}
+showStage(0);
+
+/* ---------- Game ---------- */
+var aff=document.getElementById('affSlider'), affVal=document.getElementById('affVal'), marker=document.getElementById('marker');
+var lineage='CD8', sent=0, alive=0, treg=0, dead=0;
+function fateOf(v){
+  if(v<25) return {k:'neglect',t:'☠️ Muerte por abandono',h:'#94a3b8',d:'La señal del TCR fue nula o demasiado débil. Sin señal de supervivencia de las cTEC, el timocito DP agota su ventana de ~3–4 días y entra en apoptosis. No fue “reprobado por malo”: simplemente su TCR, generado al azar, no reconoció ningún MHC propio.'};
+  if(v<65) return {k:'pos',t:'✅ ¡Selección positiva! Sobrevive',h:'#2dd4bf',d:'Afinidad débil-intermedia: justo la útil. El timocito recibe señal de supervivencia, queda <strong>restringido por el MHC propio</strong> y se compromete al linaje <strong>'+lineage+'⁺</strong> ('+(lineage==='CD4'?'ThPOK, señal persistente ante MHC II':'Runx3, señal interrumpida ante MHC I')+'). Ahora debe pasar el examen de la médula.'};
+  if(v<85) return {k:'treg',t:'🟣 Selección agonista → Treg',h:'#a78bfa',d: lineage==='CD4' ? 'Señal fuerte pero bajo el umbral de deleción. En la médula, este timocito CD4⁺ recibe la combinación de señales (TCR + CD28 + IL-2) que induce <strong>FoxP3</strong>: no muere, se convierte en <strong>linfocito T regulador</strong>. El timo recicla la afinidad peligrosa como herramienta de supresión periférica.' : 'Señal fuerte subumbral. La vía Treg clásica es casi exclusiva del linaje CD4⁺ (FoxP3); un CD8⁺ con esta afinidad queda al borde: en la práctica la mayoría de estos clones CD8 son eliminados en la médula o quedan funcionalmente inactivos. Prueba con linaje CD4 para ver la desviación a Treg.'};
+  return {k:'neg',t:'🛑 Selección negativa: eliminado',h:'#fb7185',d:'Afinidad demasiado alta por péptido propio–MHC en mTEC o células dendríticas: este clon es <strong>autorreactivo y peligroso</strong>. Se induce la vía intrínseca de apoptosis (Bim) y el timocito es delecionado. Así se construye la <strong>tolerancia central</strong>.'};
+}
+function paint(){ affVal.textContent=aff.value; marker.style.left='calc('+aff.value+'% - 2px)'; }
+aff.addEventListener('input',paint); paint();
+document.getElementById('lineageSeg').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on'); lineage=b.getAttribute('data-lin');
+});
+function updateScore(){ document.getElementById('scSent').textContent=sent; document.getElementById('scAlive').textContent=alive; document.getElementById('scTreg').textContent=treg; document.getElementById('scDead').textContent=dead; }
+document.getElementById('sendBtn').addEventListener('click',function(){
+  var f=fateOf(parseInt(aff.value,10)); sent++;
+  if(f.k==='pos') alive++; else if(f.k==='treg'&&lineage==='CD4') treg++; else dead++;
+  var box=document.getElementById('fateBox');
+  box.innerHTML='<h4 style="color:'+f.h+'">'+f.t+'</h4><p style="margin:0">'+f.d+'</p><p style="margin:8px 0 0;opacity:.8;font-size:.88rem">Afinidad probada: '+aff.value+'/100 · Linaje: '+lineage+'⁺</p>';
+  updateScore();
+});
+document.getElementById('randomBtn').addEventListener('click',function(){
+  aff.value=Math.floor(Math.random()*101); paint();
+  document.getElementById('sendBtn').click();
+});
+var grid=document.getElementById('cohortGrid');
+for(var i=0;i<100;i++){ var d=document.createElement('div'); d.className='dot'; grid.appendChild(d); }
+document.getElementById('cohortBtn').addEventListener('click',function(){
+  var counts={neglect:0,pos:0,treg:0,neg:0};
+  var dots=grid.children;
+  for(var i=0;i<100;i++){
+    var v=Math.floor(Math.random()*101); var f=fateOf(v);
+    var k=(f.k==='treg')?'treg':f.k; counts[k]++; dots[i].className='dot '+k;
+  }
+  document.getElementById('cohortMsg').innerHTML='Resultado: <strong style="color:#e7e5ff">'+counts.pos+' egresan</strong>, '+counts.treg+' se desvían a Treg, '+counts.neglect+' mueren por abandono y '+counts.neg+' son delecionados. Total que sale del timo: <strong style="color:#e7e5ff">'+(counts.pos+counts.treg)+'%</strong> — muy cerca del 2–5% fisiológico si ajustas la ventana, y la lección clave: la causa #1 de muerte tímica no es la autorreactividad, es el <strong>abandono</strong>.';
+});
+
+/* ---------- AIRE ---------- */
+var antigens=[
+ {n:'Insulina',o:'Páncreas (células β)',on:true},{n:'Tiroglobulina',o:'Tiroides',on:true},
+ {n:'Amelogenina',o:'Esmalte dental',on:true},{n:'Proteína básica de mielina',o:'SNC',on:true},
+ {n:'Rodopsina / IRBP',o:'Retina',on:true},{n:'21-hidroxilasa',o:'Corteza suprarrenal',on:true},
+ {n:'Anhidrasa carbónica II',o:'Glándulas salivales / riñón',on:true},{n:'Proteínas del cristalino',o:'Ojo',on:true}
+];
+var aireState=true;
+var aireList=document.getElementById('aireList'), aireFb=document.getElementById('aireFeedback');
+function renderAire(){
+  aireList.innerHTML='';
+  antigens.forEach(function(a){
+    var div=document.createElement('div'); div.className='aire-item';
+    div.innerHTML='<span><strong>'+a.n+'</strong><br><small style="color:var(--muted)">'+a.o+'</small></span><span>'+(aireState?'🟢 Se expresa en mTEC':'🔴 No se expresa')+'</span>';
+    aireList.appendChild(div);
+  });
+  aireFb.className='feedback show '+(aireState?'ok':'bad');
+  aireFb.innerHTML= aireState
+    ? '<strong>Con AIRE funcional:</strong> las mTEC expresan ectópicamente miles de TRA. Los timocitos autorreactivos contra insulina, tiroglobulina o proteínas de la retina se encuentran con “su” antígeno ya en el timo y son delecionados o desviados a Treg. Tolerancia central completa.'
+    : '<strong>Sin AIRE (APECED / APS-1):</strong> esos antígenos nunca se presentan en el timo. Los clones autorreactivos escapan a la periferia y atacan glándulas endocrinas: candidiasis mucocutánea crónica, hipoparatiroidismo e insuficiencia suprarrenal son la tríada clásica. Por eso una sola mutación en un factor de transcripción tímico causa autoinmunidad multiorgánica.';
+  document.getElementById('aireOn').style.borderColor=aireState?'var(--teal)':'var(--line)';
+  document.getElementById('aireOff').style.borderColor=!aireState?'var(--rose)':'var(--line)';
+}
+document.getElementById('aireOn').addEventListener('click',function(){aireState=true;renderAire();});
+document.getElementById('aireOff').addEventListener('click',function(){aireState=false;renderAire();});
+renderAire();
+
+/* ---------- Cases & Quiz ---------- */
+function buildQuiz(containerId, items){
+  var c=document.getElementById(containerId);
+  items.forEach(function(it,qi){
+    var card=document.createElement('div'); card.className='card'; card.style.marginBottom='14px';
+    var html='<p class="case-q">'+it.q+'</p>';
+    it.opts.forEach(function(o,oi){ html+='<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>'; });
+    html+='<div class="feedback"></div>';
+    card.innerHTML=html; c.appendChild(card);
+    card.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var oi=parseInt(btn.getAttribute('data-o'),10);
+        card.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        var fb=card.querySelector('.feedback');
+        if(oi===it.ans){ btn.classList.add('correct'); fb.className='feedback show ok'; fb.innerHTML='✅ <strong>Correcto.</strong> '+it.why; if(containerId==='quiz'&&!card.dataset.done){card.dataset.done='1'; quizDone++; quizRight++; updateQuizScore();} }
+        else{ btn.classList.add('wrong'); card.querySelectorAll('.opt')[it.ans].classList.add('correct'); fb.className='feedback show bad'; fb.innerHTML='❌ <strong>No exactamente.</strong> '+it.why; if(containerId==='quiz'&&!card.dataset.done){card.dataset.done='1'; quizDone++; updateQuizScore();} }
+      });
+    });
+  });
+}
+var quizDone=0, quizRight=0;
+function updateQuizScore(){ document.getElementById('quizScore').textContent='— '+quizRight+'/'+quizDone+' correctas'; }
+buildQuiz('cases',[
+ {q:'🧒 Caso 1. Lactante con infecciones recurrentes, ausencia de sombra tímica en la radiografía, hipocalcemia por hipoparatiroidismo e hipoplasia del timo por falla del desarrollo de la 3ª/4ª bolsas faríngeas. ¿Qué proceso del Cap. 8 está ausente desde el origen?',
+  opts:['La selección negativa por falla de AIRE','No hay timo funcional: no ocurre ni selección positiva ni negativa (síndrome de DiGeorge)','Falla la selección β por mutación de RAG','Muerte por abandono exagerada por falta de MHC'],
+  ans:1, why:'En DiGeorge (deleción 22q11.2) el timo es hipoplásico o ausente: sin microambiente tímico no hay maduración T en absoluto. Es un defecto del “terreno”, no de un filtro concreto.'},
+ {q:'🧬 Caso 2. Adulto joven con candidiasis mucocutánea crónica, hipoparatiroidismo e insuficiencia suprarrenal autoinmune. Mutación en AIRE. ¿Qué falló exactamente?',
+  opts:['La selección positiva en la corteza','La expresión de antígenos restringidos a tejidos en las mTEC, con escape de clones autorreactivos','La recombinación V(D)J de la cadena β','La migración de progenitores por falta de Notch'],
+  ans:1, why:'Es APECED (APS-1): sin AIRE, las mTEC no expresan TRA, la selección negativa medular queda incompleta y los clones autorreactivos contra glándulas endocrinas egresan a la periferia.'},
+ {q:'👶 Caso 3. Recién nacido con linfopenia T profunda, infecciones oportunistas y ausencia de respuesta a mitógenos; el defecto está en la cadena γ común de los receptores de IL-2/IL-7/IL-15. ¿Por qué cae el desarrollo T?',
+  opts:['Porque IL-7 es prescindible en el timo','Porque la señalización por IL-7 sostiene la supervivencia y proliferación de los timocitos DN/DP tempranos (SCID ligada al X)','Porque la γ común bloquea a AIRE','Porque aumenta la muerte por abandono solo en la médula'],
+  ans:1, why:'La SCID ligada al X (IL2RG) elimina la señalización de IL-7, esencial para la expansión de progenitores tímicos: el desarrollo T se detiene antes incluso de los grandes filtros de selección.'}
+]);
+buildQuiz('quiz',[
+ {q:'1. ¿Dónde ocurre la selección positiva y qué célula la ejecuta?',opts:['En la médula, las mTEC','En la corteza, las células epiteliales corticales (cTEC)','En la sangre, las dendríticas periféricas','En la médula ósea, los macrófagos'],ans:1,why:'Selección positiva = corteza + cTEC presentando péptido propio–MHC.'},
+ {q:'2. Un timocito DP cuyo TCR no reconoce ningún MHC propio morirá por…',opts:['Selección negativa','Apoptosis inducida por AIRE','Muerte por abandono (death by neglect)','Selección agonista'],ans:2,why:'Sin señal no hay supervivencia: es la muerte por abandono, el destino mayoritario.'},
+ {q:'3. ¿Qué factor de transcripción fija el linaje CD4 tras la selección positiva?',opts:['Runx3','FoxP3','ThPOK','Bcl11b'],ans:2,why:'ThPOK (Zbtb7b) impone el programa CD4; Runx3 impone el CD8.'},
+ {q:'4. La función de AIRE en las mTEC es…',opts:['Reordenar la cadena α','Expresar antígenos restringidos a tejidos para la selección negativa','Producir IL-7','Bloquear Notch'],ans:1,why:'AIRE activa la expresión ectópica de TRA en la médula tímica.'},
+ {q:'5. Un timocito CD4 SP con afinidad alta pero subumbral por un antígeno propio medular probablemente…',opts:['Sale como naive efector','Se desvía a Treg FoxP3⁺ por selección agonista','Vuelve a la corteza','Se convierte en linfocito B'],ans:1,why:'Esa ventana de afinidad es la que genera Treg tímicas (tTreg).'}
+]);
+})();
+</script>
+</body>
+</html>

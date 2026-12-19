@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Janeway Cap. 15: Autoinmunidad y trasplante</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --ink-soft:#5b6b7c;
+        --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+        --c1:#e14b3a; --c1-soft:#fdecea; --accent-soft:#fdecea;
+        --c2:#c77400; --c2-full:#e08a00; --c2-soft:#fef3e2; --amber:#c77400; --amber-soft:#fef3e2;
+        --c3:#6d4bd8; --c3-soft:#efeafd; --violet:#6d4bd8; --violet-soft:#efeafd;
+        --c4:#078475; --c4-soft:#e0f4f1; --teal:#078475; --teal-soft:#e0f4f1;
+        --good:#078475; --bad:#e14b3a; --radius:18px;
+        --shadow:none;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16202e; --surface-2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --ink-soft:#9fb0c3;
+          --line:#2a3a4e; --accent:#ffffff;
+          --c1-soft:#3a1e1a; --accent-soft:#3a1e1a;
+          --c2-soft:#382a12; --amber-soft:#382a12;
+          --c3-soft:#261e4a; --violet-soft:#261e4a;
+          --c4-soft:#10332f; --teal-soft:#10332f;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; overflow-x:clip; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink); overflow-x:clip; padding-bottom:0;
+        font-family:"Manrope", ui-sans-system, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height:1.6; font-size:16px;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 18px; }
+      h1,h2,h3{ font-family:"Archivo", "Manrope", sans-serif; line-height:1.15; margin:0; }
+      h2{ font-size:1.65rem; font-weight:800; letter-spacing:-.01em; margin-bottom:6px; }
+      h3{ font-size:1.15rem; }
+      p{ margin:0 0 10px; }
+      .soft{ color:var(--ink-soft); }
+      section{ margin-top:44px; }
+      .sec-head{ margin-bottom:16px; }
+      .sec-head p{ color:var(--ink-soft); max-width:70ch; }
+
+      /* ---------- Hero ---------- */
+      .hero{
+        background:var(--navy); color:#ffffff;
+        width:100vw; margin-left:calc(50% - 50vw);
+        padding:36px max(18px, calc(50vw - 512px)) 30px;
+      }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+      .badge{
+        display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:800;
+        letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px;
+        border:1px solid #35506e; background:#182a40; color:#d6e2ef;
+      }
+      .badge.area{ background:var(--yellow); border-color:var(--yellow); color:var(--navy); }
+      .badge.chap{ background:#182a40; color:var(--yellow); border-color:#35506e; }
+      .hero h1{ font-size:clamp(1.9rem, 8vw, 5.2rem); font-weight:900; line-height:.95; letter-spacing:-.02em; color:#ffffff; margin-bottom:14px; }
+      .hero h1 .thin{ display:block; font-family:"Lora", Georgia, serif; font-style:italic; font-weight:500; color:var(--yellow); letter-spacing:0; line-height:1.12; font-size:.55em; margin-top:12px; }
+      .hero .lede{ font-size:1.08rem; color:#d6e2ef; max-width:72ch; }
+      .hero-grid{ display:grid; grid-template-columns:1.6fr 1fr; gap:18px; margin-top:22px; }
+      @media (max-width:760px){ .hero-grid{ grid-template-columns:1fr; } }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .hero .card{ box-shadow:0 20px 50px rgba(0,0,0,.35); }
+      .card h3{ margin-bottom:8px; }
+      .facts{ display:grid; gap:10px; }
+      .fact{ background:var(--surface-2); border-radius:12px; padding:12px 14px; }
+      .hero .fact{ background:#182a40; }
+      .fact b{ display:block; font-size:1.25rem; font-family:"Archivo", sans-serif; font-weight:800; }
+      .hero .fact b{ color:#ffffff; }
+      .fact span{ font-size:.85rem; color:var(--ink-soft); }
+      .hero .fact span{ color:#d6e2ef; }
+
+      /* ---------- Nav chips ---------- */
+      .jumpnav{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; position:sticky; top:0; z-index:20;
+        background:var(--navy); padding:10px 0; }
+      .jumpnav a{
+        text-decoration:none; color:#ffffff; font-weight:600; font-size:.9rem;
+        border:1px solid #35506e; background:#182a40; border-radius:999px;
+        padding:9px 14px; min-height:2.25rem; display:inline-flex; align-items:center;
+      }
+      .jumpnav a:hover{ border-color:var(--yellow); color:var(--yellow); }
+
+      /* ---------- Ideas clave ---------- */
+      .ideas{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+      @media (max-width:760px){ .ideas{ grid-template-columns:1fr; } }
+      .idea{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+      .idea:nth-child(1){ border-top:6px solid var(--c1); }
+      .idea:nth-child(2){ border-top:6px solid var(--c2-full); }
+      .idea:nth-child(3){ border-top:6px solid var(--c3); }
+      .idea:nth-child(4){ border-top:6px solid var(--c4); }
+      .idea .num{ font-family:"Archivo", sans-serif; font-size:1.5rem; color:var(--accent); font-weight:800; }
+      .idea:nth-child(1) .num{ color:var(--c1); }
+      .idea:nth-child(2) .num{ color:var(--c2); }
+      .idea:nth-child(3) .num{ color:var(--c3); }
+      .idea:nth-child(4) .num{ color:var(--c4); }
+      .idea h3{ margin:4px 0 6px; }
+      .idea p{ color:var(--ink-soft); font-size:.95rem; margin:0; }
+
+      /* ---------- Tabs / mecanismos ---------- */
+      .tabrow{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+      .tabbtn{
+        border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer;
+        border-radius:999px; padding:9px 15px; font-weight:600; font-size:.92rem; font-family:inherit;
+      }
+      .tabbtn[aria-selected="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+      .tabpanel{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:22px; }
+      .tabpanel h3{ font-size:1.3rem; margin-bottom:6px; }
+      .tabpanel .tag{ display:inline-block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--teal); background:var(--teal-soft); border-radius:6px; padding:3px 8px; margin-bottom:10px; }
+      .tabpanel ul{ margin:8px 0 0; padding-left:20px; }
+      .tabpanel li{ margin-bottom:5px; }
+      .ej{ background:var(--amber-soft); border-radius:10px; padding:12px 14px; margin-top:14px; font-size:.94rem; }
+      .ej b{ color:var(--amber); }
+
+      /* ---------- Simuladores ---------- */
+      .sim{ background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:22px; }
+      .sim-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+      @media (max-width:820px){ .sim-grid{ grid-template-columns:1fr; } }
+      .ctl{ margin-bottom:18px; }
+      .ctl label{ display:flex; justify-content:space-between; font-weight:600; font-size:.94rem; margin-bottom:6px; }
+      .ctl label output{ color:var(--accent); font-variant-numeric:tabular-nums; }
+      .ctl.teal label output{ color:var(--teal); }
+      .ctl p{ font-size:.82rem; color:var(--ink-soft); margin:4px 0 0; }
+      input[type="range"]{ width:100%; accent-color:var(--accent); min-height:2rem; }
+      .ctl.teal input[type="range"]{ accent-color:var(--teal); }
+      .presets{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+      .preset{ border:1px dashed var(--line); background:transparent; color:var(--ink-soft); border-radius:999px;
+        padding:8px 13px; cursor:pointer; font-size:.85rem; font-weight:600; font-family:inherit; }
+      .preset:hover{ border-color:var(--accent); color:var(--accent); }
+      .gauge{ height:20px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin:10px 0 6px; }
+      .gauge > div{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--c4), var(--c2-full), var(--c1)); transition:width .35s ease; }
+      .verdict{ font-family:"Archivo", sans-serif; font-weight:800; font-size:1.45rem; margin:6px 0 4px; }
+      .chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+      .chip{ font-size:.83rem; font-weight:600; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:5px 11px; }
+      .chip.teal{ background:var(--teal-soft); color:var(--teal); }
+      .switchrow{ display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+      .switchrow:first-of-type{ border-top:none; }
+      .switchrow .txt{ flex:1; }
+      .switchrow .txt b{ display:block; font-size:.95rem; }
+      .switchrow .txt span{ font-size:.83rem; color:var(--ink-soft); }
+      .switch{ position:relative; width:56px; height:32px; flex:none; }
+      .switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+      .switch .track{ position:absolute; inset:0; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; transition:.2s; pointer-events:none; }
+      .switch .track::after{ content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:var(--surface); border:1px solid var(--line); transition:.2s; }
+      .switch input:checked + .track{ background:var(--teal); border-color:var(--teal); }
+      .switch input:checked + .track::after{ left:27px; }
+      .switch input:focus-visible + .track{ outline:2px solid var(--accent); outline-offset:2px; }
+      .statgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      .stat{ background:var(--surface-2); border-radius:12px; padding:12px 14px; }
+      .stat b{ display:block; font-size:1.3rem; font-family:"Archivo", sans-serif; font-weight:800; }
+      .stat span{ font-size:.82rem; color:var(--ink-soft); }
+      .note{ font-size:.82rem; color:var(--ink-soft); margin-top:12px; }
+
+      /* Timeline de rechazo */
+      .timeline{ margin-top:16px; }
+      .tl-track{ position:relative; height:54px; background:var(--surface-2); border-radius:12px; overflow:hidden; }
+      .tl-seg{ position:absolute; top:0; bottom:0; display:flex; align-items:center; justify-content:center;
+        font-size:.6rem; font-weight:700; text-align:center; padding:0 1px; color:#fff; opacity:.38; transition:opacity .3s; }
+      .tl-seg.on{ opacity:1; }
+      .tl-hiper{ left:0; width:16%; background:var(--c1); }
+      .tl-agudo{ left:16%; width:34%; background:var(--c2-full); }
+      .tl-cron{ left:50%; width:50%; background:var(--c3); }
+      .tl-labels{ display:flex; justify-content:space-between; font-size:.75rem; color:var(--ink-soft); margin-top:5px; }
+
+      /* ---------- Enfermedades ---------- */
+      .filters{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+      .fbtn{ border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+        padding:9px 15px; font-weight:600; font-size:.9rem; cursor:pointer; font-family:inherit; }
+      .fbtn[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+      .dgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+      @media (max-width:900px){ .dgrid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:600px){ .dgrid{ grid-template-columns:1fr; } }
+      .dcard{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; cursor:pointer; text-align:left; font-family:inherit; color:var(--ink); width:100%; }
+      .dcard:has(.kind.org){ border-top:6px solid var(--c4); }
+      .dcard:has(.kind.sys){ border-top:6px solid var(--c3); }
+      .dcard:hover{ border-color:var(--accent); }
+      .dcard .kind{ font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .dcard .kind.org{ color:var(--teal); } .dcard .kind.sys{ color:var(--violet); }
+      .dcard h3{ margin:5px 0 6px; font-size:1.08rem; }
+      .dcard p{ font-size:.88rem; color:var(--ink-soft); margin:0; }
+      .dcard .hla{ margin-top:10px; font-size:.8rem; font-weight:700; color:var(--amber); }
+      .ddetail{ margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px; }
+      .ddetail h3{ font-size:1.35rem; margin-bottom:4px; }
+      .ddetail dl{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px 22px; margin:14px 0 0; }
+      @media (max-width:640px){ .ddetail dl{ grid-template-columns:1fr; } }
+      .ddetail dt{ font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+      .ddetail dd{ margin:2px 0 0; }
+
+      /* ---------- Alorreconocimiento ---------- */
+      .alo-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+      @media (max-width:820px){ .alo-grid{ grid-template-columns:1fr; } }
+      .alo-svg{ background:var(--surface-2); border-radius:12px; padding:10px; }
+      .alo-svg svg{ width:100%; height:auto; display:block; }
+      .alo-svg text{ font-family:inherit; }
+
+      /* ---------- Fármacos ---------- */
+      .druggrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+      @media (max-width:820px){ .druggrid{ grid-template-columns:1fr 1fr; } }
+      @media (max-width:520px){ .druggrid{ grid-template-columns:1fr; } }
+      .drug{ background:var(--surface-2); border-radius:12px; padding:14px; }
+      .drug b{ display:block; margin-bottom:3px; }
+      .drug span{ font-size:.86rem; color:var(--ink-soft); }
+
+      /* ---------- Quiz ---------- */
+      .q{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:14px; }
+      .q h3{ font-size:1.05rem; font-family:inherit; font-weight:700; margin-bottom:12px; }
+      .q h3 .qn{ color:var(--accent); margin-right:6px; }
+      .opts{ display:grid; gap:8px; }
+      .opt{ text-align:left; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px;
+        padding:12px 14px; cursor:pointer; font-size:.95rem; font-family:inherit; width:100%; }
+      .opt:hover{ border-color:var(--accent); }
+      .opt.right{ border-color:var(--good); background:color-mix(in srgb, var(--good) 12%, var(--surface)); }
+      .opt.wrong{ border-color:var(--bad); background:var(--accent-soft); }
+      .opt:disabled{ cursor:default; opacity:.92; }
+      .fb{ display:none; margin-top:12px; font-size:.92rem; background:var(--surface-2); border-radius:10px; padding:12px 14px; }
+      .fb.show{ display:block; }
+      .scorebar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+        border-radius:20px; padding:16px 20px; }
+      .scorebar b{ font-family:"Archivo", sans-serif; font-weight:800; font-size:1.4rem; }
+      .scorebar button{ margin-left:auto; background:var(--bg); color:var(--ink); border:none; border-radius:999px;
+        padding:10px 18px; font-weight:700; cursor:pointer; font-family:inherit; }
+
+      footer{
+        background:var(--navy); color:#cbd8e6; font-size:.9rem;
+        width:100vw; margin-top:52px; margin-left:calc(50% - 50vw);
+        padding:26px max(18px, calc(50vw - 512px)) calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      footer .badges{ margin-bottom:10px; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; } .gauge > div{ transition:none; } .tl-seg{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="badges">
+          <span class="badge area">Área · Inmuno Interactiva</span>
+          <span class="badge chap">Janeway · 10ª edición</span>
+          <span class="badge">Capítulo 15</span>
+        </div>
+        <h1>Autoinmunidad y trasplante: <span class="thin">cuando el sistema inmunitario se vuelve contra lo propio… o contra lo ajeno</span></h1>
+        <p class="lede">Este capítulo cierra el círculo de la inmunología adaptativa: qué ocurre cuando la tolerancia a lo propio se rompe y aparecen las enfermedades autoinmunes, y qué ocurre cuando introducimos deliberadamente tejido ajeno en el cuerpo, como en un trasplante. Dos caras del mismo problema: cómo distingue el sistema inmunitario lo propio de lo no propio, y qué pasa cuando esa distinción falla o se pone a prueba.</p>
+        <div class="hero-grid">
+          <div class="card">
+            <h3>El capítulo en una frase</h3>
+            <p>La autoinmunidad es el precio de un repertorio capaz de reconocer casi todo: los mismos mecanismos que generan diversidad (recombinación V(D)J, selección en el timo, activación en la periferia) pueden dejar escapar linfocitos autorreactivos. El trasplante explota la otra cara: la respuesta contra el MHC ajeno es tan intensa que hay que medirla, emparejarla y suprimirla farmacológicamente.</p>
+            <p class="soft">Recorrerás: cómo se pierde la tolerancia, qué genes y ambientes empujan hacia la enfermedad, las enfermedades autoinmunes prototipo órgano-específicas y sistémicas, y la inmunología del trasplante: alorreconocimiento, tipos de rechazo, inmunosupresión y enfermedad injerto contra huésped.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>≈ 5 %</b><span>de la población de países desarrollados vive con alguna enfermedad autoinmune</span></div>
+            <div class="fact"><b>≈ 80</b><span>enfermedades autoinmunes descritas, de órgano-específicas a sistémicas</span></div>
+            <div class="fact"><b>1–10 %</b><span>de los linfocitos T responden contra un MHC ajeno: la frecuencia de precursores alorreactivos más alta de la inmunología</span></div>
+          </div>
+        </div>
+        <nav class="jumpnav" aria-label="Secciones de la app">
+          <a href="#ideas">Ideas clave</a>
+          <a href="#tolerancia">Pérdida de tolerancia</a>
+          <a href="#riesgo">Simulador de riesgo</a>
+          <a href="#enfermedades">Enfermedades</a>
+          <a href="#trasplante">Trasplante</a>
+          <a href="#quiz">Quiz</a>
+        </nav>
+      </header>
+
+      <!-- ================= IDEAS CLAVE ================= -->
+      <section id="ideas">
+        <div class="sec-head">
+          <h2>Las 4 ideas que sostienen el capítulo</h2>
+          <p>Si solo te quedas con esto, ya tienes el mapa mental del Capítulo 15.</p>
+        </div>
+        <div class="ideas">
+          <div class="idea">
+            <div class="num">1</div>
+            <h3>La tolerancia es un proceso activo, no un estado</h3>
+            <p>Se construye en el timo y la médula ósea (tolerancia central) y se mantiene toda la vida en la periferia (anergia, deleción, células T reguladoras). La autoinmunidad aparece cuando uno o varios de esos controles fallan a la vez: casi nunca basta un solo defecto.</p>
+          </div>
+          <div class="idea">
+            <div class="num">2</div>
+            <h3>Genes + ambiente + azar</h3>
+            <p>El HLA es el factor genético dominante — ciertas moléculas presentan mejor los autoantígenos — pero la concordancia entre gemelos idénticos rara vez supera el 50 %: hacen falta desencadenantes ambientales (infecciones, microbioma, hormonas) y eventos estocásticos en el repertorio.</p>
+          </div>
+          <div class="idea">
+            <div class="num">3</div>
+            <h3>Los mecanismos efectores son los de siempre</h3>
+            <p>La autoinmunidad no inventa armas nuevas: reutiliza los mecanismos de hipersensibilidad. Autoanticuerpos que bloquean o estimulan receptores (tipo II), inmunocomplejos que se depositan (tipo III) y linfocitos T que destruyen tejido (tipo IV).</p>
+          </div>
+          <div class="idea">
+            <div class="num">4</div>
+            <h3>El trasplante es inmunología aplicada</h3>
+            <p>El rechazo es una respuesta adaptativa normal contra el MHC ajeno. Controlarlo exige emparejar HLA, detectar anticuerpos preformados y suprimir la respuesta con fármacos; el trasplante de médula ósea añade el problema inverso: la enfermedad injerto contra huésped.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PÉRDIDA DE TOLERANCIA ================= -->
+      <section id="tolerancia">
+        <div class="sec-head">
+          <h2>¿Cómo se pierde la tolerancia?</h2>
+          <p>El Janeway describe varias rutas que, solas o combinadas, permiten que un linfocito autorreactivo se active y cause daño. Toca cada mecanismo para explorarlo.</p>
+        </div>
+        <div class="tabrow" role="tablist" aria-label="Mecanismos de pérdida de tolerancia" id="mechTabs"></div>
+        <div class="tabpanel" id="mechPanel" role="tabpanel"></div>
+      </section>
+
+      <!-- ================= SIMULADOR DE RIESGO ================= -->
+      <section id="riesgo">
+        <div class="sec-head">
+          <h2>Simulador: la balanza del riesgo autoinmune</h2>
+          <p>Ningún factor por sí solo causa autoinmunidad: la enfermedad emerge cuando la carga genética, el ambiente y la pérdida de regulación se suman. Mueve los controles y observa cuándo se cruza el umbral.</p>
+        </div>
+        <div class="sim">
+          <div class="sim-grid">
+            <div>
+              <div class="ctl">
+                <label>Susceptibilidad HLA <output id="oHla">4</output></label>
+                <input type="range" id="rHla" min="0" max="10" step="1" value="4" aria-label="Susceptibilidad HLA">
+                <p>¿Portas un alelo de riesgo? HLA-B27, HLA-DQ2/DQ8, HLA-DR3/DR4… Es el factor genético más potente.</p>
+              </div>
+              <div class="ctl">
+                <label>Otros genes de riesgo <output id="oGen">3</output></label>
+                <input type="range" id="rGen" min="0" max="10" step="1" value="3" aria-label="Otros genes de riesgo">
+                <p>Variantes en PTPN22, CTLA4, IL2RA o el complemento modulan umbrales de activación y regulación.</p>
+              </div>
+              <div class="ctl">
+                <label>Desencadenante ambiental <output id="oAmb">3</output></label>
+                <input type="range" id="rAmb" min="0" max="10" step="1" value="3" aria-label="Desencadenante ambiental">
+                <p>Infecciones (mimetismo molecular), gluten en el celíaco, fármacos, radiación UV, tabaquismo.</p>
+              </div>
+              <div class="ctl">
+                <label>Ambiente hormonal (sexo femenino) <output id="oHor">2</output></label>
+                <input type="range" id="rHor" min="0" max="10" step="1" value="2" aria-label="Ambiente hormonal">
+                <p>Muchas enfermedades autoinmunes predominan en mujeres (LES ≈ 9:1); estrógenos e inactivación del X influyen.</p>
+              </div>
+              <div class="ctl">
+                <label>Función de las T reguladoras <output id="oTreg">7</output></label>
+                <input type="range" id="rTreg" min="0" max="10" step="1" value="7" aria-label="Función de las células T reguladoras">
+                <p>A mayor función Treg (FOXP3, IL-2, CTLA-4), más protección. Baja este control y observa el efecto.</p>
+              </div>
+              <div class="presets" aria-label="Escenarios predefinidos">
+                <button class="preset" data-preset="sano">Persona sana</button>
+                <button class="preset" data-preset="gemelo">Gemelo de un paciente</button>
+                <button class="preset" data-preset="celiaco">Riesgo de celiaquía</button>
+                <button class="preset" data-preset="ipex">Fallo monogénico (IPEX)</button>
+              </div>
+            </div>
+            <div>
+              <p class="soft" style="font-size:.9rem;">Índice de riesgo autoinmune (modelo didáctico)</p>
+              <div class="gauge" aria-hidden="true"><div id="riskBar"></div></div>
+              <div class="verdict" id="riskVerdict">—</div>
+              <p id="riskText" class="soft"></p>
+              <div class="statgrid">
+                <div class="stat"><b id="riskPct">0 %</b><span>índice de riesgo calculado</span></div>
+                <div class="stat"><b id="riskFactor">—</b><span>factor dominante en tu escenario</span></div>
+              </div>
+              <p style="margin-top:14px; font-weight:600; font-size:.92rem;">Si la enfermedad apareciera, el patrón apuntaría a:</p>
+              <div class="chips" id="riskDiseases"></div>
+              <p class="note">Modelo ilustrativo construido con los factores que el capítulo pondera (HLA como factor mayor, Treg como freno). No es una herramienta clínica.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ENFERMEDADES ================= -->
+      <section id="enfermedades">
+        <div class="sec-head">
+          <h2>Explorador de enfermedades autoinmunes</h2>
+          <p>El capítulo las ordena en un espectro: en un extremo, enfermedades <strong>órgano-específicas</strong> (un solo tejido diana); en el otro, <strong>sistémicas</strong> (autoantígenos ubicuos e inmunocomplejos circulantes). Filtra y toca una tarjeta para ver su ficha.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar enfermedades">
+          <button class="fbtn" data-filter="all" aria-pressed="true">Todas</button>
+          <button class="fbtn" data-filter="org" aria-pressed="false">Órgano-específicas</button>
+          <button class="fbtn" data-filter="sys" aria-pressed="false">Sistémicas</button>
+        </div>
+        <div class="dgrid" id="dGrid"></div>
+        <div class="ddetail" id="dDetail" aria-live="polite"></div>
+      </section>
+
+      <!-- ================= TRASPLANTE ================= -->
+      <section id="trasplante">
+        <div class="sec-head">
+          <h2>Trasplante: la respuesta contra lo ajeno</h2>
+          <p>Un injerto entre individuos genéticamente distintos (aloinjerto) es reconocido como extraño sobre todo por las moléculas HLA del donante. La intensidad de esa respuesta no tiene equivalente frente a antígenos convencionales: hasta 1 de cada 10 linfocitos T puede responder.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Dos vías de alorreconocimiento</h3>
+          <p class="soft">El linfocito T del receptor puede enterarse del injerto por dos rutas. Alterna entre ellas y compara quién presenta el antígeno y qué rechazo alimenta cada una.</p>
+          <div class="tabrow" role="tablist" aria-label="Vías de alorreconocimiento" style="margin-top:12px;">
+            <button class="tabbtn" id="aloDirBtn" aria-selected="true">Vía directa</button>
+            <button class="tabbtn" id="aloIndBtn" aria-selected="false">Vía indirecta</button>
+          </div>
+          <div class="alo-grid">
+            <div class="alo-svg" id="aloSvg" role="img" aria-label="Diagrama de la vía de alorreconocimiento seleccionada"></div>
+            <div id="aloText"></div>
+          </div>
+        </div>
+
+        <div class="sim">
+          <h3 style="margin-bottom:4px;">Simulador: destino de un injerto renal</h3>
+          <p class="soft" style="margin-bottom:18px;">Configura el emparejamiento HLA, los anticuerpos preformados y la inmunosupresión, y observa qué tipo de rechazo domina y cuánto sobrevive el injerto.</p>
+          <div class="sim-grid">
+            <div>
+              <div class="ctl teal">
+                <label>Incompatibilidades HLA (A, B y DR) <output id="oMis">3 de 6</output></label>
+                <input type="range" id="rMis" min="0" max="6" step="1" value="3" aria-label="Incompatibilidades HLA">
+                <p>0 = donante perfectamente emparejado (como un gemelo o un HLA-idéntico); 6 = ninguna coincidencia.</p>
+              </div>
+              <div class="switchrow">
+                <div class="txt"><b>Anticuerpos preformados (DSA)</b><span>El receptor ya tiene anticuerpos contra el HLA del donante (embarazos, transfusiones, trasplante previo). Prueba cruzada positiva.</span></div>
+                <label class="switch"><input type="checkbox" id="swDsa"><span class="track"></span></label>
+              </div>
+              <div class="switchrow">
+                <div class="txt"><b>Inmunosupresión de mantenimiento</b><span>Inhibidor de calcineurina + antimetabolito + corticoide, el esquema estándar.</span></div>
+                <label class="switch"><input type="checkbox" id="swInmuno" checked><span class="track"></span></label>
+              </div>
+              <div class="switchrow">
+                <div class="txt"><b>Terapia de inducción intensa</b><span>Anticuerpos deplecionantes (globulina antitimocítica) o anti-CD25 al momento del trasplante.</span></div>
+                <label class="switch"><input type="checkbox" id="swInd"><span class="track"></span></label>
+              </div>
+            </div>
+            <div>
+              <div class="verdict" id="txVerdict">—</div>
+              <p id="txText" class="soft"></p>
+              <div class="timeline" aria-hidden="true">
+                <div class="tl-track">
+                  <div class="tl-seg tl-hiper" id="segHip">Hiperagudo</div>
+                  <div class="tl-seg tl-agudo" id="segAgu">Agudo</div>
+                  <div class="tl-seg tl-cron" id="segCro">Crónico</div>
+                </div>
+                <div class="tl-labels"><span>minutos–horas</span><span>días–meses</span><span>meses–años</span></div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><b id="txSurv1">—</b><span>supervivencia del injerto a 1 año*</span></div>
+                <div class="stat"><b id="txSurv5">—</b><span>supervivencia del injerto a 5 años*</span></div>
+              </div>
+              <p class="note">*Valores de un modelo didáctico simplificado a partir de los principios del capítulo, no datos de un registro de trasplantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px;">El arsenal inmunosupresor</h3>
+        <p class="soft">Cada fármaco bloquea un punto distinto de la activación del linfocito T: por eso se combinan.</p>
+        <div class="druggrid">
+          <div class="drug"><b>Corticoides</b><span>Antiinflamatorios amplios: reprimen la transcripción de citocinas (vía NF-κB/AP-1). Base de casi todo esquema.</span></div>
+          <div class="drug"><b>Ciclosporina y tacrolimus</b><span>Inhibidores de la calcineurina: bloquean la señal 1 → no se produce IL-2 y el linfocito T no prolifera.</span></div>
+          <div class="drug"><b>Micofenolato y azatioprina</b><span>Antimetabolitos: frenan la síntesis de purinas y la proliferación de linfocitos activados.</span></div>
+          <div class="drug"><b>Sirolimus (rapamicina)</b><span>Inhibe mTOR: bloquea la señal de proliferación que llega del receptor de IL-2 (señal 3).</span></div>
+          <div class="drug"><b>Basiliximab</b><span>Anticuerpo anti-CD25: bloquea el receptor de IL-2 en los T activados; se usa en inducción.</span></div>
+          <div class="drug"><b>Globulina antitimocítica</b><span>Depleciona linfocitos T circulantes; inducción en receptores de alto riesgo.</span></div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>El problema inverso: enfermedad injerto contra huésped (EICH/GVHD)</h3>
+          <p>En el trasplante de progenitores hematopoyéticos el injerto contiene linfocitos T maduros del donante que reconocen al receptor como extraño y lo atacan: piel (exantema), intestino (diarrea) e hígado (ictericia). Se cumplen tres condiciones: el injerto contiene células inmunocompetentes, el receptor no puede rechazarlas y existen diferencias de histocompatibilidad. Es la imagen en espejo del rechazo — y, en leucemias, su cara útil es el efecto injerto contra leucemia.</p>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="quiz">
+        <div class="sec-head">
+          <h2>Quiz del capítulo</h2>
+          <p>Seis preguntas para comprobar que el mapa mental quedó en su sitio.</p>
+        </div>
+        <div id="quizBox"></div>
+        <div class="scorebar">
+          <span>Puntuación</span><b id="scoreTxt">0 / 6</b>
+          <span id="scoreMsg" class="soft" style="color:inherit; opacity:.85;">Responde las preguntas para ver tu resultado.</span>
+          <button id="resetQuiz">Reiniciar quiz</button>
+        </div>
+      </section>
+
+      <footer>
+        <div class="badges">
+          <span class="badge area">Área · Inmuno Interactiva</span>
+          <span class="badge chap">Janeway · 10ª edición</span>
+          <span class="badge">Capítulo 15 · Autoimmunity and Transplantation</span>
+        </div>
+        <p>App de estudio basada en el Capítulo 15 de <em>Janeway's Immunobiology</em> (10ª edición, Murphy &amp; Weaver). Los simuladores son modelos didácticos simplificados: sirven para razonar los mecanismos, no para tomar decisiones clínicas.</p>
+      </footer>
+    </div>
+
+    <script>
+      /* ============ MECANISMOS DE PÉRDIDA DE TOLERANCIA ============ */
+      var MECH = [
+        {
+          name: "Fallo de la tolerancia central",
+          tag: "Timo y médula ósea",
+          body: "Si la selección negativa falla, los linfocitos autorreactivos salen a la periferia listos para causar daño. El ejemplo más claro es la mutación de <strong>AIRE</strong>: sin este factor de transcripción, las células epiteliales tímicas no expresan antígenos de tejidos periféricos (insulina, antígenos de paratiroides…) y los T autorreactivos escapan.",
+          points: ["AIRE defectuoso → síndrome poliglandular autoinmune tipo 1 (APS-1/APECED).", "También fallan la edición del receptor B y la deleción clonal cuando el autoantígeno no está presente en el órgano linfoide central."],
+          ej: "<b>Ejemplo clínico:</b> niño con candidiasis mucocutánea crónica, hipoparatiroidismo e insuficiencia suprarrenal = APS-1 por mutación en AIRE."
+        },
+        {
+          name: "Fallo de la regulación periférica",
+          tag: "Células T reguladoras",
+          body: "Las Treg (CD4⁺CD25⁺FOXP3⁺) son el freno activo de la periferia. Sin FOXP3 no hay Treg funcionales y la autoinmunidad es fulminante desde el nacimiento; defectos parciales en IL-2, su receptor (CD25) o CTLA-4 rebajan el freno y elevan el riesgo de varias enfermedades.",
+          points: ["FOXP3 mutado → IPEX: enteropatía, diabetes neonatal, eccema, autoinmunidad multiorgánica.", "CTLA-4 y su vía son tan centrales que bloquearlos en cáncer (ipilimumab) reproduce autoinmunidad como efecto adverso."],
+          ej: "<b>Ejemplo clínico:</b> lactante varón con diarrea intratable, diabetes tipo 1 en las primeras semanas de vida y dermatitis grave = sospecha IPEX."
+        },
+        {
+          name: "Mimetismo molecular",
+          tag: "Infección como gatillo",
+          body: "Un antígeno microbiano parecido a uno propio activa linfocitos que luego atacan el tejido del huésped por reactividad cruzada. Es la explicación clásica de la fiebre reumática: anticuerpos y T contra la proteína M del estreptococo del grupo A reaccionan contra proteínas del miocardio y las válvulas.",
+          points: ["Requiere susceptibilidad genética: no todo el que se infecta desarrolla autoinmunidad.", "El microbio puede desaparecer y la respuesta autorreactiva persistir: «golpea y huye»."],
+          ej: "<b>Ejemplo clínico:</b> carditis y artritis migratoria semanas después de una faringitis estreptocócica no tratada = fiebre reumática aguda."
+        },
+        {
+          name: "Antígenos secuestrados y daño tisular",
+          tag: "Privilegio inmunitario roto",
+          body: "Algunos antígenos nunca se «presentan» al sistema en desarrollo (interior del ojo, proteínas de la mielina tras la barrera hematoencefálica, espermatozoides) y no inducen tolerancia. Un traumatismo o una infección que libera esos antígenos en un contexto inflamatorio puede iniciar la respuesta.",
+          points: ["Oftalmía simpática: tras una lesión en un ojo, el otro ojo sano es atacado.", "El daño tisular también expone epítopos crípticos que normalmente no se presentan."],
+          ej: "<b>Ejemplo clínico:</b> uveítis bilateral tras una herida penetrante en un solo ojo = oftalmía simpática."
+        },
+        {
+          name: "Extensión de epítopos (epitope spreading)",
+          tag: "La enfermedad se amplifica",
+          body: "La respuesta inicial contra un epítopo daña el tejido, libera nuevos antígenos y la respuesta se extiende a otros epítopos de la misma molécula (intramolecular) o de otras (intermolecular). Así, una respuesta que empezó focalizada se convierte en autoinmunidad crónica y progresiva.",
+          points: ["Explica por qué en el lupus aparecen autoanticuerpos en cascada años antes de los síntomas.", "En la esclerosis múltiple se asocia a la progresión y a las recaídas."],
+          ej: "<b>Ejemplo clínico:</b> paciente con LES cuyos ANA preceden en años a los anti-dsDNA y anti-Sm que acompañan al brote renal."
+        },
+        {
+          name: "Presentación aberrante y contexto inflamatorio",
+          tag: "La señal equivocada en el lugar equivocado",
+          body: "Para activarse, un linfocito autorreactivo necesita ver su antígeno con coestimulación. Una infección local, el daño tisular o citocinas como el IFN-γ pueden inducir expresión de MHC-II en células que normalmente no lo expresan (p. ej., células β pancreáticas o tirocitos) y convertirlas en presentadoras improvisadas de sus propios antígenos.",
+          points: ["Es la base de la activación «espectadora» (bystander): inflamación inespecífica que despierta clones autorreactivos dormidos.", "En la celiaquía, la transglutaminasa tisular desamida el gluten y crea neoepítopos que HLA-DQ2/DQ8 presentan muy bien."],
+          ej: "<b>Ejemplo clínico:</b> tiroiditis de Hashimoto con tirocitos que expresan HLA-DR de forma aberrante en un tiroides infiltrado por linfocitos."
+        }
+      ];
+      var mechTabs = document.getElementById('mechTabs');
+      var mechPanel = document.getElementById('mechPanel');
+      MECH.forEach(function(m, i){
+        var b = document.createElement('button');
+        b.className = 'tabbtn'; b.textContent = m.name; b.setAttribute('role','tab');
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          mechTabs.querySelectorAll('.tabbtn').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+          b.setAttribute('aria-selected','true');
+          showMech(i);
+        });
+        mechTabs.appendChild(b);
+      });
+      function showMech(i){
+        var m = MECH[i];
+        mechPanel.innerHTML = '<span class="tag">' + m.tag + '</span><h3>' + m.name + '</h3><p>' + m.body + '</p><ul>' +
+          m.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul><div class="ej">' + m.ej + '</div>';
+      }
+      showMech(0);
+
+      /* ============ SIMULADOR DE RIESGO AUTOINMUNE ============ */
+      var R = { hla: document.getElementById('rHla'), gen: document.getElementById('rGen'), amb: document.getElementById('rAmb'), hor: document.getElementById('rHor'), treg: document.getElementById('rTreg') };
+      var O = { hla: document.getElementById('oHla'), gen: document.getElementById('oGen'), amb: document.getElementById('oAmb'), hor: document.getElementById('oHor'), treg: document.getElementById('oTreg') };
+      function riskCalc(){
+        var hla = +R.hla.value, gen = +R.gen.value, amb = +R.amb.value, hor = +R.hor.value, treg = +R.treg.value;
+        O.hla.textContent = hla; O.gen.textContent = gen; O.amb.textContent = amb; O.hor.textContent = hor; O.treg.textContent = treg;
+        var carga = hla * 2.2 + gen * 1.2 + amb * 1.4 + hor * 0.7;
+        var freno = treg * 2.4;
+        var idx = Math.max(0, Math.min(100, Math.round(carga * 2.2 - freno + 18)));
+        document.getElementById('riskBar').style.width = idx + '%';
+        document.getElementById('riskPct').textContent = idx + ' %';
+        var factores = [
+          ['la susceptibilidad HLA', hla * 2.2], ['el desencadenante ambiental', amb * 1.4],
+          ['otros genes de riesgo', gen * 1.2], ['el ambiente hormonal', hor * 0.7],
+          ['la pérdida de regulación Treg', (10 - treg) * 2.4]
+        ].sort(function(a,b){ return b[1] - a[1]; });
+        document.getElementById('riskFactor').textContent = factores[0][0];
+        var v = document.getElementById('riskVerdict'), t = document.getElementById('riskText');
+        if (idx < 25){ v.textContent = 'Tolerancia sólida'; t.textContent = 'Los controles centrales y periféricos contienen a los clones autorreactivos. Es la situación de la inmensa mayoría de la población, incluso de muchos portadores de alelos de riesgo.'; }
+        else if (idx < 50){ v.textContent = 'Riesgo bajo-moderado'; t.textContent = 'Hay predisposición, pero la regulación periférica compensa. Recuerda: la concordancia en gemelos idénticos rara vez pasa del 50 %; el genotipo no es destino.'; }
+        else if (idx < 75){ v.textContent = 'Riesgo alto: la balanza se inclina'; t.textContent = 'La suma de carga genética, gatillo ambiental y freno regulador débil hace probable que un clon autorreactivo se active y se amplifique por extensión de epítopos.'; }
+        else { v.textContent = 'Autoinmunidad casi segura'; t.textContent = 'Con este nivel de desequilibrio — típico de los fallos monogénicos de la tolerancia como IPEX o APS-1 — la enfermedad autoinmune es la regla, no la excepción, y suele debutar temprano y en varios órganos.'; }
+        var dis = [];
+        if (hla >= 7 && amb >= 5) dis.push('Enfermedad celíaca (HLA-DQ2/DQ8 + gluten)');
+        if (hla >= 7) dis.push('Diabetes tipo 1 (HLA-DR3/DR4)');
+        if (hla >= 6 && hor >= 5) dis.push('Lupus eritematoso sistémico (HLA-DR3)');
+        if (hla >= 6) dis.push('Espondilitis anquilosante (HLA-B27)');
+        if (gen >= 7) dis.push('Artritis reumatoide (PTPN22 + epítopo compartido)');
+        if (treg <= 3) dis.push('Autoinmunidad multiorgánica tipo IPEX/APS-1');
+        if (amb >= 7) dis.push('Esclerosis múltiple (ambiente + HLA-DR15)');
+        if (!dis.length) dis.push('Sin un patrón dominante: riesgo inespecífico');
+        document.getElementById('riskDiseases').innerHTML = dis.slice(0,3).map(function(d){ return '<span class="chip">' + d + '</span>'; }).join('');
+      }
+      Object.keys(R).forEach(function(k){ R[k].addEventListener('input', riskCalc); });
+      var PRESETS = {
+        sano:   { hla:2, gen:2, amb:2, hor:2, treg:9 },
+        gemelo: { hla:8, gen:7, amb:3, hor:4, treg:7 },
+        celiaco:{ hla:10, gen:5, amb:9, hor:3, treg:6 },
+        ipex:   { hla:5, gen:9, amb:2, hor:2, treg:0 }
+      };
+      document.querySelectorAll('.preset').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var p = PRESETS[btn.getAttribute('data-preset')];
+          R.hla.value = p.hla; R.gen.value = p.gen; R.amb.value = p.amb; R.hor.value = p.hor; R.treg.value = p.treg;
+          riskCalc();
+        });
+      });
+      riskCalc();
+
+      /* ============ EXPLORADOR DE ENFERMEDADES ============ */
+      var DISEASES = [
+        { name:'Diabetes mellitus tipo 1', kind:'org', kindTxt:'Órgano-específica', target:'Células β del islote pancreático',
+          desc:'Destrucción autoinmune de las células productoras de insulina; debuta cuando ya se perdió la mayoría de la masa β.',
+          antigen:'Insulina, GAD65, IA-2, ZnT8', hla:'HLA-DR3 / DR4, DQ2 / DQ8', mech:'Linfocitos T CD8 y CD4 (tipo IV); los autoanticuerpos son marcadores, no los efectores principales',
+          dato:'Los autoanticuerpos anti-islote pueden detectarse años antes del debut clínico: la autoinmunidad precede a la hiperglucemia.' },
+        { name:'Enfermedad de Graves', kind:'org', kindTxt:'Órgano-específica', target:'Receptor de TSH del tiroides',
+          desc:'Autoanticuerpos que estimulan el receptor de TSH: el tiroides crece y produce hormona sin control. Es autoinmunidad que activa, no que destruye.',
+          antigen:'Receptor de TSH (TSHR)', hla:'HLA-DR3', mech:'Autoanticuerpos estimulantes (tipo II)',
+          dato:'El mismo espectro incluye anticuerpos bloqueantes que causan hipotiroidismo: el efecto depende de la función del anticuerpo, no solo de su presencia.' },
+        { name:'Tiroiditis de Hashimoto', kind:'org', kindTxt:'Órgano-específica', target:'Glándula tiroides',
+          desc:'La causa más frecuente de hipotiroidismo autoinmune: infiltración linfocitaria y destrucción progresiva del tiroides.',
+          antigen:'Peroxidasa tiroidea (TPO), tiroglobulina', hla:'HLA-DR3 / DR5', mech:'Linfocitos T y anticuerpos citotóxicos (tipos II y IV)',
+          dato:'Es frecuente encontrar tirocitos que expresan MHC-II de forma aberrante, presentando sus propios antígenos en pleno contexto inflamatorio.' },
+        { name:'Miastenia grave', kind:'org', kindTxt:'Órgano-específica', target:'Unión neuromuscular',
+          desc:'Debilidad fluctuante por bloqueo y destrucción de los receptores de acetilcolina postsinápticos.',
+          antigen:'Receptor de acetilcolina (AChR); en otros casos MuSK', hla:'HLA-DR3 (forma asociada a timoma: DR2)', mech:'Autoanticuerpos bloqueantes y complemento (tipo II)',
+          dato:'Muchos pacientes tienen hiperplasia tímica o timoma: el timo vuelve a ser sospechoso en una enfermedad de la periferia.' },
+        { name:'Enfermedad celíaca', kind:'org', kindTxt:'Órgano-específica', target:'Intestino delgado',
+          desc:'Respuesta contra un antígeno externo — el gluten — que arrastra autoinmunidad contra la transglutaminasa tisular y atrofia las vellosidades.',
+          antigen:'Gliadina desamidada y transglutaminasa tisular (tTG)', hla:'HLA-DQ2 (≈95 %) o DQ8: prácticamente obligatorios', mech:'Linfocitos T CD4 contra gliadina desamidada + autoanticuerpos anti-tTG',
+          dato:'Es la enfermedad del capítulo donde el desencadenante ambiental se conoce con certeza: retirar el gluten apaga la respuesta.' },
+        { name:'Síndrome de Goodpasture', kind:'org', kindTxt:'Órgano-específica', target:'Membranas basales de glomérulo y pulmón',
+          desc:'Anticuerpos contra el colágeno IV que producen glomerulonefritis rápidamente progresiva y hemorragia pulmonar.',
+          antigen:'Dominio NC1 de la cadena α3 del colágeno tipo IV', hla:'HLA-DR15', mech:'Autoanticuerpos citotóxicos (tipo II)',
+          dato:'El epítopo está «secuestrado» dentro de la estructura del colágeno: hace falta un daño (infección, tóxicos) que lo exponga.' },
+        { name:'Esclerosis múltiple', kind:'org', kindTxt:'Órgano-específica (SNC)', target:'Mielina del sistema nervioso central',
+          desc:'Desmielinización inflamatoria con recaídas; los linfocitos autorreactivos cruzan la barrera hematoencefálica y atacan la vaina de mielina.',
+          antigen:'Proteína básica de la mielina (MBP), MOG, PLP', hla:'HLA-DRB1*15:01 (DR15)', mech:'Linfocitos T Th1/Th17 (tipo IV) con participación de B y anticuerpos',
+          dato:'El gradiente geográfico (más frecuente lejos del ecuador) apunta a factores ambientales como vitamina D e infección por VEB.' },
+        { name:'Lupus eritematoso sistémico', kind:'sys', kindTxt:'Sistémica', target:'Ubicuo: piel, riñón, articulaciones, sangre, SNC…',
+          desc:'El prototipo sistémico: autoanticuerpos contra componentes nucleares e inmunocomplejos que se depositan en todos los territorios.',
+          antigen:'DNA de doble cadena, histonas, Sm, Ro, La', hla:'HLA-DR2 / DR3', mech:'Inmunocomplejos (tipo III) + citopenias por anticuerpos (tipo II)',
+          dato:'La deficiencia hereditaria de C1q — un componente del complemento — es el factor genético más potente para un fenotipo tipo lupus: falla el aclaramiento de células apoptóticas.' },
+        { name:'Artritis reumatoide', kind:'sys', kindTxt:'Sistémica', target:'Sinovial articular (con manifestaciones sistémicas)',
+          desc:'Sinovitis crónica erosiva; la respuesta contra proteínas citrulinadas precede en años a la artritis clínica.',
+          antigen:'Proteínas citrulinadas (anti-CCP/ACPA), factor reumatoide anti-IgG', hla:'HLA-DR4 y DR1: el «epítopo compartido»', mech:'Linfocitos T, autoanticuerpos y citocinas (TNF) — tipos III y IV',
+          dato:'Fumar citrulina proteínas en el pulmón: la interacción gen (epítopo compartido) × ambiente (tabaco) es el ejemplo modelo del capítulo.' },
+        { name:'Espondilitis anquilosante', kind:'sys', kindTxt:'Sistémica', target:'Entesis y articulaciones axiales',
+          desc:'Inflamación de las entesis y la columna con la asociación HLA más intensa de la medicina: más del 90 % de los pacientes porta HLA-B27.',
+          antigen:'No identificado con certeza (hipótesis: péptido artritogénico presentado por B27)', hla:'HLA-B27 (>90 % de los pacientes)', mech:'Linfocitos T y eje IL-23/IL-17',
+          dato:'Aun así, solo una minoría de los portadores sanos de B27 desarrolla la enfermedad: el HLA predispone, no determina.' }
+      ];
+      var dGrid = document.getElementById('dGrid'), dDetail = document.getElementById('dDetail');
+      function renderDiseases(filter){
+        dGrid.innerHTML = '';
+        DISEASES.filter(function(d){ return filter === 'all' || d.kind === filter; }).forEach(function(d){
+          var idx = DISEASES.indexOf(d);
+          var b = document.createElement('button');
+          b.className = 'dcard';
+          b.innerHTML = '<span class="kind ' + d.kind + '">' + d.kindTxt + '</span><h3>' + d.name + '</h3><p>' + d.desc + '</p><div class="hla">' + d.hla + '</div>';
+          b.addEventListener('click', function(){ showDisease(idx); });
+          dGrid.appendChild(b);
+        });
+      }
+      function showDisease(i){
+        var d = DISEASES[i];
+        dDetail.innerHTML = '<span class="kind" style="font-size:.75rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--accent);">' + d.kindTxt + '</span>' +
+          '<h3>' + d.name + '</h3><p class="soft">' + d.desc + '</p><dl>' +
+          '<div><dt>Diana</dt><dd>' + d.target + '</dd></div>' +
+          '<div><dt>Autoantígeno(s)</dt><dd>' + d.antigen + '</dd></div>' +
+          '<div><dt>Asociación HLA</dt><dd>' + d.hla + '</dd></div>' +
+          '<div><dt>Mecanismo efector</dt><dd>' + d.mech + '</dd></div></dl>' +
+          '<div class="ej"><b>Dato del capítulo:</b> ' + d.dato + '</div>';
+        dDetail.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      }
+      document.querySelectorAll('.fbtn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.fbtn').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+          btn.setAttribute('aria-pressed','true');
+          renderDiseases(btn.getAttribute('data-filter'));
+        });
+      });
+      renderDiseases('all');
+      showDisease(0);
+
+      /* ============ ALORRECONOCIMIENTO ============ */
+      var ALO = {
+        dir: {
+          svg: '<svg viewBox="0 0 320 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CPA del donante presentando HLA del donante a un linfocito T del receptor">' +
+            '<rect x="10" y="20" width="130" height="90" rx="12" fill="#078475" opacity="0.16"/>' +
+            '<text x="75" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">CPA DONANTE</text>' +
+            '<circle cx="75" cy="78" r="20" fill="#078475"/><text x="75" y="83" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">HLA-D</text>' +
+            '<rect x="180" y="20" width="130" height="90" rx="12" fill="#e14b3a" opacity="0.14"/>' +
+            '<text x="245" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">T RECEPTOR</text>' +
+            '<circle cx="245" cy="78" r="20" fill="#e14b3a"/><text x="245" y="83" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">TCR</text>' +
+            '<line x1="98" y1="78" x2="222" y2="78" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>' +
+            '<text x="160" y="136" text-anchor="middle" font-size="11" fill="currentColor">La CPA viajera del injerto</text>' +
+            '<text x="160" y="152" text-anchor="middle" font-size="11" fill="currentColor">presenta el HLA intacto del donante</text>' +
+            '<text x="160" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Precursores alorreactivos:</text>' +
+            '<text x="160" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1–10 % de los linfocitos T</text></svg>',
+          html: '<h3>Vía directa</h3><p>Las células dendríticas del donante que viajan dentro del injerto («leucocitos pasajeros») migran a los ganglios del receptor y presentan sus moléculas HLA intactas directamente a los linfocitos T del receptor.</p><ul style="padding-left:20px; margin:8px 0 0;"><li><strong>Quién presenta:</strong> la CPA del donante.</li><li><strong>Qué se reconoce:</strong> el HLA ajeno completo, con su péptido.</li><li><strong>Intensidad:</strong> altísima — 1–10 % de los T responden, porque muchos TCR seleccionados para HLA propio reaccionan de forma cruzada con el HLA ajeno.</li><li><strong>Papel:</strong> domina el <strong>rechazo agudo</strong> precoz; decae cuando las CPA del donante desaparecen.</li></ul>'
+        },
+        ind: {
+          svg: '<svg viewBox="0 0 320 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CPA del receptor presentando péptidos del donante en su propio HLA a un linfocito T del receptor">' +
+            '<rect x="10" y="20" width="130" height="90" rx="12" fill="#e14b3a" opacity="0.14"/>' +
+            '<text x="75" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">CPA RECEPTOR</text>' +
+            '<circle cx="75" cy="78" r="20" fill="#6d4bd8"/><text x="75" y="83" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">HLA-R</text>' +
+            '<rect x="180" y="20" width="130" height="90" rx="12" fill="#e14b3a" opacity="0.14"/>' +
+            '<text x="245" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">T RECEPTOR</text>' +
+            '<circle cx="245" cy="78" r="20" fill="#e14b3a"/><text x="245" y="83" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">TCR</text>' +
+            '<line x1="98" y1="78" x2="222" y2="78" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>' +
+            '<text x="160" y="136" text-anchor="middle" font-size="11" fill="currentColor">Proteínas del donante procesadas</text>' +
+            '<text x="160" y="152" text-anchor="middle" font-size="11" fill="currentColor">como un antígeno convencional</text>' +
+            '<text x="160" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Precursores: frecuencia</text>' +
+            '<text x="160" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">de un antígeno normal</text></svg>',
+          html: '<h3>Vía indirecta</h3><p>Las CPA del propio receptor captan proteínas del injerto (incluidas moléculas HLA desprendidas), las procesan y presentan sus péptidos en el HLA propio, como harían con cualquier antígeno extraño.</p><ul style="padding-left:20px; margin:8px 0 0;"><li><strong>Quién presenta:</strong> la CPA del receptor.</li><li><strong>Qué se reconoce:</strong> péptidos del donante en HLA propio.</li><li><strong>Intensidad:</strong> la de una respuesta convencional, pero <strong>persistente</strong>: dura mientras exista el injerto.</li><li><strong>Papel:</strong> alimenta la producción de anticuerpos anti-HLA y el <strong>rechazo crónico</strong>.</li></ul>'
+        }
+      };
+      var aloDirBtn = document.getElementById('aloDirBtn'), aloIndBtn = document.getElementById('aloIndBtn');
+      function showAlo(which){
+        aloDirBtn.setAttribute('aria-selected', which === 'dir' ? 'true' : 'false');
+        aloIndBtn.setAttribute('aria-selected', which === 'ind' ? 'true' : 'false');
+        document.getElementById('aloSvg').innerHTML = ALO[which].svg;
+        document.getElementById('aloText').innerHTML = ALO[which].html;
+      }
+      aloDirBtn.addEventListener('click', function(){ showAlo('dir'); });
+      aloIndBtn.addEventListener('click', function(){ showAlo('ind'); });
+      showAlo('dir');
+
+      /* ============ SIMULADOR DE TRASPLANTE ============ */
+      var rMis = document.getElementById('rMis'), swDsa = document.getElementById('swDsa'),
+          swInmuno = document.getElementById('swInmuno'), swInd = document.getElementById('swInd');
+      function txCalc(){
+        var mis = +rMis.value, dsa = swDsa.checked, inm = swInmuno.checked, ind = swInd.checked;
+        document.getElementById('oMis').textContent = mis + ' de 6';
+        var v = document.getElementById('txVerdict'), t = document.getElementById('txText');
+        var segH = document.getElementById('segHip'), segA = document.getElementById('segAgu'), segC = document.getElementById('segCro');
+        segH.classList.remove('on'); segA.classList.remove('on'); segC.classList.remove('on');
+        var s1, s5;
+        if (dsa){
+          v.textContent = 'Rechazo hiperagudo: el injerto se pierde en la mesa de quirófano';
+          t.textContent = 'Los anticuerpos preformados se unen al endotelio del injerto en cuanto se restablece el flujo: activan el complemento y la coagulación, el órgano se trombosa en minutos-horas y hay que retirarlo. Por eso la prueba cruzada (crossmatch) previa es obligatoria: con DSA positivos, ese donante queda descartado.';
+          segH.classList.add('on'); s1 = 0; s5 = 0;
+        } else if (!inm){
+          v.textContent = 'Rechazo agudo casi seguro en días-semanas';
+          t.textContent = 'Sin inmunosupresión, la vía directa pone en marcha a hasta un 10 % de los linfocitos T del receptor: infiltrado linfocitario, tubulitis y daño del injerto en las primeras semanas. Es exactamente lo que ocurría antes de la era de la ciclosporina.';
+          segA.classList.add('on');
+          s1 = Math.max(5, 45 - mis * 5); s5 = Math.max(2, Math.round(s1 * 0.5));
+        } else {
+          var base = 97 - mis * 2.6 + (ind ? 2 : 0);
+          s1 = Math.max(55, Math.min(99, Math.round(base)));
+          s5 = Math.max(35, Math.min(95, Math.round(s1 - 12 - mis * 2.2 + (ind ? 3 : 0))));
+          if (mis <= 1){
+            v.textContent = 'Excelente pronóstico: el riesgo dominante es a largo plazo';
+            t.textContent = 'Con un emparejamiento casi perfecto e inmunosupresión, el rechazo agudo es poco probable. El enemigo pasa a ser el rechazo crónico: la vía indirecta y los anticuerpos anti-HLA van fibrosando el injerto a lo largo de años.';
+            segC.classList.add('on');
+          } else if (mis <= 4){
+            v.textContent = 'Buen pronóstico, con vigilancia del rechazo agudo';
+            t.textContent = 'El esquema estándar controla a la mayoría de los clones alorreactivos; aun así, los episodios de rechazo agudo celular en los primeros meses son el principal riesgo, y cada episodio acorta la vida del injerto.';
+            segA.classList.add('on');
+          } else {
+            v.textContent = 'Alto riesgo inmunológico';
+            t.textContent = 'Con 5–6 incompatibilidades, la carga de alorreconocimiento directo e indirecto es máxima: más rechazo agudo, más formación de anticuerpos anti-HLA de novo y una supervivencia a 5 años claramente menor. Aquí la terapia de inducción marca la diferencia.';
+            segA.classList.add('on'); segC.classList.add('on');
+          }
+        }
+        document.getElementById('txSurv1').textContent = s1 + ' %';
+        document.getElementById('txSurv5').textContent = s5 + ' %';
+      }
+      [rMis, swDsa, swInmuno, swInd].forEach(function(el){ el.addEventListener('input', txCalc); el.addEventListener('change', txCalc); });
+      txCalc();
+
+      /* ============ QUIZ ============ */
+      var QUIZ = [
+        { q:'Un lactante presenta diarrea intratable, diabetes en las primeras semanas de vida y dermatitis grave. ¿Qué gen está mutado en este síndrome (IPEX)?',
+          opts:['AIRE','FOXP3','FAS','PTPN22'], right:1,
+          fb:'FOXP3 es el factor de transcripción maestro de las células T reguladoras. Sin Treg funcionales, la tolerancia periférica colapsa y la autoinmunidad multiorgánica aparece desde el nacimiento. AIRE causa APS-1/APECED, el fallo de la tolerancia central.' },
+        { q:'¿Cuál es la asociación HLA-enfermedad más intensa de las siguientes?',
+          opts:['HLA-DR4 y artritis reumatoide','HLA-B27 y espondilitis anquilosante','HLA-DR3 y enfermedad de Graves','HLA-DQ8 y diabetes tipo 1'], right:1,
+          fb:'Más del 90 % de los pacientes con espondilitis anquilosante portan HLA-B27 (frente a ≈8 % de la población general). Aun así, la mayoría de los portadores nunca enferma: el HLA predispone, no determina.' },
+        { q:'En la enfermedad de Graves, los autoanticuerpos contra el receptor de TSH son peculiares porque…',
+          opts:['fijan complemento y destruyen el tiroides','son exclusivamente IgM','estimulan el receptor y causan hipertiroidismo','bloquean la síntesis de tiroglobulina'], right:2,
+          fb:'Son anticuerpos agonistas: imitan a la TSH y activan el receptor de forma sostenida. Es el ejemplo clásico de autoanticuerpo con función estimulante (hipersensibilidad tipo II no citotóxica).' },
+        { q:'Un injerto renal se vuelve cianótico y deja de producir orina minutos después de despinzar los vasos. ¿Mecanismo?',
+          opts:['Rechazo celular agudo por vía directa','Anticuerpos preformados que activan complemento y coagulación','Enfermedad injerto contra huésped','Rechazo crónico por vía indirecta'], right:1,
+          fb:'Rechazo hiperagudo: anticuerpos preformados (anti-ABO o anti-HLA) contra el endotelio del injerto. Hoy se evita con la tipificación ABO y la prueba cruzada antes del trasplante.' },
+        { q:'En la vía indirecta de alorreconocimiento, ¿quién presenta el antígeno al linfocito T del receptor?',
+          opts:['La célula dendrítica del donante, con su HLA intacto','La célula dendrítica del receptor, con HLA propio','El endotelio del injerto','Un linfocito B del donante'], right:1,
+          fb:'La CPA del receptor procesa las proteínas del donante y presenta sus péptidos en HLA propio, como un antígeno convencional. Es una vía de baja frecuencia pero perpetua: sostiene la producción de anticuerpos anti-HLA y el rechazo crónico.' },
+        { q:'¿Cómo actúa el tacrolimus para prevenir el rechazo?',
+          opts:['Depleciona los linfocitos B','Bloquea el receptor de IL-2 (CD25)','Inhibe la calcineurina y así la producción de IL-2','Inhibe la síntesis de purinas'], right:2,
+          fb:'Tacrolimus (y ciclosporina) inhiben la calcineurina: la señal del TCR no activa NFAT, no se transcribe IL-2 y el linfocito T no prolifera. Basiliximab bloquea CD25; micofenolato inhibe la síntesis de purinas.' }
+      ];
+      var quizBox = document.getElementById('quizBox');
+      var answered = 0, correct = 0;
+      function renderQuiz(){
+        quizBox.innerHTML = ''; answered = 0; correct = 0; updateScore();
+        QUIZ.forEach(function(item, qi){
+          var box = document.createElement('div'); box.className = 'q';
+          var h = document.createElement('h3');
+          h.innerHTML = '<span class="qn">' + (qi + 1) + '.</span>' + item.q;
+          box.appendChild(h);
+          var opts = document.createElement('div'); opts.className = 'opts';
+          item.opts.forEach(function(txt, oi){
+            var b = document.createElement('button'); b.className = 'opt'; b.textContent = txt;
+            b.addEventListener('click', function(){
+              opts.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; });
+              answered++;
+              if (oi === item.right){ b.classList.add('right'); correct++; }
+              else { b.classList.add('wrong'); opts.querySelectorAll('.opt')[item.right].classList.add('right'); }
+              fb.classList.add('show'); updateScore();
+            });
+            opts.appendChild(b);
+          });
+          box.appendChild(opts);
+          var fb = document.createElement('div'); fb.className = 'fb'; fb.textContent = item.fb;
+          box.appendChild(fb);
+          quizBox.appendChild(box);
+        });
+      }
+      function updateScore(){
+        document.getElementById('scoreTxt').textContent = correct + ' / ' + QUIZ.length;
+        var msg = document.getElementById('scoreMsg');
+        if (answered === 0) msg.textContent = 'Responde las preguntas para ver tu resultado.';
+        else if (answered < QUIZ.length) msg.textContent = 'Llevas ' + answered + ' de ' + QUIZ.length + ' respondidas.';
+        else if (correct === QUIZ.length) msg.textContent = 'Perfecto: dominas la tolerancia, el alorreconocimiento y la inmunosupresión.';
+        else if (correct >= 4) msg.textContent = 'Muy bien: repasa la retroalimentación de las que fallaste y el mapa queda completo.';
+        else msg.textContent = 'Buen comienzo: vuelve a las secciones de tolerancia y trasplante y reinténtalo.';
+      }
+      document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
+      renderQuiz();
+    </script>
+  </body>
+</html>

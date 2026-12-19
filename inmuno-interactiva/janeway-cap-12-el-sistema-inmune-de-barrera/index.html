@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Janeway Cap. 12: El sistema inmune de barrera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4;
+  --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --hero-yellow:#ffd166;
+  --c1:#e14b3a; --c1-soft:#fdecea;
+  --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+  --c3:#6d4bd8; --c3-soft:#efeafd;
+  --c4:#078475; --c4-soft:#e0f4f1;
+  --card:var(--surface); --card2:var(--surface2); --bg2:var(--surface2);
+  --teal:var(--c4); --teal-d:#056457; --teal-light:var(--c4-soft);
+  --coral:var(--c1); --coral-light:var(--c1-soft);
+  --amber:var(--c2-fill); --amber-light:var(--c2-soft);
+  --violet:var(--c3); --violet-light:var(--c3-soft);
+  --blue:#2568a8; --blue-light:#e3edf7;
+  --radius:18px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff; --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f; --blue-light:#1c2a3c; --teal-d:#3ec9b6; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.pill.area{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pill.janeway{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:22px 0 8px}
+.hero h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.3rem,6vw,3.9rem);line-height:.98;margin:10px 0 12px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:140px;flex:1}
+.meta-box b{display:block;font-size:1.25rem;line-height:1}
+.meta-box span{font-size:.8rem;color:var(--muted);font-weight:700}
+nav.quick{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:20}
+nav.quick a{text-decoration:none;font-weight:800;font-size:.86rem;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:999px}
+nav.quick a:hover{border-color:var(--teal);color:var(--teal)}
+section{margin-top:34px}
+h2{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.6rem,3.5vw,2.1rem);line-height:1.05;margin:0 0 6px}
+h2 em{color:var(--teal);font-style:italic}
+.sub{color:var(--muted);margin:0 0 16px;max-width:720px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid4,.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){.grid4,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;margin-bottom:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab.coral.active{background:var(--coral);border-color:var(--coral)}
+.tab.violet.active{background:var(--violet);border-color:var(--violet)}
+.layers{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.layer{border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line)}
+.layer b{white-space:nowrap}
+.layer span{color:var(--muted);font-size:.9rem}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.sim-head{padding:18px 18px 0}
+.sim-body{padding:16px 18px 18px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.controls{grid-template-columns:1fr}}
+.ctrl label{font-weight:800;font-size:.86rem;display:flex;justify-content:space-between}
+.ctrl label output{color:var(--teal)}
+.ctrl input[type=range]{width:100%;accent-color:var(--teal);height:36px}
+.ctrl p{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+.btn{border:none;background:var(--teal);color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.93rem}
+.btn.secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coral)}
+.btn:active{transform:scale(.98)}
+.verdict{border-radius:14px;padding:14px 16px;font-weight:700;margin-top:14px}
+.verdict.good{background:var(--teal-light)}
+.verdict.warn{background:var(--amber-light)}
+.verdict.bad{background:var(--coral-light)}
+.meter{height:12px;background:var(--bg2);border-radius:999px;overflow:hidden;margin:6px 0 12px}
+.meter i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.stage{position:relative;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--card2)}
+.stage-row{padding:10px 14px;position:relative;min-height:64px}
+.stage-row+.stage-row{border-top:2px dashed var(--line)}
+.stage-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;transition:all .8s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:10px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+.pathway{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:14px}
+.step{flex:1;min-width:130px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.step b{display:block;font-size:.92rem}
+.step span{font-size:.82rem;color:var(--muted)}
+.arrow{align-self:center;font-weight:800;color:var(--teal);font-size:1.2rem}
+.quiz-q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.quiz-q h3{margin:0 0 10px;font-size:.98rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-weight:700;cursor:pointer;color:var(--ink);font-size:.92rem}
+.opt.correct{border-color:var(--teal);background:var(--teal-light)}
+.opt.wrong{border-color:var(--coral);background:var(--coral-light)}
+.feedback{font-size:.88rem;margin-top:8px;color:var(--muted);display:none}
+.feedback.show{display:block}
+.scorebar{position:sticky;bottom:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.toggle-row{display:flex;gap:8px;margin-bottom:14px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:.92rem}
+.kbd{font-size:.78rem;background:var(--bg2);padding:2px 7px;border-radius:6px;font-weight:800}
+/* ===== Sistema visual: plantilla Hipersensibilidades (navy + Archivo) ===== */
+h1,h2{font-family:'Archivo',sans-serif}
+.band{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:var(--navy);color:#ffffff;padding:4px max(18px,calc(50vw - 522px)) 30px}
+.band .pill{background:#182a40;border-color:#35506e;color:#e8eef5}
+.band .pill.area{background:var(--hero-yellow);color:#101c2c;border-color:transparent}
+.band .pill.janeway{background:#182a40;color:#ffffff;border-color:#35506e}
+.hero h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;color:#ffffff}
+.hero h1 .h1b{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;color:var(--hero-yellow)}
+.hero h1 em{font-style:italic;color:inherit}
+.hero p.lead{color:#d6e2ef}
+.hero .meta-box{background:#182a40;border-color:#35506e;color:#ffffff}
+.hero .meta-box span{color:#a9bfd6}
+.hero-meta .meta-box:first-child{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.01em}
+h2 em{font-style:normal;color:inherit}
+section h2::before{content:"Janeway · Cap. 12";display:block;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#overview h2::before{content:"Overview"}
+#explorador h2::before{content:"Explorador de barreras"}
+#iga h2::before{content:"Simulador IgA"}
+#microbiota h2::before{content:"Microbiota"}
+#ilc h2::before{content:"ILC y citocinas"}
+#quiz h2::before{content:"Quiz"}
+#overview .grid4 .card:nth-child(1){border-top:6px solid var(--c4)}
+#overview .grid4 .card:nth-child(2){border-top:6px solid var(--c1)}
+#overview .grid4 .card:nth-child(3){border-top:6px solid var(--c2-fill)}
+#overview .grid4 .card:nth-child(4){border-top:6px solid var(--c3)}
+details{border-radius:20px}
+.scorebar{box-shadow:none}
+footer{width:100vw;margin:40px calc(50% - 50vw) -56px;background:var(--navy);color:#cbd8e6;border-top:none;padding:22px max(18px,calc(50vw - 522px)) calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="band">
+  <div class="topbar">
+    <span class="pill area">✦ Área · Inmuno Interactiva</span>
+    <span class="pill janeway">Janeway · 10ª ed.</span>
+    <span class="pill">Capítulo 12</span>
+    <span class="pill">The Barrier Immune System</span>
+  </div>
+
+  <header class="hero">
+    <h1>El sistema inmune<br><span class="h1b">de <em>barrera</em></span></h1>
+    <p class="lead">La mayor parte de tu sistema inmune no está en la sangre: vive en la piel y en las mucosas, decidiendo a cada minuto qué deja pasar, qué tolera y qué ataca. Este capítulo es la historia de esa frontera — y de los billones de microbios que viven sobre ella.</p>
+    <div class="hero-meta">
+      <div class="meta-box"><b>~30 m²</b><span>superficie intestinal expuesta</span></div>
+      <div class="meta-box"><b>3–5 g / día</b><span>de IgA secretada al intestino</span></div>
+      <div class="meta-box"><b>10¹³</b><span>bacterias comensales en el colon</span></div>
+      <div class="meta-box"><b>70 %</b><span>de las células inmunes, en mucosas*</span></div>
+    </div>
+    <p style="font-size:.78rem;color:#a9bfd6;margin-top:6px">*Estimación clásica citada en el capítulo para el tejido linfoide asociado a mucosas.</p>
+  </header>
+  </div>
+
+  <nav class="quick" aria-label="Secciones">
+    <a href="#overview">Overview</a>
+    <a href="#explorador">Explorador de barreras</a>
+    <a href="#iga">Simulador IgA</a>
+    <a href="#microbiota">Microbiota</a>
+    <a href="#ilc">ILC y citocinas</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>El capítulo en <em>cuatro ideas</em></h2>
+    <p class="sub">Si solo te quedas con esto, ya tienes el mapa mental del Capítulo 12. Todo lo demás — GALT, IgA, ILC, tolerancia oral — cuelga de estas cuatro ideas.</p>
+    <div class="grid4">
+      <div class="card"><div class="num" style="background:var(--teal)">1</div><h3>La barrera es un órgano inmune</h3><p>Piel, intestino, pulmón y tracto urogenital no son muros pasivos: el epitelio detecta microbios (PRR), secreta antimicrobianos y ordena la respuesta. Sin señal epitelial, casi nada arranca.</p></div>
+      <div class="card"><div class="num" style="background:var(--coral)">2</div><h3>Compartimentalización</h3><p>La respuesta de mucosa se queda en la mucosa. Las células activadas en placas de Peyer vuelven al intestino por homing (α4β7–MAdCAM-1, CCR9–CCL25). Por eso la inmunidad oral protege mal la piel, y viceversa.</p></div>
+      <div class="card"><div class="num" style="background:var(--amber)">3</div><h3>Tolerar es la opción por defecto</h3><p>Alimentos y comensales se toleran activamente: Treg periféricas, IgA no inflamatoria y macrófagos residentes que fagocitan sin gritar. Inflamar en la barrera es la excepción, no la regla.</p></div>
+      <div class="card"><div class="num" style="background:var(--violet)">4</div><h3>La microbiota educa y defiende</h3><p>Los comensales ocupan el nicho (resistencia a la colonización), producen SCFA que alimentan al epitelio y a las Treg, y son necesarios para que el sistema de mucosa madure.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>🗺️ Recorrido del capítulo — Janeway 10ª ed., Cap. 12</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:8px;font-size:.92rem" id="tocList"></div>
+      <p style="margin-top:10px">Toca cualquier sección en los simuladores de abajo y verás el mismo principio en acción: <b>detectar sin sobreactuar</b>.</p>
+    </div>
+  </section>
+
+  <!-- EXPLORADOR -->
+  <section id="explorador">
+    <h2>Explorador de <em>barreras</em></h2>
+    <p class="sub">Tres superficies, tres estrategias distintas. Cambia de barrera y compara sus capas: qué la hace mecánica, química y celularmente defensiva.</p>
+    <div class="tabs" id="barrierTabs">
+      <button class="tab active" data-b="intestino">🦠 Intestino</button>
+      <button class="tab" data-b="piel">🧴 Piel</button>
+      <button class="tab" data-b="pulmon">🫁 Vía aérea</button>
+    </div>
+    <div class="card">
+      <h3 id="bTitle"></h3>
+      <p id="bIntro"></p>
+      <div class="layers" id="bLayers"></div>
+      <div class="verdict good" id="bFact"></div>
+    </div>
+
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h3>🧫 Células M y placas de Peyer</h3><p>Las células M transportan antígeno luminal por transcitosis hasta las células dendríticas del GALT. Son la puerta de muestreo — y también la puerta que explotan <i>Salmonella</i> y el poliovirus.</p></div>
+      <div class="card"><h3>🔬 Linfocitos intraepiteliales (IEL)</h3><p>Residen entre enterocitos (≈1 por cada 10 enterocitos), muchos con TCR γδ o CD8αα. Vigilan el epitelio y reparan daño; en la celiaquía se vuelven citotóxicos contra el propio enterocito.</p></div>
+      <div class="card"><h3>🏠 Homing a mucosa</h3><p>Ácido retinoico de las DC intestinales imprime α4β7 y CCR9. Sin ese “código postal”, un linfocito activado en el intestino no sabe volver al intestino.</p></div>
+    </div>
+  </section>
+
+  <!-- SIM IGA -->
+  <section id="iga">
+    <h2>Simulador: la fábrica de <em>IgA secretora</em></h2>
+    <p class="sub">La IgA es el anticuerpo de las mucosas: se produce como dímero en la lámina propia, el receptor polimérico (pIgR) la transporta a través del enterocito y sale a la luz con su componente secretor. Mueve los controles y lanza una invasión.</p>
+    <div class="sim">
+      <div class="sim-head"><span class="pill" style="background:var(--blue-light);border-color:transparent">SIMULACIÓN 1 · TRANSCITOSIS</span></div>
+      <div class="sim-body">
+        <div class="stage" id="igaStage">
+          <div class="stage-row" style="background:var(--amber-light)"><span class="stage-label">Luz intestinal — patógenos y comensales</span><div id="igaLumen"></div></div>
+          <div class="stage-row" style="background:var(--card)"><span class="stage-label">Epitelio — pIgR transporta IgA →</span><div id="igaEpi"></div></div>
+          <div class="stage-row" style="background:var(--teal-light)"><span class="stage-label">Lámina propia — células plasmáticas</span><div id="igaLam"></div></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--coral)"></i>Patógeno</span><span><i style="background:var(--blue)"></i>IgA secretora</span><span><i style="background:var(--teal)"></i>Comensal tolerado</span></div>
+        <div class="controls" style="margin-top:16px">
+          <div class="ctrl"><label>Plasmáticas productoras de IgA <output id="oPlasma">70</output></label><input type="range" id="rPlasma" min="0" max="100" value="70"><p>Deficiencia selectiva de IgA: la causa más frecuente de inmunodeficiencia primaria.</p></div>
+          <div class="ctrl"><label>Expresión de pIgR <output id="oPigr">70</output></label><input type="range" id="rPigr" min="0" max="100" value="70"><p>Sin pIgR no hay transporte: la IgA se queda atrapada en la lámina propia.</p></div>
+          <div class="ctrl"><label>Carga patógena <output id="oPath">50</output></label><input type="range" id="rPath" min="10" max="100" value="50"><p>Dosis infectiva que intenta cruzar la barrera.</p></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn" id="btnInvasion">▶ Lanzar invasión</button>
+          <button class="btn secondary" id="btnPresetIga">Caso: deficiencia de IgA</button>
+          <button class="btn secondary" id="btnPresetSano">Restablecer sano</button>
+        </div>
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.88rem"><span>Exclusión inmune en la luz</span><span id="igaScore">—</span></div>
+          <div class="meter"><i id="igaBar" style="background:var(--teal);width:60%"></i></div>
+          <div class="verdict good" id="igaVerdict">Ajusta los controles y lanza la invasión para ver cuántos patógenos cruzan.</div>
+        </div>
+        <p style="font-size:.86rem;color:var(--muted)">💡 Clave del capítulo: la IgA neutraliza y aglutina <b>sin activar complemento ni inflamar</b> — exclusión inmune silenciosa. Cuando falta, IgM secretora compensa parcialmente, pero aumentan infecciones sinopulmonares, giardiasis y alergia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MICROBIOTA -->
+  <section id="microbiota">
+    <h2>Simulador: el equilibrio de la <em>microbiota</em></h2>
+    <p class="sub">La resistencia a la colonización no la hace tu sistema inmune solo: la hace un ecosistema diverso que ocupa cada nicho. Rompe el equilibrio y observa quién aprovecha el hueco.</p>
+    <div class="sim">
+      <div class="sim-head"><span class="pill" style="background:var(--violet-light);border-color:transparent">SIMULACIÓN 2 · ECOSISTEMA INTESTINAL</span></div>
+      <div class="sim-body">
+        <div class="stage" style="padding:14px;min-height:110px"><span class="stage-label">Comunidad luminal (cada punto = una población bacteriana)</span><div id="microDots" style="position:relative;height:64px;margin-top:8px"></div></div>
+        <div class="controls" style="margin-top:16px">
+          <div class="ctrl"><label>Diversidad microbiana <output id="oDiv">75</output></label><input type="range" id="rDiv" min="5" max="100" value="75"><p>Más especies = más nichos ocupados y más SCFA.</p></div>
+          <div class="ctrl"><label>Antibiótico de amplio espectro <output id="oAbx">10</output></label><input type="range" id="rAbx" min="0" max="100" value="10"><p>Arrasa comensales y abre el nicho a oportunistas.</p></div>
+          <div class="ctrl"><label>Fibra dietética (→ SCFA) <output id="oFib">60</output></label><input type="range" id="rFib" min="0" max="100" value="60"><p>Butirato: energía del colonocito e inductor de Treg.</p></div>
+        </div>
+        <div class="grid3" style="margin-top:14px">
+          <div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:.85rem"><span>Resistencia a colonización</span><span id="mResV"></span></div><div class="meter"><i id="mRes" style="background:var(--teal)"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:.85rem"><span>Treg / tolerancia</span><span id="mTregV"></span></div><div class="meter"><i id="mTreg" style="background:var(--violet)"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:.85rem"><span>Riesgo de <i>C. difficile</i></span><span id="mCdV"></span></div><div class="meter"><i id="mCd" style="background:var(--coral)"></i></div></div>
+        </div>
+        <div class="verdict good" id="microVerdict"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn secondary" data-preset="sano">🌱 Colon sano</button>
+          <button class="btn secondary" data-preset="abx">💊 Tras antibiótico amplio</button>
+          <button class="btn secondary" data-preset="occidental">🍔 Dieta occidental baja en fibra</button>
+          <button class="btn secondary" data-preset="fmt">🔄 Trasplante fecal (FMT)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Homeostasis ↔ inflamación: el interruptor de la barrera</h3>
+      <p style="margin-bottom:10px">En salud, el macrófago intestinal fagocita sin producir TNF y la DC induce Treg. Toca el interruptor y compara qué cambia cuando la barrera se rompe — el terreno de la EII (Crohn y colitis ulcerosa).</p>
+      <div class="toggle-row">
+        <button class="tab active" id="tgHomeo">🕊️ Homeostasis</button>
+        <button class="tab coral" id="tgInflam">🔥 Barrera rota / EII</button>
+      </div>
+      <div id="toggleContent"></div>
+    </div>
+  </section>
+
+  <!-- ILC -->
+  <section id="ilc">
+    <h2>ILC de barrera: elige el <em>estímulo</em></h2>
+    <p class="sub">Las células linfoides innatas son el espejo innato de las Th: viven en la barrera, no tienen receptor específico y responden en horas. Elige qué entra y sigue la vía completa.</p>
+    <div class="tabs">
+      <button class="tab violet" data-ilc="helminto">🪱 Helminto intestinal</button>
+      <button class="tab violet" data-ilc="bacteria">🦠 Bacteria extracelular / hongo</button>
+      <button class="tab violet" data-ilc="virus">🧬 Virus intracelular</button>
+      <button class="tab violet" data-ilc="dano">🩹 Daño epitelial sin infección</button>
+    </div>
+    <div class="card">
+      <h3 id="ilcTitle">Elige un estímulo para empezar ↑</h3>
+      <p id="ilcIntro"></p>
+      <div class="pathway" id="ilcPath"></div>
+      <div class="verdict good" id="ilcNote" style="display:none"></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h3>ILC3 → IL-22</h3><p>La IL-22 actúa SOLO sobre células no hematopoyéticas: ordena al epitelio producir antimicrobianos (RegIII), mucina y reparar uniones estrechas. Es la citocina “de barrera” por excelencia.</p></div>
+      <div class="card"><h3>ILC2 → IL-13 / IL-5</h3><p>Respuesta “weep and sweep”: más moco, hiperplasia de células caliciformes y contracción del músculo liso para expulsar helmintos. La misma vía, descontrolada, es asma y alergia.</p></div>
+      <div class="card"><h3>Th17 de mucosa</h3><p>IL-17 recluta neutrófilos y refuerza uniones estrechas. Su equilibrio con Treg en el intestino depende de la microbiota: bacterias filamentosas segmentadas empujan a Th17; <i>B. fragilis</i> (PSA) empuja a Treg.</p></div>
+    </div>
+  </section>
+
+  <!-- CLINICA -->
+  <section>
+    <h2>Cuando la barrera <em>falla</em></h2>
+    <p class="sub">Cada enfermedad de este capítulo es una de las ideas anteriores, rota. Toca para desplegar el mecanismo.</p>
+    <details><summary>Enfermedad celíaca — tolerancia oral perdida</summary><p>El gluten (gliadina) cruza el epitelio, la transglutaminasa tisular lo desamida y se presenta en HLA-DQ2/DQ8 a Th1. IFN-γ + IL-15 activan IEL citotóxicos que destruyen enterocitos: atrofia vellositaria. Es el modelo perfecto de genética + ambiente + barrera.</p></details>
+    <details><summary>Enfermedad inflamatoria intestinal — fuego amigo contra comensales</summary><p>En Crohn y colitis ulcerosa se pierde la tolerancia a la microbiota propia. NOD2 (sensor intracelular de muramildipéptido) es el primer gen de susceptibilidad de Crohn: detectar mal a los comensales termina en inflamación transmural.</p></details>
+    <details><summary>Alergia alimentaria — la vía equivocada de entrada</summary><p>Janeway subraya la hipótesis de la doble exposición: el antígeno alimentario que entra por piel eccematosa sensibiliza (IgE); el que entra primero por vía oral toleriza. De ahí la introducción temprana de cacahuate.</p></details>
+    <details><summary>Dermatitis atópica — barrera de piel defectuosa</summary><p>Mutaciones de filagrina agrietan el estrato córneo: entran alérgenos y <i>S. aureus</i>, las ILC2/Th2 dominan y la IgE sube. Primero falla el muro, después se desregula la inmunidad.</p></details>
+    <details><summary>Deficiencia selectiva de IgA — la barrera sin su anticuerpo</summary><p>La inmunodeficiencia primaria más frecuente. Muchos son asintomáticos (compensa IgM), otros acumulan infecciones sinopulmonares, giardiasis, alergia y autoinmunidad. Pruébala en el Simulador 1.</p></details>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>Quiz del capítulo</h2>
+    <p class="sub">Seis preguntas de mecanismo, no de memoria. Responde todas y revisa tu puntuación abajo.</p>
+    <div id="quizBox"></div>
+    <div class="scorebar"><span>🏆 Puntuación</span><span id="scoreTxt">0 / 6</span></div>
+  </section>
+
+  <footer>
+    <span>Área · <b>Inmuno Interactiva</b> — Serie Janeway por capítulos</span>
+    <span>Basado en <i>Janeway's Immunobiology</i>, 10ª ed. (Murphy, Weaver &amp; Berg), Cap. 12: <i>The Barrier Immune System</i>. Material de estudio; no sustituye al texto original.</span>
+  </footer>
+</div>
+
+<script>
+var TOC=[
+["12-1","Las superficies de barrera separan el interior del cuerpo del ambiente"],
+["12-2","El epitelio: defensa mecánica, química y de detección (PRR, péptidos antimicrobianos)"],
+["12-3","El sistema inmune de mucosas: GALT, placas de Peyer y células M"],
+["12-4","IgA secretora: producción, transcitosis por pIgR y exclusión inmune"],
+["12-5","Compartimentalización y homing de linfocitos a mucosas (α4β7, CCR9)"],
+["12-6","Linfocitos intraepiteliales y células linfoides innatas (ILC1/2/3)"],
+["12-7","La microbiota comensal: colonización, SCFA y educación del sistema inmune"],
+["12-8","Tolerancia oral, Treg de mucosa y equilibrio Th17/Treg"],
+["12-9","Inmunidad en piel y vía aérea: queratinocitos, Langerhans, aclaramiento mucociliar"],
+["12-10","Fallo de barrera: EII, celiaquía, alergia alimentaria y dermatitis atópica"]
+];
+document.getElementById('tocList').innerHTML=TOC.map(function(t){return '<div><span class="kbd">'+t[0]+'</span> '+t[1]+'</div>'}).join('');
+
+/* ---------- Explorador ---------- */
+var BARRIERS={
+intestino:{title:"Intestino — una sola capa entre tú y 10¹³ bacterias",intro:"El epitelio intestinal es una monocapa: todo el control debe ser químico, inmunológico y de distancia (moco), porque no hay grosor que perder.",layers:[
+["🌊 Moco (doble capa)","Capa externa laxa habitada por comensales; capa interna densa y casi estéril pegada al epitelio. Las células caliciformes la renuevan continuamente (MUC2)."],
+["🧪 Química","IgA secretora, defensinas de Paneth (criptas), RegIII que mantiene a las bacterias a ~50 µm del epitelio."],
+["🧱 Monocapa epitelial","Uniones estrechas reguladas; enterocitos con PRR polarizados: responden poco por el lado apical (tolerancia) y mucho por el basolateral (alarma)."],
+["🛡️ Lámina propia","Macrófagos tolerantes, DC que inducen Treg, plasmáticas de IgA e ILC3 productoras de IL-22."]],
+fact:"📌 Dato Janeway: las células de Paneth viven ~30 días secretando antimicrobianos en la cripta, protegiendo justo donde residen las células madre intestinales."},
+piel:{title:"Piel — la barrera gruesa y seca",intro:"Aquí sí hay grosor: un epitelio estratificado, seco, ácido y en descamación constante. La estrategia es física primero, inmune después.",layers:[
+["🧱 Estrato córneo","Corneocitos muertos en matriz lipídica (“ladrillos y cemento”). La filagrina lo mantiene íntegro; sin ella, dermatitis atópica."],
+["🧪 Química","pH ácido (~5), sebo, sudor con dermcidina, y queratinocitos que producen β-defensinas y catelicidina (LL-37) al detectar daño o microbios."],
+["🔬 Detección","Queratinocitos con TLR y producción de TSLP/IL-33 (alarma tipo 2); células de Langerhans muestreando en la epidermis."],
+["🛡️ Dermis","DC dérmicas, macrófagos, mastocitos y linfocitos T residentes de memoria (Trm) que no recirculan: guardias permanentes del territorio."]],
+fact:"📌 Dato Janeway: la piel alberga su propia microbiota (p. ej. Staphylococcus epidermidis) que compite con S. aureus y educa a los T locales — la disbiosis precede a los brotes de dermatitis atópica."},
+pulmon:{title:"Vía aérea — barrera que no puede dejar de respirar",intro:"No puede cerrarse ni inflamarse sin costo: cada inflamación se paga con intercambio gaseoso. La estrategia es expulsar en silencio.",layers:[
+["🌊 Moco + cilios","La escalera mucociliar sube partículas y microbios hacia la faringe a ~1 cm/min. Si se detiene (fibrosis quística, discinesia ciliar), llegan las infecciones crónicas."],
+["🧪 Química","Surfactante con SP-A y SP-D (colectinas opsonizantes), lisozima, lactoferrina e IgA en vía alta; IgG domina en alvéolo."],
+["🧱 Epitelio respiratorio","Uniones estrechas y PRR; las células club y caliciformes ajustan la producción de moco según la señal (IL-13 lo dispara)."],
+["🛡️ Alvéolo","Macrófagos alveolares antiinflamatorios por defecto (suprimidos por CD200 e integrinas del epitelio): fagocitan el polvo de cada día sin inflamar."]],
+fact:"📌 Dato Janeway: respiras ~10.000 litros de aire al día con sus microbios; casi todo se resuelve por aclaramiento y macrófagos silenciosos, sin respuesta adaptativa."}
+};
+function showBarrier(k){
+  var b=BARRIERS[k];
+  document.getElementById('bTitle').textContent=b.title;
+  document.getElementById('bIntro').textContent=b.intro;
+  document.getElementById('bLayers').innerHTML=b.layers.map(function(l,i){
+    var bg=['var(--blue-light)','var(--amber-light)','var(--card2)','var(--teal-light)'][i];
+    return '<div class="layer" style="background:'+bg+'"><div><b>'+l[0]+'</b><br><span>'+l[1]+'</span></div></div>';
+  }).join('');
+  document.getElementById('bFact').textContent=b.fact;
+  document.querySelectorAll('#barrierTabs .tab').forEach(function(t){t.classList.toggle('active',t.dataset.b===k)});
+}
+document.querySelectorAll('#barrierTabs .tab').forEach(function(t){t.addEventListener('click',function(){showBarrier(t.dataset.b)})});
+showBarrier('intestino');
+
+/* ---------- Toggle homeostasis ---------- */
+var TOG={
+homeo:{rows:[["Macrófago intestinal","Fagocita bacterias que cruzan, SIN producir TNF ni IL-12: limpieza silenciosa."],["DC de lámina propia","Produce ácido retinoico + TGF-β → induce Treg periféricas contra alimentos y comensales."],["IgA","Exclusión inmune sin complemento: el antígeno sale con las heces, sin inflamación."],["IL-22 (ILC3)","Repara epitelio y mantiene la distancia moco–bacteria. Todo en equilibrio."]]},
+inflam:{rows:[["Barrera permeable","Uniones estrechas abiertas: translocación bacteriana constante hacia la lámina propia."],["Macrófago inflamatorio","Ahora sí: TNF, IL-1, IL-6, IL-23 → reclutamiento masivo de neutrófilos y Th17/Th1."],["Treg insuficientes","La tolerancia a comensales se pierde: el sistema ataca a su propia microbiota (base de la EII)."],["Daño colateral","Úlceras, fístulas (Crohn transmural) o inflamación continua de mucosa (colitis ulcerosa)."]]}
+};
+function showToggle(k){
+  document.getElementById('tgHomeo').classList.toggle('active',k==='homeo');
+  document.getElementById('tgInflam').classList.toggle('active',k==='inflam');
+  document.getElementById('toggleContent').innerHTML='<table><tbody>'+TOG[k].rows.map(function(r){return '<tr><th style="width:32%;text-transform:none;font-size:.9rem;color:var(--ink);letter-spacing:0">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')+'</tbody></table>';
+}
+document.getElementById('tgHomeo').addEventListener('click',function(){showToggle('homeo')});
+document.getElementById('tgInflam').addEventListener('click',function(){showToggle('inflam')});
+showToggle('homeo');
+
+/* ---------- SIM IgA ---------- */
+var igaAnim=null;
+function igaCalc(){
+  var p=+document.getElementById('rPlasma').value, r=+document.getElementById('rPigr').value, c=+document.getElementById('rPath').value;
+  document.getElementById('oPlasma').textContent=p; document.getElementById('oPigr').textContent=r; document.getElementById('oPath').textContent=c;
+  var iga=Math.round(p*r/100); // IgA que realmente llega a la luz
+  var exclusion=Math.max(2,Math.min(98,Math.round(iga*1.15 - c*0.25 + 18)));
+  return {iga:iga,exclusion:exclusion,path:c};
+}
+function igaDraw(){
+  var s=igaCalc();
+  document.getElementById('igaBar').style.width=s.exclusion+'%';
+  document.getElementById('igaBar').style.background=s.exclusion>65?'var(--teal)':(s.exclusion>35?'var(--amber)':'var(--coral)');
+  document.getElementById('igaScore').textContent=s.exclusion+' %';
+  // dots
+  var nIga=Math.round(s.iga/7), nPath=Math.round(s.path/7), htmlL='',htmlE='',htmlP='';
+  for(var i=0;i<nPath;i++) htmlL+='<span class="dot" style="background:var(--coral);left:'+(6+i*8)+'%;top:'+(18+(i%3)*16)+'px"></span>';
+  for(var j=0;j<4;j++) htmlL+='<span class="dot" style="background:var(--teal);left:'+(10+j*20)+'%;top:'+(14+(j%2)*22)+'px"></span>';
+  for(var k=0;k<nIga;k++) htmlE+='<span class="dot" style="background:var(--blue);left:'+(5+k*7)+'%;top:'+(16+(k%3)*14)+'px"></span>';
+  for(var m=0;m<Math.round(document.getElementById('rPlasma').value/8);m++) htmlP+='<span class="dot" style="background:var(--blue);opacity:.55;left:'+(5+m*7)+'%;top:'+(16+(m%3)*14)+'px"></span>';
+  document.getElementById('igaLumen').innerHTML=htmlL;
+  document.getElementById('igaEpi').innerHTML=htmlE;
+  document.getElementById('igaLam').innerHTML=htmlP;
+  return s;
+}
+['rPlasma','rPigr','rPath'].forEach(function(id){document.getElementById(id).addEventListener('input',igaDraw)});
+document.getElementById('btnInvasion').addEventListener('click',function(){
+  var s=igaDraw(), crossed=Math.round(s.path*(100-s.exclusion)/100/10), v=document.getElementById('igaVerdict');
+  v.className='verdict '+(s.exclusion>65?'good':(s.exclusion>35?'warn':'bad'));
+  if(s.exclusion>65) v.innerHTML='🦠 Invasión contenida: solo ~'+crossed+' de cada 10 patógenos cruzan. La IgA los aglutina y la peristalsis los expulsa — sin inflamación. Así trabaja una mucosa sana.';
+  else if(s.exclusion>35) v.innerHTML='⚠️ Defensa parcial: ~'+crossed+' de cada 10 patógenos alcanzan el epitelio. Habrá activación local, diarrea y riesgo de infección establecida.';
+  else v.innerHTML='🚨 Barrera desbordada: ~'+crossed+' de cada 10 patógenos cruzan. Sin IgA luminal eficaz no hay exclusión inmune: toca inflamar, con todo su costo. Revisa qué eslabón falló: ¿producción o transporte (pIgR)?';
+});
+document.getElementById('btnPresetIga').addEventListener('click',function(){document.getElementById('rPlasma').value=5;document.getElementById('rPigr').value=70;igaDraw();document.getElementById('igaVerdict').className='verdict bad';document.getElementById('igaVerdict').innerHTML='Caso: deficiencia selectiva de IgA — la fábrica está casi vacía aunque el transporte (pIgR) funciona. En la clínica: infecciones sinopulmonares recurrentes y giardiasis; la IgM secretora compensa solo en parte.';});
+document.getElementById('btnPresetSano').addEventListener('click',function(){document.getElementById('rPlasma').value=70;document.getElementById('rPigr').value=70;document.getElementById('rPath').value=50;igaDraw();});
+igaDraw();
+
+/* ---------- SIM Microbiota ---------- */
+function microCalc(){
+  var d=+document.getElementById('rDiv').value,a=+document.getElementById('rAbx').value,f=+document.getElementById('rFib').value;
+  document.getElementById('oDiv').textContent=d;document.getElementById('oAbx').textContent=a;document.getElementById('oFib').textContent=f;
+  var eff=Math.max(3,d-a*0.85); // diversidad efectiva tras antibiótico
+  var res=Math.max(2,Math.min(98,Math.round(eff*0.9+f*0.15)));
+  var treg=Math.max(2,Math.min(98,Math.round(eff*0.45+f*0.55)));
+  var cd=Math.max(2,Math.min(98,Math.round(100-res*0.8-a*0.1)));
+  return {eff:eff,res:res,treg:treg,cd:cd,a:a,f:f};
+}
+function microDraw(){
+  var s=microCalc();
+  function set(id,vid,val){document.getElementById(id).style.width=val+'%';document.getElementById(vid).textContent=val+'%';}
+  set('mRes','mResV',s.res); set('mTreg','mTregV',s.treg); set('mCd','mCdV',s.cd);
+  var total=26, nBad=Math.round(total*s.cd/130), nGood=total-nBad, html='';
+  for(var i=0;i<total;i++){var bad=i>=nGood;html+='<span class="dot" style="background:'+(bad?'var(--coral)':'var(--teal)')+';width:'+(bad?16:12)+'px;height:'+(bad?16:12)+'px;left:'+(2+i*3.7)+'%;top:'+(8+(i%4)*13)+'px;opacity:'+(bad?.95:.75)+'"></span>';}
+  document.getElementById('microDots').innerHTML=html;
+  var v=document.getElementById('microVerdict');
+  if(s.cd>55){v.className='verdict bad';v.innerHTML='🚨 Nicho vacío = invitación abierta. Con la diversidad arrasada, las esporas de <i>C. difficile</i> germinan sin competencia: colitis pseudomembranosa. El tratamiento que mejor restaura la resistencia es el trasplante de microbiota fecal.';}
+  else if(s.res>65&&s.treg>55){v.className='verdict good';v.innerHTML='🌱 Ecosistema resiliente: nichos ocupados, SCFA abundantes, Treg bien alimentadas. Un patógeno que llega encuentra la casa llena — resistencia a la colonización en acción.';}
+  else {v.className='verdict warn';v.innerHTML='⚠️ Equilibrio frágil: queda resistencia, pero la tolerancia (Treg) o la ocupación de nichos flaquean. Es el terreno intermedio de la disbiosis: más permeabilidad, más inflamación de bajo grado.';}
+}
+['rDiv','rAbx','rFib'].forEach(function(id){document.getElementById(id).addEventListener('input',microDraw)});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.preset;
+  if(p==='sano'){setMicro(80,10,65)} if(p==='abx'){setMicro(80,90,50)} if(p==='occidental'){setMicro(45,15,10)} if(p==='fmt'){setMicro(92,5,70)}
+})});
+function setMicro(d,a,f){document.getElementById('rDiv').value=d;document.getElementById('rAbx').value=a;document.getElementById('rFib').value=f;microDraw();}
+microDraw();
+
+/* ---------- ILC ---------- */
+var ILC={
+helminto:{t:"Helminto → ILC2: “llorar y barrer” (weep & sweep)",i:"Las células tuft del epitelio detectan al helminto y liberan IL-25; el epitelio dañado aporta IL-33 y TSLP.",steps:[["Epitelio","IL-25 · IL-33 · TSLP"],["ILC2","se activa en horas"],["Citocinas","IL-13 · IL-5 · IL-4"],["Efecto","↑ moco, hiperplasia caliciforme, ↑ peristalsis, eosinófilos"],["Resultado","El helminto pierde su anclaje y es expulsado"]],n:"📌 Espejo innato de Th2. La misma vía sostenida contra alérgenos inocuos = alergia y asma. Fármacos como dupilumab bloquean justo este eje (IL-4Rα)."},
+bacteria:{t:"Bacteria extracelular / hongo → ILC3: reforzar el muro",i:"Macrófagos y DC de la lámina propia producen IL-23 e IL-1β ante productos microbianos que cruzan más de lo debido.",steps:[["Señal","IL-23 + IL-1β"],["ILC3","linaje RORγt"],["Citocinas","IL-22 · IL-17"],["Efecto","Epitelio produce antimicrobianos, mucina y repara uniones"],["Resultado","La bacteria queda contenida en la luz / lámina"]],n:"📌 La IL-22 no actúa sobre células inmunes: su receptor está en el epitelio. Es una orden de reparación, no de ataque. Su fallo favorece translocación bacteriana."},
+virus:{t:"Virus intracelular → ILC1: interferón temprano",i:"Las células infectadas y las DC liberan IL-12, IL-15 e IL-18 en la mucosa.",steps:[["Señal","IL-12 · IL-18"],["ILC1","linaje T-bet"],["Citocina","IFN-γ"],["Efecto","Activa macrófagos y citotoxicidad local (con apoyo NK)"],["Resultado","Contención viral antes de que llegue la respuesta T"]],n:"📌 Espejo innato de Th1. En barreras, ILC1 y NK comparten programa; la diferencia práctica es residencia tisular vs recirculación."},
+dano:{t:"Daño sin infección → ILC3 + anfirregulina: reparar primero",i:"Sin microbios que atacar, la prioridad de la barrera es cerrar la herida antes de que el daño se vuelva puerta de entrada.",steps:[["Alarmina","IL-33 · IL-1β local"],["ILC3 / ILC2","programa reparador"],["Mediadores","IL-22 · anfirregulina"],["Efecto","Proliferación epitelial y restitución de la monocapa"],["Resultado","Barrera sellada; la inflamación ni siquiera arranca"]],n:"📌 Idea central del capítulo: en la barrera, reparar ES una función inmune. Por eso bloquear citocinas “reparadoras” puede empeorar una mucosa aunque reduzca inflamación en otro órgano."}
+};
+function showILC(k){
+  var d=ILC[k];
+  document.getElementById('ilcTitle').textContent=d.t;
+  document.getElementById('ilcIntro').textContent=d.i;
+  document.getElementById('ilcPath').innerHTML=d.steps.map(function(s,i){return (i>0?'<span class="arrow">→</span>':'')+'<div class="step"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+  var n=document.getElementById('ilcNote'); n.style.display='block'; n.textContent=d.n;
+  document.querySelectorAll('[data-ilc]').forEach(function(t){t.classList.toggle('active',t.dataset.ilc===k)});
+}
+document.querySelectorAll('[data-ilc]').forEach(function(t){t.addEventListener('click',function(){showILC(t.dataset.ilc)})});
+
+/* ---------- Quiz ---------- */
+var QUIZ=[
+{q:"¿Por qué la IgA es el anticuerpo ideal para una mucosa sana?",o:["Porque activa complemento mejor que IgG","Porque neutraliza y excluye antígeno sin inflamar, y resiste proteasas gracias al componente secretor","Porque es el anticuerpo más abundante en suero"],c:1,e:"Correcto: exclusión inmune silenciosa. En suero domina IgG; en secreciones, IgA — y se producen varios gramos al día."},
+{q:"Un paciente pierde el receptor pIgR funcional. ¿Qué ocurre?",o:["No produce IgA en la lámina propia","Produce IgA, pero no llega a la luz intestinal","Aumenta la IgA secretora"],c:1,e:"El dímero de IgA se sintetiza igual; lo que falla es la transcitosis. Producción ≠ secreción."},
+{q:"¿Qué combinación de homing lleva al linfocito de vuelta al intestino delgado?",o:["L-selectina + PNAd","α4β7–MAdCAM-1 y CCR9–CCL25","VLA-4 + VCAM-1 exclusivamente"],c:1,e:"Ese es el “código postal” intestinal, impreso por el ácido retinoico de las DC del GALT."},
+{q:"Tras 10 días de antibiótico amplio, el mayor riesgo inmediato en el colon es…",o:["Que suba la IgA","Pérdida de resistencia a la colonización y sobrecrecimiento de C. difficile","Que aumenten las Treg"],c:1,e:"Al vaciar el nicho desaparece la competencia ecológica: germinan las esporas de C. difficile."},
+{q:"La IL-22 de las ILC3 actúa principalmente sobre…",o:["Neutrófilos circulantes","Linfocitos T","Células epiteliales (no hematopoyéticas)"],c:2,e:"Su receptor se expresa en epitelios: induce antimicrobianos, mucina y reparación. Es una citocina de barrera."},
+{q:"En la celiaquía, ¿qué pieza conecta gluten, genética e IEL?",o:["Gliadina desamidada presentada por HLA-DQ2/DQ8, con IL-15 activando IEL citotóxicos","IgE contra gluten mediada por mastocitos","Defecto de pIgR que deja pasar gluten"],c:0,e:"Por eso es el modelo del capítulo: antígeno ambiental + HLA + pérdida de tolerancia oral + IEL que destruyen el enterocito."}
+];
+var answered=0,score=0;
+var qb=document.getElementById('quizBox');
+QUIZ.forEach(function(item,qi){
+  var div=document.createElement('div'); div.className='quiz-q';
+  div.innerHTML='<h3>'+(qi+1)+'. '+item.q+'</h3><div class="opts"></div><div class="feedback"></div>';
+  var opts=div.querySelector('.opts'), fb=div.querySelector('.feedback');
+  item.o.forEach(function(txt,oi){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=txt;
+    b.addEventListener('click',function(){
+      if(div.dataset.done) return; div.dataset.done='1'; answered++;
+      if(oi===item.c){b.classList.add('correct'); score++;}
+      else{b.classList.add('wrong'); opts.children[item.c].classList.add('correct');}
+      fb.textContent=item.e; fb.classList.add('show');
+      document.getElementById('scoreTxt').textContent=score+' / '+QUIZ.length+(answered===QUIZ.length?(score>=5?' · ¡Nivel Janeway! 🏅':(score>=3?' · Buen mapa del capítulo':' · Repasa los simuladores y reintenta')):'');
+    });
+    opts.appendChild(b);
+  });
+  qb.appendChild(div);
+});
+</script>
+</body>
+</html>

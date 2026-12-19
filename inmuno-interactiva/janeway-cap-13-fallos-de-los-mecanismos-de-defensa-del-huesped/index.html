@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>Janeway Cap. 13: Fallos de los mecanismos de defensa del huésped</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    color-scheme:light dark;
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+    --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --accent-ink:#ffffff; --yellow:#ffd166;
+    --c1:#e14b3a; --c1-bg:#fdecea;
+    --c2:#c77400; --c2-fill:#e08a00; --c2-bg:#fef3e2;
+    --c3:#6d4bd8; --c3-bg:#efeafd;
+    --c4:#078475; --c4-bg:#e0f4f1;
+    --warn:var(--c2); --warn-bg:var(--c2-bg);
+    --danger:var(--c1); --danger-bg:var(--c1-bg);
+    --ok:var(--c4); --ok-bg:var(--c4-bg);
+    --info:var(--c3); --info-bg:var(--c3-bg);
+    --chip:#eef1f4; --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+      --line:#2a3a4e; --accent:#ffffff; --accent-ink:#101c2c;
+      --c1-bg:#3a1e1a; --c2-bg:#382a12; --c3-bg:#261e4a; --c4-bg:#10332f;
+      --chip:#1c2a3c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:"Archivo","Manrope",sans-serif;line-height:1.15;margin:0}
+  .wrap{max-width:1060px;margin:0 auto;padding:6px 18px 48px}
+  .hero{background:var(--navy);color:#ffffff;padding:30px 0 38px}
+  .hero-in{max-width:1060px;margin:0 auto;padding:0 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .badge{font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:7px 12px;border-radius:999px;background:#182a40;border:1px solid #35506e;color:#d6e2ef}
+  .badge.area{background:var(--yellow);border-color:var(--yellow);color:#101c2c}
+  .hero-grid{display:grid;grid-template-columns:1fr 290px;gap:30px;align-items:end}
+  @media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#ffffff}
+  .h1-it{display:block;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;color:var(--yellow)}
+  .lede{font-size:1.08rem;color:#d6e2ef;max-width:62ch;margin:16px 0 0}
+  .lede strong{color:#ffffff}
+  .hero-widget{background:#182a40;border:1px solid #35506e;border-radius:20px;padding:10px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .hw-row{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #35506e;font-size:.92rem;color:#d6e2ef}
+  .hw-row:last-child{border-bottom:none}
+  .hw-num{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.5rem;line-height:1;color:var(--yellow);min-width:2ch}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+  nav.toc a{display:inline-flex;align-items:center;min-height:2.5rem;padding:8px 14px;border:1px solid #35506e;border-radius:999px;color:#ffffff;text-decoration:none;font-weight:600;font-size:.92rem;background:#182a40}
+  nav.toc a:hover{border-color:var(--yellow)}
+  section{margin-top:38px}
+  .sec-head{margin-bottom:14px}
+  .sec-head p{color:var(--muted);margin:6px 0 0;max-width:70ch}
+  .sec-head .kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;max-width:none}
+  h2{font-size:clamp(1.45rem,3.5vw,2rem);font-weight:800;letter-spacing:-.01em}
+  h3{font-size:1.12rem;font-weight:700}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .grid3 .card:nth-child(1){border-top:6px solid var(--c1)}
+  .grid3 .card:nth-child(2){border-top:6px solid var(--c2-fill)}
+  .grid3 .card:nth-child(3){border-top:6px solid var(--c3)}
+  .card .num{font-family:"Archivo",sans-serif;font-size:1.6rem;color:var(--accent);font-weight:900}
+  .grid3 .card:nth-child(1) .num{color:var(--c1)}
+  .grid3 .card:nth-child(2) .num{color:var(--c2)}
+  .grid3 .card:nth-child(3) .num{color:var(--c3)}
+  .card p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+  .card ul{margin:8px 0 0;padding-left:18px;font-size:.95rem}
+  .card li{margin:3px 0}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+  #cadena .panel,#evasion .panel,#vih .panel{border-radius:24px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;font-weight:600;font-size:.93rem}
+  button:hover{border-color:var(--accent)}
+  button[aria-pressed="true"],button.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  button.danger-sel{background:var(--danger);border-color:var(--danger);color:#fff}
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+  .linkbox{flex:1 1 120px;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--surface2);transition:opacity .25s,border-color .25s}
+  .linkbox .t{font-weight:800;font-size:.92rem}
+  .linkbox .s{font-size:.8rem;color:var(--muted)}
+  .linkbox.broken{border-color:var(--danger);background:var(--danger-bg);opacity:.85}
+  .linkbox.broken .t::after{content:" ✕";color:var(--danger)}
+  .arrow{align-self:center;color:var(--muted);font-weight:700}
+  @media (max-width:640px){.arrow{display:none}}
+  .result{border-radius:14px;padding:16px;margin-top:14px;background:var(--surface2)}
+  .result.bad{background:var(--danger-bg)}
+  .result h3{margin-bottom:6px}
+  .result p{margin:5px 0;font-size:.96rem}
+  .tag{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);margin:2px 3px 2px 0}
+  label.slider{display:block;font-weight:700;margin:16px 0 4px}
+  input[type="range"]{width:100%;accent-color:var(--accent);min-height:2.25rem}
+  .readout{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .stat{flex:1 1 130px;background:var(--surface2);border-radius:14px;padding:12px 14px}
+  .stat .v{font-family:"Archivo",sans-serif;font-size:1.55rem;font-weight:800}
+  .stat .k{font-size:.8rem;color:var(--muted);font-weight:600}
+  .phase{font-weight:800;padding:10px 14px;border-radius:10px;background:var(--info-bg);color:var(--info)}
+  .phase.late{background:var(--danger-bg);color:var(--danger)}
+  .phase.mid{background:var(--warn-bg);color:var(--warn)}
+  .opp{list-style:none;padding:0;margin:10px 0 0}
+  .opp li{padding:8px 12px;border-radius:9px;background:var(--surface2);margin:6px 0;font-size:.93rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .opp li.on{background:var(--danger-bg);font-weight:700}
+  .opp li .th{font-size:.8rem;color:var(--muted);font-weight:700}
+  .switchrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .switchrow label{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:2.75rem;padding:6px 4px}
+  input[type="checkbox"]{width:24px;height:24px;accent-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface2)}
+  .tblwrap{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  @media (max-width:700px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-bottom:2px solid var(--line);padding:8px 0}
+    td{border-bottom:none;padding:5px 12px}
+    td::before{content:attr(data-k);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+  }
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .case .vin{margin:4px 0 12px}
+  .opts{display:grid;gap:8px}
+  .opts button{text-align:left;font-weight:500;border-radius:16px}
+  .opts button.right{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
+  .opts button.wrong{background:var(--danger-bg);border-color:var(--danger)}
+  .fb{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--surface2);font-size:.95rem}
+  .fb.show{display:block}
+  .scorebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-weight:700}
+  .scorebar .big{font-family:"Archivo",sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent)}
+  .evasion-detail{min-height:120px}
+  footer.site{background:var(--navy);color:#cbd8e6;margin-top:56px;padding:28px 0}
+  footer.site .foot-in{max-width:1060px;margin:0 auto;padding:0 18px;font-size:.9rem}
+  .warnlist{columns:2;column-gap:28px;padding-left:20px;margin:8px 0}
+  @media (max-width:640px){.warnlist{columns:1}}
+  .warnlist li{margin:5px 0;break-inside:avoid}
+  svg text{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="badges">
+      <span class="badge area">Área · Inmuno Interactiva</span>
+      <span class="badge">Janeway · Immunobiology · 10ª ed.</span>
+      <span class="badge">Capítulo 13</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Fallos de los mecanismos <span class="h1-it">de defensa del huésped</span></h1>
+        <p class="lede">El sistema inmunitario se entiende mejor cuando falla. Este capítulo usa tres espejos: las <strong>inmunodeficiencias heredadas</strong>, que revelan para qué sirve cada pieza; los <strong>patógenos que evaden</strong> la defensa, que revelan sus puntos débiles; y el <strong>VIH</strong>, un virus que destruye justo la célula que coordina todo. La regla de oro del capítulo: <strong>el tipo de infección que se repite te dice qué eslabón está roto</strong>.</p>
+      </div>
+      <aside class="hero-widget" aria-label="El capítulo en números">
+        <div class="hw-row"><span class="hw-num">7</span><span>defectos reales para romper la cadena de defensa</span></div>
+        <div class="hw-row"><span class="hw-num">6</span><span>estrategias de evasión microbiana</span></div>
+        <div class="hw-row"><span class="hw-num">12</span><span>años de historia natural del VIH para simular</span></div>
+        <div class="hw-row"><span class="hw-num">11</span><span>preguntas de práctica: 6 casos y 5 de quiz</span></div>
+      </aside>
+    </div>
+    <nav class="toc" aria-label="Contenido">
+      <a href="#mapa">Mapa del capítulo</a>
+      <a href="#cadena">Rompe la cadena</a>
+      <a href="#evasion">Evasión microbiana</a>
+      <a href="#vih">Simulador VIH</a>
+      <a href="#casos">Detective inmunológico</a>
+      <a href="#quiz">Quiz final</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+
+  <section id="mapa">
+    <div class="sec-head">
+      <p class="kicker">Panorama</p>
+      <h2>El capítulo en tres bloques</h2>
+      <p>Overview del Capítulo 13 de Janeway's Immunobiology (10ª ed.): <em>Failures of Host Defense Mechanisms</em>.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">I</div>
+        <h3>Inmunodeficiencias primarias</h3>
+        <p>Defectos genéticos de un solo eslabón. Cada uno produce un patrón de infecciones predecible:</p>
+        <ul>
+          <li><strong>Anticuerpos</strong> (agammaglobulinemia ligada a X, BTK) → bacterias extracelulares encapsuladas.</li>
+          <li><strong>Complemento terminal</strong> (C5–C9) → <em>Neisseria</em> recurrente.</li>
+          <li><strong>Fagocitos</strong> (enfermedad granulomatosa crónica, LAD) → bacterias catalasa-positivas y hongos; pus que no se forma.</li>
+          <li><strong>Eje IL-12/IFN-γ</strong> → micobacterias y <em>Salmonella</em>.</li>
+          <li><strong>Linfocitos T / combinadas</strong> (SCID, DiGeorge) → virus, hongos y oportunistas desde los primeros meses.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">II</div>
+        <h3>Evasión de la respuesta inmunitaria</h3>
+        <p>Los patógenos exitosos no son más fuertes: son más escurridizos. Sus estrategias clásicas:</p>
+        <ul>
+          <li><strong>Variación antigénica</strong>: influenza, tripanosomas, VIH.</li>
+          <li><strong>Latencia</strong>: herpesvirus que duermen en neuronas o linfocitos B.</li>
+          <li><strong>Vida intracelular</strong>: esconderse dentro de la célula que debía destruirlos.</li>
+          <li><strong>Sabotaje molecular</strong>: bajar el MHC-I, bloquear el complemento, degradar anticuerpos.</li>
+          <li><strong>Superantígenos</strong>: activar linfocitos T en masa y desbordar el sistema.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">III</div>
+        <h3>VIH y SIDA</h3>
+        <p>Un retrovirus que infecta linfocitos T CD4, macrófagos y células dendríticas:</p>
+        <ul>
+          <li><strong>Fase aguda</strong>: viremia alta, caída transitoria de CD4.</li>
+          <li><strong>Latencia clínica</strong>: años de replicación activa en tejido linfoide con pocos síntomas.</li>
+          <li><strong>SIDA</strong>: CD4 &lt; 200/µL; aparecen las infecciones oportunistas definitorias.</li>
+          <li><strong>TAR</strong>: la terapia antirretroviral suprime la replicación y permite recuperar CD4; sin tratamiento, la progresión es la regla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cadena">
+    <div class="sec-head">
+      <p class="kicker">Simulador 1</p>
+      <h2>Simulador 1 · Rompe un eslabón de la cadena</h2>
+      <p>La defensa funciona como una cadena en serie: barreras → complemento → fagocitos → anticuerpos → inmunidad celular. Elige un defecto real del capítulo y observa qué patógenos lo aprovechan y qué pista clínica lo delata.</p>
+    </div>
+    <div class="panel">
+      <div class="chain" id="chain" aria-hidden="true">
+        <div class="linkbox" data-link="fagocitos"><div class="t">Fagocitos</div><div class="s">neutrófilos y macrófagos</div></div>
+        <div class="arrow">→</div>
+        <div class="linkbox" data-link="complemento"><div class="t">Complemento</div><div class="s">opsonización y MAC</div></div>
+        <div class="arrow">→</div>
+        <div class="linkbox" data-link="anticuerpos"><div class="t">Anticuerpos</div><div class="s">linfocitos B</div></div>
+        <div class="arrow">→</div>
+        <div class="linkbox" data-link="celular"><div class="t">Inmunidad celular</div><div class="s">linfocitos T · IFN-γ</div></div>
+      </div>
+      <div class="btnrow" id="defectBtns" role="group" aria-label="Elegir defecto">
+        <button type="button" data-defect="anticuerpos">Sin anticuerpos · Agammaglobulinemia ligada a X (BTK)</button>
+        <button type="button" data-defect="complemento">Sin complemento terminal · Déficit de C5–C9</button>
+        <button type="button" data-defect="fagocitos">Sin estallido respiratorio · Enfermedad granulomatosa crónica</button>
+        <button type="button" data-defect="adhesion">Sin adhesión leucocitaria · LAD-I (CD18)</button>
+        <button type="button" data-defect="celular">Sin linfocitos T · SCID / DiGeorge completo</button>
+        <button type="button" data-defect="eje">Eje IL-12/IFN-γ roto · Susceptibilidad mendeliana a micobacterias</button>
+        <button type="button" data-defect="ninguno">Cadena intacta</button>
+      </div>
+      <div class="result" id="defectResult" aria-live="polite">
+        <h3>Cadena intacta</h3>
+        <p>Con todos los eslabones funcionando, las bacterias extracelulares se opsonizan y fagocitan, los virus se controlan con linfocitos T y las micobacterias quedan contenidas en granulomas. Pulsa un defecto para ver el patrón de infecciones que lo revela.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="evasion">
+    <div class="sec-head">
+      <p class="kicker">Explorador</p>
+      <h2>Explorador · El arte de evadir</h2>
+      <p>Cada estrategia de evasión es la imagen en espejo de un mecanismo de defensa. Toca una estrategia y fíjate en qué defensa neutraliza.</p>
+    </div>
+    <div class="panel">
+      <div class="btnrow" id="evasionBtns" role="group" aria-label="Estrategias de evasión">
+        <button type="button" data-ev="variacion">Variación antigénica</button>
+        <button type="button" data-ev="latencia">Latencia</button>
+        <button type="button" data-ev="intracelular">Vida intracelular</button>
+        <button type="button" data-ev="mhc">Sabotaje de la presentación</button>
+        <button type="button" data-ev="complemento">Escudo anticomplemento</button>
+        <button type="button" data-ev="superantigeno">Superantígenos</button>
+      </div>
+      <div class="result evasion-detail" id="evasionResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="vih">
+    <div class="sec-head">
+      <p class="kicker">Simulador 2</p>
+      <h2>Simulador 2 · La historia natural del VIH</h2>
+      <p>Avanza el tiempo desde la infección y observa la cuenta de linfocitos T CD4. Compara el curso sin tratamiento con el curso bajo terapia antirretroviral (TAR) eficaz, y nota en qué umbrales aparecen las infecciones oportunistas.</p>
+    </div>
+    <div class="panel">
+      <svg id="cd4chart" viewBox="0 0 640 250" width="100%" role="img" aria-label="Gráfica de linfocitos CD4 a lo largo del tiempo" style="display:block"></svg>
+      <label class="slider" for="yearSlider">Tiempo desde la infección: <span id="yearLabel">0 años</span></label>
+      <input type="range" id="yearSlider" min="0" max="12" step="0.25" value="0" />
+      <div class="switchrow">
+        <label><input type="checkbox" id="artToggle" /> TAR eficaz desde el diagnóstico (año 1)</label>
+      </div>
+      <div class="readout">
+        <div class="stat"><div class="v" id="cd4Val">1000</div><div class="k">Linfocitos T CD4 /µL</div></div>
+        <div class="stat"><div class="v" id="vlVal">—</div><div class="k">Carga viral (copias/mL, aprox.)</div></div>
+        <div class="stat"><div class="v" id="riskVal">Bajo</div><div class="k">Riesgo de oportunistas</div></div>
+      </div>
+      <div class="phase" id="phaseBox">Sin infección: cuenta CD4 normal (500–1500/µL).</div>
+      <ul class="opp" id="oppList">
+        <li data-th="350"><span>Infecciones bacterianas y candidiasis oral más frecuentes</span><span class="th">CD4 &lt; 350</span></li>
+        <li data-th="200"><span>Neumonía por <em>Pneumocystis jirovecii</em> (PCP) — define SIDA</span><span class="th">CD4 &lt; 200</span></li>
+        <li data-th="100"><span>Toxoplasmosis cerebral · Criptococosis</span><span class="th">CD4 &lt; 100</span></li>
+        <li data-th="50"><span>Retinitis por CMV · Complejo <em>M. avium</em> diseminado</span><span class="th">CD4 &lt; 50</span></li>
+      </ul>
+      <p style="color:var(--muted);font-size:.9rem;margin:12px 0 0">Modelo didáctico simplificado del curso descrito en el capítulo: caída aguda, recuperación parcial, descenso progresivo de ~50–80 CD4/µL por año sin tratamiento. Con TAR la replicación se suprime, la carga viral se vuelve indetectable y la cuenta CD4 se recupera: por eso el tratamiento temprano cambia la historia natural.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="kicker">Tabla de bolsillo</p>
+      <h2>Tabla de bolsillo · El patógeno delata el defecto</h2>
+      <p>La asociación infección–defecto más rentable del capítulo, en formato de consulta rápida.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Patrón de infección</th><th>Eslabón sospechoso</th><th>Ejemplos del capítulo</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Patrón">Bacterias encapsuladas recurrentes (neumococo, <em>H. influenzae</em>), desde los ~6 meses</td><td data-k="Eslabón">Anticuerpos</td><td data-k="Ejemplos">Agammaglobulinemia ligada a X (BTK); inmunodeficiencia común variable</td></tr>
+          <tr><td data-k="Patrón">Meningitis o sepsis por <em>Neisseria</em> repetidas</td><td data-k="Eslabón">Complemento terminal (MAC)</td><td data-k="Ejemplos">Déficit de C5, C6, C7, C8 o C9</td></tr>
+          <tr><td data-k="Patrón">Abscesos por <em>S. aureus</em>, <em>Aspergillus</em>; granulomas</td><td data-k="Eslabón">Estallido respiratorio del fagocito</td><td data-k="Ejemplos">Enfermedad granulomatosa crónica (NADPH oxidasa)</td></tr>
+          <tr><td data-k="Patrón">Infecciones sin pus, caída tardía del cordón umbilical</td><td data-k="Eslabón">Adhesión leucocitaria</td><td data-k="Ejemplos">LAD-I (déficit de CD18/integrinas β2)</td></tr>
+          <tr><td data-k="Patrón">Micobacterias ambientales, BCG diseminada, <em>Salmonella</em></td><td data-k="Eslabón">Eje IL-12 / IFN-γ</td><td data-k="Ejemplos">Déficit de IFN-γR, IL-12Rβ1 (MSMD)</td></tr>
+          <tr><td data-k="Patrón">De todo: virus, hongos, <em>Pneumocystis</em>, diarrea crónica desde lactante</td><td data-k="Eslabón">Combinado T + B</td><td data-k="Ejemplos">SCID (γc, RAG, ADA); DiGeorge completo</td></tr>
+          <tr><td data-k="Patrón">Oportunistas con CD4 en descenso en un adulto</td><td data-k="Eslabón">Destrucción adquirida de CD4</td><td data-k="Ejemplos">VIH/SIDA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Señales de alarma de inmunodeficiencia primaria</h3>
+      <p style="color:var(--muted);margin:4px 0 6px">Versión resumida de las 10 señales clásicas (Jeffrey Modell Foundation) que el capítulo respalda: si se repiten, hay que estudiar la cadena.</p>
+      <ul class="warnlist">
+        <li>≥ 4 otitis en un año</li>
+        <li>≥ 2 sinusitis graves en un año</li>
+        <li>≥ 2 neumonías en un año</li>
+        <li>≥ 2 meses de antibiótico con poco efecto</li>
+        <li>Abscesos profundos recurrentes (piel u órganos)</li>
+        <li>Candidiasis oral o cutánea persistente después del año de edad</li>
+        <li>Necesidad de antibiótico intravenoso para resolver infecciones</li>
+        <li>≥ 2 infecciones profundas (sepsis, meningitis)</li>
+        <li>Falla para crecer o ganar peso en el lactante</li>
+        <li>Antecedente familiar de inmunodeficiencia primaria</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="casos">
+    <div class="sec-head">
+      <p class="kicker">Juego de casos</p>
+      <h2>Detective inmunológico · 6 casos</h2>
+      <p>Lee la viñeta, localiza el eslabón roto y gana el caso. Cada respuesta correcta suma 1 punto.</p>
+    </div>
+    <div class="scorebar"><span>Puntaje:</span><span class="big" id="caseScore">0 / 6</span><span style="color:var(--muted);font-weight:500">Responde todos los casos para completar la ronda.</span></div>
+    <div id="caseList"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-head">
+      <p class="kicker">Autoevaluación</p>
+      <h2>Quiz final · 5 preguntas</h2>
+      <p>Comprueba el overview del capítulo: inmunodeficiencias, evasión y VIH.</p>
+    </div>
+    <div class="scorebar"><span>Puntaje:</span><span class="big" id="quizScore">0 / 5</span></div>
+    <div id="quizList"></div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h3>Ideas que debes llevarte del Capítulo 13</h3>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li><strong>La infección es el fenotipo:</strong> el microorganismo y el sitio de la infección señalan el componente inmunitario que falta.</li>
+        <li><strong>Cada inmunodeficiencia primaria es un experimento de la naturaleza</strong> que demuestra la función no redundante de un gen.</li>
+        <li><strong>La evasión es coevolución:</strong> variación antigénica, latencia e interferencia molecular explican por qué algunos patógenos nunca se eliminan del todo.</li>
+        <li><strong>El VIH ataca al coordinador:</strong> al destruir los linfocitos T CD4 desarma la inmunidad celular y, con ella, el control de oportunistas que en un huésped sano ni enferman.</li>
+        <li><strong>Suprimir la replicación cambia el pronóstico:</strong> la TAR convierte una inmunodeficiencia progresiva y mortal en una enfermedad crónica controlable.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+<footer class="site">
+  <div class="foot-in">Área · Inmuno Interactiva — Serie Janeway por capítulos. Contenido alineado con Janeway's Immunobiology, 10ª edición, Capítulo 13: <em>Failures of Host Defense Mechanisms</em> (inmunodeficiencias primarias, evasión de la respuesta inmunitaria y VIH/SIDA). Material didáctico de repaso; los valores del simulador de VIH son aproximaciones con fines educativos.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Simulador 1: rompe la cadena ---------- */
+  var DEFECTS = {
+    ninguno:{link:null,title:"Cadena intacta",body:"Con todos los eslabones funcionando, las bacterias extracelulares se opsonizan y fagocitan, los virus se controlan con linfocitos T y las micobacterias quedan contenidas en granulomas. Pulsa un defecto para ver el patrón de infecciones que lo revela.",tags:[]},
+    anticuerpos:{link:"anticuerpos",title:"Sin anticuerpos · Agammaglobulinemia ligada a X (defecto de BTK)",body:"Los linfocitos B no maduran y casi no hay inmunoglobulinas. El niño está protegido los primeros meses por la IgG materna; al caer esta, empiezan las infecciones sinopulmonares por bacterias encapsuladas. Las infecciones virales se controlan razonablemente bien, salvo enterovirus.",tags:["Neumococo","Haemophilus influenzae","Giardia","Inicio ~6 meses de edad","Ig de todos los isotipos ↓↓"],clue:"Pista: infecciones bacterianas recurrentes + amígdalas y ganglios muy pequeños + inmunoglobulinas casi ausentes."},
+    complemento:{link:"complemento",title:"Sin complemento terminal · Déficit de C5–C9",body:"Sin complejo de ataque a la membrana (MAC) no se puede lisar a Neisseria, una bacteria gramnegativa que depende de esa vía para su control. El resto de la defensa está intacto, así que el fenotipo es sorprendentemente estrecho.",tags:["Neisseria meningitidis","Neisseria gonorrhoeae diseminada","Meningitis recurrente"],clue:"Pista: un segundo episodio de meningitis meningocócica obliga a medir CH50 y componentes terminales."},
+    fagocitos:{link:"fagocitos",title:"Sin estallido respiratorio · Enfermedad granulomatosa crónica (NADPH oxidasa)",body:"El fagocito ingiere pero no puede producir especies reactivas de oxígeno para matar. Sobreviven sobre todo los microorganismos catalasa-positivos, que destruyen el poco peróxido disponible. El resultado: abscesos, neumonías y granulomas que intentan contener lo que no se pudo destruir.",tags:["Staphylococcus aureus","Aspergillus","Serratia","Burkholderia cepacia","Granulomas obstructivos"],clue:"Pista: abscesos hepáticos o perianales recurrentes + prueba de dihidrorrodamina (DHR) anormal."},
+    adhesion:{link:"fagocitos",title:"Sin adhesión leucocitaria · LAD-I (defecto de CD18)",body:"Sin integrinas β2 (CD18), los neutrófilos ruedan pero no se adhieren ni salen del vaso: llegan tarde o no llegan. Hay leucocitosis marcada en sangre porque las células no pueden abandonar la circulación, y las heridas infectadas no forman pus.",tags:["Infecciones SIN pus","Caída tardía del cordón umbilical (>30 días)","Periodontitis grave","Leucocitosis persistente"],clue:"Pista: ombligo que no cae + infecciones cutáneas sin pus + neutrófilos altísimos en sangre."},
+    celular:{link:"celular",title:"Sin linfocitos T · SCID / DiGeorge completo",body:"Es el fallo más grave: sin inmunidad celular no se controlan virus, hongos ni intracelulares, y sin ayuda T tampoco hay buena respuesta de anticuerpos. El lactante presenta diarrea crónica, falla de crecimiento, candidiasis persistente y neumonía por Pneumocystis en los primeros meses de vida. Las vacunas vivas (BCG, rotavirus) pueden causar enfermedad diseminada.",tags:["Pneumocystis jirovecii","CMV y otros virus","Candidiasis persistente","BCG diseminada","Emergencia pediátrica"],clue:"Pista: lactante grave con linfopenia + timo ausente/pequeño = urgencia: aislar, nada de vacunas vivas, valorar trasplante de progenitores."},
+    eje:{link:"celular",title:"Eje IL-12/IFN-γ roto · Susceptibilidad mendeliana a enfermedad micobacteriana (MSMD)",body:"Los macrófagos necesitan la orden del IFN-γ (producido tras la señal de IL-12) para matar micobacterias. Si el receptor de IFN-γ o IL-12Rβ1 falla, micobacterias de baja virulencia —la BCG de la vacuna o micobacterias ambientales— causan enfermedad diseminada, y Salmonella se repite.",tags:["BCG diseminada","Micobacterias no tuberculosas","Salmonella recurrente","Resto de la inmunidad normal"],clue:"Pista: niño que se enferma gravemente por la vacuna BCG = estudiar el eje IL-12/IFN-γ."}
+  };
+  var result=document.getElementById('defectResult');
+  var links=document.querySelectorAll('#chain .linkbox');
+  document.getElementById('defectBtns').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var d=DEFECTS[b.getAttribute('data-defect')]; if(!d) return;
+    var btns=document.querySelectorAll('#defectBtns button');
+    for(var i=0;i<btns.length;i++){btns[i].classList.remove('sel','danger-sel'); btns[i].setAttribute('aria-pressed','false');}
+    b.setAttribute('aria-pressed','true'); b.classList.add(b.getAttribute('data-defect')==='ninguno'?'sel':'danger-sel');
+    for(var j=0;j<links.length;j++){links[j].classList.toggle('broken', links[j].getAttribute('data-link')===d.link);}
+    var html='<h3>'+d.title+'</h3><p>'+d.body+'</p>';
+    if(d.tags && d.tags.length){html+='<p>'+d.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</p>';}
+    if(d.clue){html+='<p><strong>'+d.clue+'</strong></p>';}
+    result.innerHTML=html;
+    result.classList.toggle('bad', !!d.link);
+  });
+
+  /* ---------- Explorador de evasión ---------- */
+  var EVASION={
+    variacion:{t:"Variación antigénica — cambiar de disfraz más rápido que la memoria",b:"Cuando el anticuerpo por fin aprende un antígeno, el patógeno ya cambió. La influenza lo hace por deriva (drift, mutaciones puntuales) y por cambio mayor (shift, reordenamiento de segmentos entre virus humanos y animales). Los tripanosomas africanos alternan miles de variantes de su glucoproteína de superficie (VSG), y el VIH muta tan rápido dentro de un solo huésped que escapa continuamente de anticuerpos y linfocitos T.",n:"Defensa que neutraliza: la memoria inmunitaria y los anticuerpos neutralizantes."},
+    latencia:{t:"Latencia — dormir dentro de la célula, sin hacer ruido",b:"Los herpesvirus se esconden en estado latente expresando poquísimos genes: el HSV en neuronas sensitivas, el virus de Epstein–Barr en linfocitos B de memoria. Sin proteínas virales visibles no hay nada que presentar ni que atacar; ante estrés o inmunosupresión, el virus se reactiva y vuelve a producir progenie.",n:"Defensa que neutraliza: la vigilancia continua de linfocitos T y la presentación antigénica."},
+    intracelular:{t:"Vida intracelular — esconderse en la casa del guardián",b:"Mycobacterium tuberculosis y Leishmania viven dentro del fagolisosoma del macrófago, bloqueando la maduración del fagosoma; Listeria escapa al citosol. Desde ahí son invisibles para los anticuerpos y solo una activación eficaz del macrófago por IFN-γ puede eliminarlos — por eso su control depende por completo de la inmunidad celular.",n:"Defensa que neutraliza: anticuerpos y complemento; exige linfocitos T + macrófagos activados."},
+    mhc:{t:"Sabotaje de la presentación — apagar la vitrina del MHC",b:"Los herpesvirus son los maestros: proteínas virales bloquean el transportador TAP (HSV, CMV), retienen el MHC-I en el retículo endoplásmico o lo mandan a degradación. La célula infectada deja de mostrar péptidos virales a los linfocitos T CD8. La contrapartida: las células NK detectan el «MHC ausente» (missing-self), así que varios virus además expresan señuelos de MHC-I para engañarlas.",n:"Defensa que neutraliza: el reconocimiento por linfocitos T CD8 citotóxicos."},
+    complemento:{t:"Escudo anticomplemento y antifagocítico — volverse resbaloso",b:"La cápsula polisacárida de neumococo y meningococo impide la fagocitosis y enmascara el C3b depositado; algunas bacterias reclutan reguladores del complemento del propio huésped (como el factor H) para apagar la cascada en su superficie, y otras degradan anticuerpos con proteasas o capturan su región Fc al revés con proteínas como la proteína A de S. aureus.",n:"Defensa que neutraliza: opsonización, complemento y fagocitosis."},
+    superantigeno:{t:"Superantígenos — gritar con mil voces a la vez",b:"En vez de activar a un linfocito T específico entre millones, los superantígenos bacterianos (como la toxina TSST-1 de S. aureus o las toxinas estreptocócicas) puentean el MHC-II con familias enteras de receptores TCR Vβ y activan hasta ~20% de los linfocitos T a la vez. La tormenta de citocinas resultante causa el síndrome de choque tóxico: fiebre, exantema e hipotensión.",n:"Defensa que neutraliza: la especificidad misma del receptor del linfocito T."}
+  };
+  var evResult=document.getElementById('evasionResult');
+  function showEv(key){
+    var d=EVASION[key];
+    evResult.innerHTML='<h3>'+d.t+'</h3><p>'+d.b+'</p><p><strong>'+d.n+'</strong></p>';
+    var btns=document.querySelectorAll('#evasionBtns button');
+    for(var i=0;i<btns.length;i++){var on=btns[i].getAttribute('data-ev')===key; btns[i].classList.toggle('sel',on); btns[i].setAttribute('aria-pressed',on?'true':'false');}
+  }
+  document.getElementById('evasionBtns').addEventListener('click',function(e){var b=e.target.closest('button'); if(b) showEv(b.getAttribute('data-ev'));});
+  showEv('variacion');
+
+  /* ---------- Simulador 2: VIH ---------- */
+  var slider=document.getElementById('yearSlider'), art=document.getElementById('artToggle');
+  var yearLabel=document.getElementById('yearLabel'), cd4Val=document.getElementById('cd4Val'), vlVal=document.getElementById('vlVal'),
+      riskVal=document.getElementById('riskVal'), phaseBox=document.getElementById('phaseBox'), chart=document.getElementById('cd4chart');
+  function cd4At(t, withArt){
+    if(t<=0) return 1000;
+    if(t<0.25){ return 1000 - 1400*t; }               /* caída aguda: hasta ~650 al mes 3 */
+    if(t<1){ return 650 + (800-650)*((t-0.25)/0.75); } /* recuperación parcial al set-point */
+    if(withArt){ return Math.min(950, 800 + 55*(t-1) - 4*(t-1)*(t-1)); }
+    return Math.max(15, 800 - 68*(t-1));
+  }
+  function vlAt(t, withArt){
+    if(t<=0) return 0;
+    if(withArt && t>=1) return 0; /* indetectable */
+    if(t<0.25) return 1000000;
+    if(t<1) return 100000;
+    return Math.round(30000*Math.pow(1.35,(t-1))); /* sube al progresar */
+  }
+  function fmtVL(v){ if(v===0) return "Indetectable"; if(v>=1000000) return (v/1000000).toFixed(1)+" M"; if(v>=1000) return Math.round(v/1000)+" mil"; return ""+v; }
+  function drawChart(tNow, withArt){
+    var W=640,H=250,padL=44,padR=10,padT=14,padB=30, iw=W-padL-padR, ih=H-padT-padB;
+    function X(t){return padL + iw*(t/12);} function Y(c){return padT + ih*(1 - c/1200);}
+    var s='';
+    /* umbrales */
+    [200,350].forEach(function(th){
+      s+='<line x1="'+padL+'" y1="'+Y(th)+'" x2="'+(W-padR)+'" y2="'+Y(th)+'" stroke="var(--danger)" stroke-width="1" stroke-dasharray="5 4" opacity="0.65"/>';
+      s+='<text x="'+(padL+4)+'" y="'+(Y(th)-5)+'" font-size="11" fill="var(--danger)" font-weight="700">'+th+' · '+(th===200?'SIDA':'riesgo ↑')+'</text>';
+    });
+    /* ejes */
+    s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="var(--line)"/>';
+    s+='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--line)"/>';
+    [0,300,600,900,1200].forEach(function(c){ s+='<text x="'+(padL-6)+'" y="'+(Y(c)+4)+'" font-size="10.5" fill="var(--muted)" text-anchor="end">'+c+'</text>'; });
+    [0,3,6,9,12].forEach(function(t){ s+='<text x="'+X(t)+'" y="'+(H-10)+'" font-size="10.5" fill="var(--muted)" text-anchor="middle">'+t+' años</text>'; });
+    /* curva */
+    var pts='';
+    for(var t=0;t<=12.001;t+=0.2){ pts+=X(t).toFixed(1)+','+Y(cd4At(t,withArt)).toFixed(1)+' '; }
+    s+='<polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="2.6"/>';
+    /* marcador actual */
+    var cNow=cd4At(tNow,withArt);
+    s+='<circle cx="'+X(tNow)+'" cy="'+Y(cNow)+'" r="6" fill="var(--danger)" stroke="var(--surface)" stroke-width="2"/>';
+    s+='<text x="'+Math.min(X(tNow)+10,W-120)+'" y="'+Math.max(Y(cNow)-10,16)+'" font-size="12" font-weight="700" fill="var(--ink)">CD4 '+Math.round(cNow)+'/µL</text>';
+    chart.innerHTML=s;
+  }
+  function updateVIH(){
+    var t=parseFloat(slider.value), withArt=art.checked;
+    var c=cd4At(t,withArt), vl=vlAt(t,withArt);
+    yearLabel.textContent=(t%1===0? t : t.toFixed(2).replace(/0+$/,'').replace(/\.$/,''))+' años';
+    cd4Val.textContent=Math.round(c);
+    vlVal.textContent = t===0 ? '—' : fmtVL(vl);
+    var phase, cls='';
+    if(t===0){ phase='Sin infección: cuenta CD4 normal (500–1500/µL).'; riskVal.textContent='Bajo'; }
+    else if(t<0.5){ phase='Fase aguda: viremia muy alta y caída transitoria de CD4. Puede haber un síndrome retroviral agudo parecido a mononucleosis — y es el momento de mayor transmisión.'; cls='mid'; riskVal.textContent='Bajo'; }
+    else if(c>=500){ phase= withArt ? 'Con TAR: replicación suprimida, carga viral indetectable y CD4 en recuperación. La inmunidad se mantiene funcional.' : 'Latencia clínica: sin síntomas o con pocos, pero el virus se replica activamente en el tejido linfoide y los CD4 descienden poco a poco.'; riskVal.textContent='Bajo'; }
+    else if(c>=350){ phase='Inmunosupresión inicial: aumentan infecciones bacterianas, herpes zóster y candidiasis oral.'; cls='mid'; riskVal.textContent='Moderado'; }
+    else if(c>=200){ phase='Inmunosupresión avanzada: el riesgo de oportunistas crece; aún por encima del umbral de SIDA, pero la profilaxis y la TAR son urgentes.'; cls='mid'; riskVal.textContent='Alto'; }
+    else if(c>=50){ phase='SIDA (CD4 < 200/µL): aparecen las infecciones definitorias — PCP, toxoplasmosis, criptococosis.'; cls='late'; riskVal.textContent='Muy alto'; }
+    else { phase='SIDA avanzado: CD4 < 50/µL. Riesgo de retinitis por CMV y micobacterias diseminadas; sin TAR el pronóstico es grave.'; cls='late'; riskVal.textContent='Máximo'; }
+    phaseBox.textContent=phase; phaseBox.className='phase'+(cls?' '+cls:'');
+    var lis=document.querySelectorAll('#oppList li');
+    for(var i=0;i<lis.length;i++){ lis[i].classList.toggle('on', c < parseInt(lis[i].getAttribute('data-th'),10)); }
+    drawChart(t,withArt);
+  }
+  slider.addEventListener('input',updateVIH);
+  art.addEventListener('change',updateVIH);
+  updateVIH();
+
+  /* ---------- Casos y quiz (motor compartido) ---------- */
+  function buildQA(listEl, items, scoreEl, total){
+    var answered=0, score=0;
+    items.forEach(function(item, idx){
+      var box=document.createElement('div'); box.className='case';
+      var h='<p style="font-weight:800;color:var(--accent);margin:0">'+item.k+'</p><p class="vin">'+item.q+'</p><div class="opts">';
+      item.opts.forEach(function(o,i){ h+='<button type="button" data-i="'+i+'">'+o+'</button>'; });
+      h+='</div><div class="fb" role="status"></div>';
+      box.innerHTML=h;
+      var fb=box.querySelector('.fb');
+      box.querySelector('.opts').addEventListener('click',function(e){
+        var b=e.target.closest('button'); if(!b || box.dataset.done) return;
+        box.dataset.done='1'; answered++;
+        var chosen=parseInt(b.getAttribute('data-i'),10), btns=box.querySelectorAll('.opts button');
+        for(var i=0;i<btns.length;i++){ btns[i].disabled=true; if(i===item.ans) btns[i].classList.add('right'); }
+        if(chosen===item.ans){ score++; b.classList.add('right'); fb.innerHTML='<strong>Correcto.</strong> '+item.why; }
+        else { b.classList.add('wrong'); fb.innerHTML='<strong>No es ese eslabón.</strong> '+item.why; }
+        fb.classList.add('show');
+        scoreEl.textContent=score+' / '+total;
+      });
+      listEl.appendChild(box);
+    });
+  }
+  var CASES=[
+    {k:"Caso 1 · El lactante que no despega", q:"Lactante de 4 meses con diarrea crónica, candidiasis oral que no cede, neumonía por <em>Pneumocystis</em> y linfopenia profunda. No se palpa timo. ¿Qué eslabón falla?", opts:["Solo los anticuerpos (XLA)","Inmunidad combinada grave (SCID)","Solo el complemento terminal","Solo la adhesión leucocitaria (LAD)"], ans:1, why:"Oportunistas + candidiasis persistente + linfopenia desde lactante = defecto combinado T/B. Es una emergencia: nada de vacunas vivas y valoración urgente de trasplante de progenitores hematopoyéticos."},
+    {k:"Caso 2 · La segunda meningitis", q:"Adolescente con su segundo episodio de meningitis meningocócica en 3 años. Entre episodios está sano y el resto de sus defensas es normal. ¿Qué buscar?", opts:["Defecto de BTK","Defecto de la NADPH oxidasa","Déficit de un componente terminal del complemento (C5–C9)","Defecto del receptor de IFN-γ"], ans:2, why:"Sin MAC no hay lisis de Neisseria. Neisseria recurrente = medir CH50 y componentes terminales del complemento."},
+    {k:"Caso 3 · El cordón que no cae", q:"Recién nacido cuya caída del cordón umbilical se retrasa más de 30 días; luego presenta infecciones cutáneas que no forman pus, con neutrófilos muy elevados en sangre. Diagnóstico probable:", opts:["Enfermedad granulomatosa crónica","Defecto de adhesión leucocitaria tipo I (CD18)","Agammaglobulinemia ligada a X","SCID por déficit de ADA"], ans:1, why:"Sin integrinas β2 los neutrófilos no salen del vaso: no llegan al tejido (no hay pus) y se acumulan en sangre (leucocitosis)."},
+    {k:"Caso 4 · Enfermo por la vacuna", q:"Niño que desarrolla enfermedad diseminada por BCG tras la vacunación, y después infecciones repetidas por <em>Salmonella</em>. El resto de su inmunidad es normal. ¿Qué eje falla?", opts:["Eje IL-12 / IFN-γ (MSMD)","Complemento clásico (C1q)","Producción de IgA","Estallido respiratorio únicamente"], ans:0, why:"Las micobacterias de baja virulencia solo enferman si el macrófago no recibe la orden del IFN-γ: defectos de IFN-γR o de IL-12/IL-12R."},
+    {k:"Caso 5 · Abscesos y granulomas", q:"Niño con abscesos hepáticos y perianales recurrentes por <em>S. aureus</em> y una neumonía por <em>Aspergillus</em>. La prueba de dihidrorrodamina es anormal. El defecto está en:", opts:["La producción de anticuerpos","El transportador TAP","La NADPH oxidasa del fagocito (EGC)","El receptor de IL-7"], ans:2, why:"En la enfermedad granulomatosa crónica el fagocito ingiere pero no mata a los catalasa-positivos; lo que no destruye, lo intenta contener con granulomas."},
+    {k:"Caso 6 · El adulto con candidiasis y zóster", q:"Adulto de 34 años, sin inmunodeficiencia conocida, con candidiasis oral, herpes zóster recurrente y pérdida de peso. CD4: 180/µL. ¿Cuál es la causa del fallo de defensa?", opts:["Inmunodeficiencia común variable","VIH con progresión a SIDA","Déficit selectivo de IgA","LAD tipo II"], ans:1, why:"CD4 < 200/µL define SIDA: el VIH destruyó al coordinador de la inmunidad celular y aparecieron los oportunistas. Corresponde iniciar TAR y profilaxis según CD4."}
+  ];
+  buildQA(document.getElementById('caseList'), CASES, document.getElementById('caseScore'), 6);
+  var QUIZ=[
+    {k:"Pregunta 1", q:"Un paciente solo padece infecciones por bacterias extracelulares encapsuladas y sus infecciones virales evolucionan bien. El defecto más probable está en:", opts:["Los linfocitos T CD8","Los anticuerpos","El eje IL-12/IFN-γ","Las células NK"], ans:1, why:"Las bacterias encapsuladas se controlan opsonizándolas con anticuerpo y complemento para fagocitarlas; los virus dependen sobre todo de la inmunidad celular, que aquí está intacta."},
+    {k:"Pregunta 2", q:"La variación antigénica de los tripanosomas africanos se logra mediante:", opts:["Latencia en neuronas","Cambio seriado de la glucoproteína variable de superficie (VSG)","Bloqueo del transportador TAP","Producción de superantígenos"], ans:1, why:"El parásito alterna entre miles de genes VSG: cada ola de parásitos lleva un disfraz nuevo y escapa de los anticuerpos generados contra la ola anterior."},
+    {k:"Pregunta 3", q:"¿Por qué la caída de CD4 del VIH produce infecciones por microorganismos que en personas sanas casi nunca enferman?", opts:["Porque el VIH también destruye los neutrófilos","Porque los CD4 coordinan la inmunidad celular que mantiene controlados a esos patógenos","Porque desaparece todo el complemento","Porque se pierde la barrera cutánea"], ans:1, why:"Pneumocystis, CMV o Toxoplasma están controlados de por vida por la inmunidad celular; al perder al coordinador CD4, ese control desaparece."},
+    {k:"Pregunta 4", q:"Una célula infectada por citomegalovirus deja de ser reconocida por linfocitos T CD8 principalmente porque el virus:", opts:["Destruye todos los linfocitos T","Interfiere con la presentación de péptidos en el MHC-I","Produce una cápsula polisacárida","Activa linfocitos T en masa"], ans:1, why:"Las proteínas de evasión del CMV bloquean la vía del MHC-I (TAP, retención y degradación), apagando la «vitrina» que inspeccionan los CD8."},
+    {k:"Pregunta 5", q:"El umbral de CD4 que define SIDA y marca el riesgo de neumonía por <em>Pneumocystis</em> es:", opts:["< 1000/µL","< 500/µL","< 200/µL","< 20/µL"], ans:2, why:"CD4 < 200/µL es el criterio inmunológico de SIDA y el punto donde la PCP se vuelve un riesgo mayor, por lo que se indica profilaxis."}
+  ];
+  buildQA(document.getElementById('quizList'), QUIZ, document.getElementById('quizScore'), 5);
+})();
+</script>
+</body>
+</html>

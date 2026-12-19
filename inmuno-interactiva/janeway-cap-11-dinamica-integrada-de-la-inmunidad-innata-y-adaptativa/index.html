@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>Janeway Cap. 11: Dinámica integrada de la inmunidad innata y adaptativa</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef1f4;--ink:#131a22;--muted:#5b6b7c;--line:#dde3e9;--navy:#101c2c;--accent:#101c2c;--yellow:#ffd166;--c1:#e14b3a;--c1soft:#fdecea;--c2:#c77400;--c2fill:#e08a00;--c2soft:#fef3e2;--c3:#6d4bd8;--c3soft:#efeafd;--c4:#078475;--c4soft:#e0f4f1;--btnbg:#101c2c;--btnink:#ffffff;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141d;--surface:#16202e;--surface2:#1c2a3c;--ink:#eef2f6;--muted:#9fb0c3;--line:#2a3a4e;--accent:#ffffff;--c1soft:#3a1e1a;--c2soft:#382a12;--c3soft:#261e4a;--c4soft:#10332f;--btnbg:#ffd166;--btnink:#101c2c}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--c4)}button,input,select{min-height:44px;font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.badge{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.badge.area{background:var(--yellow);color:#101c2c;border-color:var(--yellow)}
+.hero{background:var(--navy);color:#ffffff;border:none;border-radius:0;padding:44px max(18px,calc(50vw - 522px));margin:0 calc(50% - 50vw) 18px}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin-bottom:14px;color:#ffffff}
+.hero h1 em{display:block;font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400;color:var(--yellow)}
+.hero .kicker{color:var(--yellow)}
+.lead{font-size:1.08rem;color:#d6e2ef;max-width:720px}
+.lead strong{color:#ffffff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px;background:#182a40;border:1px solid #35506e;border-radius:18px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stat{background:transparent;border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:1.5rem;font-family:'Archivo',sans-serif;color:#ffffff}.stat span{font-size:.85rem;color:#d6e2ef}
+section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px}
+section:nth-of-type(2){border-radius:24px}
+section h2{font-size:1.55rem;font-weight:800;margin-bottom:8px}section h3{font-size:1.15rem;font-weight:700;margin:18px 0 8px}
+.sub{color:var(--muted);margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:16px}.card h3{margin-top:0;font-family:inherit;font-size:1rem}
+.grid3 .card:nth-child(3n+1),.grid2 .card:nth-child(4n+1){border-top:6px solid var(--c1)}
+.grid3 .card:nth-child(3n+2),.grid2 .card:nth-child(4n+2){border-top:6px solid var(--c2fill)}
+.grid3 .card:nth-child(3n),.grid2 .card:nth-child(4n+3){border-top:6px solid var(--c3)}
+.grid2 .card:nth-child(4n){border-top:6px solid var(--c4)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.phase{border:1px solid var(--line);border-top:6px solid var(--c1);background:var(--c1soft);border-radius:18px;padding:14px}
+.phase:nth-child(2){border-top-color:var(--c2fill);background:var(--c2soft)}.phase:nth-child(3){border-top-color:var(--c3);background:var(--c3soft)}.phase:nth-child(4){border-top-color:var(--c4);background:var(--c4soft)}
+.phase .time{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+label.ctl{display:block;font-weight:600;font-size:.92rem}label.ctl span{float:right;color:var(--c2);font-weight:800}
+@media(prefers-color-scheme:dark){label.ctl span{color:var(--c2fill)}}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{background:var(--btnbg);color:var(--btnink);border:1px solid var(--btnbg);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.on{background:var(--btnbg);color:var(--btnink);border-color:var(--btnbg)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+canvas,svg.chart{width:100%;height:auto;display:block;background:var(--surface2);border:1px solid var(--line);border-radius:20px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.readout div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.readout b{display:block;font-size:1.25rem}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;margin:10px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.callout{border:1px solid var(--line);border-top:6px solid var(--c2fill);background:var(--c2soft);padding:14px 16px;border-radius:18px;margin:14px 0}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:18px;padding:12px 14px;cursor:pointer;border:1px solid var(--line);text-align:left;width:100%;color:var(--ink)}
+.step.active{border-color:var(--accent)} .step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--btnbg);color:var(--btnink);display:grid;place-items:center;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px}
+@media(max-width:600px){table{font-size:.8rem}th,td{padding:7px 6px}label.ctl{padding-bottom:6px}}
+.quizopt{display:block;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.quizopt.correct{border-color:var(--c4);background:var(--c4soft)}
+.quizopt.wrong{border-color:var(--c1);background:var(--c1soft)}
+.feedback{font-weight:600;min-height:1.5em}
+.seqbtns{display:flex;flex-wrap:wrap;gap:8px}.seqbtns button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.seqbtns button.used{opacity:.35;pointer-events:none}
+#seqPlaced{min-height:52px;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px;margin:12px 0}
+footer{background:var(--navy);color:#cbd8e6;font-size:.88rem;text-align:center;padding:26px max(18px,calc(50vw - 522px)) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin:0 calc(50% - 50vw) -48px}
+footer em{color:#cbd8e6}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="badges"><span class="badge area">Área · Inmuno Interactiva</span><span class="badge">Janeway · 10ª ed.</span><span class="badge">Capítulo 11</span><span class="badge">Integrated Dynamics of Innate and Adaptive Immunity</span></div>
+
+<header class="hero">
+<p class="kicker">Una infección, una sola historia en el tiempo</p>
+<h1>Dinámica integrada de la <em>inmunidad innata y adaptativa</em></h1>
+<p class="lead">Ninguna rama actúa sola. Este capítulo une todo lo anterior en una película completa: el patógeno entra, la inmunidad innata lo contiene en minutos, las células dendríticas llevan la información al ganglio, la respuesta adaptativa se expande en días, elimina la infección, se contrae — y deja memoria. Si entiendes el <strong>orden, los tiempos y los relevos</strong>, entiendes el capítulo.</p>
+<div class="stats">
+<div class="stat"><b>0–4 h</b><span>Innata inmediata: barreras, complemento, fagocitos residentes</span></div>
+<div class="stat"><b>4 h – 4 días</b><span>Innata inducida: inflamación, NK, citocinas, fiebre</span></div>
+<div class="stat"><b>4 – 7+ días</b><span>Adaptativa: expansión clonal, efectores y anticuerpos</span></div>
+<div class="stat"><b>Años</b><span>Memoria: respuesta secundaria más rápida y mayor</span></div>
+</div>
+</header>
+
+<section>
+<h2>1 · El mapa del capítulo en cuatro fases</h2>
+<p class="sub">Janeway organiza la respuesta como un curso temporal. Toca cada fase en el simulador de abajo y observa qué curva domina en ese momento.</p>
+<div class="timeline">
+<div class="phase"><div class="time">Fase 1 · Minutos–horas</div><h3>Contención inmediata</h3><p>Barreras, péptidos antimicrobianos, complemento y macrófagos residentes actúan sin necesidad de expansión. No hay especificidad fina: hay velocidad.</p></div>
+<div class="phase"><div class="time">Fase 2 · Horas–días</div><h3>Innata inducida y puente</h3><p>PRR → citocinas y quimiocinas → neutrófilos, monocitos y NK. La célula dendrítica madura, migra al ganglio y presenta antígeno con coestimulación.</p></div>
+<div class="phase"><div class="time">Fase 3 · Días 4–10</div><h3>Expansión adaptativa</h3><p>Clones T y B específicos proliferan, se diferencian (Th1, Th2, Th17, Tfh, CTL, plasmáticas) y ejecutan la eliminación junto a la innata.</p></div>
+<div class="phase"><div class="time">Fase 4 · Semanas–años</div><h3>Contracción y memoria</h3><p>Al desaparecer el antígeno, ~90–95 % de los efectores muere por apoptosis. Sobreviven células de memoria y anticuerpos de larga vida.</p></div>
+</div>
+<div class="callout"><strong>La idea central:</strong> la inmunidad innata no “falla y luego llega la adaptativa”. La innata <em>compra tiempo, da instrucciones</em> (qué tipo de efector fabricar, vía citocinas y dendríticas) y luego <em>ejecuta gran parte de la eliminación</em> guiada por anticuerpos y células T.</div>
+</section>
+
+<section>
+<h2>2 · Simulador: el curso temporal de una infección</h2>
+<p class="sub">Mueve los tres mandos, pulsa ▶ Reproducir y mira el relevo de curvas. Es un modelo didáctico simplificado del curso temporal descrito en el capítulo — no una predicción clínica.</p>
+<div class="controls">
+<label class="ctl">Carga y virulencia del patógeno <span id="vVir">50</span><input type="range" id="vir" min="10" max="100" value="50"></label>
+<label class="ctl">Fuerza de la respuesta innata <span id="vInn">55</span><input type="range" id="inn" min="10" max="100" value="55"></label>
+<label class="ctl">Velocidad de la respuesta adaptativa <span id="vAda">55</span><input type="range" id="ada" min="10" max="100" value="55"></label>
+</div>
+<div class="btnrow"><button class="btn" id="play">▶ Reproducir 14 días</button><button class="btn sec" id="reset">Reiniciar</button><button class="btn sec" id="presetWeak">Presets: innata débil</button><button class="btn sec" id="presetStrong">Presets: vacunado / memoria</button></div>
+<svg class="chart" id="chart" viewBox="0 0 720 320" role="img" aria-label="Gráfica de patógeno, inmunidad innata, adaptativa y anticuerpos en 14 días"></svg>
+<div class="legend"><span><span class="dot" style="background:#e14b3a"></span>Patógeno</span><span><span class="dot" style="background:#e08a00"></span>Innata</span><span><span class="dot" style="background:#6d4bd8"></span>Adaptativa celular</span><span><span class="dot" style="background:#078475"></span>Anticuerpos</span></div>
+<div class="readout"><div>Día<b id="rDay">0.0</b></div><div>Fase<b id="rPhase" style="font-size:1rem">—</b></div><div>Resultado<b id="rOut" style="font-size:1rem">En curso</b></div></div>
+<p class="feedback" id="simMsg">Ajusta los mandos y reproduce. Prueba: baja la innata a 15 y observa qué pasa antes de que llegue la adaptativa.</p>
+<h3>Qué debes notar</h3>
+<ul>
+<li><strong>La adaptativa siempre llega tarde</strong> — necesita activación, proliferación y diferenciación. Por eso la innata es insustituible en los primeros días.</li>
+<li><strong>Si el patógeno crece sin contención</strong>, puede superar el umbral de daño antes del día 5: es la ventana crítica de muchas infecciones y de la inmunodeficiencia innata.</li>
+<li><strong>Con memoria (preset vacunado)</strong> la curva adaptativa sube en 1–3 días, más alta: es la respuesta secundaria del capítulo.</li>
+</ul>
+</section>
+
+<section>
+<h2>3 · Primaria vs. secundaria: la memoria en números</h2>
+<p class="sub">Compara las dos respuestas ante el mismo antígeno. Cambia de vista y completa la tabla con lo que observas.</p>
+<div class="btnrow"><button class="btn on" data-view="prim">Respuesta primaria</button><button class="btn sec" data-view="sec">Respuesta secundaria</button></div>
+<div id="cmpText"></div>
+<div class="tblwrap"><table><tr><th>Rasgo</th><th>Primaria</th><th>Secundaria</th></tr>
+<tr><td>Latencia hasta Ig detectable</td><td>~5–10 días</td><td>~1–3 días</td></tr>
+<tr><td>Isotipo dominante</td><td>IgM primero, luego IgG</td><td>IgG (o IgA/IgE según sitio), más afinidad</td></tr>
+<tr><td>Magnitud</td><td>Moderada</td><td>Mayor (más clones, más células por clon)</td></tr>
+<tr><td>Afinidad</td><td>Menor, heterogénea</td><td>Mayor — maduración en centro germinal</td></tr>
+<tr><td>Células que responden</td><td>Linfocitos naïve</td><td>Células de memoria (umbral menor, menos dependientes de coestimulación)</td></tr></table></div>
+</section>
+
+<section>
+<h2>4 · El puente: sigue a la célula dendrítica</h2>
+<p class="sub">La integración ocurre físicamente en un viaje. Toca cada estación en orden.</p>
+<div class="steps" id="dcSteps"></div>
+<p class="feedback" id="dcMsg"></p>
+<div class="callout"><strong>Sin este puente no hay integración:</strong> un defecto en migración, presentación o coestimulación no apaga solo “una pieza” — desincroniza toda la respuesta, aunque fagocitos y linfocitos sean normales por separado.</div>
+</section>
+
+<section>
+<h2>5 · Juego: ordena la respuesta</h2>
+<p class="sub">Toca los eventos en el orden temporal correcto, del 1 al 7.</p>
+<div class="seqbtns" id="seqBtns"></div>
+<div id="seqPlaced">Tu secuencia aparecerá aquí…</div>
+<p class="feedback" id="seqMsg"></p>
+<div class="btnrow"><button class="btn sec" id="seqReset">Reiniciar juego</button></div>
+</section>
+
+<section>
+<h2>6 · Resolución: apagar también es inmunidad</h2>
+<div class="grid3">
+<div class="card"><h3>Contracción</h3><p>Sin antígeno ni citocinas de supervivencia, los efectores expandidos entran en apoptosis (vía Bim). Queda una fracción pequeña como memoria.</p></div>
+<div class="card"><h3>Reparación tisular</h3><p>Macrófagos cambian a un programa reparador, Treg y citocinas como IL-10 y TGF-β frenan la inflamación. Si el apagado falla: daño crónico.</p></div>
+<div class="card"><h3>Cuando no se resuelve</h3><p>Persistencia del patógeno o del estímulo → inflamación crónica, granulomas, fibrosis o, en virus crónicos, agotamiento T (exhaustion) con PD-1 elevado.</p></div>
+</div>
+<h3>Conceptos que debes dominar al salir</h3>
+<div class="grid2">
+<div class="card"><h3>Relevos, no compartimentos</h3><p>Innata y adaptativa se solapan: NK y γδ actúan temprano con funciones “adaptativas-like”; los anticuerpos adaptativos ejecutan funciones innatas (opsonización, ADCC, complemento).</p></div>
+<div class="card"><h3>El contexto decide el efector</h3><p>Las citocinas innatas del inicio (IL-12, IL-4, IL-6+TGF-β…) polarizan Th1/Th2/Th17. La clase de respuesta se decide en los primeros días.</p></div>
+<div class="card"><h3>Homeostasis de linfocitos</h3><p>El tamaño total del compartimento es limitado: la expansión masiva obliga a la contracción; IL-7 e IL-15 mantienen naïve y memoria.</p></div>
+<div class="card"><h3>Memoria heterogénea</h3><p>Memoria central (ganglio, proliferativa), efectora (tejidos, acción rápida) y residente en tejidos (TRM, primera línea sin reclutamiento).</p></div>
+</div>
+</section>
+
+<section>
+<h2>7 · Comprueba lo aprendido</h2>
+<p class="sub">Cinco preguntas de integración. Piensa en tiempos y mecanismos, no en definiciones sueltas.</p>
+<div id="quiz"></div>
+<p class="feedback" id="quizScore"></p>
+</section>
+
+<footer>Área · Inmuno Interactiva — Serie Janeway · Capítulo 11 de <em>Janeway's Immunobiology</em>, 10ª edición (Murphy, Weaver &amp; Berg). Material de estudio interactivo; los modelos son simplificaciones didácticas del curso temporal descrito en el capítulo.</footer>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+// ---------- Simulator ----------
+var sim={t:0,playing:false,timer:null,P:8,inn:0,ada:0,ab:0,hist:[]};
+function params(){return{v:+$('vir').value/50,i:+$('inn').value/50,a:+$('ada').value/50}}
+function step(){
+ var p=params(),dt=0.25; sim.t+=dt;
+ var innateTarget=100*Math.min(1,sim.t/1.5)*p.i*(sim.P>2?1:0.4);
+ sim.inn+=(innateTarget-sim.inn)*0.25;
+ var adaOnset=sim.t> (5.5-2.2*p.a);
+ var adaTarget=adaOnset?100*p.a:0;
+ sim.ada+=(adaTarget-sim.ada)*0.12;
+ var abTarget=sim.t>(7-2.5*p.a)?95*p.a:0;
+ sim.ab+=(abTarget-sim.ab)*0.08;
+ var growth=0.55*p.v*sim.P*dt*(1-sim.P/220);
+ var kill=(sim.inn*0.010+sim.ada*0.016+sim.ab*0.010)*sim.P*dt;
+ sim.P=Math.max(0,sim.P+growth-kill);
+ if(sim.P>220)sim.P=220;
+ sim.hist.push({t:sim.t,P:sim.P,inn:sim.inn,ada:sim.ada,ab:sim.ab});
+ draw();
+ if(sim.t>=14||sim.P<=0.05){stop();verdict();}
+}
+function path(key,max,color){
+ if(sim.hist.length<2)return'';
+ var d=sim.hist.map(function(h,i){var x=50+h.t/14*650,y=285-Math.min(h[key],max)/max*240;return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
+ return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/>';
+}
+function draw(){
+ var s='<line x1="50" y1="285" x2="700" y2="285" stroke="currentColor" opacity=".3"/><line x1="50" y1="45" x2="50" y2="285" stroke="currentColor" opacity=".3"/>';
+ for(var d=0;d<=14;d+=2){s+='<text x="'+(50+d/14*650)+'" y="305" font-size="11" fill="currentColor" text-anchor="middle">Día '+d+'</text>'}
+ s+='<rect x="'+(50+4/14*650)+'" y="45" width="2" height="240" fill="#6d4bd8" opacity=".35"/><text x="'+(56+4/14*650)+'" y="60" font-size="11" fill="#6d4bd8">↑ inicia adaptativa</text>';
+ s+=path('P',220,'#e14b3a')+path('inn',110,'#e08a00')+path('ada',110,'#6d4bd8')+path('ab',110,'#078475');
+ $('chart').innerHTML=s;
+ $('rDay').textContent=sim.t.toFixed(1);
+ $('rPhase').textContent=sim.t<0.2?'Entrada':sim.t<1?'Innata inmediata':sim.t<4?'Innata inducida':sim.t<10?'Adaptativa':'Contracción / memoria';
+}
+function verdict(){
+ var el=$('simMsg');
+ if(sim.P<=0.05){$('rOut').textContent='Infección eliminada ✓';el.textContent='✔ Eliminación completa: la adaptativa terminó el trabajo que la innata contuvo. Lo que queda ahora es contracción y memoria.';}
+ else if(sim.P>150){$('rOut').textContent='Patógeno desbordado';el.textContent='✘ El patógeno superó el umbral antes de que la adaptativa madurara: la ventana crítica se perdió. Sube la innata o baja la virulencia y compara.';}
+ else{$('rOut').textContent='Control parcial';el.textContent='◐ Al día 14 queda patógeno residual: escenario de control parcial o cronificación. ¿Qué mando cambiarías para lograr eliminación?';}
+}
+function stop(){sim.playing=false;clearInterval(sim.timer);$('play').textContent='▶ Reproducir 14 días'}
+function reset(){stop();sim={t:0,playing:false,timer:null,P:8,inn:0,ada:0,ab:0,hist:[]};$('rOut').textContent='En curso';draw()}
+$('play').addEventListener('click',function(){if(sim.playing){stop();return} if(sim.t>=14||sim.P<=0.05)reset(); sim.playing=true;$('play').textContent='⏸ Pausar';sim.timer=setInterval(step,90)});
+$('reset').addEventListener('click',reset);
+['vir','inn','ada'].forEach(function(id){$(id).addEventListener('input',function(){$('v'+id.charAt(0).toUpperCase()+id.slice(1)).textContent=$(id).value;reset()})});
+$('presetWeak').addEventListener('click',function(){$('vir').value=80;$('inn').value=15;$('ada').value=50;['vir','inn','ada'].forEach(function(id){$(id).dispatchEvent(new Event('input'))});$('simMsg').textContent='Preset: innata débil con patógeno virulento — observa la ventana crítica de los primeros días.'});
+$('presetStrong').addEventListener('click',function(){$('vir').value=55;$('inn').value=65;$('ada').value=100;['vir','inn','ada'].forEach(function(id){$(id).dispatchEvent(new Event('input'))});$('simMsg').textContent='Preset memoria: la adaptativa responde antes y más fuerte — es el efecto de la vacunación / infección previa.'});
+draw();
+// ---------- Primary vs secondary ----------
+var cmp={prim:'<p><strong>Primaria:</strong> parte de linfocitos naïve de baja frecuencia (1 clon entre ~10<sup>5</sup>–10<sup>6</sup>). Todo es lento porque hay que encontrar el clon, activarlo, expandirlo y diferenciarlo. Predomina IgM al inicio y la afinidad es modesta.</p>',sec:'<p><strong>Secundaria:</strong> parte de células de memoria más numerosas, con menor umbral de activación y programas efectores ya instalados. La respuesta es <strong>más rápida, mayor y de mayor afinidad</strong>, con IgG/IgA predominante. Es la base inmunológica de los refuerzos vacunales.</p>'};
+$('cmpText').innerHTML=cmp.prim;
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-view]').forEach(function(x){x.className='btn sec'});b.className='btn on';$('cmpText').innerHTML=cmp[b.getAttribute('data-view')]})});
+// ---------- DC journey ----------
+var dc=[['1 · Captura en el tejido','La dendrítica inmadura fagocita al patógeno en la puerta de entrada; los PRR reconocen PAMP y “encienden” la maduración.'],['2 · Maduración','Suben MHC-II y las moléculas coestimuladoras CD80/CD86, baja la fagocitosis y cambia el repertorio de receptores de quimiocinas (CCR7).'],['3 · Migración','Viaja por la linfa aferente al ganglio linfático regional siguiendo CCL19/CCL21. El viaje toma horas; la información llega antes que la respuesta.'],['4 · Presentación','En la zona T presenta péptido-MHC a linfocitos naïve que recirculan. Solo el clon con el TCR adecuado se detiene.'],['5 · Activación en 3 señales','Señal 1 (TCR), señal 2 (CD28–CD80/86) y señal 3 (citocinas polarizantes). Sin señal 2 hay anergia: la integración también evita autoinmunidad.'],['6 · Salida de efectores','Días después, los efectores salen por la linfa eferente y la sangre, guiados por quimiocinas de vuelta al tejido infectado, donde ejecutan junto a la innata.']];
+$('dcSteps').innerHTML=dc.map(function(d,i){return '<button class="step" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span><strong>'+d[0]+'</strong><br>'+d[1]+'</span></button>'}).join('');
+var dcSeen={};
+document.querySelectorAll('.step').forEach(function(s){s.addEventListener('click',function(){document.querySelectorAll('.step').forEach(function(x){x.classList.remove('active')});s.classList.add('active');dcSeen[s.getAttribute('data-i')]=1;var n=Object.keys(dcSeen).length;$('dcMsg').textContent=n===6?'✔ Recorriste el puente completo: tejido → ganglio → tejido. Esa es la integración en acción.':'Estaciones visitadas: '+n+' de 6.'})});
+// ---------- Sequence game ----------
+var seqCorrect=['Entrada del patógeno y reconocimiento por PRR','Complemento y fagocitos residentes contienen','Dendrítica madura y migra al ganglio','Expansión clonal T y B en el ganglio','Efectores y anticuerpos eliminan la infección','Contracción: apoptosis de efectores','Memoria: vigilancia a largo plazo'];
+var seqShuffled=seqCorrect.slice().sort(function(){return 0.5-Math.random()});
+var placed=[];
+function renderSeq(){
+ $('seqBtns').innerHTML=seqShuffled.map(function(x){return '<button data-x="'+x+'" class="'+(placed.indexOf(x)>=0?'used':'')+'">'+x+'</button>'}).join('');
+ $('seqPlaced').innerHTML=placed.length?placed.map(function(x,i){return (i+1)+'. '+x}).join('<br>'):'Tu secuencia aparecerá aquí…';
+ document.querySelectorAll('#seqBtns button').forEach(function(b){b.addEventListener('click',function(){placed.push(b.getAttribute('data-x'));checkSeq();renderSeq()})});
+}
+function checkSeq(){
+ for(var i=0;i<placed.length;i++){if(placed[i]!==seqCorrect[i]){$('seqMsg').textContent='✘ El paso '+(i+1)+' no va ahí. Piensa en tiempos: ¿qué debe ocurrir antes? Reinicia e inténtalo de nuevo.';return}}
+ $('seqMsg').textContent=placed.length===7?'✔ ¡Secuencia perfecta! Ese orden ES el capítulo 11.':'✔ Correcto hasta ahora… sigue.';
+}
+$('seqReset').addEventListener('click',function(){placed=[];$('seqMsg').textContent='';renderSeq()});
+renderSeq();
+// ---------- Quiz ----------
+var quiz=[
+['Un paciente con defecto grave de la inmunidad innata temprana pero linfocitos normales tiene mayor riesgo en…',['La fase de memoria, años después','Los primeros días de una infección nueva, antes de la expansión adaptativa','Solo en la respuesta secundaria','Ninguna fase: la adaptativa compensa al instante'],1,'La adaptativa tarda días en expandirse; sin contención innata inicial el patógeno se desborda en la ventana crítica.'],
+['¿Qué evento marca físicamente la integración innata–adaptativa?',['La producción de IgM en el bazo','La maduración y migración de la célula dendrítica al ganglio, con presentación y coestimulación','La apoptosis de efectores','La fiebre por sí sola'],1,'La dendrítica lleva antígeno + contexto (PRR) al ganglio y entrega las 3 señales al linfocito T naïve.'],
+['Tras eliminar el antígeno, la mayoría de los linfocitos efectores…',['Se convierten todos en memoria','Mueren por apoptosis en la fase de contracción; una minoría persiste como memoria','Migran al timo','Se vuelven células plasmáticas'],1,'Contracción: ~90–95 % muere; sobreviven memoria y plasmáticas de larga vida en médula ósea.'],
+['La respuesta secundaria es más rápida y mayor principalmente porque…',['La innata se vuelve específica','Hay más células de memoria, con menor umbral de activación y mayor afinidad','El patógeno es más débil la segunda vez','Desaparece la necesidad de coestimulación en todos los casos'],1,'Memoria: mayor frecuencia clonal, activación más fácil y receptores ya afinados en el centro germinal.'],
+['Si la polarización inicial es dominada por IL-12 de la innata, esperas sobre todo…',['Respuesta Th2 y IgE','Respuesta Th1: IFN-γ y activación macrofágica contra patógenos intracelulares','Solo producción de IgA','Anergia generalizada'],1,'La señal 3 definida por la innata (IL-12) polariza Th1, adecuada para patógenos intracelulares.']];
+var answered=0,score=0;
+$('quiz').innerHTML=quiz.map(function(q,qi){return '<div style="margin-bottom:20px"><h3>'+(qi+1)+'. '+q[0]+'</h3>'+q[1].map(function(o,oi){return '<button class="quizopt" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>'}).join('')+'<p class="feedback" id="qf'+qi+'"></p></div>'}).join('');
+document.querySelectorAll('.quizopt').forEach(function(b){b.addEventListener('click',function(){
+ var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),q=quiz[qi];
+ var sibs=document.querySelectorAll('[data-q="'+qi+'"]');var already=false;sibs.forEach(function(x){if(x.disabled)already=true});if(already)return;
+ sibs.forEach(function(x){x.disabled=true;if(+x.getAttribute('data-o')===q[2])x.classList.add('correct')});
+ if(oi===q[2]){score++;b.classList.add('correct')}else b.classList.add('wrong');
+ $('qf'+qi).textContent=(oi===q[2]?'✔ Correcto. ':'✘ No. ')+q[3];
+ answered++;if(answered===quiz.length)$('quizScore').textContent='Puntuación final: '+score+' / '+quiz.length+(score===5?' — Dominas la dinámica integrada.':score>=3?' — Bien: repasa las fases donde fallaste en el simulador.':' — Vuelve al simulador y al viaje de la dendrítica, y reintenta recargando la página.');
+})});
+</script>
+</body>
+</html>

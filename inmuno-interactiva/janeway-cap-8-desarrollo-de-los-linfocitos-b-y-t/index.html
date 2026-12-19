@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Janeway Cap. 8: Desarrollo de los linfocitos B y T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface2: #eef1f4;
+        --ink: #131a22;
+        --muted: #5b6b7c;
+        --line: #dde3e9;
+        --navy: #101c2c;
+        --accent: #101c2c;
+        --on-accent: #ffffff;
+        --yellow: #ffd166;
+        --c1: #e14b3a; --c1-soft: #fdecea;
+        --c2: #c77400; --c2-fill: #e08a00; --c2-soft: #fef3e2;
+        --c3: #6d4bd8; --c3-soft: #efeafd;
+        --c4: #078475; --c4-soft: #e0f4f1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141d;
+          --surface: #16202e;
+          --surface2: #1c2a3c;
+          --ink: #eef2f6;
+          --muted: #9fb0c3;
+          --line: #2a3a4e;
+          --accent: #ffffff;
+          --on-accent: #101c2c;
+          --c1-soft: #3a1e1a;
+          --c2-soft: #382a12;
+          --c3-soft: #261e4a;
+          --c4-soft: #10332f;
+        }
+      }
+
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .cell-dot, .prog-fill { transition: none !important; animation: none !important; }
+      }
+      body {
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      h1, h2, h3, .display { font-family: "Archivo", "Manrope", system-ui, sans-serif; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--navy);
+        color: #ffffff;
+        padding: 38px 0 44px;
+      }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px; border: 1px solid #35506e;
+        background: #182a40; color: #d6e2ef;
+      }
+      .pill.area { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+      .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c4); flex: none; }
+      .hero h1 { font-size: clamp(1.9rem, 8vw, 5.2rem); line-height: .95; margin: 0 0 16px; font-weight: 900; letter-spacing: -.02em; }
+      .hero h1 .h1-sub {
+        display: block; font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500;
+        color: var(--yellow); font-size: .5em; letter-spacing: 0; line-height: 1.2; margin-top: .22em;
+      }
+      .hero .lede { font-size: clamp(1.02rem, 2.4vw, 1.2rem); color: #d6e2ef; max-width: 46rem; margin: 0 0 24px; }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+      .hstat {
+        background: #182a40; border: 1px solid #35506e; border-radius: 18px;
+        padding: 12px 18px; min-width: 128px;
+      }
+      .hstat:first-child { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+      .hstat b { display: block; font-family: "Archivo", sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--yellow); }
+      .hstat span { font-size: .8rem; color: #d6e2ef; font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0 8px; }
+      .sec-head { margin-bottom: 20px; }
+      .kicker {
+        display: block; font-size: .78rem; font-weight: 800; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+      }
+      .sec-head h2 { font-size: clamp(1.45rem, 3.6vw, 2rem); margin: 0 0 8px; font-weight: 800; letter-spacing: -.01em; }
+      .sec-head p { color: var(--muted); margin: 0; max-width: 44rem; }
+
+      .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+      .idea {
+        background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--line);
+        border-radius: 18px; padding: 20px;
+      }
+      .ideas .idea:nth-child(1) { border-top-color: var(--c1); }
+      .ideas .idea:nth-child(2) { border-top-color: var(--c2-fill); }
+      .ideas .idea:nth-child(3) { border-top-color: var(--c3); }
+      .ideas .idea:nth-child(4) { border-top-color: var(--c4); }
+      .idea .num {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: .8rem;
+        letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 8px;
+      }
+      .ideas .idea:nth-child(1) .num { color: var(--c1); }
+      .ideas .idea:nth-child(2) .num { color: var(--c2); }
+      .ideas .idea:nth-child(3) .num { color: var(--c3); }
+      .ideas .idea:nth-child(4) .num { color: var(--c4); }
+      .idea h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .idea p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+      /* ---------- Simulator panels ---------- */
+      .sim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        overflow: hidden;
+      }
+      .sim-head { padding: 22px 24px 0; }
+      .sim-head .tag {
+        display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+        padding: 5px 11px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .tag.b { background: var(--c3-soft); color: var(--c3); }
+      .tag.t { background: var(--c4-soft); color: var(--c4); }
+      .sim-head h3 { margin: 0 0 6px; font-size: 1.3rem; }
+      .sim-head p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 42rem; }
+      .sim-body { padding: 20px 24px 24px; }
+
+      .track { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 18px; }
+      .stage {
+        flex: 1 1 96px; text-align: center; padding: 10px 6px; border-radius: 12px;
+        border: 1px solid var(--line); background: var(--surface2); color: var(--muted);
+        font-size: .78rem; font-weight: 700; transition: border-color .25s, background .25s, color .25s;
+      }
+      .stage small { display: block; font-weight: 500; font-size: .7rem; margin-top: 2px; }
+      .stage.active { border-color: var(--c3); background: var(--c3-soft); color: var(--ink); }
+      .stage.done { border-color: var(--c4); color: var(--c4); }
+      .stage.dead { border-color: var(--c1); background: var(--c1-soft); color: var(--c1); }
+      .ttrack .stage.active { border-color: var(--c4); background: var(--c4-soft); }
+
+      .arena {
+        border: 1px dashed var(--line); border-radius: 20px; background: var(--bg);
+        padding: 18px; min-height: 128px; display: flex; flex-direction: column; gap: 12px; justify-content: center;
+      }
+      .cell-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .cell-dot {
+        width: 58px; height: 58px; border-radius: 50%; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.05rem; color: #fff;
+        background: var(--c3); transition: background .3s, transform .3s;
+      }
+      .cell-dot.tcell { background: var(--c4); }
+      .cell-dot.dead { background: var(--c1); transform: scale(.88); }
+      .cell-dot.mature { background: var(--c4); }
+      .arena-text { font-size: .98rem; }
+      .arena-text b { color: var(--c3); }
+      .arena-text .markers { display: block; margin-top: 4px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+      button {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        padding: 10px 20px; min-height: 44px;
+      }
+      button:hover { border-color: var(--accent); }
+      button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      button.primary:hover { opacity: .88; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      .counter { font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .counter b { color: var(--ink); font-family: "Archivo", sans-serif; }
+
+      .fate-log { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .fate-log li {
+        font-size: .9rem; padding: 10px 14px; border-radius: 12px; background: var(--surface2);
+        border: 1px solid var(--line);
+      }
+      .fate-log li.bad { background: var(--c1-soft); border-color: transparent; }
+      .fate-log li.good { background: var(--c4-soft); border-color: transparent; }
+      .fate-log li.warn { background: var(--c2-soft); border-color: transparent; }
+
+      /* Affinity slider */
+      .slider-block { margin-top: 6px; }
+      .slider-block label { font-weight: 700; font-size: .95rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .slider-block label output { font-family: "Archivo", sans-serif; color: var(--c4); }
+      input[type="range"] { width: 100%; accent-color: var(--c4); height: 36px; }
+      .zones { display: flex; gap: 4px; margin-top: 2px; }
+      .zone { flex: 1; text-align: center; font-size: .7rem; font-weight: 700; padding: 6px 2px; border-radius: 8px; color: var(--muted); background: var(--surface2); }
+      .zone.z-neglect { flex: 1.1; } .zone.z-pos { flex: 1.6; } .zone.z-treg { flex: .8; } .zone.z-neg { flex: 1.1; }
+      .verdict {
+        margin-top: 14px; border-radius: 20px; padding: 16px 18px; font-size: .97rem;
+        background: var(--surface2); border: 1px solid var(--line);
+      }
+      .verdict b { font-family: "Archivo", sans-serif; }
+      .verdict.ok { background: var(--c4-soft); border-color: transparent; }
+      .verdict.bad { background: var(--c1-soft); border-color: transparent; }
+      .verdict.warn { background: var(--c2-soft); border-color: transparent; }
+
+      .prog { height: 12px; border-radius: 999px; background: var(--surface2); overflow: hidden; border: 1px solid var(--line); margin-top: 12px; }
+      .prog-fill { height: 100%; width: 0%; background: var(--c4); transition: width .5s ease; }
+
+      /* ---------- Compare table ---------- */
+      .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .93rem; }
+      th, td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+      thead th { font-family: "Archivo", sans-serif; font-size: .85rem; letter-spacing: .03em; background: var(--surface2); }
+      tbody tr:last-child td { border-bottom: none; }
+      td:first-child { font-weight: 700; white-space: nowrap; }
+      .col-b { color: var(--c3); } .col-t { color: var(--c4); }
+      /* Phone: the comparison table becomes stacked rows, no sideways scroll */
+      @media (max-width: 640px) {
+        .table-scroll { overflow-x: visible; }
+        table { min-width: 0; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        tbody tr { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+        tbody tr:last-child { border-bottom: none; }
+        td { border-bottom: none; padding: 5px 16px; }
+        td:first-child { white-space: normal; padding-top: 8px; font-family: "Archivo", sans-serif; }
+        td:nth-child(2)::before { content: "Linfocito B — "; font-weight: 800; color: var(--c3); }
+        td:nth-child(3)::before { content: "Linfocito T — "; font-weight: 800; color: var(--c4); }
+      }
+
+      /* ---------- Checkpoint game & clinical ---------- */
+      .game-card, .clin-card, .quiz-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        padding: 22px;
+      }
+      .clin-card { border-top: 6px solid var(--c1); }
+      .scenario { font-size: 1.02rem; margin: 0 0 6px; }
+      .scenario-sub { color: var(--muted); font-size: .92rem; margin: 0 0 16px; }
+      .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+      .choices button { text-align: left; padding: 12px 18px; }
+      .choices button.right { background: var(--c4-soft); border-color: var(--c4); }
+      .choices button.wrong { background: var(--c1-soft); border-color: var(--c1); }
+      .feedback { margin-top: 14px; font-size: .95rem; min-height: 1.4em; }
+      .feedback.good { color: var(--c4); font-weight: 700; }
+      .feedback.bad { color: var(--c1); font-weight: 700; }
+      .score-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .score-line .score { font-family: "Archivo", sans-serif; font-weight: 700; }
+
+      .clin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+      .clin-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+      .clin-card .gene { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--c1); }
+      .clin-card p { margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
+      .clin-card p b { color: var(--ink); }
+
+      /* ---------- Quiz ---------- */
+      .quiz-q { padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .quiz-q:last-of-type { border-bottom: none; }
+      .quiz-q h3 { margin: 0 0 12px; font-size: 1rem; }
+      .quiz-q .choices { grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .quiz-q .choices { grid-template-columns: 1fr 1fr; } }
+      .quiz-result { margin-top: 18px; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.05rem; }
+
+      footer { margin-top: 56px; background: var(--navy); padding: 26px 0 34px; }
+      footer p { margin: 6px 0; color: #cbd8e6; font-size: .9rem; }
+      footer p b { color: #ffffff; }
+      footer .foot-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap">
+        <div class="badges">
+          <span class="pill area"><span class="dot" style="background:#101c2c"></span>Área · Inmuno Interactiva</span>
+          <span class="pill">Janeway · Immunobiology · 10ª ed.</span>
+          <span class="pill">Capítulo 8</span>
+        </div>
+        <h1>Desarrollo de los linfocitos B y T <span class="h1-sub">dos fábricas, un mismo problema</span></h1>
+        <p class="lede">
+          Cada día tu cuerpo fabrica millones de linfocitos con receptores generados <em>al azar</em>. El capítulo 8 del Janeway
+          cuenta cómo la médula ósea y el timo convierten ese azar en un repertorio útil: reordenan genes, prueban cada receptor
+          en puntos de control y eliminan —o reeducan— a las células que no sirven o que son peligrosas.
+        </p>
+        <div class="hero-stats">
+          <div class="hstat"><b>~2–5 %</b><span>de los timocitos sobrevive y sale del timo</span></div>
+          <div class="hstat"><b>2</b><span>órganos linfoides primarios: médula ósea y timo</span></div>
+          <div class="hstat"><b>3</b><span>grandes puntos de control por linaje</span></div>
+          <div class="hstat"><b>1</b><span>receptor funcional por célula: exclusión alélica</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ===== Overview ===== -->
+      <section aria-labelledby="ideas-h">
+        <div class="sec-head">
+          <span class="kicker">Panorama</span>
+          <h2 id="ideas-h">El capítulo en cuatro ideas</h2>
+          <p>Si solo te quedas con esto, ya tienes el mapa completo del capítulo. Todo lo demás —y todo lo que simularás abajo— son variaciones sobre estas cuatro ideas.</p>
+        </div>
+        <div class="ideas">
+          <article class="idea">
+            <span class="num">Idea 1</span>
+            <h3>El receptor se construye reordenando genes</h3>
+            <p>Las enzimas RAG cortan y unen segmentos V, D y J en el ADN. El linfocito B lo hace en la médula ósea y el T en el timo, pero la lógica es la misma: diversidad primero, juicio después.</p>
+          </article>
+          <article class="idea">
+            <span class="num">Idea 2</span>
+            <h3>Cada paso tiene un punto de control</h3>
+            <p>El pre-BCR y el pre-TCR prueban la primera cadena antes de invertir en la segunda. Si la señal no llega, la célula muere por apoptosis: fabricar receptores es caro y no se desperdicia energía.</p>
+          </article>
+          <article class="idea">
+            <span class="num">Idea 3</span>
+            <h3>Se selecciona lo útil y se elimina lo peligroso</h3>
+            <p>El linfocito T debe reconocer el MHC propio (selección positiva) sin reaccionar fuerte contra lo propio (selección negativa). El B autorreactivo puede reescribir su receptor: edición del receptor.</p>
+          </article>
+          <article class="idea">
+            <span class="num">Idea 4</span>
+            <h3>La mayoría muere: eso es el sistema funcionando</h3>
+            <p>La muerte masiva no es un fallo, es el precio de generar receptores al azar. Cuando un punto de control falla por genética, aparecen inmunodeficiencias (SCID, XLA) o autoinmunidad.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== B cell simulator ===== -->
+      <section aria-labelledby="bsim-h">
+        <div class="sim">
+          <div class="sim-head">
+            <span class="tag b">Simulador · Linaje B</span>
+            <h3 id="bsim-h">La fábrica de linfocitos B: guía una célula por la médula ósea</h3>
+            <p>Pulsa «Avanzar» y observa qué reordena, qué expresa y qué puede salir mal en cada estadio. En cada punto de control el destino se sortea como en la vida real: no todas las células lo logran. Tu misión: conseguir que una célula llegue a linfocito B maduro.</p>
+          </div>
+          <div class="sim-body">
+            <div class="track" id="bTrack" aria-hidden="true">
+              <div class="stage" data-s="0">Pro-B<small>D–J, luego V–DJ (cadena pesada μ)</small></div>
+              <div class="stage" data-s="1">Pre-B grande<small>Pre-BCR: μ + cadena ligera sustituta</small></div>
+              <div class="stage" data-s="2">Pre-B pequeño<small>Reordenamiento de cadena ligera κ/λ</small></div>
+              <div class="stage" data-s="3">B inmaduro<small>IgM de superficie · ¿autorreactivo?</small></div>
+              <div class="stage" data-s="4">B transicional<small>Sale a bazo · IgM alto, IgD bajo</small></div>
+              <div class="stage" data-s="5">B maduro<small>IgM + IgD · listo para responder</small></div>
+            </div>
+            <div class="arena">
+              <div class="cell-row">
+                <div class="cell-dot" id="bDot">B</div>
+                <div class="arena-text" id="bText">
+                  <b>Célula progenitora linfoide común (CLP).</b> Acaba de llegar al nicho de la médula ósea. Las células del estroma le dan IL-7, su señal de supervivencia y proliferación.
+                  <span class="markers">Marcadores: CD34 · CD19 aún bajo · RAG-1/2 activos · TdT activa</span>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="primary" id="bNext">Avanzar al siguiente estadio →</button>
+              <button id="bRestart">↺ Reiniciar célula</button>
+              <span class="counter">Células intentadas: <b id="bTries">1</b> · Maduras logradas: <b id="bWins">0</b></span>
+            </div>
+            <ul class="fate-log" id="bLog" aria-live="polite"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== T cell simulator ===== -->
+      <section aria-labelledby="tsim-h">
+        <div class="sim">
+          <div class="sim-head">
+            <span class="tag t">Simulador · Linaje T</span>
+            <h3 id="tsim-h">El examen del timo: ¿cuánta afinidad es demasiada?</h3>
+            <p>El timocito doble positivo presenta su TCR a las células epiteliales del timo cargadas con péptidos propios sobre MHC propio. Mueve el control de afinidad y descubre las cuatro salidas posibles: el timo no busca el receptor «más fuerte», busca el de afinidad <em>intermedia</em>.</p>
+          </div>
+          <div class="sim-body">
+            <div class="track ttrack" aria-hidden="true">
+              <div class="stage">DN<small>Sin CD4 ni CD8 · reordena β</small></div>
+              <div class="stage">Doble positivo<small>CD4+ CD8+ · reordena α</small></div>
+              <div class="stage active">Corteza → médula<small>Selección positiva y negativa</small></div>
+              <div class="stage">Simple positivo<small>CD4 o CD8 · sale a periferia</small></div>
+            </div>
+            <div class="slider-block">
+              <label for="affRange">Afinidad del TCR por el complejo péptido propio–MHC <output id="affOut">35 / 100</output></label>
+              <input type="range" id="affRange" min="0" max="100" value="35" />
+              <div class="zones" aria-hidden="true">
+                <span class="zone z-neglect">Sin reconocimiento</span>
+                <span class="zone z-pos">Selección positiva</span>
+                <span class="zone z-treg">Zona Treg</span>
+                <span class="zone z-neg">Selección negativa</span>
+              </div>
+            </div>
+            <div class="verdict" id="affVerdict" aria-live="polite"></div>
+            <div class="controls">
+              <button class="primary" id="affRun">Someter 100 timocitos con esta afinidad media</button>
+              <span class="counter">Sobrevivientes: <b id="affSurv">—</b></span>
+            </div>
+            <div class="prog" aria-hidden="true"><div class="prog-fill" id="affProg"></div></div>
+            <p style="margin:12px 0 0; color:var(--muted); font-size:.92rem;">
+              Antes de llegar aquí, el timocito ya superó la <b>selección β</b>: su cadena β recién reordenada se probó en el pre-TCR
+              (β + pTα + CD3) en el estadio DN3. Sin esa señal no hay proliferación ni paso a doble positivo — el mismo diseño
+              que el pre-BCR en el linaje B.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Compare ===== -->
+      <section aria-labelledby="cmp-h">
+        <div class="sec-head">
+          <span class="kicker">Comparación</span>
+          <h2 id="cmp-h">B y T en paralelo: el mismo guion, distinto escenario</h2>
+          <p>El Janeway insiste en el paralelismo: compara los dos desarrollos y verás que comparten lógica paso a paso. Las diferencias —dónde ocurre y contra qué se selecciona— son las que explican la clínica.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="Tabla comparativa del desarrollo de linfocitos B y T">
+          <table>
+            <thead>
+              <tr><th scope="col">Etapa del guion</th><th scope="col" class="col-b">Linfocito B</th><th scope="col" class="col-t">Linfocito T</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Órgano primario</td><td>Médula ósea (hígado fetal antes del nacimiento)</td><td>Timo (los progenitores llegan desde la médula ósea)</td></tr>
+              <tr><td>Primera cadena que se reordena</td><td>Cadena pesada μ (segmentos D–J, luego V–DJ)</td><td>Cadena β del TCR (segmentos D–J, luego V–DJ)</td></tr>
+              <tr><td>Receptor de prueba</td><td>Pre-BCR: μ + cadena ligera sustituta (VpreB/λ5) + Igα/Igβ</td><td>Pre-TCR: β + pTα + complejo CD3</td></tr>
+              <tr><td>Señal de supervivencia clave</td><td>IL-7 del estroma medular</td><td>IL-7 y ligandos de Notch (DLL4) del epitelio tímico</td></tr>
+              <tr><td>Selección principal</td><td>Contra antígenos propios: edición del receptor, deleción o anergia</td><td>Positiva (reconocer MHC propio) y negativa (no reaccionar fuerte a lo propio; AIRE en la médula tímica)</td></tr>
+              <tr><td>Segunda oportunidad</td><td>Sí: edición del receptor reordena una nueva cadena ligera</td><td>Parcial: el locus α puede reordenarse varias veces en el estadio DP</td></tr>
+              <tr><td>Producto maduro</td><td>B folicular (IgM+ IgD+), B de zona marginal y B-1</td><td>T CD4 o CD8 simple positivo, Treg tímicos, γδ y NKT</td></tr>
+              <tr><td>Si el punto de control falla</td><td>BTK defectuosa → agammaglobulinemia ligada al X (XLA): bloqueo en pre-B</td><td>RAG defectuosas → SCID; ausencia de timo (DiGeorge) → faltan los T</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Checkpoint game ===== -->
+      <section aria-labelledby="game-h">
+        <div class="sec-head">
+          <span class="kicker">Juego</span>
+          <h2 id="game-h">Juego de puntos de control</h2>
+          <p>Ahora tú eres el órgano linfoide. Lee cada caso y decide el destino de la célula: es exactamente el juicio que la médula ósea y el timo hacen millones de veces al día.</p>
+        </div>
+        <div class="game-card">
+          <div class="score-line">
+            <span class="score" id="gameScore">Caso 1 de 6 · Aciertos: 0</span>
+            <button id="gameNext" disabled>Siguiente caso →</button>
+          </div>
+          <p class="scenario" id="gameScenario"></p>
+          <p class="scenario-sub" id="gameSub"></p>
+          <div class="choices" id="gameChoices"></div>
+          <p class="feedback" id="gameFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===== Clinical ===== -->
+      <section aria-labelledby="clin-h">
+        <div class="sec-head">
+          <span class="kicker">Clínica</span>
+          <h2 id="clin-h">Cuando la fábrica se rompe: la clínica del capítulo</h2>
+          <p>Cada inmunodeficiencia primaria de esta lista es un experimento natural que revela para qué servía el paso bloqueado.</p>
+        </div>
+        <div class="clin-grid">
+          <article class="clin-card">
+            <span class="gene">BTK · Ligada al X</span>
+            <h3>Agammaglobulinemia de Bruton (XLA)</h3>
+            <p>Sin la tirosina cinasa de Bruton, la señal del pre-BCR no se transmite y el desarrollo se detiene en el estadio pre-B. <b>Resultado:</b> casi no hay linfocitos B ni anticuerpos; infecciones bacterianas recurrentes desde que caen los anticuerpos maternos.</p>
+          </article>
+          <article class="clin-card">
+            <span class="gene">RAG1 / RAG2</span>
+            <h3>SCID por defecto de recombinación</h3>
+            <p>Sin RAG no hay reordenamiento V(D)J: ni BCR ni TCR. <b>Resultado:</b> SCID T−B−, la forma más grave de inmunodeficiencia combinada; el trasplante de progenitores hematopoyéticos es curativo si llega a tiempo.</p>
+          </article>
+          <article class="clin-card">
+            <span class="gene">22q11.2 · TBX1</span>
+            <h3>Síndrome de DiGeorge</h3>
+            <p>La deleción 22q11.2 impide el desarrollo de la tercera y cuarta bolsas faríngeas: el timo es hipoplásico o ausente. <b>Resultado:</b> los progenitores existen, pero no tienen dónde madurar — faltan los linfocitos T.</p>
+          </article>
+          <article class="clin-card">
+            <span class="gene">AIRE</span>
+            <h3>APECED: falla la selección negativa</h3>
+            <p>AIRE permite que las células epiteliales medulares del timo expresen antígenos de tejidos periféricos. Sin AIRE, los T autorreactivos escapan a la selección negativa. <b>Resultado:</b> autoinmunidad multiorgánica desde la infancia.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Quiz ===== -->
+      <section aria-labelledby="quiz-h">
+        <div class="sec-head">
+          <span class="kicker">Autoevaluación</span>
+          <h2 id="quiz-h">Comprueba lo aprendido</h2>
+          <p>Seis preguntas estilo examen, todas salidas de los mecanismos que acabas de simular.</p>
+        </div>
+        <div class="quiz-card" id="quizCard"></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-badges">
+          <span class="pill area"><span class="dot" style="background:#101c2c"></span>Área · Inmuno Interactiva</span>
+          <span class="pill">Serie Janeway por capítulos</span>
+        </div>
+        <p><b>Fuente:</b> Janeway's Immunobiology, 10ª edición (Murphy, Weaver &amp; Berg), Capítulo 8: «The Development of B and T Lymphocytes». Contenido de estudio adaptado con fines educativos.</p>
+        <p>Continúa con el Capítulo 7 (señalización y activación de linfocitos) y el Capítulo 9 (inmunidad mediada por células T) para seguir la historia de estos linfocitos ya maduros.</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ============ Simulador B ============ */
+      (function () {
+        var stages = document.querySelectorAll('#bTrack .stage');
+        var dot = document.getElementById('bDot');
+        var text = document.getElementById('bText');
+        var nextBtn = document.getElementById('bNext');
+        var restartBtn = document.getElementById('bRestart');
+        var log = document.getElementById('bLog');
+        var triesEl = document.getElementById('bTries');
+        var winsEl = document.getElementById('bWins');
+        var stage = 0, tries = 1, wins = 0, alive = true;
+
+        var steps = [
+          {
+            title: 'Estadio pro-B: reordenando la cadena pesada.',
+            body: 'RAG-1/2 unen primero D con J y después V con DJ en el locus de la cadena pesada. La TdT añade nucleótidos N en las uniones: más diversidad, pero también más errores de marco de lectura.',
+            markers: 'Marcadores: CD19+ · CD43+ · IL-7R alto · reordenamiento IgH en curso',
+            risk: 0.30,
+            failTitle: 'Reordenamiento no productivo.',
+            failBody: 'El segmento V se unió fuera de marco: la cadena μ resultante es inútil. La célula intenta con el otro alelo… y también falla. Sin cadena pesada no hay pre-BCR: apoptosis.',
+            failClass: 'bad'
+          },
+          {
+            title: 'Pre-B grande: el examen del pre-BCR.',
+            body: 'La cadena μ se asoma a la superficie escoltada por la cadena ligera sustituta (VpreB/λ5) y el módulo Igα/Igβ. Si el pre-BCR señaliza, la célula prolifera en ráfaga y apaga el reordenamiento del otro alelo: exclusión alélica.',
+            markers: 'Marcadores: pre-BCR+ · Ki-67 alto (división activa) · RAG apagado temporalmente',
+            risk: 0.22,
+            failTitle: 'El pre-BCR no señalizó.',
+            failBody: 'La cadena μ no logra emparejarse con la cadena ligera sustituta. Sin la señal de «cadena pesada aprobada» no hay proliferación ni segunda oportunidad: apoptosis. Así se bloquea el desarrollo en la XLA, cuando falla BTK, la cinasa que transmite esta señal.',
+            failClass: 'bad'
+          },
+          {
+            title: 'Pre-B pequeño: turno de la cadena ligera.',
+            body: 'Tras dividirse, la célula reenciende RAG y reordena el locus κ; si κ fracasa en ambos alelos, pasa a λ. Una cadena ligera productiva completará el BCR.',
+            markers: 'Marcadores: RAG-1/2 de nuevo activos · reordenamiento κ → λ · sin división',
+            risk: 0.25,
+            failTitle: 'Ninguna cadena ligera productiva.',
+            failBody: 'κ falló en ambos alelos y λ también. No se puede armar una IgM completa, así que la célula muere: un BCR incompleto no sale de la fábrica.',
+            failClass: 'bad'
+          },
+          {
+            title: 'B inmaduro: la prueba de autorreactividad.',
+            body: 'La IgM ya está en superficie. Si ignora los antígenos propios del entorno medular, la célula pasa. Si los reconoce con fuerza, suena la alarma de tolerancia central.',
+            markers: 'Marcadores: IgM+ · IgD− · CD21 bajo · ventana de edición del receptor abierta',
+            risk: 0.30,
+            special: true
+          },
+          {
+            title: 'B transicional: emigrar y terminar de madurar.',
+            body: 'La célula sale a la sangre y llega al bazo como B transicional. Allí, las señales del BAFF-R deciden si completa su maduración o muere: la periferia también audita.',
+            markers: 'Marcadores: IgM alto · IgD bajo · CD23− · dependiente de BAFF',
+            risk: 0.28,
+            failTitle: 'No superó la auditoría esplénica.',
+            failBody: 'Sin suficiente señal de supervivencia por BAFF-R, el B transicional muere antes de madurar. Solo una fracción de los B inmaduros que salen de la médula llega a B maduro.',
+            failClass: 'bad'
+          }
+        ];
+
+        function paint() {
+          stages.forEach(function (el, i) {
+            el.classList.remove('active', 'done', 'dead');
+            if (!alive && i === stage) el.classList.add('dead');
+            else if (i < stage) el.classList.add('done');
+            else if (i === stage) el.classList.add('active');
+          });
+          dot.classList.toggle('dead', !alive);
+          dot.classList.toggle('mature', alive && stage >= 5);
+        }
+
+        function addLog(html, cls) {
+          var li = document.createElement('li');
+          if (cls) li.className = cls;
+          li.innerHTML = html;
+          log.prepend(li);
+        }
+
+        function die(step) {
+          alive = false;
+          text.innerHTML = '<b>' + step.failTitle + '</b> ' + step.failBody +
+            '<span class="markers">Destino: apoptosis en la médula ósea. Es lo normal: la mayoría de los linfocitos B en desarrollo no lo logra.</span>';
+          addLog('✕ ' + step.failTitle + ' La célula murió en el estadio ' + (stage + 1) + '.', 'bad');
+          nextBtn.disabled = true;
+          nextBtn.textContent = 'Esta célula murió';
+          paint();
+        }
+
+        nextBtn.addEventListener('click', function () {
+          if (!alive || stage >= 5) return;
+          var step = steps[stage];
+          var roll = Math.random();
+
+          if (step.special) {
+            /* Immature B self-reactivity branch */
+            if (roll < 0.35) {
+              /* receptor editing saves it */
+              text.innerHTML = '<b>¡Autorreactiva! Pero tiene segunda oportunidad: edición del receptor.</b> La célula reactiva RAG de nuevo y cambia su cadena ligera por una que ya no reconoce lo propio. El Janeway lo subraya: editar es preferible a eliminar, porque rescata células útiles.' +
+                '<span class="markers">Mecanismo: reordenamiento secundario de cadena ligera · si edita varias veces y sigue autorreactiva → deleción o anergia</span>';
+              addLog('⚠ B inmaduro autorreactivo → edición del receptor exitosa. Nueva especificidad inocua: continúa.', 'warn');
+              stage++;
+              paint();
+              return;
+            } else if (roll < 0.45) {
+              text.innerHTML = '<b>Autorreactiva y sin arreglo.</b> Tras varios intentos de edición, el BCR sigue reconociendo antígeno propio multivalente. La tolerancia central aplica su última opción: deleción clonal por apoptosis.' +
+                '<span class="markers">Destino: apoptosis · la anergia sería la salida si el antígeno propio fuera soluble y la señal débil</span>';
+              addLog('✕ Edición agotada: deleción clonal del B inmaduro autorreactivo.', 'bad');
+              alive = false;
+              nextBtn.disabled = true;
+              nextBtn.textContent = 'Esta célula murió';
+              paint();
+              return;
+            }
+            /* non-reactive: falls through to success */
+          } else if (roll < step.risk) {
+            die(step);
+            return;
+          }
+
+          stage++;
+          if (stage >= 5) {
+            wins++;
+            winsEl.textContent = wins;
+            text.innerHTML = '<b>¡Linfocito B maduro!</b> IgM e IgD en superficie, un solo receptor funcional, sin autorreactividad peligrosa. Abandona la médula y se instala en los folículos de los órganos linfoides secundarios, listo para su primer antígeno.' +
+              '<span class="markers">Marcadores: IgM+ IgD+ · CD21+ CD23+ · vida media de semanas a meses recirculando</span>';
+            addLog('✓ ¡Éxito! Una célula completó los 5 filtros y salió como B maduro. Intentos totales: ' + tries + '.', 'good');
+            nextBtn.disabled = true;
+            nextBtn.textContent = '✓ B maduro logrado';
+          } else {
+            var nxt = steps[stage];
+            text.innerHTML = '<b>' + nxt.title + '</b> ' + nxt.body + '<span class="markers">' + nxt.markers + '</span>';
+            nextBtn.textContent = 'Avanzar al siguiente estadio →';
+          }
+          paint();
+        });
+
+        restartBtn.addEventListener('click', function () {
+          stage = 0; alive = true; tries++;
+          triesEl.textContent = tries;
+          nextBtn.disabled = false;
+          nextBtn.textContent = 'Avanzar al siguiente estadio →';
+          text.innerHTML = '<b>Célula progenitora linfoide común (CLP).</b> Acaba de llegar al nicho de la médula ósea. Las células del estroma le dan IL-7, su señal de supervivencia y proliferación.' +
+            '<span class="markers">Marcadores: CD34 · CD19 aún bajo · RAG-1/2 activos · TdT activa</span>';
+          addLog('Nueva célula progenitora entra a la fábrica (intento #' + tries + ').', '');
+          paint();
+        });
+
+        paint();
+      })();
+
+      /* ============ Simulador T: afinidad ============ */
+      (function () {
+        var range = document.getElementById('affRange');
+        var out = document.getElementById('affOut');
+        var verdict = document.getElementById('affVerdict');
+        var runBtn = document.getElementById('affRun');
+        var survEl = document.getElementById('affSurv');
+        var prog = document.getElementById('affProg');
+
+        function describe(v) {
+          if (v < 22) return {
+            cls: 'bad', title: 'Muerte por abandono (death by neglect)',
+            body: 'El TCR ni siquiera reconoce el MHC propio: no recibe ninguna señal de supervivencia de las células epiteliales corticales. Sin selección positiva, el timocito muere por apoptosis en la corteza. Es el destino más frecuente de todos.'
+          };
+          if (v < 62) return {
+            cls: 'ok', title: '✓ Selección positiva: afinidad intermedia, la buscada',
+            body: 'El TCR reconoce el MHC propio con afinidad baja-moderada. La célula recibe señal de supervivencia, deja de reordenar el locus α y migra a la médula tímica. Si reconoció MHC clase I tenderá a CD8; si fue clase II, a CD4 (decisión guiada por ThPOK y Runx3).'
+          };
+          if (v < 78) return {
+            cls: 'warn', title: 'Zona agonista: puede nacer un Treg tímico',
+            body: 'La afinidad es alta, pero no extrema. En lugar de morir, algunos de estos timocitos reciben la instrucción de volverse linfocitos T reguladores (FoxP3+): saldrán a la periferia a vigilar precisamente esos antígenos propios. La tolerancia también se fabrica, no solo se impone.'
+          };
+          return {
+            cls: 'bad', title: 'Selección negativa: demasiado autorreactivo',
+            body: 'El TCR se une con fuerza a péptidos propios presentados por células dendríticas y epiteliales medulares (que expresan antígenos periféricos gracias a AIRE). La señal es tan intensa que ordena apoptosis: deleción clonal. Mejor perder la célula que exportar autoinmunidad.'
+          };
+        }
+
+        function update() {
+          var v = parseInt(range.value, 10);
+          out.textContent = v + ' / 100';
+          var d = describe(v);
+          verdict.className = 'verdict ' + d.cls;
+          verdict.innerHTML = '<b>' + d.title + '</b><br>' + d.body;
+        }
+        range.addEventListener('input', update);
+        update();
+
+        runBtn.addEventListener('click', function () {
+          var center = parseInt(range.value, 10);
+          var survivors = 0;
+          for (var i = 0; i < 100; i++) {
+            /* spread affinity around the chosen mean */
+            var a = center + (Math.random() * 36 - 18);
+            if (a >= 22 && a < 78) survivors++;
+          }
+          survEl.textContent = survivors + ' de 100';
+          prog.style.width = survivors + '%';
+        });
+      })();
+
+      /* ============ Juego de puntos de control ============ */
+      (function () {
+        var cases = [
+          {
+            s: 'Un pre-B expresa una cadena pesada μ que no logra asociarse con la cadena ligera sustituta.',
+            sub: 'Estadio: pre-B, médula ósea. Piensa en qué señal falta.',
+            choices: ['Apoptosis: no pasa el control del pre-BCR', 'Sigue adelante: ya probará suerte con la cadena ligera', 'Edición del receptor'],
+            answer: 0,
+            why: 'Sin señal del pre-BCR no hay proliferación ni exclusión alélica que valga: la célula muere. Es el bloqueo que se ve, por otra vía, en la XLA.'
+          },
+          {
+            s: 'Un B inmaduro reconoce con fuerza un antígeno propio multivalente de la médula ósea y es su primer reordenamiento de cadena ligera.',
+            sub: 'Estadio: B inmaduro, IgM de superficie recién estrenada.',
+            choices: ['Deleción inmediata, sin excepciones', 'Edición del receptor: reordena otra cadena ligera', 'Sale a periferia como B maduro'],
+            answer: 1,
+            why: 'La primera respuesta de la tolerancia central B es editar: cambiar la cadena ligera puede rescatar la célula con una especificidad inocua. La deleción llega solo si la edición fracasa repetidamente.'
+          },
+          {
+            s: 'Un timocito doble positivo no reconoce ningún complejo péptido–MHC de las células epiteliales corticales.',
+            sub: 'Estadio: DP, corteza del timo.',
+            choices: ['Selección positiva igualmente', 'Se convierte en Treg', 'Muerte por abandono'],
+            answer: 2,
+            why: 'Sin reconocimiento del MHC propio no hay señal de rescate: es la muerte por abandono, el destino de la gran mayoría de los timocitos.'
+          },
+          {
+            s: 'En la médula tímica, un timocito reconoce con altísima afinidad un péptido de insulina presentado gracias a AIRE.',
+            sub: 'Estadio: selección negativa, médula del timo.',
+            choices: ['Selección negativa: apoptosis', 'Selección positiva reforzada', 'Ignora la señal y sale como CD4'],
+            answer: 0,
+            why: 'AIRE hace visibles los antígenos periféricos dentro del timo justo para esto: quien reacciona fuerte contra ellos es eliminado (o desviado a Treg si la afinidad es algo menor).'
+          },
+          {
+            s: 'Un paciente tiene mutaciones en RAG1 y RAG2 que anulan la recombinasa.',
+            sub: 'Pregunta clínica: ¿qué esperas encontrar en su sangre?',
+            choices: ['Solo faltan los linfocitos B', 'Faltan B y T: SCID T−B−', 'Solo faltan los linfocitos T'],
+            answer: 1,
+            why: 'RAG es imprescindible para construir tanto el BCR como el TCR. Sin reordenamiento no hay desarrollo de ninguno de los dos linajes: SCID combinada grave.'
+          },
+          {
+            s: 'Un B inmaduro reconoce débilmente un antígeno propio soluble y no logra editarse con éxito.',
+            sub: 'Estadio: B inmaduro, señal de BCR débil pero persistente.',
+            choices: ['Anergia: sale pero queda funcionalmente silenciado', 'Prolifera y se activa', 'Se convierte en célula plasmática'],
+            answer: 0,
+            why: 'La anergia es el tercer mecanismo de tolerancia central B: la célula sobrevive, baja su IgM de superficie y queda incapaz de responder, bajo vigilancia constante de la periferia.'
+          }
+        ];
+
+        var idx = 0, score = 0, answered = false;
+        var scenEl = document.getElementById('gameScenario');
+        var subEl = document.getElementById('gameSub');
+        var choicesEl = document.getElementById('gameChoices');
+        var fbEl = document.getElementById('gameFeedback');
+        var scoreEl = document.getElementById('gameScore');
+        var nextEl = document.getElementById('gameNext');
+
+        function render() {
+          answered = false;
+          var c = cases[idx];
+          scenEl.textContent = c.s;
+          subEl.textContent = c.sub;
+          fbEl.textContent = '';
+          fbEl.className = 'feedback';
+          scoreEl.textContent = 'Caso ' + (idx + 1) + ' de ' + cases.length + ' · Aciertos: ' + score;
+          nextEl.disabled = true;
+          nextEl.textContent = idx === cases.length - 1 ? 'Terminar' : 'Siguiente caso →';
+          choicesEl.innerHTML = '';
+          c.choices.forEach(function (label, i) {
+            var b = document.createElement('button');
+            b.textContent = label;
+            b.addEventListener('click', function () { pick(i, b); });
+            choicesEl.appendChild(b);
+          });
+        }
+
+        function pick(i, btn) {
+          if (answered) return;
+          answered = true;
+          var c = cases[idx];
+          var buttons = choicesEl.querySelectorAll('button');
+          buttons.forEach(function (b, j) {
+            b.disabled = true;
+            if (j === c.answer) b.classList.add('right');
+          });
+          if (i === c.answer) {
+            score++;
+            fbEl.textContent = '✓ Correcto. ' + c.why;
+            fbEl.classList.add('good');
+          } else {
+            btn.classList.add('wrong');
+            fbEl.textContent = '✕ No exactamente. ' + c.why;
+            fbEl.classList.add('bad');
+          }
+          scoreEl.textContent = 'Caso ' + (idx + 1) + ' de ' + cases.length + ' · Aciertos: ' + score;
+          nextEl.disabled = false;
+        }
+
+        var finished = false;
+        nextEl.addEventListener('click', function () {
+          if (finished) { idx = 0; score = 0; finished = false; render(); return; }
+          if (idx < cases.length - 1) { idx++; render(); return; }
+          finished = true;
+          scenEl.textContent = 'Ronda terminada: ' + score + ' de ' + cases.length + ' aciertos.';
+          subEl.textContent = score >= 5 ? 'Dominas los puntos de control como una célula epitelial medular con AIRE. 🎉' :
+            score >= 3 ? 'Buen juicio: repasa los casos fallados y vuelve a intentarlo.' :
+            'Repasa los simuladores de arriba y vuelve a intentarlo: la tolerancia central no perdona, pero esta app sí.';
+          choicesEl.innerHTML = '';
+          fbEl.textContent = '';
+          fbEl.className = 'feedback';
+          scoreEl.textContent = 'Ronda completa · Aciertos: ' + score + ' de ' + cases.length;
+          nextEl.textContent = '↺ Jugar de nuevo';
+        });
+
+        render();
+      })();
+
+      /* ============ Quiz ============ */
+      (function () {
+        var quiz = [
+          {
+            q: '¿Qué función cumple el pre-BCR en el estadio pre-B?',
+            opts: ['Presentar antígenos a los linfocitos T', 'Probar que la cadena pesada μ es funcional, inducir proliferación y exclusión alélica', 'Secretar los primeros anticuerpos IgM', 'Editar el receptor autorreactivo'],
+            answer: 1,
+            why: 'El pre-BCR es un control de calidad de la cadena pesada: si señaliza, la célula prolifera y cierra el otro alelo de cadena pesada.'
+          },
+          {
+            q: 'Un timocito cuya afinidad por el péptido propio–MHC es intermedia-alta, pero no máxima, puede…',
+            opts: ['Morir siempre por abandono', 'Convertirse en linfocito T regulador tímico (selección agonista)', 'Salir sin más selección', 'Cambiar su TCR por un BCR'],
+            answer: 1,
+            why: 'La selección agonista desvía a algunos timocitos de afinidad alta-intermedia hacia el linaje Treg FoxP3+.'
+          },
+          {
+            q: '¿Por qué la exclusión alélica importa?',
+            opts: ['Evita que la célula gaste energía', 'Garantiza un solo tipo de receptor por linfocito, condición de la selección clonal', 'Impide la edición del receptor', 'Acelera la apoptosis'],
+            answer: 1,
+            why: 'Un linfocito = una especificidad. Si expresara dos receptores, uno podría ser autorreactivo y escapar a la tolerancia «de polizón».'
+          },
+          {
+            q: 'La proteína AIRE actúa principalmente en…',
+            opts: ['La médula ósea, durante la edición del receptor', 'Las células epiteliales medulares del timo, expresando antígenos periféricos para la selección negativa', 'El bazo, seleccionando B transicionales', 'El ganglio, durante la hipermutación somática'],
+            answer: 1,
+            why: 'AIRE permite «previsualizar» antígenos de tejidos en el timo; su defecto causa APECED.'
+          },
+          {
+            q: 'En el estadio doble negativo DN3 del timo ocurre…',
+            opts: ['La selección positiva', 'La selección β: prueba de la cadena β en el pre-TCR', 'La elección CD4 contra CD8', 'La salida a periferia'],
+            answer: 1,
+            why: 'DN3 es el punto de control β: β + pTα + CD3 deben señalizar para que el timocito prolifere y pase a DP.'
+          },
+          {
+            q: 'Un B inmaduro autorreactivo dispone, en orden, de estas salidas:',
+            opts: ['Apoptosis inmediata y nada más', 'Edición del receptor → si fracasa, deleción o anergia', 'Cambio de clase a IgG', 'Migración al timo'],
+            answer: 1,
+            why: 'Editar primero (rescata la célula), eliminar o silenciar después: la jerarquía de la tolerancia central B.'
+          }
+        ];
+
+        var card = document.getElementById('quizCard');
+        var answered = 0, correct = 0, resultEl = null;
+
+        quiz.forEach(function (item, qi) {
+          var block = document.createElement('div');
+          block.className = 'quiz-q';
+          var h = document.createElement('h3');
+          h.textContent = (qi + 1) + '. ' + item.q;
+          block.appendChild(h);
+          var ch = document.createElement('div');
+          ch.className = 'choices';
+          item.opts.forEach(function (label, oi) {
+            var b = document.createElement('button');
+            b.textContent = label;
+            b.addEventListener('click', function () {
+              if (block.dataset.done) return;
+              block.dataset.done = '1';
+              answered++;
+              var btns = ch.querySelectorAll('button');
+              btns.forEach(function (x, j) {
+                x.disabled = true;
+                if (j === item.answer) x.classList.add('right');
+              });
+              var fb = block.querySelector('.feedback');
+              if (oi === item.answer) {
+                correct++;
+                fb.textContent = '✓ ' + item.why;
+                fb.classList.add('good');
+              } else {
+                b.classList.add('wrong');
+                fb.textContent = '✕ ' + item.why;
+                fb.classList.add('bad');
+              }
+              if (answered === quiz.length) {
+                resultEl.textContent = 'Resultado: ' + correct + ' de ' + quiz.length +
+                  (correct === quiz.length ? ' — perfecto: el capítulo es tuyo. 🎉' :
+                   correct >= 4 ? ' — muy bien; repasa los puntos marcados en rojo.' :
+                   ' — vuelve a los simuladores y reinténtalo.');
+              }
+            });
+            ch.appendChild(b);
+          });
+          block.appendChild(ch);
+          var fb = document.createElement('p');
+          fb.className = 'feedback';
+          block.appendChild(fb);
+          card.appendChild(block);
+        });
+
+        resultEl = document.createElement('p');
+        resultEl.className = 'quiz-result';
+        resultEl.setAttribute('aria-live', 'polite');
+        card.appendChild(resultEl);
+      })();
+    </script>
+  </body>
+</html>

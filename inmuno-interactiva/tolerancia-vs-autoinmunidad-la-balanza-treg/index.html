@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Tolerancia vs autoinmunidad: la balanza Treg — Janeway Cap. 8 y 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --hero-yellow:#ffd166;
+  --c1:#e14b3a; --c1-soft:#fdecea;
+  --c2:#e08a00; --c2-text:#c77400; --c2-soft:#fef3e2;
+  --c3:#6d4bd8; --c3-soft:#efeafd;
+  --c4:#078475; --c4-soft:#e0f4f1;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff;
+  --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f; }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--accent);font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px;counter-reset:seccion}
+/* HERO navy a todo ancho */
+.hero{width:100vw;margin-left:calc(50% - 50vw);background:var(--navy);color:#ffffff;padding:44px max(20px, calc(50vw - 520px)) 42px}
+.eyebrow{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #35506e;background:#182a40;color:#d6e2ef}
+.pill.teal{background:var(--hero-yellow);color:var(--navy);border-color:var(--hero-yellow)}
+h1{font-family:Archivo,sans-serif;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;font-weight:900;color:#ffffff}
+h1 em{font-family:Lora,serif;font-style:italic;font-weight:500;color:var(--hero-yellow)}
+h1 span{color:#ffffff}
+.lead{font-size:18px;color:#d6e2ef;max-width:720px;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.meta div{background:#182a40;border:1px solid #35506e;border-radius:12px;padding:10px 14px;font-size:13px;color:#d6e2ef}
+.meta div:first-child{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.meta b{display:block;font-size:15px;color:#ffffff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 8px;font-size:17px;font-family:Archivo,sans-serif;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2 .card:nth-child(1){border-top:6px solid var(--c1)}
+.grid2 .card:nth-child(2){border-top:6px solid var(--c2)}
+.grid2 .card:nth-child(3){border-top:6px solid var(--c3)}
+.grid2 .card:nth-child(4){border-top:6px solid var(--c4)}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:30px;line-height:1.1;margin:42px 0 6px;letter-spacing:-.01em}
+h2::before{counter-increment:seccion;content:"Sección " counter(seccion, decimal-leading-zero);display:block;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px;font-family:Manrope,sans-serif}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+#tabPanel{border-radius:20px}
+/* BALANZA */
+.balance-box{background:var(--navy);color:#eef5f0;border-radius:24px;padding:22px;overflow:hidden}
+@media(prefers-color-scheme: dark){.balance-box{border:1px solid var(--line)}}
+.balance-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.balance-top h3{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:24px;color:#fff}
+.balance-top p{color:#b9cdc0;margin:4px 0 0;font-size:14px;max-width:560px}
+.verdict{font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:.05em;padding:8px 12px;border-radius:999px;background:var(--hero-yellow);color:var(--navy);white-space:nowrap}
+.beam-wrap{padding:28px 10px 8px}
+.beam{height:10px;background:linear-gradient(90deg,var(--c4) 0%, var(--hero-yellow) 50%, var(--c1) 100%);border-radius:999px;position:relative;transition:.4s}
+.beam::after{content:"";position:absolute;left:50%;top:-14px;transform:translateX(-50%);border:7px solid transparent;border-top:10px solid #fff}
+.plates{display:flex;justify-content:space-between;margin-top:14px;gap:12px}
+.plate{flex:1;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:14px}
+.plate strong{display:block;font-size:28px;line-height:1;font-family:Archivo,sans-serif;font-weight:800}
+.plate small{color:#b9cdc0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.meter{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--c4),var(--hero-yellow),var(--c1));transition:width .4s}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+.ctrl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px}
+.ctrl label output{font-family:Archivo,sans-serif;font-weight:700;background:var(--surface2);padding:2px 8px;border-radius:999px;font-size:13px}
+.ctrl p{font-size:13px;color:var(--muted);margin:6px 0 10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preset{flex:1;min-width:140px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font-family:Manrope,sans-serif}
+.preset:nth-child(1){border-top:6px solid var(--c4)}
+.preset:nth-child(2){border-top:6px solid var(--c2)}
+.preset:nth-child(3){border-top:6px solid var(--c1)}
+.preset:nth-child(4){border-top:6px solid var(--c3)}
+.preset b{display:block;font-size:14px}.preset span{font-size:12.5px;color:var(--muted)}
+.feedback{margin-top:14px;border-radius:20px;padding:16px;background:var(--c4-soft);border:1px solid var(--line)}
+.feedback.warn{background:var(--c2-soft)}
+.feedback.danger{background:var(--c1-soft)}
+.feedback h4{margin:0 0 4px;font-family:Archivo,sans-serif;font-weight:800}.feedback p{margin:0;font-size:14.5px}
+/* gene cards */
+.gene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.gene-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gene-grid{grid-template-columns:1fr}}
+.gene{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:16px;cursor:pointer;text-align:left;width:100%;font-family:Manrope,sans-serif}
+.gene:nth-child(4n+1){border-top:6px solid var(--c1)}
+.gene:nth-child(4n+2){border-top:6px solid var(--c2)}
+.gene:nth-child(4n+3){border-top:6px solid var(--c3)}
+.gene:nth-child(4n+4){border-top:6px solid var(--c4)}
+.gene.active{outline:2px solid var(--accent);outline-offset:1px}
+.gene .tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.gene:nth-child(4n+1) .tag{color:var(--c1)}
+.gene:nth-child(4n+2) .tag{color:var(--c2-text)}
+.gene:nth-child(4n+3) .tag{color:var(--c3)}
+.gene:nth-child(4n+4) .tag{color:var(--c4)}
+.gene h4{margin:6px 0 4px;font-size:16px;font-family:Archivo,sans-serif;font-weight:800}.gene p{margin:0;font-size:13.5px;color:var(--muted)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.detail h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-weight:800}.detail p{margin:0;color:var(--muted);font-size:14.5px}
+/* disease selector */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600;font-size:13.5px;font-family:Manrope,sans-serif}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+#diseasePanel{border-radius:20px}
+/* quiz */
+.q{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;margin-bottom:12px}
+.q h4{margin:0 0 10px;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:14px;width:100%;font-family:Manrope,sans-serif}
+.opt.correct{border-color:var(--c4);background:var(--c4-soft)}
+.opt.wrong{border-color:var(--c1);background:var(--c1-soft)}
+.score{font-weight:700;text-align:center;padding:14px;background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+/* FOOTER navy a todo ancho */
+footer{width:100vw;margin:48px 0 -56px calc(50% - 50vw);background:var(--navy);color:#cbd8e6;font-size:13px;padding:28px max(20px, calc(50vw - 520px)) calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+footer strong{color:#ffffff}
+.kbd{font-family:Manrope,sans-serif;font-weight:700;font-size:12px;background:#182a40;color:#d6e2ef;padding:2px 6px;border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step:nth-child(1){border-top:6px solid var(--c1)}
+.step:nth-child(2){border-top:6px solid var(--c2)}
+.step:nth-child(3){border-top:6px solid var(--c3)}
+.step:nth-child(4){border-top:6px solid var(--c4)}
+.step b{font-size:22px;display:block;font-family:Archivo,sans-serif;font-weight:900}.step strong{font-size:14px}.step p{font-size:13px;color:var(--muted);margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><span class="pill teal">Área · Inmuno Interactiva</span><span class="pill">Janeway 10ª ed.</span><span class="pill">Cap. 8 · Tolerancia</span><span class="pill">Cap. 13 · Autoinmunidad</span></div>
+    <h1>Tolerancia vs.<br><em>autoinmunidad:</em><br>la balanza <span>Treg</span></h1>
+    <p class="lead">Cada día tu sistema inmune decide qué atacar y qué perdonar. Esa decisión no es un interruptor: es una balanza entre linfocitos efectores que quieren responder y linfocitos T reguladores (Treg) que los contienen. Mueve genética, ambiente y función Treg — y cruza, en vivo, el umbral donde nace una enfermedad autoinmune.</p>
+    <div class="meta">
+      <div><b>⏱️ 18–25 min</b>Recorrido completo</div>
+      <div><b>🎯 Para quién</b>Estudiantes de medicina e inmunología</div>
+      <div><b>📖 Base</b>Janeway's Immunobiology, 10ª ed., Caps. 8 y 13</div>
+    </div>
+  </header>
+
+  <h2>El capítulo en 4 ideas</h2>
+  <p class="sub">Si solo te quedas con esto, ya tienes el <em>overall grasp</em> de los Capítulos 8 y 13. Todo lo demás en esta página es profundizar jugando.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><strong>Tolerancia central</strong><p>En timo y médula ósea se eliminan o reprograman los clones fuertemente autorreactivos: selección negativa, edición del receptor y desviación a Treg (Janeway 8-5 a 8-12).</p></div>
+    <div class="step"><b>02</b><strong>Tolerancia periférica</strong><p>Lo que escapa se controla fuera: anergia, deleción, ignorancia y supresión activa por Treg (8-13 a 8-22).</p></div>
+    <div class="step"><b>03</b><strong>Treg = freno maestro</strong><p>FOXP3, dependencia de IL-2, CTLA-4, IL-10 y TGF-β. Sin Treg funcionales, la autoinmunidad es sistémica y precoz.</p></div>
+    <div class="step"><b>04</b><strong>Autoinmunidad = multifactorial</strong><p>Genes (HLA + no-HLA) + ambiente (infección, mimetismo molecular, microbiota) + fallo de regulación (Cap. 13).</p></div>
+  </div>
+
+  <h2>1 · ¿Dónde se aprende a tolerar lo propio?</h2>
+  <p class="sub">Janeway distingue dos capas de seguridad. Toca cada pestaña y compara mecanismo, lugar y qué pasa si falla.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="central">🧬 Tolerancia central</button>
+    <button class="tab" data-tab="periferica">🛡️ Tolerancia periférica</button>
+    <button class="tab" data-tab="treg">⚖️ Treg: tTreg vs. pTreg</button>
+  </div>
+  <div class="card" id="tabPanel"></div>
+
+  <h2>2 · La balanza Treg — simulador principal</h2>
+  <p class="sub">Este es el corazón de la app. No hay un solo “gen de la autoinmunidad”: hay un equilibrio. Ajusta los cuatro diales como lo haría la biología real y observa el riesgo.</p>
+
+  <section class="balance-box" aria-label="Simulador de balanza Treg">
+    <div class="balance-top">
+      <div><h3>¿De qué lado cae hoy?</h3><p>Índice de riesgo autoinmune calculado a partir de tus ajustes. Por encima de 65, el sistema entra en zona de enfermedad en el modelo didáctico.</p></div>
+      <div class="verdict" id="verdict">TOLERANCIA ESTABLE</div>
+    </div>
+    <div class="beam-wrap">
+      <div class="beam" id="beam"></div>
+      <div class="plates">
+        <div class="plate"><small>🛡️ Regulación · Treg</small><strong id="tregScore">72</strong><span style="font-size:13px;color:#b9cdc0">FOXP3 · IL-2 · CTLA-4</span></div>
+        <div class="plate"><small>🔥 Efectores · Th1 / Th17 / B</small><strong id="effScore">38</strong><span style="font-size:13px;color:#b9cdc0">IFN-γ · IL-17 · Autoanticuerpos</span></div>
+      </div>
+      <div class="meter"><i id="meterFill" style="width:32%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#b9cdc0;font-weight:700;letter-spacing:.05em"><span>RIESGO BAJO</span><span id="riskLabel">Riesgo: 32 / 100</span><span>ENFERMEDAD</span></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="ctrl"><label>Función Treg <output id="oTreg">70%</output></label><p>Integridad de FOXP3, señalización IL-2/CD25 y CTLA-4. Baja en IPEX, deficiencia de CD25 y haploinsuficiencia de CTLA-4.</p><input type="range" id="rTreg" min="0" max="100" value="70"></div>
+    <div class="ctrl"><label>Predisposición genética <output id="oGen">35%</output></label><p>Alelos HLA (p. ej. HLA-DQ2/DQ8, DRB1*04) + variantes PTPN22, CTLA4, IL2RA. Sola, casi nunca basta (Cap. 13-6).</p><input type="range" id="rGen" min="0" max="100" value="35"></div>
+    <div class="ctrl"><label>Desencadenante ambiental <output id="oEnv">25%</output></label><p>Infección, mimetismo molecular, daño tisular que expone autoantígenos, disbiosis. El “segundo golpe”.</p><input type="range" id="rEnv" min="0" max="100" value="25"></div>
+    <div class="ctrl"><label>Activación efectora <output id="oEff">40%</output></label><p>Coestimulación (CD28–B7), citocinas inflamatorias, expansión Th1/Th17 y ayuda T a linfocitos B autorreactivos.</p><input type="range" id="rEff" min="0" max="100" value="40"></div>
+  </div>
+
+  <div class="presets">
+    <button class="preset" data-preset="sano"><b>🟢 Persona sana</b><span>Treg altas, genética baja, sin desencadenante</span></button>
+    <button class="preset" data-preset="riesgo"><b>🟡 Gemelo en riesgo</b><span>Misma genética que un paciente, aún sin enfermedad</span></button>
+    <button class="preset" data-preset="brote"><b>🔴 Brote autoinmune</b><span>Genética + infección + Treg desbordadas</span></button>
+    <button class="preset" data-preset="ipex"><b>🧬 IPEX (FOXP3 mutado)</b><span>Sin Treg funcionales: autoinmunidad neonatal grave</span></button>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <h2>3 · Cuando falla un solo gen, la balanza se rompe</h2>
+  <p class="sub">Janeway usa las inmunodeficiencias monogénicas como “experimentos de la naturaleza” (Caps. 8 y 13). Son raras, pero prueban qué pieza es indispensable. Toca cada gen.</p>
+  <div class="gene-grid" id="geneGrid"></div>
+  <div class="detail" id="geneDetail"></div>
+
+  <h2>4 · Enfermedades poligénicas: mismo desequilibrio, distinto órgano</h2>
+  <p class="sub">En la clínica, la mayoría de la autoinmunidad no es monogénica. Cambia la diana, no la lógica: pérdida de tolerancia + efectores + daño tisular.</p>
+  <div class="chips" id="diseaseChips"></div>
+  <div class="card" id="diseasePanel" style="margin-top:14px"></div>
+
+  <h2>5 · ¿Cómo suprimen las Treg? (Janeway 8-18 a 8-21)</h2>
+  <p class="sub">No hay un único mecanismo. Una buena respuesta de examen — y de clínica — nombra al menos cuatro.</p>
+  <div class="grid2">
+    <div class="card"><h3>🧲 Secuestro de IL-2</h3><p>CD25 (IL-2Rα) de alta afinidad en Treg consume IL-2 del microambiente y priva a los efectores de su factor de crecimiento.</p></div>
+    <div class="card"><h3>✋ CTLA-4 y trans-endocitosis</h3><p>CTLA-4 de la Treg captura CD80/CD86 de la célula presentadora y los retira: la APC queda menos capaz de coestimular efectores vía CD28.</p></div>
+    <div class="card"><h3>💧 Citocinas supresoras</h3><p>IL-10, TGF-β e IL-35 frenan APC y efectores, favorecen tolerancia en mucosas y limitan Th1/Th17.</p></div>
+    <div class="card"><h3>⚡ Metabolismo y contacto</h3><p>Generación de adenosina (CD39/CD73), transferencia de cAMP y citotoxicidad directa en contextos específicos.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>💡 Puente terapéutico (Cap. 13)</h3><p>Entender el freno explica los fármacos: <strong>abatacept</strong> (CTLA-4-Ig) bloquea coestimulación, <strong>anti-CD20</strong> depleta B, <strong>anti-TNF / anti-IL-17 / anti-IL-6R</strong> bajan efectores, e <strong>IL-2 a dosis bajas</strong> busca expandir Treg. Inmunosuprimir es, en el fondo, re-inclinar la balanza.</p></div>
+
+  <h2>6 · Pon a prueba tu criterio</h2>
+  <p class="sub">5 preguntas estilo examen, alineadas a Janeway Caps. 8 y 13. Sin prisa: cada respuesta te explica el porqué.</p>
+  <div id="quiz"></div>
+  <div class="score" id="scoreBox">Responde para ver tu resultado · 0 / 5</div>
+
+  <footer>
+    <p><strong>Referencia:</strong> Murphy K, Weaver C. <em>Janeway's Immunobiology</em>, 10ª edición — Capítulo 8: <em>The Development and Survival of Lymphocytes / Tolerance</em> y Capítulo 13: <em>Autoimmunity and Transplantation</em>. Contenido didáctico simplificado con fines educativos; no sustituye la lectura del libro ni el criterio clínico.</p>
+    <p>Área <strong>Inmuno Interactiva</strong> · App: Tolerancia vs. autoinmunidad — la balanza Treg · Conceptos clave: <span class="kbd">AIRE</span> <span class="kbd">FOXP3</span> <span class="kbd">anergia</span> <span class="kbd">selección negativa</span> <span class="kbd">mimetismo molecular</span> <span class="kbd">HLA</span></p>
+  </footer>
+</div>
+
+<script>
+const tabs={
+  central:{title:"Tolerancia central — el filtro en origen",body:"<p><strong>Lugar:</strong> timo (linfocitos T) y médula ósea (linfocitos B). <strong>Mecanismos (Janeway 8-5 a 8-12):</strong> selección positiva y <strong>negativa</strong> en el timo; presentación de antígenos restringidos a tejidos (TRA) por células epiteliales tímicas medulares (mTEC) gracias al factor de transcripción <strong>AIRE</strong>; deleción clonal de timocitos fuertemente autorreactivos; <strong>edición del receptor</strong> en linfocitos B inmaduros y, como vía alternativa en T, desviación de timocitos autorreactivos hacia el linaje <strong>Treg tímica (tTreg)</strong>.</p><p style='margin-top:10px'><strong>Si falla:</strong> mutación en <em>AIRE</em> → APS-1 / APECED: autoinmunidad multiorgánica porque autoantígenos periféricos nunca se “mostraron” en el timo.</p>"},
+  periferica:{title:"Tolerancia periférica — el control en el territorio",body:"<p><strong>Lugar:</strong> tejidos y órganos linfoides secundarios. <strong>Mecanismos (8-13 a 8-17):</strong> <strong>anergia</strong> (reconocimiento sin coestimulación → estado no responsivo), <strong>deleción</strong> por apoptosis (vía Fas/FasL en AICD), <strong>ignorancia</strong> (autoantígeno secuestrado o en baja cantidad, p. ej. sitios inmunoprivilegiados) y <strong>supresión por Treg</strong>. También actúan checkpoints como CTLA-4 y PD-1.</p><p style='margin-top:10px'><strong>Si falla:</strong> mutación en <em>FAS</em> → ALPS: linfoproliferación y autoinmunidad por deleción defectuosa de linfocitos autorreactivos.</p>"},
+  treg:{title:"tTreg vs. pTreg — dos orígenes, una función",body:"<p><strong>tTreg (tímicas):</strong> se generan en el timo ante autoantígenos presentados con afinidad intermedia-alta; repertorio orientado a lo propio. <strong>pTreg (periféricas):</strong> se inducen fuera del timo desde T convencionales naïve, sobre todo en mucosas (intestino) ante antígenos alimentarios, microbiota y en presencia de TGF-β + ácido retinoico. Ambas expresan <strong>FOXP3</strong>, el factor maestro del linaje (8-18).</p><p style='margin-top:10px'><strong>Clave Janeway:</strong> sin FOXP3 no hay Treg funcionales → síndrome IPEX en humanos y fenotipo <em>scurfy</em> en ratón: autoinmunidad letal precoz.</p>"}
+};
+const tabPanel=document.getElementById('tabPanel');
+function renderTab(k){ const t=tabs[k]; tabPanel.innerHTML=`<h3 style="margin:0 0 8px">${t.title}</h3><div style="color:var(--muted);font-size:14.5px">${t.body}</div>`; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===k)); }
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.tab)));
+renderTab('central');
+
+// Balanza
+const els={treg:document.getElementById('rTreg'),gen:document.getElementById('rGen'),env:document.getElementById('rEnv'),eff:document.getElementById('rEff')};
+const outs={treg:document.getElementById('oTreg'),gen:document.getElementById('oGen'),env:document.getElementById('oEnv'),eff:document.getElementById('oEff')};
+function calc(){
+  const treg=+els.treg.value, gen=+els.gen.value, env=+els.env.value, eff=+els.eff.value;
+  outs.treg.textContent=treg+'%'; outs.gen.textContent=gen+'%'; outs.env.textContent=env+'%'; outs.eff.textContent=eff+'%';
+  // Modelo didáctico ponderado: regulación resta, resto suma
+  let risk = Math.round( (gen*0.28 + env*0.27 + eff*0.30 + (100-treg)*0.45) / 1.30 );
+  risk=Math.max(2,Math.min(98,risk));
+  const tregScore=Math.round(treg*0.9 + (100-eff)*0.1);
+  const effScore=Math.round(eff*0.6 + gen*0.2 + env*0.2);
+  document.getElementById('tregScore').textContent=tregScore;
+  document.getElementById('effScore').textContent=effScore;
+  document.getElementById('meterFill').style.width=risk+'%';
+  document.getElementById('riskLabel').textContent='Riesgo: '+risk+' / 100';
+  const v=document.getElementById('verdict'); const f=document.getElementById('feedback');
+  let cls='', title='', text='';
+  if(risk<35){ v.textContent='🟢 TOLERANCIA ESTABLE'; cls=''; title='La balanza se inclina a tolerancia'; text='Las Treg contienen a los pocos clones autorreactivos que escaparon de la tolerancia central. Puede haber autoanticuerpos transitorios o clones en ignorancia, pero sin daño tisular sostenido. Así vive la mayoría de las personas, incluso con algún alelo de riesgo.'; }
+  else if(risk<65){ v.textContent='🟡 ZONA DE RIESGO'; cls='warn'; title='Equilibrio frágil: falta el segundo golpe… o sobra regulación justa'; text='Hay predisposición y efectores listos, pero la regulación aún compensa. Janeway insiste: la concordancia en gemelos monocigóticos para la mayoría de enfermedades autoinmunes es solo ~15–30% — la genética carga el arma, el ambiente y la regulación deciden si dispara. Vigila desencadenantes y función Treg.'; }
+  else { v.textContent='🔴 AUTOINMUNIDAD ACTIVA'; cls='danger'; title='La balanza cayó: efectores > regulación'; text='Con Treg insuficientes o desbordadas, los efectores Th1/Th17 y los linfocitos B autorreactivos se expanden, hay epitope spreading y daño tisular que libera más autoantígenos: el círculo se autoalimenta. Es el momento de las manifestaciones clínicas y donde la inmunoterapia busca re-inclinar la balanza.'; }
+  f.className='feedback '+cls; f.innerHTML=`<h4>${title}</h4><p>${text}</p>`;
+  // beam tilt via transform on plates subtle
+  document.getElementById('beam').style.transform=`rotate(${(risk-50)/18}deg)`;
+}
+Object.values(els).forEach(e=>e.addEventListener('input',calc));
+const presets={sano:[90,15,10,25],riesgo:[65,75,20,45],brote:[35,70,85,85],ipex:[3,40,30,80]};
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{ const p=presets[b.dataset.preset]; els.treg.value=p[0]; els.gen.value=p[1]; els.env.value=p[2]; els.eff.value=p[3]; calc(); window.scrollTo({top:document.querySelector('.balance-box').offsetTop-16,behavior:'smooth'}); }));
+calc();
+
+// Genes monogénicos
+const genes=[
+ {tag:"AIRE · Timo",name:"APS-1 / APECED",desc:"Falla la tolerancia central: no se expresan TRA en el timo.",detail:"<strong>Mecanismo (Janeway 8-9, 13-10):</strong> AIRE permite a las mTEC expresar antígenos restringidos a tejidos (insulina, antígenos de paratiroides, etc.). Sin AIRE, timocitos autorreactivos no sufren selección negativa y salen a periferia. <strong>Clínica clásica:</strong> candidiasis mucocutánea crónica + hipoparatiroidismo + insuficiencia suprarrenal. Herencia autosómica recesiva."},
+ {tag:"FOXP3 · Treg",name:"IPEX",desc:"Sin factor maestro FOXP3 no hay Treg funcionales.",detail:"<strong>Mecanismo (8-18, 13-11):</strong> FOXP3 es el factor de transcripción maestro del linaje Treg. Su mutación (ligada al X) elimina la supresión periférica. <strong>Clínica:</strong> Inmunodesregulación, Poliendocrinopatía, Enteropatía ligada al X: diarrea grave neonatal, diabetes tipo 1 precoz, dermatitis. Equivalente humano del ratón <em>scurfy</em>."},
+ {tag:"FAS / FASLG · Deleción",name:"ALPS",desc:"Los linfocitos autorreactivos no mueren cuando deben.",detail:"<strong>Mecanismo (8-15):</strong> Fas–FasL media la muerte celular inducida por activación (AICD), clave para contraer la respuesta y eliminar clones autorreactivos en periferia. <strong>Clínica:</strong> Síndrome Linfoproliferativo Autoinmune: linfadenopatías, esplenomegalia, citopenias autoinmunes y linfocitos T doble negativos (CD4⁻CD8⁻) elevados."},
+ {tag:"CTLA4 / LRBA · Checkpoint",name:"Deficiencia de CTLA-4",desc:"Falla el freno de coestimulación que usan las Treg.",detail:"<strong>Mecanismo (8-20, 13-11):</strong> CTLA-4 compite con CD28 por CD80/86 y las Treg lo usan para desarmar APC por trans-endocitosis. Haploinsuficiencia de CTLA4 o deficiencia de LRBA (que recicla CTLA-4) → desregulación inmune con autoinmunidad, enteropatía e infiltración linfocitaria. Responde en parte a abatacept (CTLA-4-Ig)."},
+ {tag:"IL2RA (CD25) · IL-2",name:"Deficiencia de CD25",desc:"Las Treg se quedan sin su citocina de supervivencia.",detail:"<strong>Mecanismo (8-19):</strong> Las Treg no producen IL-2 pero dependen de ella y expresan constitutivamente CD25 de alta afinidad. Sin CD25, el compartimento Treg colapsa. <strong>Clínica:</strong> fenotipo tipo IPEX con autoinmunidad precoz e infecciones, que ilustra por qué la IL-2 a dosis bajas se investiga para expandir Treg."},
+ {tag:"STAT3 GOF · Th17/Treg",name:"STAT3 ganancia de función",desc:"Demasiada señal inflamatoria, Treg insuficientes.",detail:"<strong>Mecanismo (Cap. 13):</strong> STAT3 hiperactivo favorece diferenciación Th17 y perjudica la función Treg. <strong>Clínica:</strong> autoinmunidad multiorgánica de inicio precoz, linfoproliferación y talla baja. Ejemplo de cómo el balance Th17/Treg — antagonismo TGF-β + IL-6 vs. TGF-β solo — decide el destino del linfocito T naïve."}
+];
+const gg=document.getElementById('geneGrid');
+genes.forEach((g,i)=>{ const b=document.createElement('button'); b.className='gene'+(i===0?' active':''); b.innerHTML=`<span class="tag">${g.tag}</span><h4>${g.name}</h4><p>${g.desc}</p>`; b.addEventListener('click',()=>{ document.querySelectorAll('.gene').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('geneDetail').innerHTML=`<h4>${g.name} — ${g.tag}</h4><p>${g.detail}</p>`; }); gg.appendChild(b); });
+document.getElementById('geneDetail').innerHTML=`<h4>${genes[0].name} — ${genes[0].tag}</h4><p>${genes[0].detail}</p>`;
+
+// Enfermedades poligénicas
+const diseases={
+ "Diabetes tipo 1":{hla:"HLA-DQ2 / DQ8, INS, PTPN22, IL2RA",target:"Células β pancreáticas (insulina, GAD65, IA-2)",mech:"T CD8 + T CD4 Th1 destruyen islotes; autoanticuerpos predicen riesgo años antes de la hiperglucemia. Caso paradigmático de Janeway Cap. 13: genética fuerte, penetrancia incompleta."},
+ "Esclerosis múltiple":{hla:"HLA-DRB1*15:01",target:"Mielina del SNC (MBP, MOG)",mech:"Th1/Th17 cruzan barrera hematoencefálica; asociación ambiental con EBV, vitamina D/latitud y tabaquismo. Daño por desmielinización episódica (brotes)."},
+ "Artritis reumatoide":{hla:"HLA-DRB1*04 (epítopo compartido)",target:"Sinovio articular; antígenos citrulinados (anti-CCP)",mech:"Citrulinación favorecida por tabaquismo en portadores del epítopo compartido → anti-CCP, sinovitis erosiva. Interacción gen × ambiente clásica."},
+ "Lupus (LES)":{hla:"HLA-DR2/DR3, deficiencias de complemento C1q/C4",target:"Antígenos nucleares ubicuos (dsDNA, nucleosomas)",mech:"Fallo en eliminar restos apoptóticos + IFN tipo I + autoanticuerpos sistémicos. Si la diana es ubicua, la enfermedad es sistémica — contraste con enfermedades órgano-específicas."},
+ "Hashimoto / Graves":{hla:"HLA-DR, CTLA4, PTPN22",target:"Tiroides: TPO / tiroglobulina (Hashimoto) · receptor de TSH (Graves)",mech:"Mismo órgano, dos desenlaces opuestos: destrucción e hipotiroidismo vs. anticuerpos estimulantes e hipertiroidismo. Perfecto para ver que el tipo de efector decide el fenotipo."},
+ "Celiaquía":{hla:"HLA-DQ2 / DQ8 (necesario, no suficiente)",target:"Transglutaminasa tisular + gluten (antígeno externo)",mech:"La excepción que confirma la regla: se conoce el desencadenante (gluten). Retirarlo apaga la respuesta — el modelo más limpio de gen + ambiente en el Cap. 13."}
+};
+const chips=document.getElementById('diseaseChips'); const panel=document.getElementById('diseasePanel');
+Object.keys(diseases).forEach((k,i)=>{ const c=document.createElement('button'); c.className='chip'+(i===0?' active':''); c.textContent=k; c.addEventListener('click',()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); showDisease(k); }); chips.appendChild(c); });
+function showDisease(k){ const d=diseases[k]; panel.innerHTML=`<h3 style="margin:0 0 10px">${k}</h3><p style="margin:0 0 8px"><strong>🧬 Asociación genética:</strong> ${d.hla}</p><p style="margin:0 0 8px"><strong>🎯 Diana:</strong> ${d.target}</p><p style="margin:0;color:var(--muted)"><strong>Mecanismo:</strong> ${d.mech}</p>`; }
+showDisease("Diabetes tipo 1");
+
+// Quiz
+const quizData=[
+ {q:"1. Un recién nacido con diarrea grave, diabetes precoz y dermatitis, sin Treg funcionales. ¿Gen más probable (Janeway)?",opts:["AIRE","FOXP3","FAS","HLA-DQ8"],a:1,exp:"Es IPEX: mutación en FOXP3, factor maestro de las Treg. AIRE da APS-1; FAS da ALPS."},
+ {q:"2. ¿Qué hace AIRE en el timo?",opts:["Produce IL-2 para las Treg","Permite a las mTEC expresar antígenos restringidos a tejidos para la selección negativa","Bloquea CD28 en la periferia","Induce apoptosis vía Fas"],a:1,exp:"AIRE promueve la expresión ectópica de TRA en células epiteliales tímicas medulares: así el timo “muestra” antígenos de páncreas, tiroides, etc., y elimina clones autorreactivos."},
+ {q:"3. Un linfocito T reconoce autoantígeno en periferia SIN coestimulación. Resultado clásico:",opts:["Expansión Th17 inmediata","Anergia","Cambio de clase a IgE","Selección positiva"],a:1,exp:"Señal 1 sin señal 2 → anergia (o deleción). Es un pilar de la tolerancia periférica (Cap. 8)."},
+ {q:"4. La concordancia de autoinmunidad en gemelos monocigóticos es ~15–30% en la mayoría de enfermedades. ¿Qué demuestra?",opts:["Que la genética no importa","Que genes no bastan: se requieren ambiente y fallos de regulación","Que todo es por infecciones","Que HLA lo explica todo"],a:1,exp:"Mismo genoma, desenlace distinto en la mayoría de pares: la autoinmunidad poligénica es multifactorial (Cap. 13)."},
+ {q:"5. ¿Cómo suprime una Treg usando CTLA-4?",opts:["Secreta perforina contra la APC","Captura CD80/CD86 de la APC por trans-endocitosis y reduce la coestimulación vía CD28","Produce anticuerpos bloqueantes","Convierte efectores en B de memoria"],a:1,exp:"CTLA-4 de la Treg retira físicamente CD80/86 de la APC. Por eso abatacept (CTLA-4-Ig) es terapéutico y por eso su deficiencia desregula."}
+];
+let answered=0, correct=0;
+const quizEl=document.getElementById('quiz');
+quizData.forEach((item,qi)=>{
+  const div=document.createElement('div'); div.className='q'; div.innerHTML=`<h4>${item.q}</h4>`;
+  const opts=document.createElement('div'); opts.className='opts';
+  item.opts.forEach((o,oi)=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o; b.addEventListener('click',()=>{
+    if(b.dataset.done) return; opts.querySelectorAll('.opt').forEach(x=>x.dataset.done='1');
+    const ok=oi===item.a; b.classList.add(ok?'correct':'wrong'); if(!ok) opts.children[item.a].classList.add('correct');
+    answered++; if(ok) correct++;
+    const p=document.createElement('p'); p.style.cssText='margin:10px 0 0;font-size:13.5px;color:var(--muted)'; p.innerHTML=(ok?'✅ <strong>Correcto.</strong> ':'❌ <strong>No exactamente.</strong> ')+item.exp; div.appendChild(p);
+    document.getElementById('scoreBox').textContent=`Resultado: ${correct} / ${quizData.length} correctas · ${answered} / ${quizData.length} respondidas`+(answered===quizData.length?(correct>=4?' · ¡Dominas la balanza Treg! 🏆':correct>=3?' · Buen equilibrio — repasa los fallos monogénicos.':' · Vuelve al simulador y a las tarjetas de genes.'):'');
+  }); opts.appendChild(b); });
+  div.appendChild(opts); quizEl.appendChild(div);
+});
+</script>
+</body>
+</html>

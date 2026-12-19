@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Inflamación: el viaje de un neutrófilo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+        --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --on-accent:#ffffff; --accent-soft:#eef1f4;
+        --c1:#e14b3a; --c1-soft:#fdecea;
+        --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+        --c3:#6d4bd8; --c3-soft:#efeafd;
+        --c4:#078475; --c4-soft:#e0f4f1;
+        --yellow:#ffd166;
+        --teal:#078475; --teal-soft:#e0f4f1;
+        --amber:#c77400; --amber-soft:#fef3e2;
+        --ok:#078475; --ok-soft:#e0f4f1;
+        --bad:#e14b3a; --bad-soft:#fdecea;
+        --vessel:#f6d9de; --lumen:#fdf1f3; --tissue:#fdf6e3; --endo:#e58aa0;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+          --line:#2a3a4e; --accent:#ffffff; --on-accent:#101c2c; --accent-soft:#1c2a3c;
+          --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+          --teal-soft:#10332f; --amber-soft:#382a12; --ok-soft:#10332f; --bad-soft:#3a1e1a;
+          --vessel:#4a2731; --lumen:#2c1a20; --tissue:#2e2a1c; --endo:#a04a63;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6;font-size:16px}
+      h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.15;margin:0}
+      .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+      a{color:var(--c4)}
+      .kicker{font-family:"Archivo",system-ui,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+      /* ---------- Hero ---------- */
+      .hero{background:var(--navy);color:#ffffff;padding:52px 0 48px}
+      .hero-inner{max-width:1060px;margin:0 auto;padding:0 18px}
+      .cap-tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#d6e2ef;background:#182a40;border:1px solid #35506e;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0}
+      .cap-tag.series{color:#101c2c;background:var(--yellow);border-color:var(--yellow);font-family:"Archivo";font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+      .hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin:16px 0 14px;color:#ffffff}
+      .hero h1 em{display:block;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0;color:var(--yellow)}
+      .hero p.lede{font-size:1.12rem;color:#d6e2ef;max-width:46rem;margin:0 0 18px}
+      .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:10px}
+      @media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+      .hero .panel{background:#182a40;border-color:#35506e;color:#eef2f6}
+      .hero .panel.featured{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+      .panel h3{font-size:1rem;margin-bottom:8px}
+      .hero .panel h3{color:#ffffff}
+      .panel p{margin:0;color:var(--muted);font-size:.95rem}
+      .hero .panel p{color:#cbd8e6}
+      .hero .panel p b{color:#ffffff}
+      .signs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+      .sign{background:#101c2c;border:1px solid #35506e;border-top:4px solid #35506e;border-radius:14px;padding:12px}
+      .sign.s1{border-top-color:var(--c1)}
+      .sign.s2{border-top-color:var(--c2-fill)}
+      .sign.s3{border-top-color:var(--c3)}
+      .sign.s4{border-top-color:var(--c4)}
+      .sign b{display:block;font-family:"Archivo";font-size:.95rem;color:#ffffff}
+      .sign span{font-size:.83rem;color:#9fb0c3}
+
+      section{margin-top:52px}
+      .sec-head{margin-bottom:16px}
+      .sec-head h2{font-size:clamp(1.45rem,3.5vw,2rem);font-weight:800}
+      .sec-head p{color:var(--muted);margin:6px 0 0;max-width:44rem}
+      .sec-head .kicker{margin:0 0 8px;max-width:none}
+
+      /* ---------- Categorías ---------- */
+      .cat1{--cat:var(--c1)}
+      .cat2{--cat:var(--c2-fill)}
+      .cat3{--cat:var(--c3)}
+      .cat4{--cat:var(--c4)}
+
+      /* ---------- Simulation ---------- */
+      .sim-shell{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+      .sim-stage{position:relative;background:var(--lumen)}
+      .sim-stage svg{display:block;width:100%;height:auto}
+      .zone-label{font-family:"Archivo";font-weight:700;font-size:13px;letter-spacing:.03em}
+      .mol-label{font-size:11.5px;font-weight:600}
+      .stepper{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px 4px}
+      .stepper .st{flex:1 1 120px;text-align:center;font-size:.78rem;font-weight:600;color:var(--muted);padding:8px 10px;border-radius:999px;background:var(--surface2);border:1px solid transparent;transition:all .3s}
+      .stepper .st.active{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+      .stepper .st.done{color:var(--ok);background:var(--ok-soft)}
+      .stepper .st.failed{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+      .sim-controls{padding:14px 16px 18px}
+      .sim-controls h3{font-size:.95rem;margin-bottom:4px}
+      .sim-controls .hint{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+      .blockers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+      .blocker{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+      .blocker .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+      .blocker[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+      .blocker[aria-pressed="true"] .dot{background:var(--bad)}
+      .blocker small{font-weight:500;opacity:.75}
+      .sim-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .btn{min-height:48px;padding:12px 22px;border-radius:999px;border:none;font:inherit;font-weight:700;cursor:pointer;font-size:.95rem}
+      .btn-primary{background:var(--accent);color:var(--on-accent)}
+      .btn-primary:disabled{opacity:.55;cursor:wait}
+      .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+      .verdict{margin-top:16px;border-radius:18px;padding:16px 18px;font-size:.95rem;display:none}
+      .verdict.show{display:block}
+      .verdict.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+      .verdict.fail{background:var(--bad-soft);border:1px solid var(--bad)}
+      .verdict.info{background:var(--teal-soft);border:1px solid var(--teal)}
+      .verdict b.t{display:block;font-family:"Archivo";font-size:1.02rem;margin-bottom:4px}
+      .verdict p{margin:0}
+
+      /* ---------- Steps ---------- */
+      .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+      .step-card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--cat,var(--accent));border-radius:18px;padding:18px}
+      .step-card .num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:"Archivo";font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+      .step-card h3{font-size:1rem;margin-bottom:6px}
+      .step-card p{margin:0;font-size:.88rem;color:var(--muted)}
+      .step-card .mols{margin-top:10px;font-size:.8rem;font-weight:600;color:var(--teal)}
+
+      /* ---------- Table ---------- */
+      .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+      .trow{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:0;border-bottom:1px solid var(--line)}
+      .trow:last-child{border-bottom:none}
+      .trow>div{padding:13px 16px;font-size:.9rem}
+      .trow.head{background:var(--surface2);font-family:"Archivo";font-weight:700;font-size:.82rem}
+      .trow .mol{font-weight:700}
+      .trow .where{color:var(--muted)}
+      @media (max-width:640px){
+        .trow{grid-template-columns:1fr;padding:10px 0}
+        .trow>div{padding:3px 16px}
+        .trow.head{display:none}
+        .trow .where::before{content:"Dónde: ";font-weight:600;color:var(--ink)}
+      }
+
+      /* ---------- LAD / cases ---------- */
+      .lad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+      .lad-card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--cat,var(--accent));border-radius:18px;padding:20px}
+      .lad-card .gene{display:inline-block;font-size:.75rem;font-weight:700;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+      .lad-card h3{font-size:1.05rem;margin-bottom:6px}
+      .lad-card p{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+      .lad-card p b{color:var(--ink)}
+      .case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:12px}
+      .case h3{font-size:1rem;margin-bottom:6px}
+      .case .vignette{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+      .case .opts{display:flex;flex-wrap:wrap;gap:8px}
+      .opt{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+      .opt.correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+      .opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+      .case .fb{margin-top:12px;font-size:.9rem;display:none}
+      .case .fb.show{display:block}
+      .case .fb.ok{color:var(--ok)} .case .fb.no{color:var(--bad)}
+
+      /* ---------- Quiz ---------- */
+      .quiz-q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:12px}
+      .quiz-q h3{font-size:1rem;margin-bottom:10px}
+      .quiz-q .opts{display:flex;flex-direction:column;gap:8px}
+      .quiz-q .opt{text-align:left}
+      .quiz-q .fb{margin-top:12px;font-size:.9rem;display:none}
+      .quiz-q .fb.show{display:block}
+      .quiz-q .fb.ok{color:var(--ok)} .quiz-q .fb.no{color:var(--bad)}
+      .score{margin-top:16px;font-family:"Archivo";font-weight:700;font-size:1.05rem;display:none}
+      .score.show{display:block}
+
+      .keypoints{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+      .keypoints ul{margin:0;padding-left:20px}
+      .keypoints li{margin-bottom:8px}
+      .keypoints li:last-child{margin-bottom:0}
+
+      /* ---------- Footer ---------- */
+      .site-foot{background:var(--navy);color:#cbd8e6;margin-top:64px;font-size:.85rem}
+      .foot-inner{max-width:1060px;margin:0 auto;padding:28px 18px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      .site-foot b{color:#ffffff}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+    </style>
+  </head>
+  <body>
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="hero-inner">
+        <span class="cap-tag series">Inmuno Interactiva</span>
+        <span class="cap-tag">Janeway · Immunobiology, 10ª ed. — Capítulo 3: Respuestas inducidas de la inmunidad innata</span>
+        <h1>Inflamación: <em>el viaje de un neutrófilo</em></h1>
+        <p class="lede">Una bacteria entró al tejido. Los macrófagos residentes ya la detectaron y lanzaron la alarma — TNF-α e IL-1β — pero la batalla se gana con refuerzos: miles de neutrófilos que deben salir de la sangre, atravesar la pared del vaso y llegar al foco infeccioso. Ese viaje, paso a paso y molécula a molécula, es la extravasación leucocitaria. Aquí lo vas a conducir tú.</p>
+        <div class="hero-grid">
+          <div class="panel featured">
+            <h3>La idea central del capítulo</h3>
+            <p>La inmunidad innata no solo detecta: <b>recluta</b>. La inflamación aguda es el programa que cambia el endotelio de una autopista resbaladiza a una zona de desembarco, guía a los leucocitos con quimiocinas y los entrega exactamente donde está el patógeno. Sin reclutamiento no hay pus, no hay fagocitosis en el tejido… y no hay defensa.</p>
+          </div>
+          <div class="panel">
+            <h3>Los cuatro signos clásicos</h3>
+            <div class="signs">
+              <div class="sign s1"><b>Rubor</b><span>Vasodilatación: llega más sangre</span></div>
+              <div class="sign s2"><b>Calor</b><span>Esa sangre extra calienta el tejido</span></div>
+              <div class="sign s3"><b>Tumor</b><span>Aumenta la permeabilidad vascular: sale plasma</span></div>
+              <div class="sign s4"><b>Dolor</b><span>Prostaglandinas y presión sobre nociceptores</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </header>
+
+    <div class="wrap">
+
+      <!-- ================= SIMULATION ================= -->
+      <section id="simulacion">
+        <div class="sec-head">
+          <p class="kicker">Simulación interactiva</p>
+          <h2>La simulación: cruza el endotelio… si puedes</h2>
+          <p>Pulsa «Soltar el neutrófilo» y observa el viaje completo. Después bloquea moléculas una por una — como lo haría una mutación genética — y descubre en qué paso exacto se atasca la célula. Cada bloqueo reproduce una enfermedad real.</p>
+        </div>
+
+        <div class="sim-shell">
+          <div class="stepper" id="stepper" aria-label="Etapas del viaje">
+            <div class="st" data-step="flow">1 · Flujo y marginación</div>
+            <div class="st" data-step="roll">2 · Rodamiento</div>
+            <div class="st" data-step="activate">3 · Activación</div>
+            <div class="st" data-step="adhere">4 · Adhesión firme</div>
+            <div class="st" data-step="diapedesis">5 · Diapédesis</div>
+            <div class="st" data-step="chemotaxis">6 · Quimiotaxis y fagocitosis</div>
+          </div>
+
+          <div class="sim-stage">
+            <svg id="vessel" viewBox="0 0 900 430" role="img" aria-label="Corte de un vaso sanguíneo poscapilar: el neutrófilo viaja por la luz, rueda sobre el endotelio, se adhiere, lo atraviesa y persigue bacterias en el tejido">
+              <!-- tissue -->
+              <rect x="0" y="252" width="900" height="178" fill="var(--tissue)"/>
+              <!-- lumen -->
+              <rect x="0" y="0" width="900" height="212" fill="var(--lumen)"/>
+              <!-- flow arrows -->
+              <g stroke="var(--accent)" stroke-width="2.5" opacity=".28" fill="none">
+                <path d="M30 60 H180"/><path d="M168 50 l14 10 -14 10"/>
+                <path d="M330 42 H480"/><path d="M468 32 l14 10 -14 10"/>
+                <path d="M620 66 H770"/><path d="M758 56 l14 10 -14 10"/>
+              </g>
+              <!-- red blood cells -->
+              <g fill="#d6455c" opacity=".8">
+                <ellipse cx="150" cy="140" rx="30" ry="17"/>
+                <ellipse cx="430" cy="90" rx="30" ry="17"/>
+                <ellipse cx="700" cy="140" rx="30" ry="17"/>
+                <ellipse cx="820" cy="70" rx="30" ry="17"/>
+              </g>
+              <g fill="#c22f42" opacity=".55">
+                <ellipse cx="150" cy="140" rx="13" ry="7"/>
+                <ellipse cx="430" cy="90" rx="13" ry="7"/>
+                <ellipse cx="700" cy="140" rx="13" ry="7"/>
+                <ellipse cx="820" cy="70" rx="13" ry="7"/>
+              </g>
+              <!-- chemokine gradient dots in tissue -->
+              <g fill="var(--teal)" id="gradientDots"></g>
+              <!-- bacteria -->
+              <g id="bacteria">
+                <g transform="translate(772,348)">
+                  <rect x="-26" y="-11" width="52" height="22" rx="11" fill="#6d4bd8"/>
+                  <g stroke="#6d4bd8" stroke-width="3" stroke-linecap="round">
+                    <path d="M-18 -12 l-6 -9"/><path d="M0 -13 v-11"/><path d="M18 -12 l6 -9"/>
+                    <path d="M-18 12 l-6 9"/><path d="M0 13 v11"/><path d="M18 12 l6 9"/>
+                  </g>
+                  <circle cx="-9" cy="0" r="3.4" fill="#e9e2fb"/><circle cx="9" cy="-2" r="2.6" fill="#e9e2fb"/>
+                </g>
+                <g transform="translate(716,382) scale(.72)">
+                  <rect x="-26" y="-11" width="52" height="22" rx="11" fill="#6d4bd8"/>
+                  <g stroke="#6d4bd8" stroke-width="3" stroke-linecap="round">
+                    <path d="M-18 -12 l-6 -9"/><path d="M0 -13 v-11"/><path d="M18 -12 l6 -9"/>
+                    <path d="M-18 12 l-6 9"/><path d="M0 13 v11"/><path d="M18 12 l6 9"/>
+                  </g>
+                </g>
+              </g>
+              <!-- endothelium -->
+              <g id="endothelium">
+                <rect x="0" y="212" width="900" height="40" fill="var(--endo)"/>
+                <g fill="var(--surface)" opacity=".5">
+                  <ellipse cx="90" cy="232" rx="17" ry="7"/><ellipse cx="270" cy="232" rx="17" ry="7"/>
+                  <ellipse cx="450" cy="232" rx="17" ry="7"/><ellipse cx="630" cy="232" rx="17" ry="7"/>
+                  <ellipse cx="810" cy="232" rx="17" ry="7"/>
+                </g>
+                <!-- selectin bumps (appear on activation) -->
+                <g id="selectins" fill="var(--accent)" opacity="0">
+                  <circle cx="330" cy="208" r="5"/><circle cx="400" cy="206" r="5"/><circle cx="470" cy="208" r="5"/>
+                  <circle cx="540" cy="206" r="5"/><circle cx="610" cy="208" r="5"/><circle cx="680" cy="206" r="5"/>
+                </g>
+                <!-- ICAM-1 spikes -->
+                <g id="icam" stroke="var(--teal)" stroke-width="4" stroke-linecap="round" opacity="0">
+                  <path d="M600 212 v-16"/><path d="M636 212 v-16"/><path d="M672 212 v-16"/>
+                </g>
+                <!-- CXCL8 dots presented on endothelium -->
+                <g id="cxcl8dots" fill="var(--teal)" opacity="0">
+                  <circle cx="560" cy="200" r="4"/><circle cx="600" cy="196" r="4"/><circle cx="645" cy="200" r="4"/><circle cx="690" cy="196" r="4"/>
+                </g>
+              </g>
+              <text x="18" y="34" class="zone-label" fill="var(--accent)">LUZ DEL VASO · flujo →</text>
+              <text x="18" y="282" class="zone-label" fill="var(--amber)">TEJIDO INFECTADO</text>
+              <text x="700" y="300" class="mol-label" fill="#6d4bd8">bacterias</text>
+              <!-- neutrophil -->
+              <g id="neut" transform="translate(-60,110)">
+                <circle r="27" fill="#fdfdf8" stroke="#c9a86a" stroke-width="2.5"/>
+                <g fill="#8a5ba6">
+                  <ellipse cx="-9" cy="-6" rx="9" ry="6.5" transform="rotate(-24 -9 -6)"/>
+                  <ellipse cx="9" cy="-7" rx="8.5" ry="6" transform="rotate(20 9 -7)"/>
+                  <ellipse cx="0" cy="9" rx="10" ry="6.5"/>
+                </g>
+                <g fill="#e5b95c">
+                  <circle cx="-15" cy="10" r="2.4"/><circle cx="14" cy="12" r="2.4"/>
+                  <circle cx="16" cy="-14" r="2.2"/><circle cx="-4" cy="-16" r="2.2"/>
+                </g>
+              </g>
+              <!-- phagosome burst -->
+              <g id="burst" opacity="0" stroke="var(--amber)" stroke-width="4" stroke-linecap="round">
+                <path d="M772 306 v-18"/><path d="M730 322 l-14 -13"/><path d="M814 322 l14 -13"/>
+                <path d="M724 356 h-19"/><path d="M820 356 h19"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim-controls">
+            <h3>Panel de bloqueo molecular</h3>
+            <p class="hint">Activa un bloqueo y vuelve a soltar el neutrófilo. Fíjate en qué etapa se detiene el viaje: ahí está la lesión de la enfermedad equivalente.</p>
+            <div class="blockers" id="blockers">
+              <button class="blocker" data-block="selectin" aria-pressed="false"><span class="dot"></span>Selectinas E/P <small>rodamiento</small></button>
+              <button class="blocker" data-block="slex" aria-pressed="false"><span class="dot"></span>sialil-Lewis X <small>ligando · LAD-II</small></button>
+              <button class="blocker" data-block="cxcl8" aria-pressed="false"><span class="dot"></span>CXCL8 → CXCR1/2 <small>activación</small></button>
+              <button class="blocker" data-block="kindlin" aria-pressed="false"><span class="dot"></span>Kindlin-3 <small>activación · LAD-III</small></button>
+              <button class="blocker" data-block="cd18" aria-pressed="false"><span class="dot"></span>Integrina β2 (CD18) <small>adhesión · LAD-I</small></button>
+              <button class="blocker" data-block="pecam" aria-pressed="false"><span class="dot"></span>PECAM-1 (CD31) <small>diapédesis</small></button>
+            </div>
+            <div class="sim-actions">
+              <button class="btn btn-primary" id="runBtn">▶ Soltar el neutrófilo</button>
+              <button class="btn btn-ghost" id="resetBtn">Reiniciar</button>
+            </div>
+            <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEPS ================= -->
+      <section id="etapas">
+        <div class="sec-head">
+          <p class="kicker">El mecanismo</p>
+          <h2>Las seis etapas, como las cuenta Janeway</h2>
+          <p>Todo ocurre en las vénulas poscapilares del tejido inflamado. El endotelio, activado por TNF-α e IL-1β de los macrófagos que detectaron PAMP, cambia su superficie en minutos (P-selectina) y en horas (E-selectina, ICAM-1, VCAM-1).</p>
+        </div>
+        <div class="steps">
+          <div class="step-card cat1"><div class="num">1</div><h3>Marginación</h3><p>La vasodilatación enlentece el flujo y los leucocitos, normalmente centrales, se acercan a la pared del vaso.</p><div class="mols">Histamina · prostaglandinas · NO</div></div>
+          <div class="step-card cat2"><div class="num">2</div><h3>Rodamiento</h3><p>Uniones débiles y reversibles: la célula rueda sobre el endotelio, frenando sin detenerse, «probando» la superficie.</p><div class="mols">P/E-selectina ↔ sialil-Lewis X, PSGL-1</div></div>
+          <div class="step-card cat3"><div class="num">3</div><h3>Activación</h3><p>Las quimiocinas fijadas al endotelio activan al neutrófilo: señalización «de dentro hacia fuera» que despierta a sus integrinas.</p><div class="mols">CXCL8 (IL-8) → CXCR1/CXCR2 · kindlin-3, talina</div></div>
+          <div class="step-card cat4"><div class="num">4</div><h3>Adhesión firme</h3><p>Las integrinas β2, ya en conformación de alta afinidad, se anclan al endotelio y la célula se detiene y se aplana.</p><div class="mols">LFA-1 y Mac-1 (CD11/CD18) ↔ ICAM-1</div></div>
+          <div class="step-card cat1"><div class="num">5</div><h3>Diapédesis</h3><p>El neutrófilo se arrastra hasta una unión entre células endoteliales y la atraviesa, luego cruza la membrana basal con proteasas.</p><div class="mols">PECAM-1 (CD31) · CD99 · JAM · MMP</div></div>
+          <div class="step-card cat2"><div class="num">6</div><h3>Quimiotaxis</h3><p>Ya en el tejido, asciende por gradientes químicos hasta las bacterias, las fagocita y las destruye en el fagolisosoma.</p><div class="mols">CXCL8 · C5a · fMLP bacteriano · LTB4</div></div>
+        </div>
+      </section>
+
+      <!-- ================= MOLECULE MAP ================= -->
+      <section id="moleculas">
+        <div class="sec-head">
+          <p class="kicker">Referencia rápida</p>
+          <h2>Mapa de moléculas</h2>
+          <p>Quién está dónde y para qué. Si dominas esta tabla, dominas la extravasación.</p>
+        </div>
+        <div class="table-wrap">
+          <div class="trow head"><div>Molécula</div><div>Dónde</div><div>Función en el viaje</div></div>
+          <div class="trow"><div class="mol">P-selectina</div><div class="where">Endotelio (cuerpos de Weibel-Palade)</div><div>Aparece en minutos tras histamina/trombina: inicia el rodamiento.</div></div>
+          <div class="trow"><div class="mol">E-selectina</div><div class="where">Endotelio (síntesis nueva)</div><div>Inducida por TNF-α e IL-1β en horas: mantiene el rodamiento.</div></div>
+          <div class="trow"><div class="mol">sialil-Lewis X / PSGL-1</div><div class="where">Superficie del neutrófilo</div><div>Ligandos carbohidrato de las selectinas; su síntesis exige fucosa (falla en LAD-II).</div></div>
+          <div class="trow"><div class="mol">CXCL8 (IL-8)</div><div class="where">Endotelio y tejido (sobre glucosaminoglucanos)</div><div>Quimiocina: activa integrinas vía CXCR1/CXCR2 y guía la quimiotaxis.</div></div>
+          <div class="trow"><div class="mol">LFA-1 (αLβ2) y Mac-1 (αMβ2)</div><div class="where">Neutrófilo (cadena común CD18)</div><div>Integrinas β2 de adhesión firme a ICAM-1; ausentes sin CD18 (LAD-I).</div></div>
+          <div class="trow"><div class="mol">Kindlin-3</div><div class="where">Interior del leucocito</div><div>Coactivador que pone a la integrina en alta afinidad; falla en LAD-III.</div></div>
+          <div class="trow"><div class="mol">ICAM-1</div><div class="where">Endotelio inflamado</div><div>Contrarreceptor de LFA-1/Mac-1: el «ancla» de la adhesión firme.</div></div>
+          <div class="trow"><div class="mol">PECAM-1 (CD31)</div><div class="where">Uniones entre células endoteliales</div><div>Interacción homofílica que abre paso durante la diapédesis.</div></div>
+          <div class="trow"><div class="mol">C5a, fMLP, LTB4</div><div class="where">Foco infeccioso en el tejido</div><div>Quimioatrayentes finales: marcan el destino de la quimiotaxis.</div></div>
+        </div>
+      </section>
+
+      <!-- ================= LAD ================= -->
+      <section id="lad">
+        <div class="sec-head">
+          <p class="kicker">Clínica</p>
+          <h2>Cuando el viaje falla: deficiencia de adhesión leucocitaria (LAD)</h2>
+          <p>Janeway usa la LAD como la prueba genética de todo lo anterior: cada tipo rompe exactamente una etapa. Patrón común: infecciones bacterianas recurrentes, <b>sin formación de pus</b> (el pus ES neutrófilos que sí llegaron) y leucocitosis marcada en sangre — las células están, pero no pueden salir.</p>
+        </div>
+        <div class="lad-grid">
+          <div class="lad-card cat1">
+            <span class="gene">ITGB2 · cadena β2 (CD18)</span>
+            <h3>LAD-I — falla la adhesión firme</h3>
+            <p>Sin CD18 no hay LFA-1 ni Mac-1 funcionales: el neutrófilo <b>rueda pero nunca se pega</b>.</p>
+            <p>Pista clásica: <b>caída tardía del cordón umbilical</b> e infecciones cutáneas sin pus.</p>
+          </div>
+          <div class="lad-card cat2">
+            <span class="gene">SLC35C1 · transportador de GDP-fucosa</span>
+            <h3>LAD-II — falla el rodamiento</h3>
+            <p>Sin fucosa no se construye el sialil-Lewis X: las selectinas <b>no tienen a qué agarrarse</b> y la célula pasa de largo.</p>
+            <p>Pistas: fenotipo Bombay (falta el mismo azúcar en eritrocitos), infecciones y rasgos del desarrollo.</p>
+          </div>
+          <div class="lad-card cat3">
+            <span class="gene">FERMT3 · kindlin-3</span>
+            <h3>LAD-III — falla la activación</h3>
+            <p>Las integrinas están presentes pero <b>no cambian a alta afinidad</b>: rueda, recibe la señal… y no se adhiere.</p>
+            <p>Extra: kindlin-3 también activa integrinas plaquetarias → tendencia hemorrágica tipo Glanzmann.</p>
+          </div>
+        </div>
+
+        <div class="case" data-case="1">
+          <h3>Caso 1 · El cordón que no cae</h3>
+          <p class="vignette">Lactante de 2 meses: el cordón umbilical se desprendió a las 5 semanas. Tres infecciones cutáneas por <i>S. aureus</i> que drenan líquido claro, sin pus. Hemograma: 38 000 leucocitos/µL con neutrofilia, incluso sin fiebre. ¿Qué LAD es y qué molécula falta?</p>
+          <div class="opts">
+            <button class="opt" data-ok="0">LAD-II · falta sialil-Lewis X</button>
+            <button class="opt" data-ok="1">LAD-I · falta CD18 (integrinas β2)</button>
+            <button class="opt" data-ok="0">LAD-III · falta kindlin-3</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+
+        <div class="case" data-case="2">
+          <h3>Caso 2 · Grupo sanguíneo imposible</h3>
+          <p class="vignette">Niño con infecciones bacterianas recurrentes sin pus. En el banco de sangre no se detectan antígenos ABO en sus eritrocitos (fenotipo Bombay). Sus neutrófilos ruedan mal sobre endotelio activado en estudios funcionales. ¿Diagnóstico?</p>
+          <div class="opts">
+            <button class="opt" data-ok="1">LAD-II · defecto de fucosilación (SLC35C1)</button>
+            <button class="opt" data-ok="0">LAD-I · falta CD18</button>
+            <button class="opt" data-ok="0">Enfermedad granulomatosa crónica</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+
+        <div class="case" data-case="3">
+          <h3>Caso 3 · Integrinas presentes, pero mudas</h3>
+          <p class="vignette">Niña con infecciones sin pus y, además, sangrados mucocutáneos importantes. La citometría muestra CD18 normal en neutrófilos, pero las integrinas no se activan tras estimular con quimiocinas; la agregación plaquetaria también falla. ¿Diagnóstico?</p>
+          <div class="opts">
+            <button class="opt" data-ok="0">LAD-I · falta CD18</button>
+            <button class="opt" data-ok="0">LAD-II · falta sialil-Lewis X</button>
+            <button class="opt" data-ok="1">LAD-III · falta kindlin-3 (FERMT3)</button>
+          </div>
+          <p class="fb"></p>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="quiz">
+        <div class="sec-head">
+          <p class="kicker">Autoevaluación</p>
+          <h2>Comprueba el viaje</h2>
+          <p>Cinco preguntas rápidas, estilo examen. Responde todas y revisa tu marcador.</p>
+        </div>
+        <div id="quizBox"></div>
+        <p class="score" id="score"></p>
+      </section>
+
+      <!-- ================= KEY POINTS ================= -->
+      <section id="resumen">
+        <div class="sec-head"><p class="kicker">Resumen</p><h2>Lo que debes llevarte del Capítulo 3</h2></div>
+        <div class="keypoints">
+          <ul>
+            <li><b>La inflamación es reclutamiento organizado:</b> los macrófagos residentes detectan PAMP con sus PRR y sus citocinas (TNF-α, IL-1β) reprograman el endotelio local.</li>
+            <li><b>Cada etapa tiene su molécula:</b> selectinas para rodar, quimiocinas para activar, integrinas β2 para adherirse, PECAM-1 para atravesar. Cambiar una sola rompe todo el viaje.</li>
+            <li><b>Las integrinas se encienden, no solo se expresan:</b> la señalización «inside-out» (CXCR → talina/kindlin-3) las pasa a alta afinidad en segundos.</li>
+            <li><b>La clínica lo confirma:</b> en la LAD hay neutrófilos de sobra en sangre y ninguno en el tejido — infecciones sin pus y leucocitosis son la firma del reclutamiento fallido.</li>
+            <li><b>El destino también es química:</b> CXCL8, C5a, LTB4 y péptidos formilados bacterianos forman el gradiente que el neutrófilo asciende hasta fagocitar.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="site-foot">
+      <div class="foot-inner">Parte de la serie <b>Inmuno Interactiva</b> · Recurso interactivo de inmunología basado en Janeway's <i>Immunobiology</i>, 10ª edición, Capítulo 3 (The Induced Responses of Innate Immunity). Material de estudio; no sustituye la lectura del capítulo.</div>
+    </footer>
+
+    <script>
+      /* ============ Gradient dots in tissue ============ */
+      (function(){
+        var g = document.getElementById('gradientDots'), ns='http://www.w3.org/2000/svg', html='';
+        var pts=[[700,300,.35],[668,318,.4],[736,318,.4],[640,344,.5],[700,352,.55],[762,352,.55],[612,376,.65],[676,384,.7],[740,386,.7],[800,384,.65],[660,320,.45],[724,290,.3],[690,404,.8],[752,410,.8],[628,404,.75]];
+        pts.forEach(function(p){ html += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" opacity="'+p[2]+'"/>'; });
+        g.innerHTML = html;
+      })();
+
+      /* ============ Blockers ============ */
+      var blocked = { selectin:false, slex:false, cxcl8:false, kindlin:false, cd18:false, pecam:false };
+      document.getElementById('blockers').addEventListener('click', function(e){
+        var btn = e.target.closest('.blocker'); if(!btn) return;
+        var key = btn.getAttribute('data-block');
+        blocked[key] = !blocked[key];
+        btn.setAttribute('aria-pressed', blocked[key] ? 'true' : 'false');
+      });
+
+      /* ============ Simulation engine ============ */
+      var neut = document.getElementById('neut');
+      var selLayer = document.getElementById('selectins');
+      var icamLayer = document.getElementById('icam');
+      var cxLayer = document.getElementById('cxcl8dots');
+      var bacteria = document.getElementById('bacteria');
+      var burst = document.getElementById('burst');
+      var runBtn = document.getElementById('runBtn');
+      var verdict = document.getElementById('verdict');
+      var stepsEls = {};
+      document.querySelectorAll('#stepper .st').forEach(function(el){ stepsEls[el.getAttribute('data-step')] = el; });
+      var raf = null, running = false;
+
+      function setNeut(x, y, rot, sx, sy){
+        neut.setAttribute('transform',
+          'translate('+x+','+y+') rotate('+(rot||0)+') scale('+(sx||1)+','+(sy||1)+')');
+      }
+      function setStep(name, cls){
+        Object.keys(stepsEls).forEach(function(k){
+          if(k===name){ stepsEls[k].className = 'st ' + cls; }
+        });
+      }
+      function markDone(name){ stepsEls[name].className = 'st done'; }
+      function resetSteps(){
+        Object.keys(stepsEls).forEach(function(k){ stepsEls[k].className='st'; });
+      }
+      function showVerdict(kind, title, text){
+        verdict.className = 'verdict show ' + kind;
+        verdict.innerHTML = '<b class="t"></b><p></p>';
+        verdict.querySelector('.t').textContent = title;
+        verdict.querySelector('p').textContent = text;
+      }
+      function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+      function lerp(a,b,t){ return a+(b-a)*t; }
+
+      function reset(){
+        if(raf) cancelAnimationFrame(raf);
+        running = false; runBtn.disabled = false;
+        setNeut(-60, 110, 0, 1, 1);
+        selLayer.setAttribute('opacity','0'); icamLayer.setAttribute('opacity','0'); cxLayer.setAttribute('opacity','0');
+        bacteria.setAttribute('opacity','1'); burst.setAttribute('opacity','0');
+        resetSteps(); verdict.className='verdict'; verdict.innerHTML='';
+      }
+      document.getElementById('resetBtn').addEventListener('click', reset);
+
+      function run(){
+        if(running) return;
+        reset(); running = true; runBtn.disabled = true;
+
+        /* Build phase list according to blockers */
+        var phases = [];
+        var failAt = null, failInfo = null;
+
+        phases.push({ step:'flow', dur:1500, fn:function(t){
+          setStep('flow','active');
+          var x = lerp(-60, 300, ease(t));
+          setNeut(x, 110 + Math.sin(t*14)*7, 0, 1, 1);
+          if(t>0.25) selLayer.setAttribute('opacity','1'); /* endothelium activated by TNF/IL-1 */
+          if(t>0.55) cxLayer.setAttribute('opacity','1');
+        }, end:function(){ markDone('flow'); }});
+
+        if(blocked.selectin || blocked.slex){
+          failAt = 'roll';
+          failInfo = blocked.slex
+            ? ['✕ Se acabó el viaje en el paso 1: no hay rodamiento (equivale a LAD-II)',
+               'Sin sialil-Lewis X en su superficie, el neutrófilo no tiene ligando para las selectinas endoteliales: pasa de largo a toda velocidad, arrastrado por el flujo. Es exactamente el defecto de LAD-II (transportador de GDP-fucosa, SLC35C1): sin fucosa no hay sialil-Lewis X. Las bacterias del tejido nunca reciben refuerzos.']
+            : ['✕ Se acabó el viaje en el paso 1: no hay rodamiento',
+               'Bloqueaste las selectinas E y P del endotelio. Sin esas uniones débiles y reversibles con PSGL-1/sialil-Lewis X, el neutrófilo no puede frenar ni rodar: el flujo lo arrastra fuera del campo de batalla. Primer paso roto, viaje terminado.'];
+          phases.push({ step:'roll', dur:1300, fn:function(t){
+            setStep('roll','failed');
+            var x = lerp(300, 980, t);
+            setNeut(x, 105 + Math.sin(t*10)*6, t*40, 1, 1);
+          }, end:function(){ finishFail(failAt, failInfo); }});
+          play(phases); return;
+        }
+
+        phases.push({ step:'roll', dur:2400, fn:function(t){
+          setStep('roll','active');
+          var x = lerp(300, 640, ease(t));
+          var y = lerp(112, 184, ease(t));
+          setNeut(x, y, t*300, 1, 1);
+        }, end:function(){ markDone('roll'); }});
+
+        if(blocked.cxcl8 || blocked.kindlin || blocked.cd18){
+          if(blocked.cxcl8){
+            failAt='activate';
+            failInfo=['✕ Rodó… pero nadie lo activó',
+              'Sin CXCL8 presentado en el endotelio no hay señal por CXCR1/CXCR2: las integrinas β2 nunca reciben la orden «inside-out» de pasar a alta afinidad. El neutrófilo sigue rodando hasta desprenderse y la corriente se lo lleva. Rodar sin activarse no sirve de nada.'];
+          } else if(blocked.kindlin){
+            failAt='activate';
+            failInfo=['✕ La señal llegó, pero la integrina no despertó (equivale a LAD-III)',
+              'CXCL8 sí activó su receptor, pero sin kindlin-3 (FERMT3) la integrina β2 no adopta la conformación de alta afinidad. Es LAD-III: integrinas presentes en cantidad normal, funcionalmente mudas — por eso también fallan las plaquetas y hay sangrado. El neutrófilo se desprende y sigue su camino.'];
+          } else {
+            failAt='adhere';
+            failInfo=['✕ Rueda, se activa… y no tiene con qué pegarse (equivale a LAD-I)',
+              'Sin la cadena β2 (CD18) no existen LFA-1 ni Mac-1 funcionales: no hay adhesión firme a ICAM-1. Es LAD-I en estado puro — el neutrófilo se desprende, y en el paciente esto se traduce en infecciones sin pus y caída tardía del cordón umbilical.'];
+          }
+          phases.push({ step: failAt, dur:1900, fn:function(t){
+            setStep(failAt,'failed');
+            var x = lerp(640, 830, ease(t));
+            var y = t<.6 ? 184 : lerp(184, 120, (t-.6)/.4);
+            setNeut(x, y, t*160, 1, 1);
+            if(blocked.cd18 || blocked.kindlin || blocked.cxcl8){ icamLayer.setAttribute('opacity','1'); }
+          }, end:function(){ finishFail(failAt, failInfo); }});
+          play(phases); return;
+        }
+
+        phases.push({ step:'activate', dur:900, fn:function(t){
+          setStep('activate','active');
+          cxLayer.setAttribute('opacity','1');
+          setNeut(640, 184, 300 + Math.sin(t*20)*4, 1, 1);
+        }, end:function(){ markDone('activate'); }});
+
+        phases.push({ step:'adhere', dur:1200, fn:function(t){
+          setStep('adhere','active');
+          icamLayer.setAttribute('opacity','1');
+          var s = lerp(1, .78, ease(t));
+          setNeut(648, lerp(184, 192, ease(t)), 0, lerp(1,1.18,ease(t)), s);
+        }, end:function(){ markDone('adhere'); }});
+
+        if(blocked.pecam){
+          failAt='diapedesis';
+          failInfo=['✕ Pegado al endotelio… y sin puerta de salida',
+            'La adhesión firme funcionó, pero sin PECAM-1 (CD31) en las uniones endoteliales el neutrófilo no completa la transmigración: queda varado sobre la pared del vaso mientras la infección avanza en el tejido. En la práctica, el bloqueo de PECAM-1/CD99 frena la diapédesis casi por completo.'];
+          phases.push({ step:'diapedesis', dur:1700, fn:function(t){
+            setStep('diapedesis','failed');
+            setNeut(648 + Math.sin(t*22)*5, 194, 0, 1.18, .78);
+          }, end:function(){
+            /* falls back into lumen */
+            var start = performance.now();
+            (function back(now){
+              var t = Math.min(1,(now-start)/700);
+              setNeut(lerp(648, 980, t), lerp(194, 110, t), t*90, 1, 1);
+              if(t<1) requestAnimationFrame(back); else finishFail(failAt, failInfo);
+            })(start);
+          }});
+          play(phases); return;
+        }
+
+        phases.push({ step:'diapedesis', dur:1700, fn:function(t){
+          setStep('diapedesis','active');
+          var y = lerp(192, 292, ease(t));
+          var squeeze = t<.5 ? lerp(1.18,.55,t*2) : lerp(.55,1,(t-.5)*2);
+          var sy = t<.5 ? lerp(.78,1.25,t*2) : lerp(1.25,1,(t-.5)*2);
+          setNeut(648, y, 0, squeeze, sy);
+        }, end:function(){ markDone('diapedesis'); }});
+
+        phases.push({ step:'chemotaxis', dur:2100, fn:function(t){
+          setStep('chemotaxis','active');
+          var x = lerp(648, 726, ease(t));
+          var y = lerp(292, 336, ease(t));
+          setNeut(x, y, Math.sin(t*16)*7, 1, 1);
+        }, end:function(){
+          bacteria.setAttribute('opacity','.25');
+          burst.setAttribute('opacity','1');
+          markDone('chemotaxis');
+          running = false; runBtn.disabled = false;
+          showVerdict('ok','✓ ¡Tejido defendido!',
+            'El neutrófilo ascendió por el gradiente de CXCL8, C5a, LTB4 y péptidos formilados bacterianos, fagocitó las bacterias y las destruyó en el fagolisosoma. Viaje completo: rodamiento → activación → adhesión firme → diapédesis → quimiotaxis. Ahora bloquea una molécula y comprueba qué etapa la necesita.');
+        }});
+
+        play(phases);
+      }
+
+      function play(phases){
+        var i = 0, start = performance.now();
+        function frame(now){
+          if(i >= phases.length){ running=false; runBtn.disabled=false; return; }
+          var ph = phases[i];
+          var t = Math.min(1, (now - start) / ph.dur);
+          ph.fn(t);
+          if(t >= 1){ ph.end && ph.end(); i++; start = now; if(i>=phases.length && running){ /* end handled by phase */ } }
+          if(i < phases.length || running) raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      function finishFail(step, info){
+        running = false; runBtn.disabled = false;
+        showVerdict('fail', info[0], info[1]);
+      }
+      runBtn.addEventListener('click', run);
+
+      /* ============ Clinical cases ============ */
+      document.querySelectorAll('.case').forEach(function(c){
+        var fb = c.querySelector('.fb');
+        c.querySelectorAll('.opt').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            c.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('correct','wrong'); });
+            if(btn.getAttribute('data-ok')==='1'){
+              btn.classList.add('correct');
+              fb.className='fb show ok';
+              fb.textContent='✓ Correcto. Fíjate en la triada: infecciones sin pus + leucocitosis + la pista específica del caso (cordón tardío, fenotipo Bombay o CD18 normal con sangrado).';
+            } else {
+              btn.classList.add('wrong');
+              fb.className='fb show no';
+              fb.textContent='✕ No es esa. Vuelve a la etapa que falla: ¿rodamiento, activación o adhesión? Cada LAD rompe exactamente una.';
+            }
+          });
+        });
+      });
+
+      /* ============ Quiz ============ */
+      var quiz = [
+        { q:'¿Qué par de citocinas, liberadas por macrófagos que detectaron PAMP, activa al endotelio en la inflamación aguda?',
+          opts:['IL-4 e IL-13','TNF-α e IL-1β','IFN-γ e IL-12','IL-10 y TGF-β'], ok:1,
+          fb:'TNF-α e IL-1β inducen E-selectina, ICAM-1 y VCAM-1 y la presentación de CXCL8: convierten al endotelio en zona de desembarco.' },
+        { q:'El rodamiento del neutrófilo depende de uniones débiles entre…',
+          opts:['LFA-1 e ICAM-1','Selectinas endoteliales y sialil-Lewis X / PSGL-1','PECAM-1 y PECAM-1','CXCR2 y CXCL8'], ok:1,
+          fb:'Las selectinas (P y E) se unen a carbohidratos sialil-Lewis X y a PSGL-1: uniones rápidas y reversibles, ideales para rodar sin detenerse.' },
+        { q:'¿Cómo pasa una integrina β2 a su estado de alta afinidad?',
+          opts:['Se sintetiza de novo en la membrana','La fosforila el complemento','Señalización inside-out desde CXCR1/2, con talina y kindlin-3','La corta una metaloproteasa'], ok:2,
+          fb:'La quimiocina activa su receptor acoplado a proteína G y la señal llega desde dentro (inside-out): talina y kindlin-3 se unen a la cola β y abren la integrina.' },
+        { q:'Un lactante con caída tardía del cordón, infecciones sin pus y leucocitosis persistente sugiere mutación en…',
+          opts:['SLC35C1 (LAD-II)','ITGB2 / CD18 (LAD-I)','NADPH oxidasa (EGC)','C3 del complemento'], ok:1,
+          fb:'Es el cuadro clásico de LAD-I: sin CD18 no hay integrinas β2, no hay adhesión firme, no hay neutrófilos en el tejido… y no hay pus.' },
+        { q:'Durante la diapédesis, la interacción homofílica clave en las uniones endoteliales es…',
+          opts:['ICAM-1 ↔ LFA-1','PECAM-1 (CD31) ↔ PECAM-1','E-selectina ↔ PSGL-1','VCAM-1 ↔ VLA-4'], ok:1,
+          fb:'PECAM-1 del neutrófilo se une a PECAM-1 de la unión endotelial (con ayuda de CD99 y las JAM) para abrirse paso entre las células.' }
+      ];
+      var quizBox = document.getElementById('quizBox');
+      var answered = 0, correctCount = 0;
+      quiz.forEach(function(item, qi){
+        var div = document.createElement('div');
+        div.className = 'quiz-q';
+        var h = document.createElement('h3'); h.textContent = (qi+1) + '. ' + item.q; div.appendChild(h);
+        var opts = document.createElement('div'); opts.className = 'opts';
+        item.opts.forEach(function(text, oi){
+          var b = document.createElement('button');
+          b.className = 'opt'; b.textContent = text;
+          b.addEventListener('click', function(){
+            if(div.getAttribute('data-done')) return;
+            div.setAttribute('data-done','1');
+            answered++;
+            var fb = div.querySelector('.fb');
+            if(oi === item.ok){
+              b.classList.add('correct'); correctCount++;
+              fb.className = 'fb show ok'; fb.textContent = '✓ ' + item.fb;
+            } else {
+              b.classList.add('wrong');
+              opts.children[item.ok].classList.add('correct');
+              fb.className = 'fb show no'; fb.textContent = '✕ ' + item.fb;
+            }
+            if(answered === quiz.length){
+              var s = document.getElementById('score');
+              s.className = 'score show';
+              s.textContent = 'Marcador final: ' + correctCount + ' / ' + quiz.length +
+                (correctCount === quiz.length ? ' — viaje perfecto, como un neutrófilo sano. 🎉' :
+                 correctCount >= 3 ? ' — buen viaje; repasa las etapas que fallaron arriba.' :
+                 ' — vuelve a la simulación y bloquea moléculas hasta que cada etapa quede clara.');
+            }
+          });
+          opts.appendChild(b);
+        });
+        div.appendChild(opts);
+        var fb = document.createElement('p'); fb.className = 'fb'; div.appendChild(fb);
+        quizBox.appendChild(div);
+      });
+    </script>
+  </body>
+</html>

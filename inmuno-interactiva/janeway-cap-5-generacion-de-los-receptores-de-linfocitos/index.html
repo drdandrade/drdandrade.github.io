@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Janeway Cap. 5: Generación de los receptores de linfocitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4;
+        --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+        --navy:#101c2c; --accent:#101c2c; --accent-ink:#ffffff;
+        --yellow:#ffd166;
+        --c1:#e14b3a; --c1bg:#fdecea;
+        --c2:#c77400; --c2fill:#e08a00; --c2bg:#fef3e2;
+        --c3:#6d4bd8; --c3bg:#efeafd;
+        --c4:#078475; --c4bg:#e0f4f1;
+        --bg2:var(--surface2); --card:var(--surface); --card2:var(--surface2);
+        --ink2:var(--muted); --ink3:#8494a7; --line2:#c3cdd7;
+        --v:var(--c4); --vbg:var(--c4bg);
+        --d:var(--c2); --dbg:var(--c2bg);
+        --j:var(--c3); --jbg:var(--c3bg);
+        --c:var(--muted); --cbg:var(--surface2);
+        --good:var(--c4); --goodbg:var(--c4bg);
+        --bad:var(--c1); --badbg:var(--c1bg);
+        --warn:var(--c2); --warnbg:var(--c2bg);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c;
+          --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+          --accent:#ffffff; --accent-ink:#101c2c;
+          --c1bg:#3a1e1a; --c2bg:#382a12; --c3bg:#261e4a; --c4bg:#10332f;
+          --ink3:#7186a0; --line2:#3a4f6a;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        line-height:1.6; font-size:16px; padding-bottom:0;
+        -webkit-font-smoothing:antialiased;
+      }
+      .mono{ font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 18px 8px; }
+      h1,h2,h3{ font-family:"Archivo","Manrope",system-ui,sans-serif; }
+
+      /* ---------- Hero ---------- */
+      .hero{ background:var(--navy); color:#ffffff; }
+      .hero-in{ max-width:1060px; margin:0 auto; padding:34px 18px 40px; }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+      .badge{
+        display:inline-flex; align-items:center; gap:7px;
+        font-size:.78rem; font-weight:700; letter-spacing:.02em;
+        padding:6px 12px; border-radius:999px; border:1px solid #35506e;
+        background:#182a40; color:#d6e2ef;
+      }
+      .badge.area{ background:var(--yellow); color:var(--navy); border-color:var(--yellow); }
+      .badge .dot{ width:8px; height:8px; border-radius:50%; background:var(--c4); }
+      .badge.area .dot{ background:var(--navy); }
+      h1{
+        font-size:clamp(1.9rem,8vw,5.2rem); line-height:.95; margin:0 0 14px;
+        font-weight:900; letter-spacing:-.02em; color:#ffffff;
+      }
+      h1 .hl{
+        display:block; font-family:"Lora",Georgia,serif; font-style:italic;
+        font-weight:600; letter-spacing:0; color:var(--yellow);
+      }
+      .lede{ font-size:clamp(1rem,2.4vw,1.15rem); color:#d6e2ef; max-width:62ch; margin:0 0 22px; }
+      .hero-stats{ display:flex; flex-wrap:wrap; gap:10px; }
+      .hstat{
+        background:#182a40; border:1px solid #35506e; border-radius:18px;
+        padding:12px 16px; min-width:132px; color:#ffffff;
+      }
+      .hstat:first-child{ box-shadow:0 20px 50px rgba(0,0,0,.35); }
+      .hstat b{ display:block; font-size:1.25rem; font-weight:700; letter-spacing:-.01em; }
+      .hstat span{ font-size:.76rem; color:#a9bccd; font-weight:600; }
+      .toc{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+      .toc a{
+        color:#ffffff; text-decoration:none; font-size:.86rem; font-weight:700;
+        background:#182a40; border:1px solid #35506e; border-radius:999px;
+        padding:8px 14px; min-height:2.25rem; display:inline-flex; align-items:center;
+      }
+      .toc a:hover{ border-color:var(--yellow); color:var(--yellow); }
+
+      /* ---------- Sections ---------- */
+      section{ margin-top:46px; }
+      .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:6px; flex-wrap:wrap; }
+      .sec-num{
+        font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--muted);
+      }
+      h2{ font-size:clamp(1.35rem,3.4vw,1.8rem); margin:0; letter-spacing:-.015em; font-weight:800; }
+      .sec-sub{ color:var(--ink2); max-width:68ch; margin:4px 0 18px; }
+      .card{
+        background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        padding:20px;
+      }
+      #simulador .card, #regla .card, #calculadora .card, #cdr3 .card, #exclusion .card{ border-radius:24px; }
+      .card + .card{ margin-top:16px; }
+      h3{ font-size:1.05rem; margin:0 0 8px; font-weight:800; }
+      p{ margin:0 0 10px; }
+      .small{ font-size:.86rem; color:var(--ink2); }
+      .tiny{ font-size:.78rem; color:var(--ink3); }
+
+      /* Panorama */
+      .ideas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+      .idea{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+      .idea:nth-child(1){ border-top:6px solid var(--c4); }
+      .idea:nth-child(2){ border-top:6px solid var(--c2fill); }
+      .idea:nth-child(3){ border-top:6px solid var(--c3); }
+      .idea:nth-child(4){ border-top:6px solid var(--muted); }
+      .idea .tag{
+        display:inline-block; font-family:"Archivo",sans-serif; font-size:.72rem; font-weight:800;
+        letter-spacing:.06em; text-transform:uppercase;
+        padding:3px 9px; border-radius:999px; margin-bottom:10px;
+      }
+      .idea h3{ font-size:1rem; }
+      .idea p{ font-size:.9rem; color:var(--ink2); margin:0; }
+      .tag.v{ background:var(--vbg); color:var(--v); } .tag.d{ background:var(--dbg); color:var(--d); }
+      .tag.j{ background:var(--jbg); color:var(--j); } .tag.c{ background:var(--cbg); color:var(--c); }
+      .chapmap{ margin-top:16px; }
+      .chapmap ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:6px 22px; }
+      .chapmap li{ display:flex; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.9rem; }
+      .chapmap .n{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--v); white-space:nowrap; }
+      .chapmap li span:last-child{ color:var(--ink2); }
+
+      /* Segment blocks / locus */
+      .segrow{ display:flex; align-items:stretch; gap:5px; flex-wrap:wrap; margin:14px 0 6px; }
+      .seg{
+        border-radius:8px; padding:8px 10px; font-family:"IBM Plex Mono",monospace;
+        font-size:.8rem; font-weight:600; text-align:center; min-width:52px;
+        display:flex; flex-direction:column; justify-content:center; gap:1px;
+        border:1.5px solid transparent; transition:transform .25s, opacity .25s;
+      }
+      .seg small{ font-weight:500; font-size:.66rem; opacity:.85; }
+      .seg.V{ background:var(--vbg); color:var(--v); border-color:color-mix(in srgb, var(--v) 35%, transparent); }
+      .seg.D{ background:var(--dbg); color:var(--d); border-color:color-mix(in srgb, var(--d) 35%, transparent); }
+      .seg.J{ background:var(--jbg); color:var(--j); border-color:color-mix(in srgb, var(--j) 35%, transparent); }
+      .seg.C{ background:var(--cbg); color:var(--c); border-color:color-mix(in srgb, var(--c) 35%, transparent); }
+      .seg.ghost{ opacity:.38; border-style:dashed; }
+      .seg.picked{ transform:translateY(-5px) scale(1.05); }
+      .seg.faded{ opacity:.22; }
+      .ellipsis{ align-self:center; color:var(--ink3); font-weight:700; padding:0 2px; }
+      .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+      .tabbtn{
+        font:inherit; font-weight:700; font-size:.9rem; cursor:pointer;
+        background:var(--card2); color:var(--ink2); border:1px solid var(--line2);
+        border-radius:999px; padding:8px 16px;
+      }
+      .tabbtn[aria-selected="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+      .locus-meta{ display:flex; flex-wrap:wrap; gap:8px 20px; font-size:.88rem; color:var(--ink2); margin-top:10px; }
+      .locus-meta b{ color:var(--ink); }
+
+      /* Buttons & controls */
+      .btn{
+        font:inherit; font-weight:700; font-size:.95rem; cursor:pointer; border-radius:999px;
+        padding:10px 20px; border:1px solid var(--line2); background:var(--card2); color:var(--ink);
+        display:inline-flex; align-items:center; gap:8px; justify-content:center;
+      }
+      .btn:hover{ border-color:var(--ink3); }
+      .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+      .btn.primary:hover{ filter:brightness(1.08); }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; }
+      .btn.sm{ padding:7px 14px; font-size:.86rem; }
+      label.ctl{ display:block; font-size:.86rem; font-weight:700; margin-bottom:6px; }
+      label.ctl output{ font-family:"IBM Plex Mono",monospace; color:var(--v); font-weight:600; }
+      input[type="range"]{ width:100%; accent-color:var(--c4); min-height:2.25rem; cursor:pointer; }
+      select{
+        font:inherit; font-size:.92rem; padding:8px 10px; border-radius:12px; width:100%;
+        border:1px solid var(--line2); background:var(--card); color:var(--ink);
+      }
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+      @media (max-width:720px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+
+      /* Simulator */
+      .sim-stage{
+        background:var(--card2); border:1px dashed var(--line2); border-radius:20px;
+        padding:16px; margin:14px 0; min-height:120px;
+      }
+      .steps{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 4px; }
+      .step{
+        font-size:.78rem; font-weight:700; padding:5px 11px; border-radius:999px;
+        background:var(--cbg); color:var(--c); border:1px solid transparent;
+      }
+      .step.on{ background:var(--navy); color:#ffffff; }
+      .step.done{ background:var(--goodbg); color:var(--good); }
+      .result-box{
+        border:1.5px solid var(--line2); border-radius:20px; padding:16px; margin-top:14px;
+        background:var(--card);
+      }
+      .result-box.prod{ border-color:var(--good); }
+      .result-box.nonprod{ border-color:var(--bad); }
+      .verdict{ font-weight:800; font-size:1rem; display:flex; align-items:center; gap:8px; }
+      .verdict .pill{ font-size:.74rem; padding:3px 10px; border-radius:999px; font-weight:700; }
+      .pill.ok{ background:var(--goodbg); color:var(--good); }
+      .pill.no{ background:var(--badbg); color:var(--bad); }
+      .seq{
+        font-family:"IBM Plex Mono",monospace; font-size:.92rem; word-break:break-all;
+        background:var(--card2); border:1px solid var(--line); border-radius:12px;
+        padding:12px 14px; line-height:1.9; margin:10px 0;
+      }
+      .seq .nv{ color:var(--v); font-weight:600; }
+      .seq .nd{ color:var(--d); font-weight:600; }
+      .seq .nj{ color:var(--j); font-weight:600; }
+      .seq .nn{ background:var(--warnbg); color:var(--warn); font-weight:600; border-radius:3px; padding:0 1px; }
+      .seq .stop{ background:var(--badbg); color:var(--bad); font-weight:700; border-radius:3px; padding:0 2px; }
+      .big-num{
+        font-family:"Archivo",sans-serif; font-weight:900; letter-spacing:-.01em;
+        font-size:clamp(1.5rem,4.5vw,2.2rem); line-height:1.15;
+      }
+      .stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:12px; }
+      .stat{ background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+      .stat b{ display:block; font-size:1.15rem; }
+      .stat span{ font-size:.76rem; color:var(--ink3); font-weight:600; }
+
+      /* CDR3 builder */
+      .aa-row{ display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+      .aa{
+        font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600;
+        background:var(--card2); border:1px solid var(--line); border-radius:7px;
+        padding:4px 7px; min-width:34px; text-align:center;
+      }
+      .aa small{ display:block; font-size:.6rem; color:var(--ink3); font-weight:500; }
+      .aa.stop{ background:var(--badbg); color:var(--bad); border-color:var(--bad); }
+      .toggle-row{ display:flex; align-items:center; gap:10px; padding:10px 0; }
+      .switch{ position:relative; width:52px; height:30px; flex:none; }
+      .switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+      .switch .track{
+        position:absolute; inset:0; border-radius:999px; background:var(--cbg);
+        border:1px solid var(--line2); transition:background .2s; pointer-events:none;
+      }
+      .switch .track::after{
+        content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%;
+        background:var(--card); border:1px solid var(--line2); transition:left .2s;
+      }
+      .switch input:checked + .track{ background:var(--c4); }
+      .switch input:checked + .track::after{ left:25px; }
+      .switch input:focus-visible + .track{ outline:2px solid var(--c4); outline-offset:2px; }
+
+      /* 12/23 */
+      .rss-pair{ display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:end; }
+      @media (max-width:560px){ .rss-pair{ grid-template-columns:1fr; } .rss-vs{ text-align:center; } }
+      .rss-vis{ display:flex; gap:3px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+      .rss-block{ height:20px; border-radius:4px; }
+      .rss-hept{ background:var(--ink3); width:34px; }
+      .rss-sp12{ background:var(--c2fill); width:44px; }
+      .rss-sp23{ background:var(--c3); width:78px; }
+      .rss-non{ background:var(--line2); width:30px; }
+      .feedback{ border-radius:16px; padding:14px 16px; margin-top:14px; font-size:.94rem; display:none; }
+      .feedback.show{ display:block; }
+      .feedback.ok{ background:var(--goodbg); color:var(--good); }
+      .feedback.no{ background:var(--badbg); color:var(--bad); }
+      .feedback.info{ background:var(--cbg); color:var(--ink); }
+      .feedback b{ display:block; margin-bottom:3px; }
+
+      /* Allelic exclusion */
+      .allele-track{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      @media (max-width:640px){ .allele-track{ grid-template-columns:1fr; } }
+      .allele{
+        border:1.5px solid var(--line2); border-radius:20px; padding:14px; background:var(--card2);
+        min-height:118px;
+      }
+      .allele.active{ border-color:var(--c4); background:var(--card); }
+      .allele.locked{ opacity:.55; }
+      .allele h4{ margin:0 0 6px; font-size:.92rem; font-family:"Archivo",sans-serif; font-weight:800; }
+      .allele .st{ font-size:.88rem; color:var(--ink2); }
+
+      /* Quiz */
+      .q{ border:1px solid var(--line); border-radius:20px; padding:16px; margin-bottom:14px; background:var(--card); }
+      .q p.qtext{ font-weight:700; margin-bottom:10px; }
+      .opts{ display:grid; gap:8px; }
+      .opt{
+        font:inherit; text-align:left; font-size:.93rem; cursor:pointer;
+        background:var(--card2); border:1px solid var(--line2); border-radius:16px; padding:11px 14px;
+        display:flex; gap:10px; align-items:flex-start; width:100%;
+      }
+      .opt:hover{ border-color:var(--ink3); }
+      .opt .k{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--ink3); flex:none; }
+      .opt.correct{ background:var(--goodbg); border-color:var(--good); color:var(--good); }
+      .opt.correct .k{ color:var(--good); }
+      .opt.wrong{ background:var(--badbg); border-color:var(--bad); color:var(--bad); }
+      .opt.wrong .k{ color:var(--bad); }
+      .opt:disabled{ cursor:default; opacity:.92; }
+      .q .why{ display:none; margin-top:10px; font-size:.88rem; color:var(--ink2); background:var(--card2); border-radius:12px; padding:10px 12px; }
+      .q .why.show{ display:block; }
+      .scorebar{
+        display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+        background:var(--navy); color:#ffffff; border-radius:20px; padding:14px 18px; margin-bottom:16px;
+      }
+      .scorebar .btn{ background:#182a40; color:#ffffff; border-color:#35506e; }
+      .scorebar .btn:hover{ border-color:var(--yellow); color:var(--yellow); }
+      .scorebar b{ font-size:1.2rem; }
+
+      /* Cases */
+      details.case{
+        background:var(--card); border:1px solid var(--line); border-radius:20px;
+        padding:6px 20px;
+      }
+      details.case + details.case{ margin-top:12px; }
+      details.case summary{
+        cursor:pointer; font-weight:700; font-size:1rem; padding:12px 0; list-style:none;
+        display:flex; justify-content:space-between; align-items:center; gap:12px;
+      }
+      details.case summary::-webkit-details-marker{ display:none; }
+      details.case summary .chev{ color:var(--ink3); transition:transform .2s; font-size:1.2rem; }
+      details.case[open ] summary .chev{ transform:rotate(90deg); }
+      details.case .body{ padding-bottom:16px; color:var(--ink2); font-size:.94rem; }
+      details.case .body b{ color:var(--ink); }
+      .gene-chip{
+        font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600;
+        background:var(--jbg); color:var(--j); padding:3px 9px; border-radius:999px; white-space:nowrap;
+      }
+
+      footer{ margin-top:56px; background:var(--navy); color:#cbd8e6; }
+      .foot-in{
+        max-width:1060px; margin:0 auto;
+        padding:24px 18px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+      }
+      footer .fbadges{ display:flex; gap:8px; flex-wrap:wrap; }
+      footer .tiny{ color:#9fb0c3; }
+      .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-in">
+        <div class="badges">
+          <span class="badge area"><span class="dot"></span>Área · Inmuno Interactiva</span>
+          <span class="badge">Janeway · Immunobiology · 10ª ed.</span>
+          <span class="badge">Capítulo 5</span>
+        </div>
+        <h1>Generación de los receptores de <span class="hl">linfocitos</span></h1>
+        <p class="lede">Cada linfocito B y T fabrica su receptor recortando y pegando segmentos génicos al azar: la recombinación V(D)J. En este capítulo juegas con esa maquinaria — recombinas loci reales, calculas la diversidad combinatoria, construyes CDR3 nucleótido a nucleótido y compruebas por qué casi todos los intentos fracasan.</p>
+        <div class="hero-stats">
+          <div class="hstat"><b class="mono">≈2.6 × 10⁶</b><span>anticuerpos distintos solo por combinación V·D·J</span></div>
+          <div class="hstat"><b class="mono">&gt;10¹¹</b><span>repertorio teórico al sumar la diversidad de unión</span></div>
+          <div class="hstat"><b class="mono">2 de 3</b><span>reordenamientos son no productivos (fuera de marco)</span></div>
+          <div class="hstat"><b class="mono">1</b><span>sola especificidad por linfocito: exclusión alélica</span></div>
+        </div>
+        <nav class="toc" aria-label="Contenido del capítulo">
+          <a href="#panorama">Panorama</a>
+          <a href="#locus">Los loci</a>
+          <a href="#simulador">Simulador V(D)J</a>
+          <a href="#regla">Regla 12/23</a>
+          <a href="#calculadora">Calculadora de diversidad</a>
+          <a href="#cdr3">Constructor de CDR3</a>
+          <a href="#exclusion">Exclusión alélica</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#clinica">Clínica</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ============ PANORAMA ============ -->
+      <section id="panorama">
+        <div class="sec-head"><span class="sec-num">5.0</span><h2>Panorama del capítulo</h2></div>
+        <p class="sec-sub">El problema central: el genoma no puede guardar un gen completo para cada uno de los millones de antígenos posibles. La solución evolutiva es un sistema combinatorio que ensambla receptores a partir de piezas, durante el desarrollo de cada linfocito.</p>
+        <div class="ideas">
+          <div class="idea">
+            <span class="tag v">PIEZAS</span>
+            <h3>Genes en segmentos</h3>
+            <p>Los loci de inmunoglobulinas y del TCR guardan decenas de segmentos V, D y J separados en la línea germinal. Ningún segmento por sí solo codifica un receptor: hay que unirlos por recombinación somática.</p>
+          </div>
+          <div class="idea">
+            <span class="tag d">CORTE Y PEGADO</span>
+            <h3>RAG + regla 12/23</h3>
+            <p>Las endonucleasas RAG-1/RAG-2 reconocen las secuencias señal de recombinación (RSS) que flanquean cada segmento y cortan el ADN. La regla 12/23 garantiza que las uniones ocurran solo entre tipos de segmento compatibles y en el orden correcto.</p>
+          </div>
+          <div class="idea">
+            <span class="tag j">AZAR ÚTIL</span>
+            <h3>Diversidad de unión</h3>
+            <p>Al unir los extremos, la exonucleasa recorta bases, se añaden nucleótidos P y la TdT inserta nucleótidos N al azar. Ese «ruido» en las uniones — concentrado en la CDR3 — multiplica la diversidad millones de veces.</p>
+          </div>
+          <div class="idea">
+            <span class="tag c">CONTROL</span>
+            <h3>Una célula, un receptor</h3>
+            <p>Si un reordenamiento es productivo, la célula detiene la recombinación en el otro alelo (exclusión alélica). Cada linfocito expresa un único receptor, condición necesaria para la selección clonal.</p>
+          </div>
+        </div>
+
+        <div class="card chapmap">
+          <h3>Mapa del capítulo (Janeway, 10ª ed.)</h3>
+          <ol>
+            <li><span class="n">5-1</span><span>Descubrimiento de las regiones variable y constante de los anticuerpos</span></li>
+            <li><span class="n">5-2</span><span>Organización de los genes de inmunoglobulina en la línea germinal</span></li>
+            <li><span class="n">5-3</span><span>La recombinación somática genera las regiones variables</span></li>
+            <li><span class="n">5-4</span><span>Mecanismo de la recombinación: RSS, RAG y reparación del ADN</span></li>
+            <li><span class="n">5-5</span><span>La diversidad combinatoria y de unión del repertorio de anticuerpos</span></li>
+            <li><span class="n">5-6</span><span>Exclusión alélica y expresión de un solo receptor por célula</span></li>
+            <li><span class="n">5-7</span><span>Los genes del TCR: organización análoga a la de las inmunoglobulinas</span></li>
+            <li><span class="n">5-8</span><span>Diversidad del TCR sin hipermutación somática</span></li>
+            <li><span class="n">5-9</span><span>Perspectiva: hipermutación somática y cambio de clase (cap. 10)</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ LOCUS ============ -->
+      <section id="locus">
+        <div class="sec-head"><span class="sec-num">5-2</span><h2>Los loci: piezas en la línea germinal</h2></div>
+        <p class="sec-sub">Elige un locus y observa cómo se organiza en el cromosoma antes de la recombinación. Las cadenas con segmento D (pesada y TCR-β) recombinan en dos pasos: primero D→J, después V→DJ. Las cadenas sin D (ligeras y TCR-α) unen V→J directamente.</p>
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="Locus" id="locusTabs"></div>
+          <div id="locusView"></div>
+        </div>
+      </section>
+
+      <!-- ============ SIMULADOR ============ -->
+      <section id="simulador">
+        <div class="sec-head"><span class="sec-num">5-3</span><h2>Simulador de recombinación V(D)J</h2></div>
+        <p class="sec-sub">Pulsa «Recombinar» y la maquinaria hace su trabajo: RAG reconoce las RSS, escinde el ADN intermedio en un círculo episomal, y la unión se sella con recortes y nucleótidos N. Como en la médula ósea real, la mayoría de los intentos salen fuera de marco.</p>
+        <div class="card">
+          <div class="grid2" style="align-items:end">
+            <div>
+              <label class="ctl" for="simLocus">Locus a recombinar</label>
+              <select id="simLocus"></select>
+            </div>
+            <button class="btn primary" id="simBtn" type="button">✂ Recombinar este locus</button>
+          </div>
+          <div class="steps" id="simSteps" aria-hidden="true">
+            <span class="step" data-s="0">1 · RAG se une a las RSS</span>
+            <span class="step" data-s="1">2 · Sinapsis y corte</span>
+            <span class="step" data-s="2">3 · Apertura de horquillas (Artemis)</span>
+            <span class="step" data-s="3">4 · TdT añade nucleótidos N</span>
+            <span class="step" data-s="4">5 · Ligación de la unión codificante</span>
+          </div>
+          <div class="sim-stage" id="simStage">
+            <p class="small" style="margin:0">El locus en línea germinal aparecerá aquí. Pulsa «Recombinar» para ver cómo se escinde el ADN entre los segmentos elegidos y se forma la unión V(D)J.</p>
+          </div>
+          <div id="simResult"></div>
+          <div class="stat-grid">
+            <div class="stat"><b class="mono" id="statTries">0</b><span>reordenamientos intentados</span></div>
+            <div class="stat"><b class="mono" id="statProd">0</b><span>productivos en esta sesión</span></div>
+            <div class="stat"><b class="mono" id="statUnique">0</b><span>CDR3 únicas generadas</span></div>
+            <div class="stat"><b class="mono" id="statTheory">—</b><span>combinaciones posibles del locus</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REGLA 12/23 ============ -->
+      <section id="regla">
+        <div class="sec-head"><span class="sec-num">5-4</span><h2>La regla 12/23: ¿pueden unirse?</h2></div>
+        <p class="sec-sub">Cada RSS consta de un heptámero y un nonámero separados por un espaciador de 12 o de 23 pares de bases (≈1 o 2 vueltas de la hélice). RAG solo corta entre una RSS-12 y una RSS-23. Elige dos extremos y comprueba si la recombinación está permitida.</p>
+        <div class="card">
+          <div class="rss-pair">
+            <div>
+              <label class="ctl" for="rssA">Extremo A</label>
+              <select id="rssA"></select>
+              <div class="rss-vis" id="rssVisA" aria-hidden="true"></div>
+            </div>
+            <div class="rss-vs mono" style="font-weight:700; color:var(--ink3); padding-bottom:10px">+</div>
+            <div>
+              <label class="ctl" for="rssB">Extremo B</label>
+              <select id="rssB"></select>
+              <div class="rss-vis" id="rssVisB" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn primary" id="rssCheck" type="button">Comprobar recombinación</button>
+            <button class="btn" id="rssRandom" type="button">Par al azar</button>
+          </div>
+          <div class="feedback" id="rssFeedback" role="status"></div>
+          <p class="tiny" style="margin-top:14px">Detalle fino del locus de cadena pesada: los segmentos DH tienen RSS-12 en ambos lados y los VH y JH tienen RSS-23, así la regla 12/23 impide la unión directa V→J y obliga a incluir un segmento D. En el TCR-β ocurre lo mismo; además existe la «regla más allá de 12/23» que restringe qué RSS concretas puede usar RAG en cada locus.</p>
+        </div>
+      </section>
+
+      <!-- ============ CALCULADORA ============ -->
+      <section id="calculadora">
+        <div class="sec-head"><span class="sec-num">5-5</span><h2>Calculadora de diversidad combinatoria</h2></div>
+        <p class="sec-sub">La diversidad combinatoria es una multiplicación simple: segmentos V × D × J. Mueve los controles o carga los valores humanos reales del Janeway y observa cómo crece el producto; después añade la diversidad de unión y el emparejamiento entre cadenas.</p>
+        <div class="card">
+          <div class="tabs" id="calcPresets" aria-label="Valores predefinidos"></div>
+          <div class="grid3" style="margin-top:8px">
+            <div>
+              <label class="ctl" for="calcV">Segmentos V · <output id="outV">51</output></label>
+              <input type="range" id="calcV" min="1" max="120" value="51" />
+            </div>
+            <div>
+              <label class="ctl" for="calcD">Segmentos D · <output id="outD">27</output></label>
+              <input type="range" id="calcD" min="0" max="40" value="27" />
+            </div>
+            <div>
+              <label class="ctl" for="calcJ">Segmentos J · <output id="outJ">6</output></label>
+              <input type="range" id="calcJ" min="1" max="65" value="6" />
+            </div>
+          </div>
+          <div class="grid2" style="margin-top:6px">
+            <div>
+              <div class="toggle-row">
+                <span class="switch"><input type="checkbox" id="calcPair" /><span class="track"></span></span>
+                <label for="calcPair" style="font-weight:600; font-size:.92rem">Emparejar con la segunda cadena <span class="small">(p. ej. cadena ligera: ×320)</span></label>
+              </div>
+              <div class="toggle-row">
+                <span class="switch"><input type="checkbox" id="calcJunc" checked /><span class="track"></span></span>
+                <label for="calcJunc" style="font-weight:600; font-size:.92rem">Diversidad de unión <span class="small">(recorte + P + N)</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="ctl" for="calcJuncPow">Factor de unión · <output id="outJuncPow">×10⁷</output></label>
+              <input type="range" id="calcJuncPow" min="3" max="9" value="7" />
+              <p class="tiny" style="margin:0">La diversidad de unión se estima que multiplica el repertorio combinatorio por un factor enorme, concentrado en la CDR3.</p>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--line); margin-top:14px; padding-top:16px">
+            <p class="small" style="margin:0 0 2px">Receptores distintos estimados</p>
+            <p class="big-num" id="calcTotal">—</p>
+            <p class="small" id="calcBreakdown" style="margin:0"></p>
+            <p class="small" id="calcNote" style="margin-top:8px"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CDR3 BUILDER ============ -->
+      <section id="cdr3">
+        <div class="sec-head"><span class="sec-num">5-6</span><h2>Constructor de CDR3: la diversidad de unión</h2></div>
+        <p class="sec-sub">La CDR3 se forma justo en las uniones. Aquí partes de una unión germinal fija y decides cuánto recorta la exonucleasa, si se conservan los nucleótidos P de las horquillas y cuántos nucleótidos N inserta la TdT. Cada cambio reescribe la proteína.</p>
+        <div class="card">
+          <div class="grid2">
+            <div>
+              <label class="ctl" for="trimV">Recorte exonucleasa en V · <output id="outTrimV">0 nt</output></label>
+              <input type="range" id="trimV" min="0" max="5" value="1" />
+              <label class="ctl" for="trimJ">Recorte exonucleasa en J · <output id="outTrimJ">0 nt</output></label>
+              <input type="range" id="trimJ" min="0" max="5" value="1" />
+              <label class="ctl" for="nAdd">Nucleótidos N (TdT) entre V y J · <output id="outN">0 nt</output></label>
+              <input type="range" id="nAdd" min="0" max="12" value="4" />
+              <div class="toggle-row">
+                <span class="switch"><input type="checkbox" id="pNucl" checked /><span class="track"></span></span>
+                <label for="pNucl" style="font-weight:600; font-size:.92rem">Nucleótidos P <span class="small">(apertura asimétrica de la horquilla)</span></label>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+                <button class="btn primary sm" id="cdrRandom" type="button">Nueva secuencia N al azar</button>
+                <button class="btn sm" id="cdrReset" type="button">Unión germinal</button>
+              </div>
+            </div>
+            <div>
+              <p class="small" style="margin:0 0 4px; font-weight:600">ADN de la unión (V ··· J)</p>
+              <div class="seq" id="cdrSeq" aria-live="polite"></div>
+              <p class="small" style="margin:0 0 4px; font-weight:600">Traducción en el marco de V</p>
+              <div class="aa-row" id="cdrAA"></div>
+              <div id="cdrVerdict" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <p class="tiny" style="margin-top:14px">Secuencia germinal didáctica basada en el extremo 3′ de un segmento VH (…TGT GCG AGA) y el extremo 5′ de un segmento JH (TGG GGT CAA GGA…). Los nucleótidos N se muestran resaltados.</p>
+        </div>
+      </section>
+
+      
+
+      <!-- ============ EXCLUSIÓN ALÉLICA ============ -->
+      <section id="exclusion">
+        <div class="sec-head"><span class="sec-num">5-7</span><h2>Exclusión alélica: dos oportunidades</h2></div>
+        <p class="sec-sub">Cada linfocito tiene dos alelos del locus. Reordena primero uno: si la unión es productiva (en marco, sin codones de paro), la señal del pre-receptor apaga RAG y el otro alelo queda intacto. Si fracasa, se intenta con el segundo alelo; si ambos fracasan, la célula muere por apoptosis.</p>
+        <div class="card">
+          <div class="allele-track">
+            <div class="allele" id="allele1">
+              <h4>Alelo 1 <span class="tiny">(cromosoma materno)</span></h4>
+              <p class="st">En línea germinal, sin reordenar.</p>
+            </div>
+            <div class="allele" id="allele2">
+              <h4>Alelo 2 <span class="tiny">(cromosoma paterno)</span></h4>
+              <p class="st">En línea germinal, sin reordenar.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center">
+            <button class="btn primary" id="exclBtn" type="button">Desarrollar un linfocito</button>
+            <button class="btn" id="exclBatch" type="button">Simular 100 linfocitos</button>
+            <span class="small" id="exclMsg" role="status"></span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><b class="mono" id="exclOne">—</b><span>sobreviven con el alelo 1</span></div>
+            <div class="stat"><b class="mono" id="exclTwo">—</b><span>sobreviven con el alelo 2</span></div>
+            <div class="stat"><b class="mono" id="exclDead">—</b><span>mueren (doble fracaso)</span></div>
+            <div class="stat"><b class="mono" id="exclAlive">—</b><span>supervivencia total</span></div>
+          </div>
+          <p class="tiny" style="margin-top:12px">Modelo simplificado: cada reordenamiento tiene ≈1/3 de probabilidad de ser productivo (marco correcto). En la realidad la célula también puede editar el receptor (receptor editing) en la cadena ligera antes de morir.</p>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ ============ -->
+      <section id="quiz">
+        <div class="sec-head"><span class="sec-num">Quiz</span><h2>Comprueba lo aprendido</h2></div>
+        <p class="sec-sub">Cinco preguntas del capítulo. Responde y recibe la explicación al instante.</p>
+        <div class="scorebar">
+          <span>Puntuación</span>
+          <b class="mono"><span id="quizScore">0</span> / 5</b>
+          <button class="btn sm" id="quizReset" type="button">Reiniciar quiz</button>
+        </div>
+        <div id="quizBox"></div>
+      </section>
+
+      <!-- ============ CLÍNICA ============ -->
+      <section id="clinica">
+        <div class="sec-head"><span class="sec-num">Clínica</span><h2>Cuando la maquinaria falla</h2></div>
+        <p class="sec-sub">Las inmunodeficiencias por defectos de recombinación son la prueba clínica de este capítulo: sin RAG no hay receptores, y sin receptores no hay linfocitos B ni T.</p>
+
+        <details class="case">
+          <summary><span>Niña de 4 meses con infecciones graves y ausencia de linfocitos B y T</span><span class="gene-chip">RAG1 / RAG2</span><span class="chev">›</span></summary>
+          <div class="body">
+            <p><b>Diagnóstico:</b> inmunodeficiencia combinada grave (SCID) T−B−NK+ por mutaciones nulas en <b>RAG1 o RAG2</b>.</p>
+            <p><b>Mecanismo:</b> sin la endonucleasa RAG no se inicia ningún reordenamiento V(D)J. Los precursores de linfocitos B y T se detienen en su desarrollo; las células NK, que no reordenan receptores de antígeno, son normales — de ahí el patrón T−B−NK+.</p>
+            <p><b>Clave:</b> es la demostración humana de que la recombinación V(D)J es absolutamente necesaria para la inmunidad adaptativa. Tratamiento: trasplante de progenitores hematopoyéticos.</p>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span>Lactante con eritrodermia, linfadenopatías, eosinofilia y linfocitos T oligoclonales</span><span class="gene-chip">RAG hipomórfico</span><span class="chev">›</span></summary>
+          <div class="body">
+            <p><b>Diagnóstico:</b> síndrome de Omenn, causado por mutaciones <b>hipomórficas</b> (con actividad residual) en RAG1/RAG2.</p>
+            <p><b>Mecanismo:</b> la recombinación no es nula sino muy ineficiente: solo unos pocos clones T logran reordenamientos productivos y se expanden. Esos clones, mal seleccionados, infiltran piel e intestino y producen el cuadro autoinmune/inflamatorio con IgE elevada y ausencia de linfocitos B.</p>
+            <p><b>Clave:</b> contrasta con el SCID clásico: actividad RAG parcial = pocos receptores, repertorio restringido y desregulación.</p>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span>SCID T−B−NK+ con sensibilidad extrema a la radiación ionizante</span><span class="gene-chip">DCLRE1C · Artemis</span><span class="chev">›</span></summary>
+          <div class="body">
+            <p><b>Diagnóstico:</b> SCID radiosensible por deficiencia de <b>Artemis</b> (gen DCLRE1C).</p>
+            <p><b>Mecanismo:</b> tras el corte de RAG, los extremos codificantes quedan sellados en horquillas (hairpins). Artemis, activada por DNA-PKcs, abre esas horquillas y permite generar los nucleótidos P y la unión. Sin Artemis, la unión codificante no se completa — y tampoco se reparan bien las roturas de doble cadena inducidas por radiación, lo que explica la radiosensibilidad.</p>
+            <p><b>Clave:</b> la recombinación V(D)J usa la vía general de reparación NHEJ; por eso varios defectos de NHEJ (Artemis, DNA-PKcs, ligasa IV) se presentan como SCID.</p>
+          </div>
+        </details>
+      </section>
+
+    </div>
+
+    <footer>
+      <div class="foot-in">
+        <div class="fbadges">
+          <span class="badge area"><span class="dot"></span>Área · Inmuno Interactiva</span>
+          <span class="badge">Janeway · Immunobiology · 10ª ed. · Capítulo 5</span>
+        </div>
+        <span class="tiny">Serie por capítulos · Siguiente: Cap. 6 — Presentación de antígeno</span>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+      var $ = function(id){ return document.getElementById(id); };
+      var BASES = ["A","C","G","T"];
+      function randBase(){ return BASES[Math.floor(Math.random()*4)]; }
+      function randSeq(n){ var s=""; for(var i=0;i<n;i++) s+=randBase(); return s; }
+      function fmt(n){
+        if(n >= 1e6 || n <= -1e6){
+          var exp = Math.floor(Math.log10(n));
+          var mant = n / Math.pow(10, exp);
+          return mant.toFixed(2).replace(".", ",") + " × 10" + sup(exp);
+        }
+        return n.toLocaleString("es-MX");
+      }
+      function sup(n){
+        var map = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+        return String(n).split("").map(function(ch){ return map[ch] || ch; }).join("");
+      }
+      var CODON = (function(){
+        var bases = ["T","C","A","G"], table = {}, aas =
+          "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+        var i = 0;
+        bases.forEach(function(a){ bases.forEach(function(b){ bases.forEach(function(c){
+          table[a+b+c] = aas[i++]; }); }); });
+        return table;
+      })();
+      var AA3 = {A:"Ala",R:"Arg",N:"Asn",D:"Asp",C:"Cys",Q:"Gln",E:"Glu",G:"Gly",H:"His",I:"Ile",L:"Leu",K:"Lys",M:"Met",F:"Phe",P:"Pro",S:"Ser",T:"Thr",W:"Trp",Y:"Tyr",V:"Val","*":"Paro"};
+      function translate(dna){
+        var out = [];
+        for(var i=0;i+3<=dna.length;i+=3){
+          var aa = CODON[dna.substr(i,3)] || "?";
+          out.push(aa);
+        }
+        return out;
+      }
+
+      /* ================= LOCI ================= */
+      var LOCI = {
+        igh: { name:"Cadena pesada · IgH", chr:"Cromosoma 14", hasD:true,
+          V:{label:"VH", n:51}, D:{label:"DH", n:27}, J:{label:"JH", n:6}, C:"Cμ · Cδ · Cγ · Cα · Cε",
+          note:"Recombinación en dos pasos en el linfocito pro-B: primero DH→JH y después VH→DJH. Es el primer locus que se reordena en el desarrollo B." },
+        igk: { name:"Cadena ligera κ · Igκ", chr:"Cromosoma 2", hasD:false,
+          V:{label:"Vκ", n:40}, D:null, J:{label:"Jκ", n:5}, C:"Cκ",
+          note:"Un solo paso: Vκ→Jκ en el linfocito pre-B, tras el éxito de la cadena pesada. Si fracasa en ambos alelos, la célula puede editar el receptor o pasar al locus λ." },
+        igl: { name:"Cadena ligera λ · Igλ", chr:"Cromosoma 22", hasD:false,
+          V:{label:"Vλ", n:30}, D:null, J:{label:"Jλ", n:4}, C:"Cλ",
+          note:"Locus de reserva de las cadenas ligeras: se reordena cuando κ no produjo una cadena funcional. Cada segmento Jλ va seguido de su propio segmento Cλ." },
+        tcrb:{ name:"Cadena β del TCR", chr:"Cromosoma 7", hasD:true,
+          V:{label:"Vβ", n:52}, D:{label:"Dβ", n:2}, J:{label:"Jβ", n:13}, C:"Cβ1 · Cβ2",
+          note:"Análogo a la cadena pesada: Dβ→Jβ y luego Vβ→DJβ en el timocito doble negativo. El éxito se comprueba con el pre-TCR (cadena pTα)." },
+        tcra:{ name:"Cadena α del TCR", chr:"Cromosoma 14", hasD:false,
+          V:{label:"Vα", n:70}, D:null, J:{label:"Jα", n:61}, C:"Cα",
+          note:"Su enorme familia Jα (61 segmentos) permite múltiples intentos sucesivos de reordenamiento en el mismo alelo: la exclusión alélica del TCR-α es laxa. El locus δ está anidado dentro de este locus." }
+      };
+      var LOCUS_ORDER = ["igh","igk","igl","tcrb","tcra"];
+
+      function segBlocks(locus, picked){
+        var html = "";
+        function group(seg, cls, count){
+          if(!seg) return;
+          var show = Math.min(seg.n, 6);
+          for(var i=1;i<=show;i++){
+            var isPick = picked && picked[cls] === i;
+            html += '<div class="seg '+cls+(isPick?' picked':'')+'">'+seg.label+" "+i+"<small>"+(cls==="V"?"variable":cls==="D"?"diversidad":cls==="J"?"unión":"")+"</small></div>";
+          }
+          if(seg.n > show){
+            html += '<div class="ellipsis">···</div>';
+            var lastPick = picked && picked[cls] === seg.n;
+            html += '<div class="seg '+cls+(lastPick?' picked':'')+'">'+seg.label+" "+seg.n+"<small>de "+seg.n+"</small></div>";
+          }
+        }
+        group(locus.V, "V");
+        if(locus.hasD) group(locus.D, "D");
+        group(locus.J, "J");
+        html += '<div class="seg C">'+locus.C.split(" · ")[0]+'<small>constante</small></div>';
+        if(locus.C.indexOf("·") > -1) html += '<div class="ellipsis">···</div><div class="seg C">'+locus.C.split("·").pop().trim()+'<small>constante</small></div>';
+        return html;
+      }
+      function locusCombos(l){
+        return l.V.n * (l.hasD ? l.D.n : 1) * l.J.n;
+      }
+
+      var locusTabs = $("locusTabs"), locusView = $("locusView"), currentLocus = "igh";
+      LOCUS_ORDER.forEach(function(key){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "tabbtn"; b.textContent = LOCI[key].name;
+        b.setAttribute("role","tab");
+        b.setAttribute("aria-selected", key === currentLocus ? "true" : "false");
+        b.addEventListener("click", function(){
+          currentLocus = key;
+          Array.prototype.forEach.call(locusTabs.children, function(x){ x.setAttribute("aria-selected","false"); });
+          b.setAttribute("aria-selected","true");
+          renderLocus();
+        });
+        locusTabs.appendChild(b);
+      });
+      function renderLocus(){
+        var l = LOCI[currentLocus];
+        var combos = locusCombos(l);
+        locusView.innerHTML =
+          '<div class="segrow">' + segBlocks(l, null) + '</div>' +
+          '<div class="locus-meta">' +
+            '<span><b>' + l.chr + '</b></span>' +
+            '<span>Segmentos funcionales: <b>' + l.V.n + ' V' + (l.hasD ? ' · ' + l.D.n + ' D' : '') + ' · ' + l.J.n + ' J</b></span>' +
+            '<span>Combinaciones: <b class="mono">' + fmt(combos) + '</b></span>' +
+            '<span>Región constante: <b>' + l.C + '</b></span>' +
+          '</div>' +
+          '<p class="small" style="margin:10px 0 0">' + l.note + '</p>';
+      }
+      renderLocus();
+
+      /* ================= SIMULADOR ================= */
+      var simLocusSel = $("simLocus");
+      LOCUS_ORDER.forEach(function(key){
+        var o = document.createElement("option");
+        o.value = key; o.textContent = LOCI[key].name + " (" + LOCI[key].chr.toLowerCase() + ")";
+        simLocusSel.appendChild(o);
+      });
+      var simState = { tries:0, prod:0, seen:{} };
+      function updateSimStats(){
+        $("statTries").textContent = simState.tries;
+        $("statProd").textContent = simState.prod;
+        $("statUnique").textContent = Object.keys(simState.seen).length;
+        $("statTheory").textContent = fmt(locusCombos(LOCI[simLocusSel.value]));
+      }
+      simLocusSel.addEventListener("change", updateSimStats);
+      updateSimStats();
+
+      function pickSegment(seg){ return 1 + Math.floor(Math.random() * seg.n); }
+
+      function buildJunction(locus){
+        // DNA didáctico: extremo V + N + [D] + N + extremo J, con recorte aleatorio.
+        var vTail = "TATTACTGTGCGAGA";            // …YYCAR (extremo 3' de V)
+        var jHead = "TGGGGTCAAGGAACCCTGGTC";       // WGQG… (extremo 5' de J)
+        var dCore = "GGATATAGCAGCTACGAT";          // segmento D ilustrativo
+        var trimV = Math.floor(Math.random()*5);
+        var trimJ = Math.floor(Math.random()*5);
+        var trimD1 = Math.floor(Math.random()*4), trimD2 = Math.floor(Math.random()*4);
+        var parts = [];
+        var vPart = vTail.slice(0, vTail.length - trimV);
+        parts.push({t:vPart, cls:"nv"});
+        var n1 = randSeq(Math.floor(Math.random()*7));
+        if(n1) parts.push({t:n1, cls:"nn"});
+        if(locus.hasD){
+          var dPart = dCore.slice(trimD1, dCore.length - trimD2);
+          if(dPart) parts.push({t:dPart, cls:"nd"});
+          var n2 = randSeq(Math.floor(Math.random()*7));
+          if(n2) parts.push({t:n2, cls:"nn"});
+        }
+        var jPart = jHead.slice(trimJ);
+        parts.push({t:jPart, cls:"nj"});
+        var dna = parts.map(function(p){ return p.t; }).join("");
+        return { parts:parts, dna:dna };
+      }
+
+      var simTimer = null;
+      $("simBtn").addEventListener("click", function(){
+        var key = simLocusSel.value, locus = LOCI[key];
+        var btn = $("simBtn");
+        btn.disabled = true;
+        if(simTimer) { clearInterval(simTimer); simTimer = null; }
+        var picked = { V: pickSegment(locus.V), J: pickSegment(locus.J) };
+        if(locus.hasD) picked.D = pickSegment(locus.D);
+        $("simStage").innerHTML =
+          '<p class="small" style="margin:0 0 4px"><b>Línea germinal</b> — RAG escanea las RSS del locus ' + locus.name + ':</p>' +
+          '<div class="segrow">' + segBlocks(locus, null) + '</div>' +
+          '<p class="small" style="margin:0">Segmentos elegidos al azar: <b class="mono">' +
+            locus.V.label + " " + picked.V +
+            (locus.hasD ? " · " + locus.D.label + " " + picked.D : "") +
+            " · " + locus.J.label + " " + picked.J + '</b></p>';
+        $("simResult").innerHTML = "";
+        var steps = document.querySelectorAll("#simSteps .step");
+        steps.forEach(function(s){ s.className = "step"; });
+        var i = 0;
+        simTimer = setInterval(function(){
+          if(i > 0) { steps[i-1].className = "step done"; }
+          if(i >= steps.length){
+            clearInterval(simTimer); simTimer = null;
+            btn.disabled = false;
+            finishSim(locus, picked);
+            return;
+          }
+          steps[i].className = "step on";
+          if(i === 2){
+            $("simStage").innerHTML =
+              '<p class="small" style="margin:0 0 4px"><b>Tras el corte</b> — el ADN entre los segmentos se escinde como círculo episomal y se pierde; los extremos codificantes quedan en horquilla:</p>' +
+              '<div class="segrow">' + segBlocks(locus, picked) + '</div>' +
+              '<p class="small" style="margin:0">El círculo escindido (señal de unión) no se replica: es la base de los ensayos de TREC usados en el tamiz neonatal de SCID.</p>';
+          }
+          i++;
+        }, 620);
+      });
+
+      function finishSim(locus, picked){
+        var j = buildJunction(locus);
+        var aas = translate(j.dna);
+        var hasStop = aas.indexOf("*") > -1;
+        var inFrame = (j.dna.length % 3 === 0);
+        var productive = inFrame && !hasStop;
+        simState.tries++;
+        if(productive) simState.prod++;
+        var aaStr = aas.join("");
+        if(productive) simState.seen[aaStr] = true;
+        var seqHtml = j.parts.map(function(p){ return '<span class="'+p.cls+'">'+p.t+'</span>'; }).join("");
+        var aaHtml = aas.map(function(aa, idx){
+          var cls = aa === "*" ? "aa stop" : "aa";
+          return '<span class="'+cls+'">'+aa+'<small>'+(AA3[aa]||"")+" "+(idx+1)+'</small></span>';
+        }).join("");
+        var reasons = [];
+        if(!inFrame) reasons.push("la longitud de la unión no es múltiplo de 3 → la CDR3 queda <b>fuera de marco</b>");
+        if(hasStop) reasons.push("aparece un <b>codón de paro</b> en la traducción");
+        $("simResult").innerHTML =
+          '<div class="result-box ' + (productive ? "prod" : "nonprod") + '">' +
+            '<p class="verdict">' + (productive ? "Reordenamiento productivo" : "Reordenamiento no productivo") +
+              '<span class="pill ' + (productive ? "ok" : "no") + '">' + (productive ? "EN MARCO · SIN PAROS" : "SE DESCARTA") + '</span></p>' +
+            '<p class="small" style="margin:6px 0 0">Unión formada: <b class="mono">' + locus.V.label + " " + picked.V +
+              (locus.hasD ? " – " + locus.D.label + " " + picked.D : "") + " – " + locus.J.label + " " + picked.J + '</b>' +
+              ' · ADN de la unión: <span class="mono">' + j.dna.length + ' nt</span></p>' +
+            '<div class="seq">' + seqHtml + '</div>' +
+            '<div class="aa-row">' + aaHtml + '</div>' +
+            '<p class="small" style="margin:10px 0 0">' +
+              (productive
+                ? "La CDR3 traducida no contiene paros y conserva el marco: esta cadena puede expresarse en la membrana. Si es la cadena pesada, su señal vía pre-BCR detendrá el reordenamiento del otro alelo (exclusión alélica)."
+                : "Fracaso: " + reasons.join(" y ") + ". La célula intentará reordenar el otro alelo — o editar el receptor — antes de morir por apoptosis. Así se pierde la mayoría de los precursores linfoides.") +
+            '</p>' +
+          '</div>';
+        updateSimStats();
+      }
+
+      /* ================= CALCULADORA ================= */
+      var PRESETS = {
+        igh:  { label:"IgH humana", V:51, D:27, J:6, pair:320, pairLabel:"cadenas ligeras κ+λ" },
+        tcrb: { label:"TCR-β humana", V:52, D:2, J:13, pair:4270, pairLabel:"cadenas TCR-α" },
+        tcra: { label:"TCR-α humana", V:70, D:0, J:61, pair:1352, pairLabel:"cadenas TCR-β" },
+        igk:  { label:"Igκ humana", V:40, D:0, J:5, pair:8262, pairLabel:"cadenas pesadas" },
+        raton:{ label:"IgH de ratón", V:100, D:13, J:4, pair:300, pairLabel:"cadenas ligeras (aprox.)" }
+      };
+      var calcPairFactor = 320, calcPairLabel = "la segunda cadena";
+      var presetsBox = $("calcPresets");
+      Object.keys(PRESETS).forEach(function(k){
+        var p = PRESETS[k];
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "tabbtn"; b.textContent = p.label;
+        b.setAttribute("aria-selected", k === "igh" ? "true" : "false");
+        b.addEventListener("click", function(){
+          Array.prototype.forEach.call(presetsBox.children, function(x){ x.setAttribute("aria-selected","false"); });
+          b.setAttribute("aria-selected","true");
+          $("calcV").value = p.V; $("calcD").value = p.D; $("calcJ").value = p.J;
+          calcPairFactor = p.pair; calcPairLabel = p.pairLabel;
+          if(!$("calcPair").checked) $("calcPair").checked = true;
+          updateCalc();
+        });
+        presetsBox.appendChild(b);
+      });
+      function updateCalc(){
+        var V = +$("calcV").value, D = +$("calcD").value, J = +$("calcJ").value;
+        $("outV").textContent = V; $("outD").textContent = D; $("outJ").textContent = J;
+        var pair = $("calcPair").checked, junc = $("calcJunc").checked;
+        var pow = +$("calcJuncPow").value;
+        $("outJuncPow").textContent = "×10" + sup(pow);
+        var combo = V * (D > 0 ? D : 1) * J;
+        var total = combo;
+        var parts = [V + " V × " + (D > 0 ? D + " D × " : "") + J + " J = " + fmt(combo)];
+        if(pair){ total *= calcPairFactor; parts.push("× " + fmt(calcPairFactor) + " (" + calcPairLabel + ") = " + fmt(total)); }
+        if(junc){ total *= Math.pow(10, pow); parts.push("× 10" + sup(pow) + " (unión) ≈ " + fmt(total)); }
+        $("calcTotal").textContent = "≈ " + fmt(total);
+        $("calcBreakdown").innerHTML = parts.join(" &nbsp;→&nbsp; ");
+        $("calcNote").textContent = total > 5e11
+          ? "Este número supera el total de linfocitos del cuerpo humano (~5 × 10¹¹): el repertorio real está limitado por cuántas células existen, no por la combinatoria. Aun así, basta para que casi cualquier antígeno encuentre un receptor que lo reconozca."
+          : "Compáralo con el número de linfocitos del cuerpo (~5 × 10¹¹): todavía queda margen combinatorio por explotar con la diversidad de unión.";
+      }
+      ["calcV","calcD","calcJ","calcJuncPow"].forEach(function(id){ $(id).addEventListener("input", updateCalc); });
+      ["calcPair","calcJunc"].forEach(function(id){ $(id).addEventListener("change", updateCalc); });
+      updateCalc();
+
+      /* ================= CONSTRUCTOR CDR3 ================= */
+      var CDR = {
+        vTail: "TATTACTGTGCGAGA",       // …Y Y C A R
+        jHead: "TGGGGTCAAGGAACCCTGGTC", // W G Q G T L V…
+        pV: "GG",                        // nucleótidos P del lado V (ilustrativo)
+        pJ: "T",
+        nSeq: "ACGTTGCA"
+      };
+      function renderCDR(){
+        var trimV = +$("trimV").value, trimJ = +$("trimJ").value, n = +$("nAdd").value;
+        var useP = $("pNucl").checked;
+        $("outTrimV").textContent = trimV + " nt";
+        $("outTrimJ").textContent = trimJ + " nt";
+        $("outN").textContent = n + " nt";
+        var vPart = CDR.vTail.slice(0, CDR.vTail.length - trimV);
+        var jPart = CDR.jHead.slice(trimJ);
+        var nPart = CDR.nSeq.slice(0, n);
+        var pLeft = useP ? CDR.pV : "", pRight = useP ? CDR.pJ : "";
+        var dna = vPart + pLeft + nPart + pRight + jPart;
+        var html =
+          '<span class="nv">' + vPart + '</span>' +
+          (pLeft ? '<span class="nj">' + pLeft + '</span>' : "") +
+          (nPart ? '<span class="nn">' + nPart + '</span>' : "") +
+          (pRight ? '<span class="nj">' + pRight + '</span>' : "") +
+          '<span class="nj">' + jPart + '</span>';
+        $("cdrSeq").innerHTML = html + '<div class="tiny" style="margin-top:6px">Longitud total de la unión: ' + dna.length + ' nt · ' + (dna.length % 3 === 0 ? "múltiplo de 3 ✓" : "no es múltiplo de 3 ✗") + '</div>';
+        var aas = translate(dna);
+        $("cdrAA").innerHTML = aas.map(function(aa, idx){
+          return '<span class="aa' + (aa === "*" ? " stop" : "") + '">' + aa + '<small>' + (AA3[aa] || "") + " " + (idx + 1) + '</small></span>';
+        }).join("");
+        var hasStop = aas.indexOf("*") > -1, inFrame = dna.length % 3 === 0;
+        var productive = inFrame && !hasStop;
+        var msg;
+        if(productive){
+          msg = '<div class="feedback ok show"><b>Unión productiva</b>La CDR3 resultante tiene ' + aas.length + ' aminoácidos, está en marco y no contiene codones de paro. Cambia un solo nucleótido N y tendrás un receptor con otra especificidad: así nace la diversidad fina del repertorio.</div>';
+        } else {
+          var why = [];
+          if(!inFrame) why.push("la longitud no es múltiplo de 3 (marco desplazado tras la unión)");
+          if(hasStop) why.push("la traducción encuentra un codón de paro");
+          msg = '<div class="feedback no show"><b>Unión no productiva</b>Causa: ' + why.join(" y ") + '. Ajusta el recorte o el número de nucleótidos N hasta recuperar el marco — la célula real no puede ajustar: simplemente lo intenta en el otro alelo.</div>';
+        }
+        $("cdrVerdict").innerHTML = msg;
+      }
+      ["trimV","trimJ","nAdd"].forEach(function(id){ $(id).addEventListener("input", renderCDR); });
+      $("pNucl").addEventListener("change", renderCDR);
+      $("cdrRandom").addEventListener("click", function(){
+        CDR.nSeq = randSeq(12);
+        if(+$("nAdd").value === 0) $("nAdd").value = 6;
+        renderCDR();
+      });
+      $("cdrReset").addEventListener("click", function(){
+        $("trimV").value = 0; $("trimJ").value = 0; $("nAdd").value = 0; $("pNucl").checked = false;
+        renderCDR();
+      });
+      renderCDR();
+
+      /* ================= REGLA 12/23 ================= */
+      var RSS = [
+        { id:"vh",  label:"Extremo 3′ de VH (cadena pesada)", spacer:23 },
+        { id:"dh5", label:"Extremo 5′ de DH (cadena pesada)", spacer:12 },
+        { id:"dh3", label:"Extremo 3′ de DH (cadena pesada)", spacer:12 },
+        { id:"jh",  label:"Extremo 5′ de JH (cadena pesada)", spacer:23 },
+        { id:"vk",  label:"Extremo 3′ de Vκ (cadena ligera)", spacer:12 },
+        { id:"jk",  label:"Extremo 5′ de Jκ (cadena ligera)", spacer:23 },
+        { id:"vb",  label:"Extremo 3′ de Vβ (TCR-β)", spacer:23 },
+        { id:"db",  label:"Extremo 5′/3′ de Dβ (TCR-β)", spacer:12 },
+        { id:"jb",  label:"Extremo 5′ de Jβ (TCR-β)", spacer:23 },
+        { id:"va",  label:"Extremo 3′ de Vα (TCR-α)", spacer:23 },
+        { id:"ja",  label:"Extremo 5′ de Jα (TCR-α)", spacer:12 }
+      ];
+      function fillRSS(sel, def){
+        RSS.forEach(function(r){
+          var o = document.createElement("option");
+          o.value = r.id; o.textContent = r.label + " — RSS-" + r.spacer;
+          sel.appendChild(o);
+        });
+        sel.value = def;
+      }
+      fillRSS($("rssA"), "vh"); fillRSS($("rssB"), "dh5");
+      function rssVis(sel, box){
+        var r = RSS.filter(function(x){ return x.id === sel.value; })[0];
+        box.innerHTML =
+          '<span class="rss-block rss-hept" title="Heptámero"></span>' +
+          '<span class="rss-block ' + (r.spacer === 12 ? "rss-sp12" : "rss-sp23") + '" title="Espaciador de ' + r.spacer + ' pb"></span>' +
+          '<span class="rss-block rss-non" title="Nonámero"></span>' +
+          '<span class="tiny" style="margin-left:6px">heptámero · espaciador ' + r.spacer + ' pb · nonámero</span>';
+      }
+      function renderRSSVis(){ rssVis($("rssA"), $("rssVisA")); rssVis($("rssB"), $("rssVisB")); }
+      $("rssA").addEventListener("change", renderRSSVis);
+      $("rssB").addEventListener("change", renderRSSVis);
+      renderRSSVis();
+      function getRSS(id){ return RSS.filter(function(x){ return x.id === id; })[0]; }
+      $("rssCheck").addEventListener("click", function(){
+        var a = getRSS($("rssA").value), b = getRSS($("rssB").value);
+        var fb = $("rssFeedback");
+        var sameLocusFamily = (a.id[0] === b.id[0]) ||
+          (["vh","dh5","dh3","jh"].indexOf(a.id) > -1 && ["vh","dh5","dh3","jh"].indexOf(b.id) > -1) ||
+          (["vk","jk"].indexOf(a.id) > -1 && ["vk","jk"].indexOf(b.id) > -1) ||
+          (["vb","db","jb"].indexOf(a.id) > -1 && ["vb","db","jb"].indexOf(b.id) > -1) ||
+          (["va","ja"].indexOf(a.id) > -1 && ["va","ja"].indexOf(b.id) > -1);
+        if(a.id === b.id){
+          fb.className = "feedback no show";
+          fb.innerHTML = "<b>No: es el mismo extremo</b>La recombinación une extremos de dos segmentos distintos, no un extremo consigo mismo.";
+          return;
+        }
+        if(a.spacer !== b.spacer){
+          fb.className = "feedback ok show";
+          fb.innerHTML = "<b>Sí: RSS-" + a.spacer + " + RSS-" + b.spacer + " ✓</b>" +
+            (sameLocusFamily
+              ? "Es una pareja 12/23 válida dentro del mismo locus: RAG puede formar el complejo sináptico, cortar ambos extremos y generar la unión. Así se garantiza el orden V→(D)→J y se evita, por ejemplo, que un VH se una directamente a un JH en la cadena pesada."
+              : "La pareja cumple la regla 12/23, pero ojo: en la célula estos extremos pertenecen a loci distintos (o a cromosomas distintos) y nunca se encuentran. La accesibilidad de la cromatina — qué locus está «abierto» en cada etapa del desarrollo — es la segunda capa de control.");
+        } else {
+          fb.className = "feedback no show";
+          fb.innerHTML = "<b>No: RSS-" + a.spacer + " + RSS-" + b.spacer + " ✗</b>Dos espaciadores iguales no pueden sinapsar en el complejo RAG. Esta es justo la barrera que impide uniones aberrantes como V→J directa en la cadena pesada (23+23) o D→D (12+12).";
+        }
+      });
+      $("rssRandom").addEventListener("click", function(){
+        $("rssA").value = RSS[Math.floor(Math.random()*RSS.length)].id;
+        do { $("rssB").value = RSS[Math.floor(Math.random()*RSS.length)].id; }
+        while($("rssB").value === $("rssA").value);
+        renderRSSVis();
+        $("rssFeedback").className = "feedback";
+        $("rssFeedback").innerHTML = "";
+      });
+
+      /* ================= EXCLUSIÓN ALÉLICA ================= */
+      var exclStats = { one:0, two:0, dead:0, total:0 };
+      function attemptAllele(){
+        // Productivo ≈ 1/3 (marco correcto y sin paro, simplificado)
+        return Math.random() < 1/3;
+      }
+      function setAllele(el, state, text){
+        el.className = "allele " + state;
+        el.querySelector(".st").innerHTML = text;
+      }
+      function updateExclStats(){
+        if(exclStats.total === 0) return;
+        function pct(n){ return Math.round(100 * n / exclStats.total) + " %"; }
+        $("exclOne").textContent = pct(exclStats.one);
+        $("exclTwo").textContent = pct(exclStats.two);
+        $("exclDead").textContent = pct(exclStats.dead);
+        $("exclAlive").textContent = pct(exclStats.one + exclStats.two);
+      }
+      function developOne(animate){
+        var a1 = $("allele1"), a2 = $("allele2");
+        var ok1 = attemptAllele();
+        exclStats.total++;
+        if(ok1){
+          exclStats.one++;
+          if(animate){
+            setAllele(a1, "active", "<b>Reordenamiento productivo ✓</b><br>La cadena se expresa; el pre-receptor señala «éxito» y RAG se apaga.");
+            setAllele(a2, "locked", "<b>Excluido.</b> Queda en línea germinal para siempre: exclusión alélica consumada.");
+            $("exclMsg").textContent = "Linfocito viable con un solo receptor. Alelo usado: el 1.";
+          }
+          return;
+        }
+        var ok2 = attemptAllele();
+        if(ok2){
+          exclStats.two++;
+          if(animate){
+            setAllele(a1, "locked", "<b>No productivo ✗</b><br>Unión fuera de marco: este alelo queda agotado.");
+            setAllele(a2, "active", "<b>Reordenamiento productivo ✓</b><br>Segundo intento exitoso: la célula vive, con el receptor del alelo 2.");
+            $("exclMsg").textContent = "Linfocito viable gracias al segundo alelo.";
+          }
+          return;
+        }
+        exclStats.dead++;
+        if(animate){
+          setAllele(a1, "locked", "<b>No productivo ✗</b>");
+          setAllele(a2, "locked", "<b>No productivo ✗</b><br>Sin receptor funcional → <b>apoptosis</b>. La mayoría de los precursores linfoides muere así.");
+          $("exclMsg").textContent = "Doble fracaso: la célula muere. Es el destino más frecuente.";
+        }
+      }
+      $("exclBtn").addEventListener("click", function(){ developOne(true); updateExclStats(); });
+      $("exclBatch").addEventListener("click", function(){
+        for(var i=0;i<100;i++) developOne(false);
+        updateExclStats();
+        $("exclMsg").textContent = "100 linfocitos simulados. Observa: ≈55 % sobrevive — y ningún superviviente expresa dos receptores.";
+      });
+
+      /* ================= QUIZ ================= */
+      var QUIZ = [
+        { q:"¿Qué complejo enzimático reconoce las RSS y realiza los cortes iniciales de la recombinación V(D)J?",
+          opts:["La TdT junto con la ADN polimerasa μ","RAG-1/RAG-2","Artemis junto con la ligasa IV","La activación inducida por citidina desaminasa (AID)"],
+          correct:1,
+          why:"RAG-1 aporta la actividad endonucleasa y RAG-2 regula el complejo; juntos reconocen las secuencias señal de recombinación (RSS) y cortan entre el heptámero y el segmento codificante. Artemis actúa después, abriendo las horquillas; la TdT añade nucleótidos N; AID interviene en hipermutación y cambio de clase, no aquí." },
+        { q:"En el locus de la cadena pesada, ¿por qué un segmento VH no puede unirse directamente a un JH?",
+          opts:["Porque están en cromosomas distintos","Porque ambos tienen RSS con espaciador de 23 pb y la regla 12/23 lo prohíbe","Porque la TdT bloquea esa unión","Porque el segmento DH actúa como enzima obligatoria"],
+          correct:1,
+          why:"VH y JH están flanqueados por RSS-23, y DH por RSS-12 en ambos lados. Como RAG solo une RSS-12 con RSS-23, toda unión V→J directa (23+23) es imposible y el segmento D queda incluido obligatoriamente — aportando además gran parte de la CDR3." },
+        { q:"¿Cuál es la principal fuente de diversidad concentrada en la CDR3?",
+          opts:["El emparejamiento entre cadena pesada y ligera","La hipermutación somática en el centro germinal","La diversidad de unión: recorte exonucleásico, nucleótidos P y nucleótidos N añadidos por la TdT","El cambio de clase de inmunoglobulina"],
+          correct:2,
+          why:"La CDR3 abarca las uniones V–D y D–J, donde la unión imprecisa (recorte, P y N) genera secuencias casi aleatorias. La hipermutación somática actúa después, sobre el gen ya reordenado, y el cambio de clase no altera la especificidad." },
+        { q:"Aproximadamente, ¿qué fracción de reordenamientos V(D)J es productiva en un intento?",
+          opts:["Casi todos (≈95 %)","Aproximadamente 1 de cada 3","Aproximadamente 1 de cada 10","Aproximadamente 1 de cada 100"],
+          correct:1,
+          why:"Para ser productiva, la unión debe conservar el marco de lectura (probabilidad ≈1/3) y no generar codones de paro. Por eso ≈2 de cada 3 intentos fracasan, y la célula recurre al otro alelo o muere." },
+        { q:"Un paciente con SCID T−B−NK+ y radiosensibilidad marcada sugiere defecto en…",
+          opts:["La TdT, que añade nucleótidos N","Artemis (DCLRE1C), que abre las horquillas de los extremos codificantes","El segmento Cμ de la cadena pesada","La cadena ligera sustituta (λ5/VpreB)"],
+          correct:1,
+          why:"Artemis participa en la unión de extremos de la recombinación V(D)J y en la reparación general de roturas de doble cadena (NHEJ): su deficiencia combina SCID T−B−NK+ con radiosensibilidad. Sin TdT solo se pierde parte de la diversidad de unión; el repertorio sigue existiendo." }
+      ];
+      var quizState = { answered:0, score:0 };
+      function renderQuiz(){
+        var box = $("quizBox");
+        box.innerHTML = "";
+        QUIZ.forEach(function(item, qi){
+          var div = document.createElement("div");
+          div.className = "q";
+          var html = '<p class="qtext">' + (qi+1) + ". " + item.q + '</p><div class="opts">';
+          item.opts.forEach(function(opt, oi){
+            html += '<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="k">' + "ABCD"[oi] + '</span><span>' + opt + '</span></button>';
+          });
+          html += '</div><div class="why" id="why-'+qi+'"><b>Explicación:</b> ' + item.why + '</div>';
+          div.innerHTML = html;
+          box.appendChild(div);
+        });
+        box.querySelectorAll(".opt").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var qi = +btn.getAttribute("data-q"), oi = +btn.getAttribute("data-o");
+            var item = QUIZ[qi];
+            var qDiv = btn.closest(".q");
+            qDiv.querySelectorAll(".opt").forEach(function(b){
+              b.disabled = true;
+              var bo = +b.getAttribute("data-o");
+              if(bo === item.correct) b.classList.add("correct");
+              else if(b === btn) b.classList.add("wrong");
+            });
+            if(oi === item.correct) quizState.score++;
+            quizState.answered++;
+            $("quizScore").textContent = quizState.score;
+            $("why-"+qi).classList.add("show");
+          });
+        });
+      }
+      renderQuiz();
+      $("quizReset").addEventListener("click", function(){
+        quizState = { answered:0, score:0 };
+        $("quizScore").textContent = "0";
+        renderQuiz();
+      });
+    </script>
+  </body>
+</html>

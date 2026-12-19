@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Activación del linfocito T: las 3 señales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+    --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+    --c1:#e14b3a; --c1-soft:#fdecea;
+    --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+    --c3:#6d4bd8; --c3-soft:#efeafd;
+    --c4:#078475; --c4-soft:#e0f4f1;
+    /* Alias que usan el SVG y el JS del simulador (mismos nombres, nueva paleta) */
+    --panel:var(--surface); --panel2:var(--surface2);
+    --teal:var(--c4); --teal-soft:var(--c4-soft);
+    --amber:var(--c2-fill); --amber-soft:var(--c2-soft);
+    --rose:var(--c1); --rose-soft:var(--c1-soft);
+    --violet:var(--c3); --violet-soft:var(--c3-soft);
+    --blue:#101c2c; --blue-soft:var(--surface2);
+    --good:var(--c4); --bad:var(--c1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+      --line:#2a3a4e; --accent:#ffffff;
+      --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+      --blue:#9fb0c3;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.15;margin:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  /* HERO */
+  .hero{background:var(--navy);color:#ffffff;margin:-20px calc(50% - 50vw) 0;padding:36px max(16px,calc(50vw - 524px)) 36px}
+  .area-tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#101c2c;border:1px solid var(--yellow);border-radius:999px;padding:7px 15px;font-weight:800;font-size:.88rem;margin-bottom:18px}
+  .area-tag .dot{background:#101c2c}
+  .hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;max-width:16ch}
+  .hero h1 em{font-family:"Lora",serif;font-style:italic;font-weight:600;color:var(--yellow)}
+  .hero p{color:#d6e2ef;font-size:1.05rem;max-width:62ch;margin:16px 0 0}
+  .sigchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;background:#182a40;border:1px solid #35506e;border-radius:20px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .sigchip{border:1px solid #35506e;background:var(--navy);color:#ffffff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;display:flex;gap:8px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .d1{background:var(--c4)}.d2{background:var(--c2-fill)}.d3{background:var(--c3)}
+  section{margin-top:44px}
+  .sec-head{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(1.35rem,3.4vw,1.8rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin:6px 0 0;max-width:66ch}
+  .sec-head p.kicker{margin:0 0 8px}
+  /* SIMULATOR */
+  .sim{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .scene{padding:10px 6px 0}
+  .scene svg{width:100%;height:auto;display:block}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:16px}
+  .ctl{border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:var(--surface)}
+  .ctl:nth-child(1){border-top:6px solid var(--c4)}
+  .ctl:nth-child(2){border-top:6px solid var(--c2-fill)}
+  .ctl:nth-child(3){border-top:6px solid var(--c3)}
+  .ctl h3{font-size:.98rem;display:flex;align-items:center;gap:8px}
+  .ctl p{font-size:.86rem;color:var(--muted);margin:6px 0 10px}
+  .switchrow{display:flex;gap:8px;flex-wrap:wrap}
+  .tgl{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;min-height:40px}
+  .tgl[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#ffffff}
+  .tgl.warn[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#ffffff}
+  .tgl.amb[aria-pressed="true"]{background:var(--c2-fill);border-color:var(--c2-fill);color:#201600}
+  @media (prefers-color-scheme: dark){.tgl[aria-pressed="true"]{color:#0d141d}.tgl.warn[aria-pressed="true"]{color:#ffffff}.tgl.amb[aria-pressed="true"]{color:#241a00}}
+  input[type=range]{width:100%;accent-color:var(--c4);min-height:36px;cursor:pointer}
+  .rangelabels{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--c3);border-color:var(--c3);color:#ffffff}
+  .outcome{margin:0 16px 16px;border-radius:20px;padding:16px 18px;border:1px solid var(--line);background:var(--surface2)}
+  .outcome h3{font-size:1.2rem;margin-bottom:4px}
+  .outcome .verdict{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .outcome p{margin:6px 0 0}
+  .outcome.good{border-color:var(--c4);background:var(--c4-soft)}
+  .outcome.bad{border-color:var(--c1);background:var(--c1-soft)}
+  .outcome.mid{border-color:var(--c2-fill);background:var(--c2-soft)}
+  .clones{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+  .clone{width:26px;height:26px;border-radius:50%;border:2px solid var(--c4);display:grid;place-items:center;font-size:.62rem;font-weight:700;color:var(--c4);background:var(--surface);animation:pop .35s ease both}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.clone{animation:none}}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+  .preset{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px}
+  .preset:hover{border-color:var(--c4);color:var(--c4)}
+  /* DIFF LAB */
+  .lab{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}
+  .labgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:720px){.labgrid{grid-template-columns:1fr}}
+  .slider-block{margin-bottom:16px}
+  .slider-block label{font-weight:600;font-size:.93rem;display:flex;justify-content:space-between}
+  .slider-block label .val{font-family:"IBM Plex Mono",monospace;color:var(--c3)}
+  .slider-block small{color:var(--muted);display:block;margin-top:2px}
+  .fate{border-radius:20px;padding:18px;background:var(--c3-soft);border:1px solid var(--c3)}
+  .fate .big{font-family:"Archivo",sans-serif;font-size:2rem;font-weight:800}
+  .fate dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem}
+  .fate dt{font-weight:700}
+  .fate dd{margin:0}
+  .subsettable{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+  .subsettable th,.subsettable td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  .subsettable th{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .subsettable tr.hl td{background:var(--c3-soft);font-weight:600}
+  @media (max-width:640px){
+    .subsettable thead{display:none}
+    .subsettable tr{display:block;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;padding:6px 4px}
+    .subsettable td{display:block;border:none;padding:4px 10px}
+    .subsettable td::before{content:attr(data-l);font-family:"IBM Plex Mono",monospace;font-size:.7rem;text-transform:uppercase;color:var(--muted);display:block}
+  }
+  /* CASES */
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .cases .case:nth-child(4n+1){border-top:6px solid var(--c1)}
+  .cases .case:nth-child(4n+2){border-top:6px solid var(--c2-fill)}
+  .cases .case:nth-child(4n+3){border-top:6px solid var(--c3)}
+  .cases .case:nth-child(4n){border-top:6px solid var(--c4)}
+  .case .tag{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .case h3{font-size:1.05rem;margin:6px 0 8px}
+  .case p{font-size:.93rem;color:var(--muted);margin:0 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:.9rem;font-weight:600;text-align:left;cursor:pointer;min-height:44px}
+  .opt:hover{border-color:var(--c4)}
+  .opt.right{border-color:var(--good);background:var(--c4-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--c1-soft)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .fb{font-size:.9rem;margin-top:10px;display:none}
+  .fb.show{display:block}
+  .fb b{color:var(--c4)}
+  /* QUIZ */
+  .quiz{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px}
+  .qbar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .qbar i{display:block;height:100%;background:var(--c4);width:0;transition:width .3s}
+  .quiz h3{font-size:1.12rem;margin-bottom:12px}
+  .qopts{display:grid;gap:8px}
+  .score{font-family:"Archivo",sans-serif;font-size:1.5rem;font-weight:800}
+  /* SCRIPT */
+  .script30{background:var(--navy);color:#d6e2ef;border-radius:20px;padding:22px}
+  .script30 h2{color:#ffffff}
+  .script30 .kicker{color:#cbd8e6}
+  .script30 p{font-size:1.02rem;max-width:68ch}
+  .script30 b{color:var(--yellow)}
+  footer{background:var(--navy);color:#cbd8e6;font-size:.88rem;margin:44px calc(50% - 50vw) -56px;padding:22px max(16px,calc(50vw - 524px)) calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media (prefers-color-scheme: dark){.hero{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="area-tag"><span class="dot"></span> Área · Inmuno Interactiva</span>
+    <h1>Un linfocito T virgen necesita <em>tres señales</em> para despertar</h1>
+    <p>Ni una más, ni una menos. Enciende y apaga cada señal en el simulador de la sinapsis inmunológica y descubre por qué la misma célula puede activarse, volverse anérgica o convertirse en Th1, Th17 o Treg — y cómo los fármacos más usados de la inmunología moderna juegan exactamente con estos tres interruptores.</p>
+    <div class="sigchips">
+      <span class="sigchip"><span class="dot d1"></span> Señal 1 · TCR — «qué es»</span>
+      <span class="sigchip"><span class="dot d2"></span> Señal 2 · CD28–B7 — «¿es peligroso?»</span>
+      <span class="sigchip"><span class="dot d3"></span> Señal 3 · Citocinas — «¿en qué me convierto?»</span>
+    </div>
+  </header>
+
+  <!-- ============ SIMULADOR ============ -->
+  <section aria-labelledby="sim-h">
+    <div class="sec-head">
+      <p class="kicker">Simulador interactivo</p>
+      <h2 id="sim-h">El simulador de la sinapsis</h2>
+      <p>A la izquierda, una célula presentadora de antígeno (CPA). A la derecha, tu linfocito T virgen. Manipula las señales y observa el destino de la célula en tiempo real.</p>
+    </div>
+    <div class="sim">
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 760 300" role="img">
+          <!-- APC -->
+          <circle cx="150" cy="150" r="105" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+          <circle cx="150" cy="150" r="42" fill="var(--panel)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="150" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">CPA</text>
+          <text x="150" y="164" text-anchor="middle" font-size="10.5" fill="var(--muted)">célula dendrítica</text>
+          <!-- MHC on APC -->
+          <g id="mhcShape">
+            <rect x="238" y="118" width="10" height="26" rx="3" fill="var(--blue)"/>
+            <rect x="252" y="118" width="10" height="26" rx="3" fill="var(--blue)"/>
+            <ellipse cx="250" cy="114" rx="13" ry="5" fill="var(--amber)"/>
+            <text x="250" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" id="mhcLabel">MHC II + péptido</text>
+          </g>
+          <!-- B7 on APC -->
+          <g id="b7Shape">
+            <rect x="230" y="196" width="9" height="22" rx="3" fill="var(--amber)"/>
+            <rect x="243" y="196" width="9" height="22" rx="3" fill="var(--amber)"/>
+            <text x="241" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">B7 (CD80/86)</text>
+          </g>
+          <!-- T cell -->
+          <circle id="tCell" cx="610" cy="150" r="88" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+          <circle cx="610" cy="150" r="36" fill="var(--panel)" stroke="var(--teal)" stroke-width="2"/>
+          <text x="610" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" id="tLabel">T virgen</text>
+          <text x="610" y="164" text-anchor="middle" font-size="10.5" fill="var(--muted)" id="tSub">CD4+</text>
+          <!-- TCR -->
+          <g id="tcrShape">
+            <rect x="512" y="118" width="9" height="26" rx="3" fill="var(--teal)"/>
+            <rect x="525" y="118" width="9" height="26" rx="3" fill="var(--teal)"/>
+            <text x="523" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">TCR</text>
+          </g>
+          <!-- CD28 -->
+          <g id="cd28Shape">
+            <rect x="518" y="198" width="9" height="20" rx="3" fill="var(--amber)"/>
+            <rect x="530" y="198" width="9" height="20" rx="3" fill="var(--amber)"/>
+            <text x="528" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">CD28</text>
+          </g>
+          <!-- CTLA-4 -->
+          <g id="ctlaShape" opacity="0.18">
+            <rect x="556" y="212" width="9" height="20" rx="3" fill="var(--rose)"/>
+            <rect x="568" y="212" width="9" height="20" rx="3" fill="var(--rose)"/>
+            <text x="566" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="var(--rose)">CTLA-4</text>
+          </g>
+          <!-- signal links -->
+          <line id="link1" x1="262" y1="128" x2="512" y2="128" stroke="var(--teal)" stroke-width="3" stroke-dasharray="7 6"/>
+          <line id="link2" x1="252" y1="206" x2="518" y2="206" stroke="var(--amber)" stroke-width="3" stroke-dasharray="7 6"/>
+          <!-- cytokine cloud -->
+          <g id="cytoCloud" font-size="11.5" font-weight="700" fill="var(--violet)">
+            <text x="380" y="52" text-anchor="middle" id="cytoText">IL-12 en el ambiente</text>
+            <circle cx="330" cy="72" r="4" fill="var(--violet)"/><circle cx="382" cy="80" r="4" fill="var(--violet)"/><circle cx="428" cy="70" r="4" fill="var(--violet)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="ctl">
+          <h3><span class="dot d1"></span> Señal 1 · Reconocimiento</h3>
+          <p>El TCR reconoce el péptido presentado en el MHC. Sin ella, no hay nada que activar: la especificidad vive aquí.</p>
+          <div class="switchrow">
+            <button class="tgl" id="btnS1" aria-pressed="true">TCR–MHC: ON</button>
+            <button class="tgl" id="btnType" aria-pressed="false">Tipo: CD4 (MHC II)</button>
+          </div>
+          <label for="affinity" style="font-weight:600;font-size:.88rem;display:block;margin-top:12px">Afinidad del TCR por el péptido–MHC</label>
+          <input type="range" id="affinity" min="1" max="3" step="1" value="3">
+          <div class="rangelabels"><span>Baja</span><span>Media</span><span>Alta</span></div>
+        </div>
+        <div class="ctl">
+          <h3><span class="dot d2"></span> Señal 2 · Coestimulación</h3>
+          <p>CD28 del linfocito T se une a B7 (CD80/86) de la CPA. Es el «seguro» que confirma peligro. CTLA-4 compite por B7 con mucha más afinidad y frena.</p>
+          <div class="switchrow">
+            <button class="tgl amb" id="btnS2" aria-pressed="true">CD28–B7: ON</button>
+            <button class="tgl warn" id="btnCtla" aria-pressed="false">CTLA-4: OFF</button>
+            <button class="tgl warn" id="btnPd1" aria-pressed="false">PD-1 ocupado: OFF</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <h3><span class="dot d3"></span> Señal 3 · Citocinas del ambiente</h3>
+          <p>Las citocinas presentes durante la activación encienden un factor de transcripción maestro y deciden el programa efector.</p>
+          <div class="chips" id="cytoChips">
+            <button class="chip" data-cyto="none" aria-pressed="false">Ninguna</button>
+            <button class="chip" data-cyto="il12" aria-pressed="true">IL-12</button>
+            <button class="chip" data-cyto="il4" aria-pressed="false">IL-4</button>
+            <button class="chip" data-cyto="il6tgf" aria-pressed="false">IL-6 + TGF-β</button>
+            <button class="chip" data-cyto="tgf" aria-pressed="false">TGF-β solo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span style="font-weight:600;font-size:.88rem;align-self:center">Escenarios rápidos:</span>
+        <button class="preset" data-preset="infeccion">Infección bacteriana intracelular</button>
+        <button class="preset" data-preset="tejido">Péptido propio en tejido sano</button>
+        <button class="preset" data-preset="abatacept">Paciente con abatacept</button>
+        <button class="preset" data-preset="ipi">Paciente con ipilimumab</button>
+      </div>
+
+      <div class="outcome" id="outcome" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ DIFF LAB ============ -->
+  <section aria-labelledby="lab-h">
+    <div class="sec-head">
+      <p class="kicker">Laboratorio</p>
+      <h2 id="lab-h">Laboratorio de diferenciación: cocina tu Th</h2>
+      <p>Ahora solo manda la señal 3. Mueve los niveles de cada citocina y mira qué subpoblación de CD4 emerge, con su factor de transcripción maestro y su función. Cuando dos programas compiten, gana el de mayor «puntaje» — y el TGF-β cambia de bando según tenga o no IL-6 al lado.</p>
+    </div>
+    <div class="lab">
+      <div class="labgrid">
+        <div>
+          <div class="slider-block">
+            <label>IL-12 <span class="val" data-val="il12">Alto</span></label>
+            <input type="range" min="0" max="2" step="1" value="2" data-cyto-slider="il12">
+            <small>De macrófagos y dendríticas ante bacterias intracelulares y virus.</small>
+          </div>
+          <div class="slider-block">
+            <label>IL-4 <span class="val" data-val="il4">Ausente</span></label>
+            <input type="range" min="0" max="2" step="1" value="0" data-cyto-slider="il4">
+            <small>Ambiente de helmintos y alergia.</small>
+          </div>
+          <div class="slider-block">
+            <label>IL-6 <span class="val" data-val="il6">Ausente</span></label>
+            <input type="range" min="0" max="2" step="1" value="0" data-cyto-slider="il6">
+            <small>Inflamación aguda; junto con TGF-β desbloquea el programa Th17.</small>
+          </div>
+          <div class="slider-block">
+            <label>TGF-β <span class="val" data-val="tgf">Ausente</span></label>
+            <input type="range" min="0" max="2" step="1" value="0" data-cyto-slider="tgf">
+            <small>Solo → tolerancia (Treg). Con IL-6 → inflamación (Th17).</small>
+          </div>
+        </div>
+        <div class="fate" id="fate" aria-live="polite"></div>
+      </div>
+      <table class="subsettable" aria-label="Tabla resumen de subpoblaciones Th">
+        <thead><tr><th>Subpoblación</th><th>Señal 3 típica</th><th>Factor maestro</th><th>Produce</th><th>Su trabajo</th></tr></thead>
+        <tbody id="subsetBody">
+          <tr data-sub="Th1"><td data-l="Subpoblación"><b>Th1</b></td><td data-l="Señal 3">IL-12</td><td data-l="Factor">T-bet</td><td data-l="Produce">IFN-γ</td><td data-l="Trabajo">Activa macrófagos; defensa intracelular</td></tr>
+          <tr data-sub="Th2"><td data-l="Subpoblación"><b>Th2</b></td><td data-l="Señal 3">IL-4</td><td data-l="Factor">GATA3</td><td data-l="Produce">IL-4, IL-5, IL-13</td><td data-l="Trabajo">Helmintos, IgE, eosinófilos… y alergia</td></tr>
+          <tr data-sub="Th17"><td data-l="Subpoblación"><b>Th17</b></td><td data-l="Señal 3">IL-6 + TGF-β (+IL-23)</td><td data-l="Factor">RORγt</td><td data-l="Produce">IL-17, IL-22</td><td data-l="Trabajo">Recluta neutrófilos; hongos y bacterias extracelulares</td></tr>
+          <tr data-sub="Treg"><td data-l="Subpoblación"><b>Treg</b></td><td data-l="Señal 3">TGF-β (sin IL-6) + IL-2</td><td data-l="Factor">FoxP3</td><td data-l="Produce">IL-10, TGF-β</td><td data-l="Trabajo">Frena a los demás; tolerancia periférica</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ CASES ============ -->
+  <section aria-labelledby="cases-h">
+    <div class="sec-head">
+      <p class="kicker">Casos clínicos</p>
+      <h2 id="cases-h">Casos de fármacos: ¿qué señal toca?</h2>
+      <p>Casi toda la inmunofarmacología moderna es mover estos interruptores. En cada caso elige qué señal modifica el fármaco.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section aria-labelledby="quiz-h">
+    <div class="sec-head">
+      <p class="kicker">Autoevaluación</p>
+      <h2 id="quiz-h">Reto final: 5 preguntas</h2>
+      <p>Sin notas. Si fallas alguna, vuelve al simulador y reproduce el escenario.</p>
+    </div>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <!-- ============ 30s SCRIPT ============ -->
+  <section class="script30" aria-labelledby="s30-h">
+    <p class="kicker">Síntesis</p>
+    <h2 id="s30-h">Explícalo en 30 segundos</h2>
+    <p>«Un linfocito T virgen es como un coche con tres llaves. La <b>señal 1</b> es el TCR reconociendo su péptido en el MHC: le dice <b>qué</b> atacar. La <b>señal 2</b>, CD28 con B7, confirma que hay peligro real: sin ella, la célula no se apaga… queda <b>anérgica</b>, muda para siempre ante ese antígeno. Y la <b>señal 3</b>, las citocinas del momento, decide el oficio: IL-12 lo vuelve Th1, IL-4 lo vuelve Th2, IL-6 con TGF-β lo vuelve Th17, y TGF-β a solas lo vuelve Treg, el que frena a todos. Por eso bloquear B7 apaga la autoinmunidad —eso hace abatacept— y bloquear CTLA-4 suelta el freno contra el cáncer —eso hace ipilimumab—. Tres señales, todos los destinos.»</p>
+  </section>
+
+  <footer>
+    Material interactivo de inmunología · Serie «Inmuno Interactiva» — Pack 1: Complemento · MHC I/II · Linfocito T. Contenido educativo basado en el modelo clásico de las tres señales de activación del linfocito T (Janeway / Abbas, Inmunología celular y molecular).
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- SIMULATOR ---------- */
+  var S = { s1:true, type:"CD4", affinity:3, s2:true, ctla:false, pd1:false, cyto:"il12" };
+  var cytoNames = { none:"Sin citocinas polarizantes", il12:"IL-12 en el ambiente", il4:"IL-4 en el ambiente", il6tgf:"IL-6 + TGF-β en el ambiente", tgf:"TGF-β en el ambiente" };
+  var diffCD4 = {
+    none:{ name:"Th0 → efector sin polarizar", detail:"Se activa y se expande, pero sin señal 3 clara queda un efector poco especializado; producirá sobre todo IL-2 para seguir creciendo." },
+    il12:{ name:"Th1", detail:"IL-12 enciende T-bet: producirá IFN-γ, activará macrófagos y peleará contra patógenos intracelulares." },
+    il4:{ name:"Th2", detail:"IL-4 enciende GATA3: producirá IL-4, IL-5 e IL-13; IgE, eosinófilos y defensa antihelmíntica (y alergia, si se pasa)." },
+    il6tgf:{ name:"Th17", detail:"IL-6 + TGF-β encienden RORγt: producirá IL-17 e IL-22, reclutará neutrófilos contra hongos y bacterias extracelulares." },
+    tgf:{ name:"Treg inducida", detail:"TGF-β sin IL-6 enciende FoxP3: en vez de atacar, esta célula frenará a sus vecinas con IL-10 y TGF-β. Tolerancia periférica en acción." }
+  };
+
+  function setToggle(btn, on, onTxt, offTxt){
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? onTxt : offTxt;
+  }
+  var btnS1=$("#btnS1"), btnType=$("#btnType"), btnS2=$("#btnS2"), btnCtla=$("#btnCtla"), btnPd1=$("#btnPd1");
+
+  function renderSim(){
+    setToggle(btnS1, S.s1, "TCR–MHC: ON", "TCR–MHC: OFF");
+    btnType.textContent = S.type==="CD4" ? "Tipo: CD4 (MHC II)" : "Tipo: CD8 (MHC I)";
+    btnType.setAttribute("aria-pressed", S.type==="CD8" ? "true":"false");
+    setToggle(btnS2, S.s2, "CD28–B7: ON", "CD28–B7: OFF");
+    setToggle(btnCtla, S.ctla, "CTLA-4: ON", "CTLA-4: OFF");
+    setToggle(btnPd1, S.pd1, "PD-1 ocupado: ON", "PD-1 ocupado: OFF");
+
+    $("#mhcLabel").textContent = S.type==="CD4" ? "MHC II + péptido" : "MHC I + péptido";
+    $("#tSub").textContent = S.type==="CD4" ? "CD4+" : "CD8+";
+    $("#link1").style.opacity = S.s1 ? "1" : "0.12";
+    $("#tcrShape").style.opacity = S.s1 ? "1" : "0.3";
+    $("#mhcShape").style.opacity = S.s1 ? "1" : "0.3";
+    var s2visible = S.s2 && !S.ctla;
+    $("#link2").style.opacity = s2visible ? "1" : "0.12";
+    $("#link2").setAttribute("stroke", S.ctla ? "var(--rose)" : "var(--amber)");
+    $("#cd28Shape").style.opacity = S.s2 ? "1" : "0.3";
+    $("#b7Shape").style.opacity = (S.s2||S.ctla) ? "1" : "0.3";
+    $("#ctlaShape").style.opacity = S.ctla ? "1" : "0.18";
+    $("#cytoText").textContent = cytoNames[S.cyto];
+    $("#cytoCloud").style.opacity = S.cyto==="none" ? "0.25" : "1";
+
+    var out = $("#outcome"), verdict, title, body, cls, clones = 0, tName = "T virgen";
+
+    if (!S.s1){
+      cls="mid"; verdict="Sin señal 1 · Ignorancia";
+      title="Nada ocurre (y eso es correcto)";
+      body="El TCR no encontró su péptido–MHC. El linfocito sigue circulando, virgen e indiferente. La señal 1 es la que da especificidad: sin reconocimiento no hay respuesta, por muchas citocinas que floten alrededor.";
+    } else if (S.affinity===1){
+      cls="mid"; verdict="Señal 1 demasiado débil";
+      title="Reconocimiento insuficiente";
+      body="La afinidad del TCR por este péptido–MHC es muy baja: la señal apenas cruza el umbral. En el timo, esta afinidad habría dado selección positiva; en la periferia, rara vez basta para una activación completa. Sube la afinidad y vuelve a mirar.";
+    } else if (S.ctla && S.s2){
+      cls="bad"; verdict="CTLA-4 gana la competencia por B7";
+      title="Freno aplicado: activación abortada";
+      body="CTLA-4 se une a B7 con mucha mayor afinidad que CD28 y aparece en la superficie tras la activación (y de forma constitutiva en las Treg). Resultado: la coestimulación se apaga y la respuesta se contiene. Por eso bloquear CTLA-4 con ipilimumab reactiva linfocitos contra el melanoma… y a veces contra el propio cuerpo.";
+    } else if (!S.s2){
+      cls="bad"; verdict="Señal 1 sin señal 2 · Anergia";
+      title="Anergia clonal: la célula queda muda";
+      body="El TCR vio su antígeno, pero sin coestimulación CD28–B7 la célula interpreta «esto no es peligro» y se apaga funcionalmente de forma duradera. Es un mecanismo central de tolerancia periférica: así se silencian linfocitos autorreactivos que escaparon del timo.";
+      tName="T anérgico";
+    } else if (S.pd1){
+      cls="mid"; verdict="Activación con el freno PD-1 puesto";
+      title="Activación atenuada / agotamiento";
+      body="Hay señales 1 y 2, pero PD-L1 del tejido (o del tumor) ocupa PD-1 y recorta la respuesta: menos IL-2, menos expansión. Si esto se cronifica, el linfocito entra en agotamiento. Los anti-PD-1 como nivolumab retiran exactamente este freno.";
+      clones = 3; tName="T efector débil";
+    } else {
+      cls="good"; verdict="¡Tres señales completas! · Activación";
+      if (S.type==="CD8"){
+        title="Citotóxico activado y en expansión clonal";
+        body="Con señales 1 (MHC I) y 2 completas, el CD8 se expande y se convierte en linfocito T citotóxico: perforina y granzimas para matar células infectadas o tumorales que presenten ese péptido en MHC I. La señal 3 (p. ej., IL-12) afina su programa, pero su destino ya está escrito: matar.";
+        clones = 8; tName="CTL";
+      } else {
+        var d = diffCD4[S.cyto];
+        title="Activación completa → " + d.name;
+        body="Señal 1 + señal 2: la célula produce IL-2, se expande clonalmente y escucha la señal 3. " + d.detail;
+        clones = S.cyto==="tgf" ? 4 : 8; tName = S.cyto==="none" ? "T efector" : d.name.split(" ")[0];
+      }
+    }
+    $("#tLabel").textContent = tName;
+    $("#tCell").setAttribute("fill", cls==="good" ? "var(--teal-soft)" : (cls==="bad" ? "var(--rose-soft)" : "var(--amber-soft)"));
+    $("#tCell").setAttribute("stroke", cls==="good" ? "var(--teal)" : (cls==="bad" ? "var(--rose)" : "var(--amber)"));
+
+    var html = '<span class="verdict">'+verdict+'</span><h3>'+title+'</h3><p>'+body+'</p>';
+    if (clones>0){
+      html += '<div class="clones"><span style="font-weight:600;font-size:.88rem">Expansión clonal:</span>';
+      for (var i=0;i<clones;i++){ html += '<span class="clone" style="animation-delay:'+(i*0.06)+'s">'+(S.type==="CD8"?"CD8":"CD4")+'</span>'; }
+      html += '</div>';
+    }
+    out.className = "outcome " + cls;
+    out.innerHTML = html;
+  }
+
+  btnS1.addEventListener("click", function(){ S.s1=!S.s1; renderSim(); });
+  btnType.addEventListener("click", function(){ S.type = S.type==="CD4" ? "CD8" : "CD4"; renderSim(); });
+  btnS2.addEventListener("click", function(){ S.s2=!S.s2; renderSim(); });
+  btnCtla.addEventListener("click", function(){ S.ctla=!S.ctla; renderSim(); });
+  btnPd1.addEventListener("click", function(){ S.pd1=!S.pd1; renderSim(); });
+  $("#affinity").addEventListener("input", function(e){ S.affinity=+e.target.value; renderSim(); });
+  $$("#cytoChips .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      S.cyto = ch.getAttribute("data-cyto");
+      $$("#cytoChips .chip").forEach(function(c){ c.setAttribute("aria-pressed", c===ch ? "true":"false"); });
+      renderSim();
+    });
+  });
+  var presets = {
+    infeccion:{ s1:true, type:"CD4", affinity:3, s2:true, ctla:false, pd1:false, cyto:"il12" },
+    tejido:{ s1:true, type:"CD4", affinity:2, s2:false, ctla:false, pd1:false, cyto:"none" },
+    abatacept:{ s1:true, type:"CD4", affinity:3, s2:false, ctla:false, pd1:false, cyto:"il6tgf" },
+    ipi:{ s1:true, type:"CD8", affinity:3, s2:true, ctla:false, pd1:false, cyto:"il12" }
+  };
+  $$(".preset").forEach(function(p){
+    p.addEventListener("click", function(){
+      var pr = presets[p.getAttribute("data-preset")]; if(!pr) return;
+      Object.keys(pr).forEach(function(k){ S[k]=pr[k]; });
+      if (p.getAttribute("data-preset")==="ipi"){ S.ctla=false; }
+      $("#affinity").value = S.affinity;
+      $$("#cytoChips .chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-cyto")===S.cyto ? "true":"false"); });
+      renderSim();
+      $("#outcome").scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  });
+  renderSim();
+
+  /* ---------- DIFF LAB ---------- */
+  var lvNames = ["Ausente","Moderado","Alto"];
+  var cytoState = { il12:2, il4:0, il6:0, tgf:0 };
+  var fates = {
+    Th1:{ tf:"T-bet", produce:"IFN-γ, TNF", job:"Activa macrófagos y organiza la defensa contra bacterias intracelulares y virus.", note:"IL-12 dominante: el programa Th1 gana." },
+    Th2:{ tf:"GATA3", produce:"IL-4, IL-5, IL-13", job:"IgE, eosinófilos y moco: defensa antihelmíntica… y el motor de la alergia.", note:"IL-4 dominante: el programa Th2 gana." },
+    Th17:{ tf:"RORγt", produce:"IL-17, IL-22", job:"Recluta neutrófilos y defiende barreras contra hongos y bacterias extracelulares.", note:"TGF-β cambió de bando: con IL-6 presente ya no hace Treg, hace Th17." },
+    Treg:{ tf:"FoxP3", produce:"IL-10, TGF-β", job:"Suprime a los linfocitos vecinos y mantiene la tolerancia periférica.", note:"TGF-β sin IL-6: el programa regulador gana." },
+    Th0:{ tf:"— (ninguno domina)", produce:"IL-2 principalmente", job:"Efector sin especializar: proliferará, pero no ejecutará un programa definido.", note:"Ninguna citocina alcanza a dominar. Sube alguna a nivel alto." }
+  };
+  function renderFate(){
+    $$("[data-val]").forEach(function(el){ el.textContent = lvNames[cytoState[el.getAttribute("data-val")]]; });
+    var winner="Th0", best=0;
+    var scores = { Th1: cytoState.il12*2, Th2: cytoState.il4*2,
+                   Th17: (cytoState.il6>0 && cytoState.tgf>0) ? cytoState.il6 + cytoState.tgf + 1 : 0,
+                   Treg: (cytoState.tgf>0 && cytoState.il6===0) ? cytoState.tgf*2 : 0 };
+    Object.keys(scores).forEach(function(k){ if (scores[k]>best){ best=scores[k]; winner=k; } });
+    var f = fates[winner];
+    $("#fate").innerHTML = '<span class="mono" style="font-size:.74rem;letter-spacing:.06em;text-transform:uppercase">Destino del CD4 virgen</span>'+
+      '<div class="big">'+winner+'</div><p style="margin:4px 0 0">'+f.note+'</p>'+
+      '<dl><dt>Factor maestro</dt><dd>'+f.tf+'</dd><dt>Producirá</dt><dd>'+f.produce+'</dd><dt>Su trabajo</dt><dd>'+f.job+'</dd></dl>';
+    $$("#subsetBody tr").forEach(function(tr){ tr.classList.toggle("hl", tr.getAttribute("data-sub")===winner); });
+  }
+  $$("[data-cyto-slider]").forEach(function(sl){
+    sl.addEventListener("input", function(){ cytoState[sl.getAttribute("data-cyto-slider")] = +sl.value; renderFate(); });
+  });
+  renderFate();
+
+  /* ---------- CASES ---------- */
+  var cases = [
+    { tag:"Reumatología", title:"Abatacept en artritis reumatoide",
+      text:"Es una proteína de fusión CTLA-4–Ig: se pega a B7 de la CPA y le tapa el sitio. ¿Qué señal está bloqueando?",
+      opts:["Señal 1: impide que el TCR vea el péptido","Señal 2: B7 queda ocupada y CD28 no puede coestimular","Señal 3: neutraliza la IL-6 del ambiente"], right:1,
+      fb:"<b>Señal 2.</b> Sin CD28–B7, los linfocitos autorreactivos reciben señal 1 a solas y caen en anergia. Es literalmente «CTLA-4 embotellado». Su primo belatacept hace lo mismo en trasplante renal." },
+    { tag:"Oncología", title:"Ipilimumab en melanoma",
+      text:"Es un anticuerpo anti–CTLA-4. Al bloquear el freno, los linfocitos anti-tumor se reactivan. ¿Sobre qué señal actúa?",
+      opts:["Potencia la señal 2 al liberar B7 para CD28","Añade una señal 3 artificial (IL-2)","Fuerza la señal 1 presentando más péptido"], right:0,
+      fb:"<b>Señal 2, por liberación.</b> CTLA-4 competía con CD28 por B7; al bloquearlo, la coestimulación vuelve con fuerza. El precio: colitis, hipofisitis y otros eventos autoinmunes — el freno también protegía tejidos sanos." },
+    { tag:"Trasplantes", title:"Ciclosporina en trasplante renal",
+      text:"Inhibe la calcineurina dentro del linfocito T, justo aguas abajo del TCR, y apaga la transcripción de IL-2. ¿Qué señal está saboteando?",
+      opts:["Señal 3: bloquea el receptor de IL-4","Señal 2: destruye la molécula B7","Señal 1: corta su vía de señalización intracelular"], right:2,
+      fb:"<b>Señal 1, por dentro.</b> El TCR reconoce, pero su mensaje nunca llega al núcleo: sin NFAT no hay IL-2, sin IL-2 no hay expansión clonal. Por eso previene el rechazo agudo." },
+    { tag:"Oncología", title:"Nivolumab (anti–PD-1) en pulmón",
+      text:"El tumor expresa PD-L1 y mantiene a los linfocitos infiltrantes atenuados. Nivolumab bloquea PD-1. Su efecto neto es…",
+      opts:["Crear una señal 1 nueva contra el tumor","Restaurar la fuerza de las señales 1 y 2 retirando un freno","Cambiar la señal 3 para fabricar Treg"], right:1,
+      fb:"<b>Retirar un freno.</b> PD-1 no es una de las 3 señales: es un modulador que las atenúa. Al bloquearlo, los linfocitos ya activados recuperan expansión y función citotóxica dentro del tumor." }
+  ];
+  var casesEl = $("#cases");
+  cases.forEach(function(c){
+    var card = document.createElement("article"); card.className="case";
+    var optsHtml = c.opts.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o+'</button>'; }).join("");
+    card.innerHTML = '<span class="tag">'+c.tag+'</span><h3>'+c.title+'</h3><p>'+c.text+'</p><div class="opts">'+optsHtml+'</div><p class="fb"></p>';
+    casesEl.appendChild(card);
+    var fb = $(".fb", card);
+    $$(".opt", card).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var i = +btn.getAttribute("data-i");
+        $$(".opt", card).forEach(function(b){ b.disabled = true; });
+        if (i===c.right){ btn.classList.add("right"); }
+        else { btn.classList.add("wrong"); $$(".opt", card)[c.right].classList.add("right"); }
+        fb.innerHTML = (i===c.right ? "" : "<b>No exactamente.</b> ") + c.fb;
+        fb.classList.add("show");
+      });
+    });
+  });
+
+  /* ---------- QUIZ ---------- */
+  var quiz = [
+    { q:"Un linfocito T recibe señal 1 intensa, pero la CPA no expresa B7. ¿Resultado?", opts:["Activación completa","Anergia clonal","Se convierte en Treg","Apoptosis inmediata por necrosis"], right:1, why:"Señal 1 sin señal 2 = anergia: el mecanismo periférico que silencia autorreactivos." },
+    { q:"¿Qué molécula compite con CD28 por B7 con mucha mayor afinidad?", opts:["PD-1","CTLA-4","CD40L","LFA-1"], right:1, why:"CTLA-4 (CD152): aparece tras la activación y es constitutivo en Treg." },
+    { q:"En un ambiente con IL-6 y TGF-β abundantes, el CD4 virgen se diferencia a…", opts:["Th1","Th2","Th17","Tfh exclusivamente"], right:2, why:"IL-6 + TGF-β → RORγt → Th17. El mismo TGF-β, sin IL-6, haría Treg." },
+    { q:"El factor de transcripción maestro de las Treg es…", opts:["T-bet","GATA3","RORγt","FoxP3"], right:3, why:"FoxP3: su mutación causa IPEX, autoinmunidad multisistémica desde el nacimiento." },
+    { q:"Abatacept funciona porque…", opts:["Bloquea el TCR directamente","Ocupa B7 e impide la coestimulación por CD28","Neutraliza el IFN-γ circulante","Depleta linfocitos B"], right:1, why:"Es CTLA-4–Ig: secuestra B7 y apaga la señal 2." }
+  ];
+  var qi=0, score=0, quizEl=$("#quiz");
+  function renderQuiz(){
+    if (qi>=quiz.length){
+      var msg = score===5 ? "Perfecto. Ya puedes explicarlo en clase." : score>=3 ? "Muy bien: repasa en el simulador los escenarios que fallaste." : "Vuelve al simulador: reproduce anergia y el laboratorio Th17/Treg, y reintenta.";
+      quizEl.innerHTML = '<div class="qbar"><i style="width:100%"></i></div><p class="score">'+score+' / '+quiz.length+'</p><p>'+msg+'</p><button class="tgl" id="qRestart" aria-pressed="false">Reintentar el reto</button>';
+      $("#qRestart").addEventListener("click", function(){ qi=0; score=0; renderQuiz(); });
+      return;
+    }
+    var item = quiz[qi];
+    var optsHtml = item.opts.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o+'</button>'; }).join("");
+    quizEl.innerHTML = '<div class="qbar"><i style="width:'+(qi/quiz.length*100)+'%"></i></div>'+
+      '<p class="mono" style="font-size:.78rem;color:var(--muted);margin:0 0 6px">PREGUNTA '+(qi+1)+' DE '+quiz.length+' · ACIERTOS: '+score+'</p>'+
+      '<h3>'+item.q+'</h3><div class="qopts">'+optsHtml+'</div><p class="fb" id="qFb"></p>'+
+      '<button class="tgl hidden" id="qNext" aria-pressed="false">'+(qi===quiz.length-1?"Ver resultado":"Siguiente pregunta")+'</button>';
+    $$(".opt", quizEl).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var i=+btn.getAttribute("data-i");
+        $$(".opt", quizEl).forEach(function(b){ b.disabled=true; });
+        if (i===item.right){ btn.classList.add("right"); score++; } else { btn.classList.add("wrong"); $$(".opt", quizEl)[item.right].classList.add("right"); }
+        var fb=$("#qFb"); fb.innerHTML=(i===item.right?"<b>Correcto.</b> ":"<b>Incorrecto.</b> ")+item.why; fb.classList.add("show");
+        $("#qNext").classList.remove("hidden");
+      });
+    });
+    $("#qNext").addEventListener("click", function(){ qi++; renderQuiz(); });
+  }
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

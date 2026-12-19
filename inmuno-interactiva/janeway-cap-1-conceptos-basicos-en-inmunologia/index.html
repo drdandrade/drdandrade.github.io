@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>Janeway Cap. 1: Conceptos básicos en inmunología</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+    --line:#dde3e9; --navy:#101c2c; --accent:#101c2c;
+    --c1:#e14b3a; --c1-soft:#fdecea;
+    --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+    --c3:#6d4bd8; --c3-soft:#efeafd;
+    --c4:#078475; --c4-soft:#e0f4f1;
+    --hero-yellow:#ffd166;
+    --good:#078475; --bad:#e14b3a;
+    --disp:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --serif:"Lora",Georgia,serif;
+    --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+      --line:#2a3a4e; --accent:#ffffff;
+      --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+  h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0}
+  h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+  h3{font-size:1.12rem;font-weight:700}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  section{margin-top:44px}
+  .sec-head{border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
+  .sec-head .k{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  /* Header / hero (navy, full width) */
+  .topband{background:var(--navy);color:#ffffff;margin:0 -18px;padding:16px 18px 0}
+  .topband .row{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#182a40;border:1px solid #35506e;color:#d6e2ef;border-radius:999px;
+    padding:5px 12px;font-size:.8rem;font-weight:700;min-height:36px}
+  .pill.cap{background:var(--hero-yellow);border-color:var(--hero-yellow);color:#101c2c}
+  .hero{background:var(--navy);color:#ffffff;margin:0 -18px;padding:26px 18px 34px}
+  .hero>*{max-width:1060px;margin-left:auto;margin-right:auto}
+  .hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;max-width:16ch}
+  .hero h1 .l2{display:block;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--hero-yellow);letter-spacing:0}
+  .hero .sub{font-size:clamp(1.02rem,2.4vw,1.2rem);color:#d6e2ef;max-width:62ch;margin-top:16px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:#182a40;border:1px solid #35506e;color:#d6e2ef;border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:600}
+  /* Cards */
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .g4 .card:nth-child(1){border-top:6px solid var(--c1)} .g4 .card:nth-child(2){border-top:6px solid var(--c2-fill)}
+  .g4 .card:nth-child(3){border-top:6px solid var(--c3)} .g4 .card:nth-child(4){border-top:6px solid var(--c4)}
+  .card .num{font-family:var(--disp);font-weight:900;font-size:1.9rem;color:var(--accent);line-height:1}
+  .g4 .card:nth-child(1) .num{color:var(--c1)} .g4 .card:nth-child(2) .num{color:var(--c2)}
+  .g4 .card:nth-child(3) .num{color:var(--c3)} .g4 .card:nth-child(4) .num{color:var(--c4)}
+  .card h3{margin:8px 0 6px}
+  .card p{font-size:.94rem;color:var(--muted);margin:0}
+  /* Buttons */
+  .btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .btn.coral{background:var(--c1);border-color:var(--c1);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.small{padding:6px 14px;min-height:40px;font-size:.9rem}
+  input[type=range]{width:100%;accent-color:var(--accent);min-height:36px;cursor:pointer}
+  label.flabel{display:block;font-weight:700;font-size:.9rem;margin:10px 0 2px}
+  label.flabel span{color:var(--accent)}
+  /* Sim panels */
+  .sim{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px}
+  .sim-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .sim-head h3{font-size:1.3rem}
+  .sim-head .chip{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+  .readout{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:14px;font-size:.95rem}
+  .readout strong{color:var(--accent)}
+  canvas{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;font-weight:600;margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  /* Compare table */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.vs{grid-template-columns:1fr}}
+  .vs .col{border-radius:20px;padding:18px;border:1px solid var(--line)}
+  .vs .innate{background:var(--c4-soft)} .vs .adaptive{background:var(--c1-soft)}
+  .vs h3{margin-bottom:10px}
+  .vs ul{margin:0;padding-left:20px}.vs li{margin-bottom:7px;font-size:.94rem}
+  .seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;color:var(--muted);min-height:40px}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+  /* Cells explorer */
+  .cellbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .cellbtns button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  .cellbtns button[aria-pressed="true"]{border-color:var(--c4);background:var(--c4-soft)}
+  .celldetail{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:start}
+  @media(max-width:560px){.celldetail{grid-template-columns:1fr}}
+  .cellface{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:2.6rem;background:var(--surface2);border:1px solid var(--line)}
+  .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .tag.innata{background:var(--c4-soft);color:var(--c4)} .tag.adapt{background:var(--c1-soft);color:var(--c1)}
+  .tag.ambas{background:var(--c3-soft);color:var(--c3)}
+  /* Clonal sim */
+  .pool{display:flex;flex-wrap:wrap;gap:7px;min-height:64px;padding:12px;background:var(--surface2);border:1px solid var(--line);border-radius:20px}
+  .clone{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:transform .3s,border-color .3s,background .3s}
+  .clone.match{border-color:var(--c1);background:var(--c1-soft);transform:scale(1.18)}
+  .clone.memory{border-color:var(--c2-fill);background:var(--c2-soft)}
+  .bars{display:grid;gap:8px;margin-top:14px}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+  .bar-track{height:18px;background:var(--surface2);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;transition:width .5s ease;width:0%}
+  @media(max-width:560px){.bar-row{grid-template-columns:96px 1fr 52px}}
+  /* Organs */
+  .organ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .organ{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:14px;text-align:left;
+    font:inherit;cursor:pointer;color:var(--ink);min-height:64px}
+  .organ strong{display:block;font-size:1rem}
+  .organ span{font-size:.8rem;color:var(--muted)}
+  .organ[aria-pressed="true"]{border-color:var(--c3);background:var(--c3-soft)}
+  /* Quiz */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .q h3{font-size:1.02rem;margin-bottom:12px;font-family:var(--sans)}
+  .opts{display:grid;gap:8px}
+  .opts button{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:18px;padding:11px 14px;font:inherit;cursor:pointer;min-height:48px}
+  .opts button.correct{border-color:var(--good);background:var(--c4-soft)}
+  .opts button.wrong{border-color:var(--bad);background:var(--c1-soft)}
+  .opts button:disabled{cursor:default;opacity:.92}
+  .fb{display:none;margin-top:10px;font-size:.92rem;border-radius:20px;padding:10px 12px}
+  .fb.show{display:block}.fb.ok{background:var(--c4-soft)}.fb.no{background:var(--c1-soft)}
+  .score{font-family:var(--disp);font-weight:800;font-size:1.25rem;text-align:center;padding:16px}
+  footer{background:var(--navy);color:#cbd8e6;margin:52px -18px -56px;padding:26px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.88rem}
+  footer>*{max-width:1060px;margin-left:auto;margin-right:auto}
+  footer strong{color:#ffffff}
+  .pathogen-row{display:flex;flex-wrap:wrap;gap:10px}
+  .pathogen{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .pathogen .ic{font-size:1.7rem}
+  .pathogen strong{display:block;margin:4px 0 2px}
+  .pathogen p{font-size:.86rem;color:var(--muted);margin:0}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.clone,.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topband"><div class="row">
+    <span class="pill area">Área · Inmuno Interactiva</span>
+    <span class="pill serie">Serie Janeway · Immunobiology 10ª ed.</span>
+    <span class="pill cap">Capítulo 1</span>
+  </div></div>
+
+  <header class="hero">
+    <h1>Conceptos básicos <span class="l2">en inmunología</span></h1>
+    <p class="sub">El capítulo que lo ordena todo: qué defiende el sistema inmune, quiénes son sus células,
+      cómo distingue lo propio de lo extraño y por qué la segunda vez que ves a un patógeno ya no te enfermas igual.
+      Recórrelo jugando: mueve el tiempo, provoca una infección y observa la selección clonal en acción.</p>
+    <div class="meta">
+      <span class="chip">📖 Janeway's Immunobiology, Cap. 1 — Basic Concepts in Immunology</span>
+      <span class="chip">⏱ 20–25 min interactivos</span>
+      <span class="chip">🧪 2 simulaciones · explorador de células · quiz</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section aria-labelledby="ov">
+    <div class="sec-head"><span class="k">El capítulo en 4 ideas</span><h2 id="ov">Overview: el mapa antes del territorio</h2></div>
+    <div class="grid g4">
+      <div class="card"><div class="num">1</div><h3>Defensa en dos capas</h3>
+        <p>La <strong>inmunidad innata</strong> responde en minutos con receptores heredados que reconocen patrones comunes de los microbios. La <strong>adaptativa</strong> tarda días, pero es específica y deja memoria.</p></div>
+      <div class="card"><div class="num">2</div><h3>Un ejército de células</h3>
+        <p>Todas las células inmunes nacen de la <strong>célula madre hematopoyética</strong> de la médula ósea: linaje mieloide (fagocitos, granulocitos) y linaje linfoide (linfocitos B, T y células NK).</p></div>
+      <div class="card"><div class="num">3</div><h3>Selección clonal</h3>
+        <p>Cada linfocito lleva un receptor único. El antígeno «elige» al clon que lo reconoce: ese clon se expande, produce efectores y deja <strong>células de memoria</strong>. Es el corazón conceptual del capítulo.</p></div>
+      <div class="card"><div class="num">4</div><h3>Memoria = vacunación</h3>
+        <p>La respuesta secundaria es más rápida, más intensa y de mayor afinidad que la primaria. Ese principio —demostrado desde Jenner— es la base de todas las vacunas.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">¿Contra qué nos defiende? Los cuatro grandes grupos de patógenos</h3>
+    <div class="pathogen-row">
+      <div class="pathogen"><div class="ic">🦠</div><strong>Bacterias</strong><p>Extracelulares (ej. <em>Streptococcus pneumoniae</em>) e intracelulares (ej. <em>Mycobacterium tuberculosis</em>).</p></div>
+      <div class="pathogen"><div class="ic">🧬</div><strong>Virus</strong><p>Obligados a vivir dentro de células: la defensa clave es matar la célula infectada (linfocitos T citotóxicos, NK).</p></div>
+      <div class="pathogen"><div class="ic">🍄</div><strong>Hongos</strong><p>De levaduras a mohos; los controlan sobre todo fagocitos y linfocitos T. Fallan en la inmunodeficiencia celular.</p></div>
+      <div class="pathogen"><div class="ic">🪱</div><strong>Parásitos</strong><p>Protozoos y helmintos: contra los gusanos grandes, que no se pueden fagocitar, actúan IgE, eosinófilos y mastocitos.</p></div>
+    </div>
+  </section>
+
+  <!-- INNATA VS ADAPTATIVA -->
+  <section aria-labelledby="vs">
+    <div class="sec-head"><span class="k">Concepto central 1.1–1.4</span><h2 id="vs">Innata vs. adaptativa: dos filosofías de defensa</h2>
+    <p class="muted">No compiten: se encadenan. La innata contiene al invasor y «avisa» a la adaptativa presentándole el antígeno. Toca cada columna y compáralas.</p></div>
+    <div class="vs">
+      <div class="col innate"><h3>🛡 Inmunidad innata</h3><ul>
+        <li><strong>Tiempo:</strong> inmediata — minutos a horas.</li>
+        <li><strong>Receptores:</strong> codificados en la línea germinal (PRR como los TLR); reconocen PAMP compartidos por clases enteras de microbios.</li>
+        <li><strong>Especificidad:</strong> amplia, por patrones — no distingue cepas finas.</li>
+        <li><strong>Memoria:</strong> no; responde igual en cada encuentro.</li>
+        <li><strong>Actores:</strong> barreras, complemento, macrófagos, neutrófilos, células NK, células dendríticas.</li>
+        <li><strong>Herencia evolutiva:</strong> presente en casi todos los seres vivos multicelulares.</li></ul></div>
+      <div class="col adaptive"><h3>🎯 Inmunidad adaptativa</h3><ul>
+        <li><strong>Tiempo:</strong> lenta al inicio — días (hay que expandir el clon correcto).</li>
+        <li><strong>Receptores:</strong> generados al azar por recombinación génica en cada linfocito: un repertorio inmenso.</li>
+        <li><strong>Especificidad:</strong> exquisita, a nivel de un solo epítopo.</li>
+        <li><strong>Memoria:</strong> sí; respuesta secundaria más rápida y potente.</li>
+        <li><strong>Actores:</strong> linfocitos B (anticuerpos) y T (ayuda y citotoxicidad).</li>
+        <li><strong>Herencia evolutiva:</strong> propia de los vertebrados con mandíbula.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- SIM 1: TIMELINE -->
+  <section aria-labelledby="sim1">
+    <div class="sec-head"><span class="k">Simulación 1</span><h2 id="sim1">La película de una infección: 14 días en un slider</h2>
+    <p class="muted">Un patógeno entra por una herida. Mueve el tiempo (o dale reproducir) y observa quién pelea en cada fase:
+      primero los fagocitos innatos, después —si hace falta— el clon adaptativo. Así se ve la Fig. 1.x del capítulo hecha curva.</p></div>
+    <div class="sim">
+      <div class="sim-head"><h3>Línea de tiempo de la respuesta inmune</h3>
+        <div class="seg" role="group" aria-label="Tipo de respuesta">
+          <button id="btnPrim" aria-pressed="true">1ª exposición (primaria)</button>
+          <button id="btnSec" aria-pressed="false">2ª exposición (secundaria)</button>
+        </div></div>
+      <canvas id="chart" width="960" height="420" aria-label="Gráfica de carga del patógeno, actividad innata y actividad adaptativa a lo largo del tiempo"></canvas>
+      <div class="legend">
+        <span><i style="background:#e14b3a"></i>Carga del patógeno</span>
+        <span><i style="background:#078475"></i>Actividad innata</span>
+        <span><i style="background:#6d4bd8"></i>Actividad adaptativa (anticuerpos + T)</span>
+        <span><i style="background:#e08a00"></i>Tú estás aquí (tiempo)</span>
+      </div>
+      <label class="flabel" for="timeSlider">Tiempo desde la infección: <span id="timeLabel">0 horas</span></label>
+      <input type="range" id="timeSlider" min="0" max="336" value="0" step="1" aria-describedby="phaseText" />
+      <div class="controls">
+        <button class="btn primary" id="playBtn">▶ Reproducir</button>
+        <button class="btn" id="resetBtn">↺ Reiniciar</button>
+      </div>
+      <div class="readout" id="phaseText" aria-live="polite"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>¿Por qué la adaptativa tarda?</h3><p>El linfocito específico para un antígeno nuevo es rarísimo (quizá 1 entre millones). Hay que encontrarlo, activarlo y multiplicarlo: esa expansión clonal toma 4–7 días. Mientras tanto, la innata mantiene al patógeno a raya — o el huésped pierde.</p></div>
+      <div class="card"><h3>¿Por qué la secundaria es distinta?</h3><p>Quedan células de memoria: más numerosas, con receptores de mayor afinidad y listas para actuar en 1–3 días. Por eso la segunda infección suele ser leve o inaparente… y por eso vacunamos.</p></div>
+    </div>
+  </section>
+
+  <!-- CELLS EXPLORER -->
+  <section aria-labelledby="cells">
+    <div class="sec-head"><span class="k">Concepto central 1.5–1.9</span><h2 id="cells">Conoce al elenco: las células del sistema inmune</h2>
+    <p class="muted">Todas descienden de la célula madre hematopoyética. Toca cada célula para ver su linaje, su trabajo y su «frase» característica.</p></div>
+    <div class="sim">
+      <div class="cellbtns" id="cellBtns" role="group" aria-label="Elegir célula"></div>
+      <div class="celldetail">
+        <div class="cellface" id="cellFace" aria-hidden="true">🦠</div>
+        <div>
+          <h3 id="cellName">—</h3>
+          <p style="margin:6px 0"><span class="tag" id="cellTag">—</span> <span class="muted" id="cellLin" style="font-size:.9rem"></span></p>
+          <p id="cellJob"></p>
+          <p class="muted" id="cellFact" style="font-size:.92rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIM 2: CLONAL SELECTION -->
+  <section aria-labelledby="sim2">
+    <div class="sec-head"><span class="k">Simulación 2</span><h2 id="sim2">Selección clonal: el antígeno elige a su linfocito</h2>
+    <p class="muted">La teoría de Burnet, paso a paso y en tus manos. Abajo hay un repertorio de linfocitos B vírgenes,
+      cada uno con un receptor de forma distinta. Lanza un antígeno y mira qué clon despierta.</p></div>
+    <div class="sim">
+      <div class="sim-head"><h3>Laboratorio de selección clonal</h3><span class="chip" id="clonPhase">Fase: repertorio en reposo</span></div>
+      <p style="margin-top:10px"><strong>1.</strong> Elige el antígeno invasor:</p>
+      <div class="controls" style="margin-top:4px">
+        <button class="btn small" data-ag="▲">▲ Antígeno triangular</button>
+        <button class="btn small" data-ag="●">● Antígeno circular</button>
+        <button class="btn small" data-ag="★">★ Antígeno estrella</button>
+        <button class="btn small" data-ag="◆">◆ Antígeno rombo</button>
+      </div>
+      <p style="margin-top:14px"><strong>2.</strong> Repertorio de linfocitos B vírgenes (cada símbolo = la forma de su receptor):</p>
+      <div class="pool" id="pool" aria-live="polite"></div>
+      <div class="controls">
+        <button class="btn coral" id="infectBtn" disabled>🦠 ¡Infectar! Lanzar el antígeno</button>
+        <button class="btn" id="reinfectBtn" disabled>🔁 Segunda exposición (memoria)</button>
+        <button class="btn" id="clonReset">↺ Nuevo repertorio</button>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Clon activado</span><div class="bar-track"><div class="bar-fill" id="barClone" style="background:var(--c1)"></div></div><span id="numClone">0</span></div>
+        <div class="bar-row"><span>Plasmáticas (Ig)</span><div class="bar-track"><div class="bar-fill" id="barPlasma" style="background:var(--c3)"></div></div><span id="numPlasma">0</span></div>
+        <div class="bar-row"><span>Anticuerpos</span><div class="bar-track"><div class="bar-fill" id="barAb" style="background:var(--c4)"></div></div><span id="numAb">0</span></div>
+        <div class="bar-row"><span>De memoria</span><div class="bar-track"><div class="bar-fill" id="barMem" style="background:var(--c2-fill)"></div></div><span id="numMem">0</span></div>
+      </div>
+      <div class="readout" id="clonText" aria-live="polite">Elige un antígeno para empezar. Solo el linfocito cuyo receptor encaje con esa forma podrá activarse: eso es la especificidad.</div>
+    </div>
+  </section>
+
+  <!-- ORGANS -->
+  <section aria-labelledby="org">
+    <div class="sec-head"><span class="k">Concepto central 1.10</span><h2 id="org">Dónde vive el sistema: órganos linfoides</h2>
+    <p class="muted">Los <strong>primarios</strong> fabrican y educan linfocitos; los <strong>secundarios</strong> son los campos de encuentro donde el linfocito conoce a su antígeno. Toca cada órgano.</p></div>
+    <div class="organ-grid" id="organGrid"></div>
+    <div class="readout" id="organText" aria-live="polite" style="margin-top:14px">Selecciona un órgano para ver su función según el capítulo.</div>
+  </section>
+
+  <!-- HISTORY strip -->
+  <section aria-labelledby="hist">
+    <div class="sec-head"><span class="k">Contexto histórico 1.1</span><h2 id="hist">Tres hitos que abren el capítulo</h2></div>
+    <div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(225px,1fr))">
+      <div class="card"><div class="num">1796</div><h3>Jenner y la vacuna</h3><p>Edward Jenner inocula viruela bovina y protege contra la viruela humana: nace la inmunización, antes de saber qué era un virus o un anticuerpo.</p></div>
+      <div class="card"><div class="num">1880s</div><h3>Pasteur y la atenuación</h3><p>Louis Pasteur atenúa microbios (cólera aviar, ántrax, rabia) y demuestra que un patógeno debilitado enseña al cuerpo a defenderse.</p></div>
+      <div class="card"><div class="num">1890s</div><h3>Anticuerpos y fagocitos</h3><p>Von Behring y Kitasato describen las antitoxinas séricas; Metchnikoff, los fagocitos. La inmunología nace debatiendo: ¿humores o células? Eran ambos.</p></div>
+      <div class="card"><div class="num">1957</div><h3>Selección clonal</h3><p>Frank Macfarlane Burnet propone que el antígeno selecciona al clon preexistente. La simulación 2 de esta página es, literalmente, su teoría funcionando.</p></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section aria-labelledby="quiz">
+    <div class="sec-head"><span class="k">Comprueba lo aprendido</span><h2 id="quiz">Quiz del Capítulo 1 — 6 preguntas</h2>
+    <p class="muted">Sin nota y sin registro: solo tú contra el capítulo. Cada respuesta trae su explicación.</p></div>
+    <div id="quizBox"></div>
+    <div class="card score" id="scoreBox">Responde las 6 preguntas para ver tu resultado.</div>
+    <div style="text-align:center"><button class="btn" id="quizReset">↺ Reiniciar quiz</button></div>
+  </section>
+
+  <footer>
+    <p><strong>Área · Inmuno Interactiva</strong> — Serie Janeway, Capítulo 1. Contenido alineado a
+    <em>Janeway's Immunobiology</em>, 10ª edición (Murphy, Weaver &amp; Berg, 2022), Capítulo 1: <em>Basic Concepts in Immunology</em>.
+    Material de estudio interactivo; no sustituye la lectura del capítulo completo.</p>
+    <p>Siguiente en la serie: Capítulo 2 — La respuesta inmune innata.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- SIM 1: TIMELINE ---------- */
+var mode="primary"; // or secondary
+var T=336; // hours = 14 days
+function curves(t){ // t in hours -> values 0..100
+  // pathogen: grows then cleared
+  var clearStart = mode==="primary"? 120 : 36;
+  var clearRate  = mode==="primary"? 0.012 : 0.05;
+  var pat;
+  if(t<clearStart){ pat = 8 + 78*(1-Math.exp(-t/38)); }
+  else { pat = (8 + 78*(1-Math.exp(-clearStart/38))) * Math.exp(-(t-clearStart)*clearRate*3.2); }
+  // innate: fast rise, plateau, decays as pathogen falls
+  var inn = 88*(1-Math.exp(-t/7)) * (0.35 + 0.65*Math.min(1, pat/55+0.25));
+  if(t>200) inn*= Math.exp(-(t-200)/260);
+  // adaptive: delayed sigmoid
+  var lag = mode==="primary"? 118 : 30;
+  var speed = mode==="primary"? 26 : 12;
+  var amp = mode==="primary"? 92 : 100;
+  var ada = amp/(1+Math.exp(-(t-lag)/speed));
+  if(mode==="secondary") ada*=1.0;
+  return {pat:Math.max(0,Math.min(100,pat)), inn:Math.max(0,Math.min(100,inn)), ada:Math.max(0,Math.min(100,ada))};
+}
+var cv=$("chart"), ctx=cv.getContext("2d");
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function drawChart(tNow){
+  var W=cv.width,H=cv.height,padL=44,padR=14,padT=16,padB=34;
+  var iw=W-padL-padR, ih=H-padT-padB;
+  ctx.clearRect(0,0,W,H);
+  var ink=cssVar("--ink")||"#16232b", line=cssVar("--line")||"#c9d6db", mut=cssVar("--muted")||"#5a6d77";
+  ctx.strokeStyle=line; ctx.fillStyle=mut; ctx.font="12px sans-serif"; ctx.lineWidth=1;
+  for(var g=0; g<=4; g++){ var y=padT+ih-(g*ih/4);
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+iw,y); ctx.stroke();
+    ctx.fillText(String(g*25), 12, y+4); }
+  ctx.fillText("Actividad / carga (%)", padL, 12);
+  for(var d=0; d<=14; d+=2){ var x=padL+iw*(d*24/T);
+    ctx.fillText("día "+d, x-14, H-10); }
+  function X(t){return padL+iw*(t/T);} function Y(v){return padT+ih-(v/100)*ih;}
+  function plot(key,color,width){
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.beginPath();
+    for(var t=0;t<=T;t+=3){ var v=curves(t)[key]; var x=X(t),y=Y(v);
+      if(t===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+  }
+  // shade phases
+  ctx.fillStyle="rgba(7,132,117,0.07)"; ctx.fillRect(padL,padT, X(mode==="primary"?96:24)-padL, ih);
+  ctx.fillStyle="rgba(109,75,216,0.06)"; ctx.fillRect(X(mode==="primary"?96:24),padT, padL+iw-X(mode==="primary"?96:24), ih);
+  plot("pat","#e14b3a",3); plot("inn","#078475",3); plot("ada","#6d4bd8",3);
+  // now marker
+  var xn=X(tNow);
+  ctx.strokeStyle="#e08a00"; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(xn,padT); ctx.lineTo(xn,padT+ih); ctx.stroke(); ctx.setLineDash([]);
+  var c=curves(tNow);
+  [["pat","#e14b3a"],["inn","#078475"],["ada","#6d4bd8"]].forEach(function(p){
+    ctx.fillStyle=p[1]; ctx.beginPath(); ctx.arc(xn,Y(c[p[0]]),6,0,7); ctx.fill();
+    ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  });
+}
+function fmtTime(t){
+  if(t<48) return Math.round(t)+" horas";
+  return (Math.round(t/24*10)/10)+" días";
+}
+function phaseText(t){
+  var c=curves(t);
+  var head, body;
+  if(mode==="primary"){
+    if(t<2){head="Fase 0 · Entrada del patógeno"; body="El microbio cruza una barrera (piel/mucosa). Aún no hay respuesta: la carga empieza a crecer.";}
+    else if(t<24){head="Fase 1 · Inmunidad innata (horas)"; body="Macrófagos residentes y complemento atacan; llegan neutrófilos (inflamación). La innata frena la carga (patógeno ≈ "+Math.round(c.pat)+"%) pero rara vez la elimina sola.";}
+    else if(t<96){head="Fase 2 · El relevo (días 1–4)"; body="Las células dendríticas llevan el antígeno al ganglio linfático y activan linfocitos específicos. La innata sostiene la línea mientras el clon correcto se expande.";}
+    else if(t<168){head="Fase 3 · Expansión clonal (días 4–7)"; body="El clon elegido se multiplica: suben anticuerpos y linfocitos T efectores (adaptativa ≈ "+Math.round(c.ada)+"%). La carga del patógeno por fin cae.";}
+    else if(t<264){head="Fase 4 · Resolución (días 7–11)"; body="El patógeno se elimina. La mayoría de efectores muere por apoptosis: es la contracción de la respuesta.";}
+    else {head="Fase 5 · Memoria"; body="Sobreviven células de memoria B y T. Cambia arriba a «2ª exposición» y compara: la misma infección, otra historia.";}
+  } else {
+    if(t<2){head="Reexposición"; body="El patógeno vuelve… pero esta vez hay memoria esperándolo.";}
+    else if(t<36){head="Respuesta secundaria (horas–día 1)"; body="Los anticuerpos preexistentes y las células de memoria actúan casi de inmediato: la carga apenas despega (máx. ≈ "+Math.round(c.pat)+"%).";}
+    else if(t<120){head="Eliminación acelerada (días 2–5)"; body="La adaptativa llega a su pico en 1–3 días (ahora ≈ "+Math.round(c.ada)+"%), con anticuerpos de mayor afinidad. Infección abortada.";}
+    else {head="Memoria reforzada"; body="Cada reexposición amplía el pool de memoria. Por eso muchas vacunas necesitan refuerzos… y otras protegen de por vida.";}
+  }
+  return "<strong>"+head+".</strong> "+body;
+}
+var slider=$("timeSlider"), playing=false, raf=null, lastTs=null;
+function render(){ var t=parseFloat(slider.value); drawChart(t); $("timeLabel").textContent=fmtTime(t); $("phaseText").innerHTML=phaseText(t); }
+slider.addEventListener("input",function(){ stopPlay(); render(); });
+function step(ts){
+  if(!playing) return;
+  if(lastTs==null) lastTs=ts;
+  var dt=(ts-lastTs)/1000; lastTs=ts;
+  var v=parseFloat(slider.value)+dt*22; // ~15 s full run
+  if(v>=T){ v=T; stopPlay(); } slider.value=v; render();
+  if(playing) raf=requestAnimationFrame(step);
+}
+function stopPlay(){ playing=false; lastTs=null; if(raf)cancelAnimationFrame(raf); $("playBtn").textContent="▶ Reproducir"; }
+$("playBtn").addEventListener("click",function(){
+  if(playing){ stopPlay(); return; }
+  if(parseFloat(slider.value)>=T) slider.value=0;
+  playing=true; $("playBtn").textContent="⏸ Pausar"; raf=requestAnimationFrame(step);
+});
+$("resetBtn").addEventListener("click",function(){ stopPlay(); slider.value=0; render(); });
+$("btnPrim").addEventListener("click",function(){ mode="primary"; $("btnPrim").setAttribute("aria-pressed","true"); $("btnSec").setAttribute("aria-pressed","false"); render(); });
+$("btnSec").addEventListener("click",function(){ mode="secondary"; $("btnSec").setAttribute("aria-pressed","true"); $("btnPrim").setAttribute("aria-pressed","false"); render(); });
+render();
+
+/* ---------- CELLS EXPLORER ---------- */
+var CELLS=[
+ {n:"Neutrófilo", ic:"🌀", tag:"Innata", cls:"innata", lin:"Linaje mieloide · granulocito",
+  job:"El soldado de primera línea: es la célula más abundante en sangre, llega en minutos a la infección bacteriana, fagocita y mata con enzimas y redes de ADN (NET). Vive poco: el pus son, en gran parte, neutrófilos muertos en combate.",
+  fact:"Frase del capítulo: «primero en llegar, primero en morir». Su ausencia o defecto = infecciones bacterianas recurrentes."},
+ {n:"Macrófago", ic:"🫧", tag:"Innata", cls:"innata", lin:"Linaje mieloide · fagocito tisular",
+  job:"Centinela residente en los tejidos: fagocita microbios y restos celulares, produce citocinas que inician la inflamación y repara el tejido. También presenta antígeno, aunque su gran papel es innato.",
+  fact:"Deriva del monocito sanguíneo. Metchnikoff lo descubrió devorando espinas en larvas de estrella de mar (1882)."},
+ {n:"Célula dendrítica", ic:"🌿", tag:"Ambas · puente", cls:"ambas", lin:"Linaje mieloide/linfoide · presentadora profesional",
+  job:"El puente entre los dos mundos: captura antígeno en la periferia, madura, migra al ganglio linfático y activa linfocitos T vírgenes. Sin dendríticas no arranca la respuesta adaptativa.",
+  fact:"Es la presentadora de antígeno más potente: expresa MHC clase II y las moléculas coestimuladoras CD80/CD86."},
+ {n:"Célula NK", ic:"🎯", tag:"Innata", cls:"innata", lin:"Linaje linfoide · linfocito innato",
+  job:"Linfocito sin receptor específico de antígeno: mata células infectadas por virus o tumorales que «apagan» su MHC-I (missing-self) y produce IFN-γ. Es la citotoxicidad de la inmunidad innata.",
+  fact:"No necesita sensibilización previa: ataca en horas, mientras los T citotóxicos tardan días en expandirse."},
+ {n:"Linfocito B", ic:"🧫", tag:"Adaptativa", cls:"adapt", lin:"Linaje linfoide · madura en médula ósea",
+  job:"Su receptor (BCR) es un anticuerpo de membrana único. Al activarse se convierte en célula plasmática que secreta anticuerpos (inmunidad humoral) y deja células B de memoria.",
+  fact:"La «B» viene de la bursa de Fabricio de las aves, donde se descubrió su maduración; en humanos ocurre en la médula ósea."},
+ {n:"Linfocito T", ic:"🗝", tag:"Adaptativa", cls:"adapt", lin:"Linaje linfoide · madura en el timo",
+  job:"Reconoce antígeno solo si se lo presentan en moléculas MHC. Los T CD4+ coordinan (helpers) y los T CD8+ matan células infectadas. Es la inmunidad celular adaptativa.",
+  fact:"A diferencia del B, el TCR nunca se secreta: el linfocito T actúa por contacto directo y citocinas."},
+ {n:"Mastocito y eosinófilo", ic:"💥", tag:"Innata", cls:"innata", lin:"Linaje mieloide · granulocitos",
+  job:"Especialistas contra parásitos grandes (helmintos) que no caben en un fagocito: se desgranulan sobre su superficie con ayuda de IgE. Su cara B: son los ejecutores de la alergia.",
+  fact:"El mastocito reside en tejidos junto a vasos y nervios; su histamina explica gran parte de la inflamación inmediata."},
+ {n:"Célula plasmática", ic:"🏭", tag:"Adaptativa", cls:"adapt", lin:"Linaje linfoide · efectora del B",
+  job:"La fábrica terminal del linfocito B: no se divide ni presenta antígeno; solo secreta miles de moléculas de anticuerpo por segundo contra el epítopo que activó a su clon.",
+  fact:"Las de vida larga emigran a la médula ósea y mantienen los niveles de anticuerpos durante años o décadas."}
+];
+var btnBox=$("cellBtns");
+CELLS.forEach(function(c,i){
+  var b=document.createElement("button");
+  b.textContent=c.ic+" "+c.n; b.setAttribute("aria-pressed", i===0?"true":"false");
+  b.addEventListener("click",function(){
+    btnBox.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true"); showCell(i);
+  });
+  btnBox.appendChild(b);
+});
+function showCell(i){
+  var c=CELLS[i];
+  $("cellFace").textContent=c.ic; $("cellName").textContent=c.n;
+  var tag=$("cellTag"); tag.textContent=c.tag; tag.className="tag "+c.cls;
+  $("cellLin").textContent=c.lin; $("cellJob").textContent=c.job; $("cellFact").textContent=c.fact;
+}
+showCell(0);
+
+/* ---------- SIM 2: CLONAL SELECTION ---------- */
+var SHAPES=["▲","●","★","◆","■","⬟"];
+var pool=[], antigen=null, infected=false, hasMemory=false;
+function newPool(){
+  pool=[]; var el=$("pool"); el.innerHTML="";
+  for(var i=0;i<24;i++){
+    var s=SHAPES[Math.floor(Math.random()*SHAPES.length)];
+    var d=document.createElement("div"); d.className="clone"; d.textContent=s; d.title="Linfocito B virgen, receptor "+s;
+    pool.push({shape:s,el:d,memory:false}); el.appendChild(d);
+  }
+  infected=false; hasMemory=false;
+  setBars(0,0,0,0);
+  $("reinfectBtn").disabled=true;
+  $("clonPhase").textContent="Fase: repertorio en reposo";
+  $("clonText").innerHTML = antigen? "Repertorio nuevo generado. El antígeno elegido es <strong>"+antigen+"</strong>: pulsa «¡Infectar!»." : "Elige un antígeno para empezar. Solo el linfocito cuyo receptor encaje con esa forma podrá activarse: eso es la especificidad.";
+  $("infectBtn").disabled = !antigen;
+}
+function setBars(c,p,a,m){
+  $("barClone").style.width=Math.min(100,c/400*100)+"%"; $("numClone").textContent=c;
+  $("barPlasma").style.width=Math.min(100,p/200*100)+"%"; $("numPlasma").textContent=p;
+  $("barAb").style.width=Math.min(100,a/100)+"%"; $("numAb").textContent=a>=1000? (a/1000)+"k":a;
+  $("barMem").style.width=Math.min(100,m/60*100)+"%"; $("numMem").textContent=m;
+}
+document.querySelectorAll("[data-ag]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(infected) return;
+    antigen=b.getAttribute("data-ag");
+    pool.forEach(function(c){ c.el.classList.toggle("match", c.shape===antigen); });
+    $("infectBtn").disabled=false;
+    var n=pool.filter(function(c){return c.shape===antigen;}).length;
+    $("clonText").innerHTML="Antígeno <strong>"+antigen+"</strong> seleccionado. En el repertorio hay <strong>"+n+" linfocito(s)</strong> cuyo receptor encaja con él. El resto ni se enterará: cada clon reconoce un solo epítopo. Ahora pulsa «¡Infectar!».";
+  });
+});
+function animateCount(obj,key,to,dur,done){
+  var start=performance.now(), from=obj[key];
+  function f(now){ var p=Math.min(1,(now-start)/dur); obj[key]=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+    setBars(state.clone,state.plasma,state.ab,state.mem); if(p<1)requestAnimationFrame(f); else if(done)done(); }
+  requestAnimationFrame(f);
+}
+var state={clone:0,plasma:0,ab:0,mem:0};
+$("infectBtn").addEventListener("click",function(){
+  if(!antigen||infected) return; infected=true; this.disabled=true;
+  $("clonPhase").textContent="Fase: expansión clonal (días 4–7)";
+  $("clonText").innerHTML="🦠 <strong>¡Infección!</strong> El antígeno llegó al ganglio y encontró a su clon. Ese linfocito se activa y se divide sin parar: en días pasa de unas pocas células a cientos. Sus hijas se diferencian en plasmáticas secretoras de anticuerpos… y una fracción queda como <strong>memoria</strong>.";
+  state={clone:0,plasma:0,ab:0,mem:0};
+  animateCount(state,"clone",380,1400,function(){
+    animateCount(state,"plasma",180,1200,function(){
+      animateCount(state,"ab",950,1200,function(){
+        animateCount(state,"mem",42,900,function(){
+          pool.forEach(function(c){ if(c.shape===antigen){ c.el.classList.remove("match"); c.el.classList.add("memory"); c.memory=true; }});
+          hasMemory=true; $("reinfectBtn").disabled=false;
+          $("clonPhase").textContent="Fase: resolución + memoria";
+          $("clonText").innerHTML="✅ Patógeno eliminado. Los efectores mueren, pero quedan <strong>42 células de memoria</strong> (anillos dorados en el repertorio). Pulsa «Segunda exposición» y compara la velocidad y la magnitud.";
+        });
+      });
+    });
+  });
+});
+$("reinfectBtn").addEventListener("click",function(){
+  this.disabled=true;
+  $("clonPhase").textContent="Fase: respuesta secundaria (días 1–3)";
+  $("clonText").innerHTML="🔁 El mismo antígeno vuelve. Ya no hay que buscar un clon raro entre millones: las células de memoria son muchas, de mayor afinidad y responden en 1–3 días. Observa las barras: más anticuerpos, más rápido. <strong>Eso es exactamente lo que logra una vacuna sin enfermarte.</strong>";
+  state={clone:0,plasma:0,ab:0,mem:42};
+  animateCount(state,"clone",400,700,function(){
+    animateCount(state,"plasma",200,700,function(){
+      animateCount(state,"ab",1000,800,function(){
+        $("clonPhase").textContent="Fase: memoria reforzada";
+      });
+    });
+  });
+});
+$("clonReset").addEventListener("click",function(){ antigen=null; state={clone:0,plasma:0,ab:0,mem:0}; newPool(); });
+newPool();
+
+/* ---------- ORGANS ---------- */
+var ORGANS=[
+ {n:"Médula ósea", t:"Primario", d:"Fábrica de todo: aquí nace la célula madre hematopoyética, maduran los linfocitos B y residen las plasmáticas de vida larga que mantienen tus anticuerpos por décadas."},
+ {n:"Timo", t:"Primario", d:"La escuela de los linfocitos T: aquí maduran y pasan la selección positiva y negativa. Involuciona con la edad; sin timo funcional (DiGeorge) falta la inmunidad celular."},
+ {n:"Ganglios linfáticos", t:"Secundario", d:"Estaciones de filtrado de la linfa: dendríticas, B y T se encuentran aquí. Por eso se inflaman y duelen cerca de una infección: hay una expansión clonal en curso."},
+ {n:"Bazo", t:"Secundario", d:"El ganglio de la sangre: filtra patógenos sanguíneos y eritrocitos viejos. Sin bazo (esplenectomía) aumenta el riesgo de sepsis por bacterias encapsuladas."},
+ {n:"MALT / GALT", t:"Secundario", d:"Tejido linfoide asociado a mucosas (placas de Peyer, amígdalas, apéndice): vigila las superficies por donde entra casi todo —intestino, vía aérea— y produce IgA."},
+ {n:"Piel y mucosas", t:"Barrera + centinelas", d:"La primera línea no es una célula sino una frontera: epitelio, pH, moco, defensinas y células de Langerhans vigilando. La innata empieza antes de que entre el microbio."}
+];
+var og=$("organGrid");
+ORGANS.forEach(function(o,i){
+  var b=document.createElement("button"); b.className="organ"; b.setAttribute("aria-pressed", i===0?"true":"false");
+  b.innerHTML="<strong>"+o.n+"</strong><span>"+o.t+"</span>";
+  b.addEventListener("click",function(){
+    og.querySelectorAll(".organ").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    $("organText").innerHTML="<strong>"+o.n+" ("+o.t+").</strong> "+o.d;
+  });
+  og.appendChild(b);
+});
+$("organText").innerHTML="<strong>"+ORGANS[0].n+" ("+ORGANS[0].t+").</strong> "+ORGANS[0].d;
+
+/* ---------- QUIZ ---------- */
+var QUIZ=[
+ {q:"Un paciente se infecta por primera vez con un virus. ¿Qué ocurre en las primeras 4 horas?",
+  opts:["Los linfocitos B ya secretan anticuerpos específicos","Actúa la inmunidad innata: barreras, complemento y fagocitos","Las células de memoria se expanden","Nada: la respuesta tarda días en empezar"],
+  a:1, ex:"La innata es inmediata. La adaptativa primaria necesita días de expansión clonal; la memoria ni siquiera existe aún para ese antígeno."},
+ {q:"¿Cuál es la diferencia esencial entre los receptores innatos (PRR) y los de linfocitos (BCR/TCR)?",
+  opts:["Los PRR se heredan en la línea germinal y reconocen patrones microbianos comunes; BCR/TCR se generan por recombinación y son únicos por clon","Los PRR son específicos de un solo epítopo y los BCR reconocen patrones","Ambos se generan por recombinación génica","Los BCR están en la línea germinal sin cambios"],
+  a:0, ex:"Exacto: innata = receptores heredados contra PAMP compartidos; adaptativa = repertorio generado al azar, un receptor distinto por clon."},
+ {q:"Según la teoría de la selección clonal, el antígeno…",
+  opts:["Instruye al linfocito para que fabrique el receptor adecuado","Selecciona al clon preexistente cuyo receptor ya lo reconoce, y ese clon se expande","Convierte cualquier linfocito en plasmática","Elimina a todos los clones excepto al más abundante"],
+  a:1, ex:"Burnet: el receptor existe antes que el antígeno. El antígeno selecciona, no instruye. De ahí salen efectores y memoria del mismo clon."},
+ {q:"La respuesta secundaria frente a un antígeno es mejor que la primaria porque…",
+  opts:["La inmunidad innata se vuelve específica","Hay más células específicas (memoria), de mayor afinidad, y responden en 1–3 días","El patógeno es más débil la segunda vez","Los neutrófilos desarrollan memoria"],
+  a:1, ex:"Memoria = más precursores, mayor afinidad (maduración en centro germinal) y cinética acelerada. Es el fundamento de la vacunación."},
+ {q:"¿Qué célula es indispensable para iniciar una respuesta T frente a un antígeno nuevo?",
+  opts:["El neutrófilo","La célula plasmática","La célula dendrítica","El eosinófilo"],
+  a:2, ex:"La dendrítica captura el antígeno en la periferia, migra al ganglio y presenta con coestimulación: es el puente innata→adaptativa."},
+ {q:"¿Cuál emparejamiento órgano–función es correcto?",
+  opts:["Timo: maduración de linfocitos B","Bazo: producción de linfocitos en el feto únicamente","Médula ósea: hematopoyesis y maduración B; timo: maduración T","Ganglio linfático: maduración de linfocitos T"],
+  a:2, ex:"Primarios: médula ósea (nacimiento de todo + maduración B) y timo (maduración T). Ganglios y bazo son secundarios: allí ocurre el encuentro con el antígeno."}
+];
+var answered=0, correct=0;
+var qb=$("quizBox");
+QUIZ.forEach(function(item,qi){
+  var div=document.createElement("div"); div.className="q";
+  var h=document.createElement("h3"); h.textContent=(qi+1)+". "+item.q; div.appendChild(h);
+  var opts=document.createElement("div"); opts.className="opts";
+  var fb=document.createElement("div"); fb.className="fb"; fb.setAttribute("aria-live","polite");
+  item.opts.forEach(function(txt,oi){
+    var b=document.createElement("button"); b.textContent=txt;
+    b.addEventListener("click",function(){
+      opts.querySelectorAll("button").forEach(function(x){x.disabled=true;});
+      answered++;
+      if(oi===item.a){ b.classList.add("correct"); correct++; fb.className="fb show ok"; fb.innerHTML="✅ <strong>Correcto.</strong> "+item.ex; }
+      else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); fb.className="fb show no"; fb.innerHTML="❌ <strong>No del todo.</strong> "+item.ex; }
+      updateScore();
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts); div.appendChild(fb); qb.appendChild(div);
+});
+function updateScore(){
+  if(answered<QUIZ.length){ $("scoreBox").textContent="Vas "+correct+" de "+answered+" correctas · faltan "+(QUIZ.length-answered)+" preguntas."; return; }
+  var msg = correct===6 ? "¡Perfecto! Dominas el mapa general del sistema inmune." :
+            correct>=4 ? "Muy bien: tienes el overview del capítulo. Repasa las explicaciones de las que fallaste." :
+            "Buen comienzo: vuelve a la línea de tiempo y a la simulación clonal, y reinténtalo.";
+  $("scoreBox").innerHTML="Resultado: <strong>"+correct+" / "+QUIZ.length+"</strong> — "+msg;
+}
+$("quizReset").addEventListener("click",function(){ location.reload(); });
+})();
+</script>
+</body>
+</html>
