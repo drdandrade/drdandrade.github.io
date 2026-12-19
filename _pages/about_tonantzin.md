@@ -1,0 +1,1 @@
+Tonantzin Fernanda Moreno Lara, estudiante de la Licenciatura en Biomedicina de la Benemérita Universidad Autónoma de Puebla. Forma parte del grupo cofundador del capítulo estudiantil de la IEEE Engineering in Medicine and Biology Society (EMBS) de la BUAP, junto con Daniel.
