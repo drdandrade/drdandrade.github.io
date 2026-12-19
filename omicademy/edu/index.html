@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Omicademy Edu — Educación continua en medicina y derecho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7ff; --bg2:#f1eafd; --surface:#ffffff; --surface2:#f6f1ff;
+    --ink:#221243; --ink2:#574a78; --line:#ddd0f5;
+    --purple:#5b21b6; --purple-deep:#2e1065; --purple-soft:#ede4fd;
+    --amber:#d97706; --amber-bright:#f59e0b; --amber-soft:#fdf0dc;
+    --ok:#0f766e;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(46,16,101,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#150a2e; --bg2:#1d0f3d; --surface:#241447; --surface2:#2c1a55;
+      --ink:#f3efff; --ink2:#c4b5e8; --line:#463273;
+      --purple:#a78bfa; --purple-deep:#0f0620; --purple-soft:#33205f;
+      --amber:#fbbf24; --amber-bright:#f59e0b; --amber-soft:#3a2a10;
+      --ok:#2dd4bf;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--purple)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--purple-deep) 0%, #4c1d95 55%, #6d28d9 100%);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto -10% -55% -10%; height:70%;
+    background:radial-gradient(ellipse at center, rgba(245,158,11,.28), transparent 65%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1; padding:56px 0 64px}
+  .draft-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(245,158,11,.16); border:1px solid rgba(245,158,11,.55);
+    color:#fcd34d; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:7px 14px; border-radius:999px;
+  }
+  .draft-tag::before{content:""; width:8px;height:8px;border-radius:50%;background:var(--amber-bright)}
+  .hero h1{
+    font-family:"Playfair Display", Georgia, serif; font-weight:800;
+    font-size:clamp(2.6rem, 7vw, 4.6rem); line-height:1.02; margin:22px 0 6px;
+  }
+  .hero h1 em{font-style:italic; color:#fbbf24}
+  .hero .sub{
+    font-size:clamp(1.05rem, 2.6vw, 1.35rem); max-width:640px; color:#e9e2ff; margin:14px 0 0;
+  }
+  .hero .sub strong{color:#fff}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:12px 22px; border-radius:999px; font-weight:700; font-size:1rem;
+    text-decoration:none; border:2px solid transparent; cursor:pointer;
+  }
+  .btn-amber{background:var(--amber-bright); color:#2e1065}
+  .btn-amber:hover{background:#fbbf24}
+  .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{border-color:#fff}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:38px}
+  .hero-stats div b{display:block; font-family:"Playfair Display",serif; font-size:1.9rem; color:#fbbf24; line-height:1}
+  .hero-stats div span{font-size:.85rem; color:#d9ccff}
+
+  /* roadmap strip in hero */
+  .road-mini{margin-top:44px; position:relative; padding-top:6px}
+  .road-mini .track{position:absolute; left:0; right:0; top:19px; height:3px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 10px, transparent 10px 18px); border-radius:2px}
+  .road-mini ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; position:relative}
+  .road-mini li{text-align:center; font-size:.78rem; color:#e9e2ff; padding-top:0}
+  .road-mini li i{
+    display:flex; align-items:center; justify-content:center; width:38px; height:38px; margin:0 auto 8px;
+    border-radius:50%; background:#fff; color:#4c1d95; font-style:normal; font-weight:800; font-size:.95rem;
+    border:3px solid var(--amber-bright); position:relative; z-index:1;
+  }
+  .road-mini li.next i{background:var(--amber-bright); color:#2e1065}
+  @media (max-width:560px){ .road-mini li{font-size:.66rem} .road-mini li i{width:32px;height:32px} .road-mini .track{top:16px} }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:58px 0 8px}
+  .kicker{color:var(--amber); font-weight:800; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; margin:0 0 8px}
+  h2{font-family:"Playfair Display", Georgia, serif; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.15; margin:0 0 12px}
+  .lead{color:var(--ink2); max-width:720px; margin:0 0 26px; font-size:1.05rem}
+
+  /* route builder bar */
+  .routebar{
+    position:sticky; top:10px; z-index:20;
+    background:var(--surface); border:1px solid var(--line); border-radius:999px;
+    box-shadow:var(--shadow); padding:8px 8px 8px 20px;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .routebar .count{font-weight:800}
+  .routebar .count b{color:var(--purple); font-size:1.15rem}
+  .routebar .hint{color:var(--ink2); font-size:.88rem; flex:1; min-width:160px}
+  .routebar button{
+    border:none; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; font-size:.92rem; min-height:44px;
+  }
+  .routebar .copy{background:var(--purple); color:#fff}
+  .routebar .clear{background:var(--surface2); color:var(--ink2)}
+  .routebar .msg{font-size:.85rem; color:var(--ok); font-weight:700; width:100%; padding:0 12px 4px; display:none}
+
+  /* filters */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:26px 0 8px}
+  .chip{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:9px 18px; font-weight:700; cursor:pointer; font-size:.95rem; min-height:44px;
+  }
+  .chip[aria-pressed="true"]{background:var(--purple); border-color:var(--purple); color:#fff}
+  .search{
+    flex:1; min-width:200px; display:flex; align-items:center; gap:8px;
+    background:var(--surface); border:2px solid var(--line); border-radius:999px; padding:0 18px;
+  }
+  .search input{border:none; background:transparent; color:var(--ink); font-size:1rem; width:100%; padding:11px 0; outline:none; min-height:44px}
+  .search svg{flex:none; color:var(--ink2)}
+
+  .shelf-group{margin-top:34px}
+  .shelf-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .shelf-title h3{font-family:"Playfair Display",serif; font-size:1.45rem; margin:0}
+  .shelf-title span{color:var(--ink2); font-size:.9rem}
+  .shelf{
+    margin-top:14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:12px;
+    border-bottom:6px solid var(--amber); border-radius:0 0 6px 6px; padding-bottom:18px;
+  }
+  .book{
+    text-align:left; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--purple);
+    border-radius:12px; padding:14px 16px; cursor:pointer; font:inherit; color:var(--ink);
+    display:flex; flex-direction:column; gap:4px; min-height:84px; transition:transform .15s ease, border-color .15s ease;
+  }
+  .book:hover{transform:translateY(-2px)}
+  .book small{color:var(--ink2); font-size:.75rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase}
+  .book span{font-weight:700; font-size:1.02rem; line-height:1.3}
+  .book .add{margin-top:auto; font-size:.82rem; font-weight:700; color:var(--purple)}
+  .book[aria-pressed="true"]{background:var(--purple-soft); border-color:var(--purple); border-left-color:var(--amber-bright)}
+  .book[aria-pressed="true"] .add{color:var(--amber)}
+  .book[aria-pressed="true"] .add::before{content:"✓ "}
+  .noresults{display:none; color:var(--ink2); padding:18px 4px}
+
+  /* interdisciplinary */
+  .inter-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+  .inter-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+  .inter-card .tag{display:inline-block; background:var(--amber-soft); color:var(--amber); font-weight:800; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; margin-bottom:12px}
+  .inter-card h3{margin:0 0 8px; font-size:1.2rem}
+  .inter-card p{margin:0; color:var(--ink2)}
+
+  /* ENARM */
+  .enarm{
+    background:linear-gradient(150deg, var(--purple-deep), #4c1d95); color:#fff;
+    border-radius:26px; padding:38px clamp(20px,5vw,52px); position:relative; overflow:hidden;
+  }
+  .enarm::after{content:""; position:absolute; right:-70px; top:-70px; width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle, rgba(245,158,11,.35), transparent 70%)}
+  .enarm .soon{display:inline-block; background:var(--amber-bright); color:#2e1065; font-weight:800; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; padding:6px 13px; border-radius:999px}
+  .enarm h2{color:#fff; margin-top:16px}
+  .enarm p{color:#e9e2ff; max-width:680px}
+  .pack{list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; position:relative; z-index:1}
+  .pack li{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start}
+  .pack li svg{flex:none; margin-top:2px; color:#fbbf24}
+  .pack li b{display:block}
+  .pack li span{color:#d9ccff; font-size:.92rem}
+  .pack li.ship{border-color:rgba(245,158,11,.6); background:rgba(245,158,11,.12)}
+
+  /* CONOCER + formats */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr} }
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+  .panel h3{font-family:"Playfair Display",serif; font-size:1.35rem; margin:0 0 10px}
+  .panel p{color:var(--ink2); margin:0 0 10px}
+  .panel .goal{display:inline-block; margin-top:6px; background:var(--amber-soft); color:var(--amber); font-weight:800; padding:6px 13px; border-radius:999px; font-size:.85rem}
+  .fmt{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px}
+  .fmt li{display:flex; gap:11px; align-items:flex-start; color:var(--ink2)}
+  .fmt li b{color:var(--ink)}
+  .fmt svg{flex:none; color:var(--purple); margin-top:3px}
+
+  /* final CTA */
+  .final{
+    margin:58px 0 70px; text-align:center; background:var(--surface2);
+    border:1px dashed var(--purple); border-radius:26px; padding:44px 24px;
+  }
+  .final h2{margin-bottom:8px}
+  .final p{color:var(--ink2); max-width:560px; margin:0 auto 22px}
+  .final .btn{background:var(--purple); color:#fff}
+  footer{border-top:1px solid var(--line); padding:22px 0 34px; color:var(--ink2); font-size:.88rem}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="draft-tag">Borrador para tu revisión</span>
+    <h1>Omicademy <em>Edu</em></h1>
+    <p class="sub">Tu educación continua, a tu ritmo y en tu nivel: <strong>temáticas selectas de licenciatura y posgrado en medicina y derecho</strong>, desde las ciencias básicas hasta la clínica — y la ruta que te lleva hasta el ENARM.</p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#catalogo">Explora el catálogo</a>
+      <a class="btn btn-ghost" href="#enarm">Conoce Roadmap to ENARM</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>33</b><span>materias de licenciatura en medicina</span></div>
+      <div><b>335</b><span>temáticas de posgrado para elegir</span></div>
+      <div><b>2</b><span>disciplinas: medicina y derecho</span></div>
+    </div>
+    <nav class="road-mini" aria-label="Tu ruta de aprendizaje">
+      <div class="track" aria-hidden="true"></div>
+      <ol>
+        <li><i>1</i>Ciencias básicas</li>
+        <li><i>2</i>Ciencias clínicas</li>
+        <li><i>3</i>Interdisciplina médico-legal</li>
+        <li><i>4</i>Temáticas de posgrado</li>
+        <li class="next"><i>5</i>Roadmap to ENARM</li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo">
+    <p class="kicker">Catálogo vivo · Nivel superior</p>
+    <h2>La estantería: elige tu próxima temática</h2>
+    <p class="lead">Esto no es una lista cerrada: es tu estantería de estudio. Busca una materia, tócala para sumarla a tu ruta y arma el recorrido que necesitas — reforzar una materia de la carrera, profundizar en posgrado o cruzar medicina con derecho.</p>
+
+    <div class="routebar" role="region" aria-label="Tu ruta de aprendizaje">
+      <span class="count"><b id="routeCount">0</b> en tu ruta</span>
+      <span class="hint" id="routeHint">Toca las materias que quieras estudiar y aparecerán aquí.</span>
+      <button class="copy" id="copyRoute" type="button">Copiar mi ruta</button>
+      <button class="clear" id="clearRoute" type="button">Vaciar</button>
+      <span class="msg" id="routeMsg" role="status"></span>
+    </div>
+
+    <div class="filters">
+      <button class="chip" type="button" data-filter="todas" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" data-filter="basica" aria-pressed="false">Ciencias básicas</button>
+      <button class="chip" type="button" data-filter="clinica" aria-pressed="false">Ciencias clínicas</button>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="Busca una materia… p. ej. cardio, farma, genética" aria-label="Buscar materia" />
+      </label>
+    </div>
+
+    <div class="shelf-group" data-group="basica">
+      <div class="shelf-title"><h3>Ciencias básicas</h3><span>Los cimientos: entiende el porqué antes del cómo · 8 materias</span></div>
+      <div class="shelf" id="shelfBasica"></div>
+    </div>
+
+    <div class="shelf-group" data-group="clinica">
+      <div class="shelf-title"><h3>Ciencias clínicas</h3><span>Del aula al paciente: las especialidades, una por una · 25 materias</span></div>
+      <div class="shelf" id="shelfClinica"></div>
+    </div>
+    <p class="noresults" id="noResults">Ninguna materia coincide con tu búsqueda. Prueba con otra palabra o vuelve a «Todas».</p>
+  </section>
+
+  <!-- INTERDISCIPLINA -->
+  <section id="interdisciplina">
+    <p class="kicker">Donde se cruzan dos carreras</p>
+    <h2>Medicina y derecho, en la misma mesa</h2>
+    <p class="lead">Hay temas que no viven en una sola disciplina. En Edu los estudias en su punto de encuentro: lo que la clínica exige y lo que la ley respalda, en un mismo recorrido.</p>
+    <div class="inter-grid">
+      <article class="inter-card">
+        <span class="tag">Médico-legal</span>
+        <h3>Medicina legal y medicina forense</h3>
+        <p>Dictámenes, certificados, responsabilidad profesional y actuación pericial: el terreno donde tu práctica clínica se encuentra con el sistema de justicia.</p>
+      </article>
+      <article class="inter-card">
+        <span class="tag">Posgrado</span>
+        <h3>Temáticas selectas de posgrado</h3>
+        <p>335 temáticas tomadas de planes de estudio universitarios reales, en medicina, derecho y áreas afines, para que profundices exactamente en el tema que tu formación o tu práctica te piden hoy.</p>
+      </article>
+      <article class="inter-card">
+        <span class="tag">Licenciatura</span>
+        <h3>Refuerzo a tu medida</h3>
+        <p>¿Una materia se te está atravesando en la carrera? La sumas a tu ruta, la estudias por temáticas y vuelves a tu plan de estudios con la base firme.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ENARM -->
+  <section id="enarm">
+    <div class="enarm">
+      <span class="soon">Próxima parada · En desarrollo</span>
+      <h2>Roadmap to ENARM</h2>
+      <p>El destino mayor de tu ruta: un curso completo para aspirantes a residencias médicas (ENARM), dentro de las temáticas de posgrado de Edu. Todo el paquete pensado para que estudies con material en la mano, no solo en la pantalla:</p>
+      <ul class="pack">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <div><b>Videoclases</b><span>Las temáticas del examen, explicadas paso a paso.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <div><b>Calendario de estudio</b><span>Tu ruta organizada día a día hasta el examen.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <div><b>Flashcards digitales</b><span>En formato Anki, listas para repasar en cualquier momento y en cualquier lugar.</span></div>
+        </li>
+        <li class="ship">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+          <div><b>GPC impresas hasta tu casa</b><span>Todas las Guías de Práctica Clínica mexicanas y las internacionales clave del último año, impresas y enviadas a tu domicilio.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 15M15.5 7.5 13.5 15M9 6h6"/></svg>
+          <div><b>Workbook de mapas conceptuales</b><span>Los temas del ENARM convertidos en mapas, a partir de las GPC.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <div><b>Manual para crear tus mapas</b><span>Tutorial en video y versión escrita sencilla, para que domines CmapTools por tu cuenta.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONOCER + FORMATOS -->
+  <section id="mas">
+    <div class="two-col">
+      <article class="panel">
+        <p class="kicker">Meta en el horizonte</p>
+        <h3>Certificación Red CONOCER (SEP)</h3>
+        <p>Trabajamos hacia una primera certificación a través de la Red CONOCER de la SEP, para que lo que aprendas en Edu pueda sumarse a tu constancia de registro profesional.</p>
+        <p>Es una meta declarada de la división — todavía no una certificación vigente — y la verás avanzar hito a hito en esta misma ruta.</p>
+        <span class="goal">Meta futura · En camino</span>
+      </article>
+      <article class="panel">
+        <p class="kicker">Así estudias en Edu</p>
+        <h3>Material que trabaja contigo</h3>
+        <ul class="fmt">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span><b>Sesiones y videoclases</b> — la explicación completa de cada temática, para verla cuando tu agenda lo permita.</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span><b>OmiNotes</b> — el resumen de cada sesión en un documento interactivo, con enlaces al minuto exacto del video.</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span><b>Flashcards de repaso</b> — en formato Anki, para que el repaso espaciado haga su trabajo entre sesión y sesión.</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 15M15.5 7.5 13.5 15M9 6h6"/></svg>
+            <span><b>Mapas conceptuales</b> — cada tema conectado con el siguiente, para que nada se quede suelto.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="final">
+    <h2>Tu ruta empieza con una materia</h2>
+    <p>Vuelve a la estantería, suma las temáticas que necesitas y copia tu ruta. Cuando esta división abra inscripciones, ese será tu punto de partida.</p>
+    <a class="btn" href="#catalogo">Armar mi ruta</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Omicademy Edu</strong> · División de nivel superior de Omicademy — educación continua en medicina y derecho.</span>
+    <span>Borrador en revisión · Aún no publicado en el sitio web.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var BASICAS = [
+    "Biología celular","Inmunología y microbiología","Bioquímica","Histología",
+    "Genética","Fisiología","Farmacología","Anatomía patológica"
+  ];
+  var CLINICAS = [
+    "Infectología","Ginecología y obstetricia","Traumatología y ortopedia","Pediatría",
+    "Medicina familiar","Geriatría","Urología","Anestesiología","Cardiología",
+    "Neumología","Psiquiatría","Neurología","Otorrinolaringología","Endocrinología",
+    "Medicina legal","Medicina forense","Nefrología","Hematología","Medicina de urgencia",
+    "Cirugía","Gastroenterología","Dermatología","Oftalmología","Oncología","Reumatología"
+  ];
+
+  var route = []; // nombres en orden de selección
+  var routeCount = document.getElementById('routeCount');
+  var routeHint  = document.getElementById('routeHint');
+  var routeMsg   = document.getElementById('routeMsg');
+
+  function makeBook(name, tipo){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'book';
+    b.dataset.name = name.toLowerCase();
+    b.dataset.tipo = tipo;
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<small>' + (tipo === 'basica' ? 'Ciencias básicas' : 'Ciencias clínicas') + '</small>' +
+                  '<span></span><span class="add">+ Sumar a mi ruta</span>';
+    b.querySelector('span').textContent = name;
+    b.addEventListener('click', function(){
+      var i = route.indexOf(name);
+      if (i === -1){ route.push(name); b.setAttribute('aria-pressed','true'); b.querySelector('.add').textContent = 'En tu ruta — toca para quitar'; }
+      else { route.splice(i,1); b.setAttribute('aria-pressed','false'); b.querySelector('.add').textContent = '+ Sumar a mi ruta'; }
+      renderRoute();
+    });
+    return b;
+  }
+
+  var shelfB = document.getElementById('shelfBasica');
+  var shelfC = document.getElementById('shelfClinica');
+  BASICAS.forEach(function(n){ shelfB.appendChild(makeBook(n,'basica')); });
+  CLINICAS.forEach(function(n){ shelfC.appendChild(makeBook(n,'clinica')); });
+
+  function renderRoute(){
+    routeCount.textContent = route.length;
+    routeHint.textContent = route.length === 0
+      ? 'Toca las materias que quieras estudiar y aparecerán aquí.'
+      : 'Tu ruta: ' + route.join(' · ');
+  }
+
+  document.getElementById('clearRoute').addEventListener('click', function(){
+    route = [];
+    document.querySelectorAll('.book[aria-pressed="true"]').forEach(function(b){
+      b.setAttribute('aria-pressed','false');
+      b.querySelector('.add').textContent = '+ Sumar a mi ruta';
+    });
+    routeMsg.style.display = 'none';
+    renderRoute();
+  });
+
+  document.getElementById('copyRoute').addEventListener('click', function(){
+    if (route.length === 0){
+      routeMsg.style.display = 'block';
+      routeMsg.textContent = 'Primero suma al menos una materia a tu ruta.';
+      return;
+    }
+    var text = 'Mi ruta en Omicademy Edu:\n' + route.map(function(n,i){ return (i+1) + '. ' + n; }).join('\n');
+    function done(){
+      routeMsg.style.display = 'block';
+      routeMsg.textContent = '¡Ruta copiada! Guárdala donde quieras: ' + route.length + (route.length === 1 ? ' materia.' : ' materias.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ routeMsg.style.display='block'; routeMsg.textContent = 'Tu ruta: ' + route.join(' · '); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Filtros + búsqueda */
+  var activeFilter = 'todas';
+  var query = '';
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    applyFilters();
+  });
+
+  function applyFilters(){
+    var anyVisible = false;
+    document.querySelectorAll('.book').forEach(function(b){
+      var nameNorm = b.dataset.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      var okFilter = activeFilter === 'todas' || b.dataset.tipo === activeFilter;
+      var okQuery  = query === '' || nameNorm.indexOf(query) !== -1;
+      var show = okFilter && okQuery;
+      b.style.display = show ? '' : 'none';
+      if (show) anyVisible = true;
+    });
+    document.querySelectorAll('.shelf-group').forEach(function(g){
+      var visible = g.querySelectorAll('.book:not([style*="none"])').length;
+      g.style.display = visible ? '' : 'none';
+    });
+    document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+  }
+})();
+</script>
+</body>
+</html>
