@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Omicademy Research — Del dato a la publicación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f6fb;
+    --bg-grid:rgba(67,56,202,.055);
+    --surface:#ffffff;
+    --surface-2:#efedf9;
+    --ink:#17142e;
+    --ink-2:#4c4870;
+    --ink-3:#7a76a3;
+    --line:#dddaf0;
+    --purple:#5b21b6;
+    --purple-bright:#7c3aed;
+    --indigo:#4338ca;
+    --indigo-deep:#232046;
+    --graphite:#2b2b36;
+    --accent:#4338ca;
+    --accent-soft:#e6e3fb;
+    --gold:#b98a1d;
+    --radius:18px;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0b1c;
+      --bg-grid:rgba(148,140,255,.07);
+      --surface:#171430;
+      --surface-2:#1e1a3d;
+      --ink:#edebff;
+      --ink-2:#b9b4dd;
+      --ink-3:#8d88b8;
+      --line:#2c2850;
+      --purple:#a78bfa;
+      --purple-bright:#c4b5fd;
+      --indigo:#a5b4fc;
+      --indigo-deep:#c7d2fe;
+      --accent:#a5b4fc;
+      --accent-soft:#262157;
+      --gold:#e3b94e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--indigo)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .serif{font-family:"IBM Plex Serif",Georgia,serif}
+
+  /* ---------- top bar ---------- */
+  .draftbar{
+    background:var(--indigo-deep);color:#e0e0ff;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.02em;
+    text-align:center;padding:8px 16px;
+  }
+  @media (prefers-color-scheme: dark){.draftbar{background:#05040f;color:#a5b4fc}}
+  .draftbar strong{color:#fff;font-weight:600}
+  @media (prefers-color-scheme: dark){.draftbar strong{color:#e0e7ff}}
+
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);min-height:44px;align-items:center}
+  .brand .mark{
+    width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:var(--purple);color:#fff;
+  }
+  @media (prefers-color-scheme: dark){.brand .mark{background:#3b2a7a;color:#ddd6fe}}
+  .brand b{font-weight:700;letter-spacing:-.01em;font-size:1.02rem}
+  .brand span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--purple);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .nav nav{margin-left:auto;display:none;gap:4px}
+  .nav nav a{color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:500;padding:10px 12px;border-radius:10px}
+  .nav nav a:hover{background:var(--surface-2);color:var(--ink)}
+  @media(min-width:820px){.nav nav{display:flex}}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+    font:inherit;font-weight:600;font-size:.98rem;cursor:pointer;text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:var(--purple-bright)}
+  @media (prefers-color-scheme: dark){.btn-primary{background:#6d28d9;color:#fff}.btn-primary:hover{background:#7c3aed}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .btn-small{min-height:44px;padding:9px 18px;font-size:.92rem}
+  .nav .btn{margin-left:auto}
+  @media(min-width:820px){.nav .btn{margin-left:8px}}
+  @media(max-width:560px){
+    .nav{gap:10px}
+    .brand{gap:7px}
+    .brand b{font-size:.94rem}
+    .brand span{font-size:.6rem}
+    .brand .mark{width:30px;height:30px}
+    .nav .btn{padding:8px 15px;font-size:.85rem;min-height:42px;white-space:nowrap}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+    background-size:34px 34px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{position:relative;padding:56px 0 0}
+  .hero-note{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:500;
+    color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;
+  }
+  .hero-note i{width:8px;height:8px;border-radius:50%;background:var(--purple-bright);flex:none}
+  h1{
+    margin:22px 0 0;font-size:clamp(2.6rem,8.5vw,5.2rem);line-height:.98;letter-spacing:-.03em;font-weight:700;
+  }
+  h1 .thin{display:block;font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-style:italic;letter-spacing:-.015em;color:var(--purple);font-size:.62em;line-height:1.12;margin-top:10px}
+  .hero-lede{max-width:620px;font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--ink-2);margin:24px 0 0}
+  .hero-lede strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;padding-bottom:38px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-2);font-weight:500}
+  .hero-meta svg{color:var(--purple);flex:none}
+
+  /* graph panel */
+  .graph-panel{
+    position:relative;background:var(--surface);border:1px solid var(--line);border-bottom:none;
+    border-radius:22px 22px 0 0;padding:18px 18px 8px;
+  }
+  .graph-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:2px 6px 10px}
+  .graph-head h2{font-size:1rem;margin:0;font-weight:600}
+  .graph-head p{margin:0;font-size:.86rem;color:var(--ink-3)}
+  .graph-head .hint{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-3)}
+  #graph{width:100%;height:auto;display:block}
+  .g-node{cursor:pointer}
+  .g-node circle.core{transition:r .18s ease}
+  .g-node text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-2);pointer-events:none}
+  .g-edge{stroke:var(--line);stroke-width:1.4;transition:stroke .18s ease,stroke-width .18s ease}
+  .g-edge.hot{stroke:var(--purple-bright);stroke-width:2.4}
+  .graph-readout{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:52px;
+    border-top:1px dashed var(--line);margin-top:6px;padding:12px 6px 10px;
+    font-size:.92rem;color:var(--ink-2);
+  }
+  .graph-readout b{color:var(--ink)}
+  .graph-readout .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--indigo);border-radius:6px;padding:4px 8px}
+  @media (prefers-color-scheme: dark){.graph-readout .tag{color:#c7d2fe}}
+
+  /* ---------- sections ---------- */
+  section.block{padding:72px 0}
+  section.block.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:680px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--purple);font-weight:600}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.12;letter-spacing:-.02em;margin:10px 0 12px;font-weight:700}
+  .sec-head h2 em{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-weight:500;color:var(--purple)}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:1.03rem}
+
+  /* timeline */
+  .timeline{display:grid;gap:28px;margin-top:42px}
+  @media(min-width:900px){.timeline{grid-template-columns:340px 1fr;gap:44px}}
+  .steps{display:flex;flex-direction:column;gap:0;position:relative}
+  .steps::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--line)}
+  .step{
+    position:relative;display:flex;gap:16px;align-items:flex-start;text-align:left;
+    background:none;border:none;font:inherit;cursor:pointer;color:var(--ink);
+    padding:14px 10px;border-radius:14px;width:100%;
+  }
+  .step:hover{background:var(--surface)}
+  .step .dot{
+    position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--ink-3);
+    transition:all .18s ease;
+  }
+  .step[aria-selected="true"] .dot{background:var(--purple);border-color:var(--purple);color:#fff}
+  .step .st{padding-top:3px}
+  .step .st b{display:block;font-size:1.02rem;font-weight:600;line-height:1.3}
+  .step .st span{font-size:.86rem;color:var(--ink-3)}
+  .step[aria-selected="true"] .st b{color:var(--purple)}
+  .phase-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;align-self:start;
+  }
+  .alt .phase-card{background:var(--bg)}
+  .phase-card .fig{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:18px;
+  }
+  .phase-card .fig .mono{font-size:.78rem;color:var(--ink-3)}
+  .phase-card .fig .deliv{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--indigo);background:var(--accent-soft);padding:5px 10px;border-radius:6px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.phase-card .fig .deliv{color:#c7d2fe}}
+  .phase-card h3{margin:0 0 10px;font-size:1.45rem;letter-spacing:-.01em;line-height:1.25}
+  .phase-card p{margin:0;color:var(--ink-2)}
+  .phase-card ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .phase-card li{display:flex;gap:10px;font-size:.96rem;color:var(--ink-2)}
+  .phase-card li svg{flex:none;margin-top:3px;color:var(--purple)}
+  .phase-card li b{color:var(--ink);font-weight:600}
+
+  /* routes */
+  .route-switch{
+    display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-top:34px;flex-wrap:wrap;
+  }
+  .route-switch button{
+    border:none;background:transparent;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+    padding:10px 20px;border-radius:999px;color:var(--ink-2);min-height:44px;
+  }
+  .route-switch button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  @media (prefers-color-scheme: dark){.route-switch button[aria-selected="true"]{background:#edebff;color:#171430}}
+  .route-grid{display:grid;gap:22px;margin-top:26px}
+  @media(min-width:900px){.route-grid{grid-template-columns:1.25fr .85fr}}
+  .route-main{background:var(--indigo-deep);color:#e6e4ff;border-radius:var(--radius);padding:30px;position:relative;overflow:hidden}
+  @media (prefers-color-scheme: dark){.route-main{background:#12102a;border:1px solid var(--line)}}
+  .route-main .rlabel{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:600}
+  .route-main h3{font-size:clamp(1.5rem,3.4vw,2rem);margin:12px 0 10px;line-height:1.15;letter-spacing:-.01em;color:#fff}
+  .route-main p{color:#c6c2ee;margin:0;max-width:52ch}
+  .route-main .q{
+    margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;padding:16px 18px;
+  }
+  .route-main .q .mono{font-size:.72rem;color:#a5b4fc;display:block;margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
+  .route-main .q p{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-size:1.05rem;color:#f0efff}
+  .route-side{display:grid;gap:14px;align-content:start}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .mini h4{margin:0 0 6px;font-size:.98rem;font-weight:600}
+  .mini p{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .mini .mono{font-size:.72rem;color:var(--purple);font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px}
+
+  /* title builder */
+  .builder{
+    margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;display:grid;gap:22px;
+  }
+  @media(min-width:900px){.builder{grid-template-columns:1fr 1fr;gap:36px}}
+  .builder h3{margin:0 0 8px;font-size:1.3rem;letter-spacing:-.01em}
+  .builder p.sub{margin:0 0 20px;color:var(--ink-2);font-size:.96rem}
+  .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px}
+  .field input[type="text"]{
+    width:100%;font:inherit;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--bg);color:var(--ink);min-height:52px;
+  }
+  .field input[type="text"]:focus{outline:2px solid var(--purple-bright);outline-offset:1px;border-color:transparent}
+  .seg{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .seg button{
+    font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;border-radius:999px;min-height:44px;
+    padding:9px 18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink-2);
+  }
+  .seg button[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+  .paper{
+    background:
+      repeating-linear-gradient(transparent,transparent 27px,var(--bg-grid) 27px,var(--bg-grid) 28px),
+      var(--surface-2);
+    border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;
+  }
+  .paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--purple-bright) 30%,transparent)}
+  .paper .mono{font-size:.72rem;color:var(--purple);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .paper .ttl{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.22rem;line-height:1.4;margin:12px 0 0 14px;font-weight:600}
+  .paper .rq{margin:14px 0 0 14px;font-size:.95rem;color:var(--ink-2);font-style:italic}
+  .paper .empty{margin:12px 0 0 14px;color:var(--ink-3);font-size:.95rem}
+
+  /* deliverables strip */
+  .delivs{display:grid;gap:14px;margin-top:40px}
+  @media(min-width:700px){.delivs{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.delivs{grid-template-columns:repeat(4,1fr)}}
+  .deliv-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .alt .deliv-card{background:var(--surface)}
+  .deliv-card .n{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-3)}
+  .deliv-card h4{margin:10px 0 6px;font-size:1.02rem}
+  .deliv-card p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+  /* tools */
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .tool{
+    display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:10px 18px;font-weight:600;font-size:.94rem;min-height:44px;
+  }
+  .alt .tool{background:var(--bg)}
+  .tool small{font-weight:400;color:var(--ink-3);font-size:.82rem}
+  .tools-note{margin-top:18px;color:var(--ink-2);font-size:.95rem;max-width:64ch}
+
+  /* fit */
+  .fit-grid{display:grid;gap:36px;margin-top:40px}
+  @media(min-width:900px){.fit-grid{grid-template-columns:1fr 1fr;gap:52px}}
+  .fit-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .fit-list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .fit-list li:first-child{padding-top:0}
+  .fit-list .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--indigo);margin-top:2px}
+  @media (prefers-color-scheme: dark){.fit-list .ic{color:#c7d2fe}}
+  .fit-list b{display:block;font-size:1rem}
+  .fit-list p{margin:2px 0 0;font-size:.93rem;color:var(--ink-2)}
+  .notfit{background:var(--surface-2);border-radius:var(--radius);padding:26px;align-self:start}
+  .notfit h3{margin:0 0 12px;font-size:1.1rem}
+  .notfit ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:.95rem;display:grid;gap:8px}
+
+  /* faq */
+  .faq{margin-top:36px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:20px 4px;font-weight:600;font-size:1.02rem;min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--purple);transition:transform .2s ease;font-weight:400}
+  .faq details[open ] summary .plus{transform:rotate(45deg)}
+  .faq details p{margin:0;padding:0 4px 22px;color:var(--ink-2);max-width:68ch}
+
+  /* final cta */
+  .cta{
+    background:var(--indigo-deep);color:#e6e4ff;border-radius:24px;padding:clamp(30px,6vw,56px);
+    position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){.cta{background:#12102a;border:1px solid var(--line)}}
+  .cta h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;color:#fff;max-width:20ch}
+  .cta h2 em{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-weight:500;color:#c4b5fd}
+  .cta p{color:#c6c2ee;margin:0 0 28px;max-width:56ch}
+  .cta .btn-primary{background:#fff;color:var(--indigo-deep)}
+  .cta .btn-primary:hover{background:#e6e3fb}
+  .cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+  .cta .btn-ghost:hover{border-color:#fff}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+  footer{padding:36px 0 44px;color:var(--ink-3);font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+  footer b{color:var(--ink-2)}
+  footer nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  footer nav a{color:var(--ink-2);text-decoration:none;padding:10px 10px;border-radius:8px}
+  footer nav a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="draftbar">Borrador para revisión — <strong>Omicademy Research</strong> · Esta propuesta aún no se publica en el sitio web.</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Omicademy Research, inicio">
+      <span class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="11" cy="18" r="2.6"/><path d="M8.3 7.2 15.6 7.8M7.4 8.4l2.2 7M16.4 10.3l-3.6 5.4"/></svg>
+      </span>
+      <b>Omicademy</b><span>Research</span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#ruta">Tu ruta</a>
+      <a href="#proceso">El proceso</a>
+      <a href="#proyecto">Proyecto final</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#empezar">Quiero investigar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <span class="hero-note"><i aria-hidden="true"></i> División de nivel superior · Formación en investigación</span>
+      <h1>Omicademy Research
+        <span class="thin">del dato a la publicación.</span>
+      </h1>
+      <p class="hero-lede">No consumes clases sueltas: <strong>construyes un proyecto real de investigación</strong>, paso a paso, y lo terminas con un análisis listo para presentar. Tú eliges el tema. Aquí aprendes el método para defenderlo.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#ruta">Elige tu ruta: bibliometría o tecnovigilancia</a>
+        <a class="btn btn-ghost" href="#proceso">Ver el proceso completo</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Proyecto final incluido desde el día uno</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Aprendes con bases de datos reales</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Terminas con manuscrito y presentación</span>
+      </div>
+
+      <!-- Citation graph -->
+      <div class="graph-panel">
+        <div class="graph-head">
+          <h2>Así se ve un campo de investigación por dentro</h2>
+          <p>Cada punto es un artículo. Cada línea, una cita.</p>
+          <span class="hint">Toca un nodo →</span>
+        </div>
+        <svg id="graph" viewBox="0 0 960 340" role="img" aria-label="Grafo ilustrativo de una red de citas entre artículos científicos"></svg>
+        <div class="graph-readout" id="graphReadout" aria-live="polite">
+          <span class="tag">Red de citas</span>
+          <span>En bibliometría aprendes a leer este mapa: <b>quién cita a quién, qué temas crecen y dónde están los vacíos</b> que tu proyecto puede ocupar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO -->
+  <section class="block" id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">Fig. 01 — El recorrido</span>
+        <h2>Cinco fases, un solo proyecto: <em>el tuyo</em></h2>
+        <p>Desde la primera sesión trabajas sobre tu propio tema. Cada fase cierra con un entregable concreto que se suma a tu bitácora, hasta llegar al manuscrito final.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="steps" role="tablist" aria-label="Fases del proyecto" id="steps"></div>
+        <article class="phase-card" id="phaseCard" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTA -->
+  <section class="block alt" id="ruta">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">Fig. 02 — Dos rutas, un método</span>
+        <h2>Publica tu primer análisis <em>bibliométrico</em>… o vigila la tecnología que viene</h2>
+        <p>Ambas rutas comparten el mismo rigor: pregunta clara, búsqueda reproducible y datos que cualquiera puede verificar. Cambia el objeto de estudio — y el tipo de decisiones que podrás tomar con él.</p>
+      </div>
+
+      <div class="route-switch" role="tablist" aria-label="Elige tu ruta">
+        <button role="tab" id="tab-biblio" aria-selected="true" data-route="biblio">Bibliometría</button>
+        <button role="tab" id="tab-tecno" aria-selected="false" data-route="tecno">Tecnovigilancia</button>
+      </div>
+
+      <div class="route-grid">
+        <div class="route-main" id="routeMain"></div>
+        <div class="route-side" id="routeSide"></div>
+      </div>
+
+      <!-- Title builder -->
+      <div class="builder">
+        <div>
+          <h3>Pruébalo ahora: arma el título de tu proyecto</h3>
+          <p class="sub">Escribe el tema que te interesa y mira cómo se convierte en un proyecto de investigación con pregunta, alcance y entregable. Así empieza tu fase 1.</p>
+          <div class="field">
+            <label for="temaInput">Tu tema de interés</label>
+            <input type="text" id="temaInput" placeholder="Ej. telemedicina en atención primaria" autocomplete="off" maxlength="70" />
+          </div>
+          <div class="seg" role="group" aria-label="Ruta del título">
+            <button type="button" id="segBiblio" aria-pressed="true">Bibliometría</button>
+            <button type="button" id="segTecno" aria-pressed="false">Tecnovigilancia</button>
+          </div>
+        </div>
+        <div class="paper" aria-live="polite">
+          <span class="mono">Ficha de proyecto · Borrador</span>
+          <div id="paperBody">
+            <p class="empty">Tu ficha aparece aquí. Escribe un tema y observa la estructura que seguiría tu proyecto final.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTO FINAL -->
+  <section class="block" id="proyecto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">Fig. 03 — Lo que te llevas</span>
+        <h2>No terminas con apuntes. Terminas con <em>un expediente completo</em></h2>
+        <p>Tu proyecto final queda documentado como se documenta la ciencia de verdad: trazable, reproducible y listo para compartir, postular o seguir creciendo hacia una publicación.</p>
+      </div>
+      <div class="delivs">
+        <div class="deliv-card">
+          <span class="n">Entregable / 01</span>
+          <h4>Protocolo y estrategia de búsqueda</h4>
+          <p>Tu pregunta, tus criterios y tu estrategia documentados para que cualquiera pueda repetir tu búsqueda y llegar a los mismos datos.</p>
+        </div>
+        <div class="deliv-card">
+          <span class="n">Entregable / 02</span>
+          <h4>Base de datos limpia y matriz de análisis</h4>
+          <p>El corpus depurado de tu estudio: sin duplicados, clasificado y listo para analizar, en un formato que podrás reutilizar.</p>
+        </div>
+        <div class="deliv-card">
+          <span class="n">Entregable / 03</span>
+          <h4>Mapas y visualizaciones</h4>
+          <p>Redes de coautoría, co-citación y palabras clave — o mapas de madurez tecnológica, según tu ruta — interpretados por ti, no solo generados.</p>
+        </div>
+        <div class="deliv-card">
+          <span class="n">Entregable / 04</span>
+          <h4>Manuscrito y presentación final</h4>
+          <p>El borrador de tu artículo o informe con estructura editorial completa, más la presentación para defenderlo frente a otros.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:52px 0 0;font-size:1.25rem;letter-spacing:-.01em">Tu caja de herramientas</h3>
+      <div class="tools">
+        <span class="tool">PubMed <small>literatura biomédica</small></span>
+        <span class="tool">Scopus <small>base multidisciplinaria</small></span>
+        <span class="tool">Web of Science <small>citas y revistas</small></span>
+        <span class="tool">VOSviewer <small>mapas de redes</small></span>
+        <span class="tool">Biblioshiny <small>análisis en R</small></span>
+        <span class="tool">Lens / Google Patents <small>patentes</small></span>
+        <span class="tool">Zotero <small>gestión de referencias</small></span>
+      </div>
+      <p class="tools-note">Aprendes cada herramienta dentro de tu proyecto, no en ejercicios sueltos: la búsqueda que practicas en la fase 2 es la misma que alimenta tu manuscrito final.</p>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="block alt" id="para-quien">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">Fig. 04 — Punto de partida</span>
+        <h2>Es para ti si quieres dejar de solo leer ciencia <em>y empezar a producirla</em></h2>
+      </div>
+      <div class="fit-grid">
+        <ul class="fit-list">
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Estudias en nivel superior y te piden investigar</b><p>Tesis, protocolos, trabajos de asignatura o tu primer artículo: aquí conviertes la exigencia en un proyecto bien hecho desde el inicio.</p></div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Quieres un tema con futuro, no uno saturado</b><p>Aprendes a detectar tendencias y vacíos de evidencia antes de comprometer meses en un tema que ya nadie puede aportar.</p></div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Te interesa la tecnología en salud y su vigilancia</b><p>Dispositivos, patentes y soluciones emergentes: aprendes a seguirles la pista con fuentes verificables y criterio.</p></div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Buscas algo concreto que mostrar</b><p>Un proyecto terminado con manuscrito y presentación pesa más que una lista de cursos: es evidencia de que sabes investigar.</p></div>
+          </li>
+        </ul>
+        <aside class="notfit">
+          <h3>Para ser claros: esto no es…</h3>
+          <ul>
+            <li>Un curso de estadística clínica ni de ensayos clínicos: el foco es la literatura científica y la tecnología publicada y patentada.</li>
+            <li>Un servicio de “te hacemos tu tesis”: el proyecto lo construyes tú, con acompañamiento en cada fase.</li>
+            <li>Teoría sin práctica: cada concepto se aplica de inmediato sobre tu propio tema.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="preguntas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">Fig. 05 — Antes de empezar</span>
+        <h2>Preguntas que todos hacen <em>al inicio</em></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Necesito experiencia previa en investigación?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>No. La fase 1 está diseñada para construir tu pregunta desde cero. Si ya tienes un tema o un avance, entras directo a pulirlo: el recorrido se adapta a tu punto de partida, pero el proyecto final es el mismo estándar para todos.</p>
+        </details>
+        <details>
+          <summary>¿Qué diferencia hay entre bibliometría y tecnovigilancia?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>La bibliometría estudia la ciencia publicada: artículos, autores, revistas y citas, para mapear cómo evoluciona un campo. La tecnovigilancia sigue a las tecnologías: patentes, dispositivos y desarrollos emergentes, para anticipar qué viene y con qué evidencia. Comparten método; cambia la fuente principal y el tipo de decisión que informan.</p>
+        </details>
+        <details>
+          <summary>¿El proyecto final se puede publicar?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Terminas con un manuscrito con estructura editorial completa y una presentación. Publicarlo dependerá de la revista o congreso que elijas y de su proceso de revisión por pares — nadie honesto puede garantizártelo — pero sales con el trabajo hecho al nivel que ese proceso exige.</p>
+        </details>
+        <details>
+          <summary>¿Puedo trabajar un tema de mi carrera o institución?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Sí, y es lo recomendable. El proyecto se construye sobre tu tema real — el de tu tesis, tu asignatura o tu línea de interés — para que cada entregable te sirva también fuera de la academia.</p>
+        </details>
+        <details>
+          <summary>¿Cómo me inscribo?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Con el botón “Quiero investigar” llegas al canal de inscripción de Omicademy, donde recibes la información vigente de grupos, horarios y proceso de registro. Esta página es la presentación de la división; la inscripción se confirma siempre por ese canal oficial.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="empezar" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Tu primer proyecto serio empieza con <em>una buena pregunta.</em></h2>
+        <p>Trae el tema que te inquieta. En Omicademy Research lo conviertes en protocolo, datos, mapas y manuscrito — del dato a la publicación, con tu nombre en el trabajo.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#ruta">Definir mi ruta ahora</a>
+          <a class="btn btn-ghost" href="#proceso">Revisar el proceso otra vez</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Omicademy Research</b> · División de nivel superior de Omicademy</span>
+    <nav aria-label="Explorar Omicademy">
+      <a href="#proceso">El proceso</a>
+      <a href="#ruta">Rutas</a>
+      <a href="#proyecto">Proyecto final</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============ Citation graph ============ */
+  var nodes = [
+    {id:0,x:110,y:170,r:17,label:"Artículo seminal",desc:"El trabajo que todos citan. En tu análisis, estos nodos son los <b>fundamentos del campo</b>: si no los conoces, no entiendes el tema."},
+    {id:1,x:250,y:90,r:12,label:"Revisión sistemática",desc:"Sintetiza decenas de estudios. Aprendes a usarlas como <b>atajo confiable</b> para entrar a un campo nuevo sin perderte."},
+    {id:2,x:265,y:235,r:13,label:"Grupo líder",desc:"Autores que publican juntos una y otra vez. Detectarlos te dice <b>con quién se está moviendo</b> el campo."},
+    {id:3,x:400,y:160,r:19,label:"Nodo puente",desc:"Conecta dos comunidades que casi no se citan entre sí. Ahí suelen estar las <b>ideas más originales</b> — y los mejores temas de proyecto."},
+    {id:4,x:520,y:80,r:11,label:"Tema emergente",desc:"Pocas citas todavía, pero creciendo rápido. La bibliometría te enseña a <b>verlo antes</b> de que sea obvio para todos."},
+    {id:5,x:545,y:225,r:12,label:"Revista núcleo",desc:"Donde se concentra lo mejor del campo. Saber cuáles son define <b>dónde publicar</b> y qué leer cada semana."},
+    {id:6,x:680,y:150,r:14,label:"Frente de investigación",desc:"El grupo de artículos recientes que se citan entre ellos: es <b>lo que el campo está discutiendo hoy</b>, no hace diez años."},
+    {id:7,x:820,y:95,r:10,label:"Tu proyecto",desc:"Todo análisis termina aquí: un trabajo nuevo que se conecta con el mapa y <b>ocupa un vacío real</b>. Ese nodo es el que vas a construir.",you:true},
+    {id:8,x:835,y:240,r:11,label:"Vacío de evidencia",desc:"Una zona del mapa casi sin conexiones. No es un error: es una <b>oportunidad de investigación</b> esperando una buena pregunta."}
+  ];
+  var edges = [[0,1],[0,2],[0,3],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6],[6,7],[5,3],[2,5],[6,8],[7,8],[1,4],[4,5]];
+  var svg = document.getElementById("graph");
+  var NS = "http://www.w3.org/2000/svg";
+  var readout = document.getElementById("graphReadout");
+  var defaultReadout = readout.innerHTML;
+
+  function el(name, attrs){
+    var n = document.createElementNS(NS, name);
+    for(var k in attrs){ n.setAttribute(k, attrs[k]); }
+    return n;
+  }
+  var edgeEls = [];
+  edges.forEach(function(e){
+    var a = nodes[e[0]], b = nodes[e[1]];
+    var line = el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"class":"g-edge","data-a":e[0],"data-b":e[1]});
+    svg.appendChild(line); edgeEls.push(line);
+  });
+  var nodeEls = [];
+  nodes.forEach(function(n){
+    var g = el("g",{"class":"g-node","tabindex":"0","role":"button","aria-label":n.label+". "+n.desc.replace(/<[^>]+>/g,"")});
+    var halo = el("circle",{cx:n.x,cy:n.y,r:n.r+7,fill:"none",stroke:n.you ? "var(--gold)" : "var(--purple-bright)","stroke-width":"1.4","stroke-dasharray":"3 4",opacity: n.you ? ".95" : ".35"});
+    var core = el("circle",{cx:n.x,cy:n.y,r:n.r,"class":"core",
+      fill: n.you ? "var(--gold)" : "var(--surface)",
+      stroke: n.you ? "var(--gold)" : "var(--purple)","stroke-width":"2.2"});
+    var txt = el("text",{x:n.x,y:n.y+3.5,"text-anchor":"middle","font-weight":"600"});
+    txt.textContent = "R" + (n.id+1);
+    txt.setAttribute("fill","var(--ink-2)");
+    var lbl = el("text",{x:n.x,y:n.y - n.r - 13,"text-anchor":"middle"});
+    lbl.textContent = n.label;
+    lbl.style.fontSize = "12px"; lbl.style.fontWeight = "600"; lbl.style.fill = "var(--ink)";
+    if(n.you){ lbl.style.fill = "var(--gold)"; }
+    g.appendChild(halo); g.appendChild(core); g.appendChild(txt); g.appendChild(lbl);
+    svg.appendChild(g); nodeEls.push(g);
+
+    function activate(){
+      edgeEls.forEach(function(l){
+        var a = +l.getAttribute("data-a"), b = +l.getAttribute("data-b");
+        l.classList.toggle("hot", a === n.id || b === n.id);
+      });
+      nodeEls.forEach(function(x){ x.style.opacity = ".45"; });
+      g.style.opacity = "1";
+      readout.innerHTML = '<span class="tag">' + n.label + '</span><span>' + n.desc + '</span>';
+    }
+    function reset(){
+      edgeEls.forEach(function(l){ l.classList.remove("hot"); });
+      nodeEls.forEach(function(x){ x.style.opacity = "1"; });
+      readout.innerHTML = defaultReadout;
+    }
+    g.addEventListener("mouseenter", activate);
+    g.addEventListener("focus", activate);
+    g.addEventListener("click", activate);
+    g.addEventListener("mouseleave", reset);
+    g.addEventListener("blur", reset);
+  });
+
+  if(!reduceMotion){
+    var t = 0;
+    setInterval(function(){
+      t += 0.016;
+      nodeEls.forEach(function(g, i){
+        var dy = Math.sin(t * 1.1 + i * 1.3) * 3;
+        g.setAttribute("transform", "translate(0," + dy.toFixed(2) + ")");
+      });
+    }, 50);
+  }
+
+  /* ============ Timeline phases ============ */
+  var phases = [
+    {
+      name:"Pregunta y protocolo", short:"De la inquietud a la pregunta investigable",
+      title:"Formulas una pregunta que sí se puede investigar",
+      body:"Todo proyecto serio empieza antes de abrir cualquier base de datos. Aquí conviertes tu inquietud — «me interesa este tema» — en una pregunta precisa, con alcance, criterios y un protocolo que guiará cada decisión posterior.",
+      items:[["Entregable:","protocolo de investigación v1"],["Aprendes:","a delimitar tema, población de literatura y criterios de inclusión"],["Evitas:","el error más común: buscar primero y preguntar después"]]
+    },
+    {
+      name:"Búsqueda sistemática", short:"Estrategia reproducible en bases reales",
+      title:"Buscas como se busca en la ciencia publicada",
+      body:"Construyes tu estrategia con descriptores, operadores y filtros en bases como PubMed, Scopus y Web of Science, y la documentas paso a paso. Tu búsqueda deja de ser «lo que encontré» y se vuelve un procedimiento que cualquiera puede repetir.",
+      items:[["Entregable:","estrategia de búsqueda documentada"],["Aprendes:","descriptores controlados, operadores booleanos y registro de resultados"],["Evitas:","sesgos invisibles por búsquedas improvisadas"]]
+    },
+    {
+      name:"Limpieza y matriz de datos", short:"Del montón de PDFs a datos analizables",
+      title:"Depuras tu corpus y lo conviertes en una matriz",
+      body:"Exportas, deduplicas y clasificas tu literatura con un gestor de referencias. Cada artículo se vuelve una fila con autor, año, revista, citas y palabras clave: la materia prima exacta de tu análisis.",
+      items:[["Entregable:","base de datos limpia + matriz de análisis"],["Aprendes:","deduplicación, clasificación y control de calidad de datos"],["Evitas:","conclusiones construidas sobre datos sucios"]]
+    },
+    {
+      name:"Análisis y visualización", short:"Mapas de redes que se interpretan",
+      title:"Generas los mapas — y aprendes a leerlos",
+      body:"Con VOSviewer y Biblioshiny produces redes de coautoría, co-citación y co-ocurrencia de términos, o los indicadores propios de tu ruta. Pero el énfasis está en interpretar: qué crece, qué se estanca, qué nadie está conectando.",
+      items:[["Entregable:","mapas y visualizaciones interpretados"],["Aprendes:","indicadores bibliométricos y lectura de redes"],["Evitas:","figuras bonitas sin una sola conclusión defendible"]]
+    },
+    {
+      name:"Escritura y presentación", short:"Manuscrito con estructura editorial",
+      title:"Escribes tu manuscrito y lo presentas",
+      body:"Redactas tu proyecto con la estructura de un artículo real — introducción, método, resultados y discusión — y preparas la presentación para defenderlo. Cierras el ciclo completo: del dato a la publicación, con tu trabajo listo para el siguiente paso.",
+      items:[["Entregable:","manuscrito + presentación final"],["Aprendes:","escritura científica y argumentación de resultados"],["Evitas:","proyectos que se quedan en una carpeta y nunca se muestran"]]
+    }
+  ];
+  var stepsEl = document.getElementById("steps");
+  var cardEl = document.getElementById("phaseCard");
+  var stepBtns = [];
+  phases.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.className = "step"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="dot">' + (i+1) + '</span><span class="st"><b>' + p.name + '</b><span>' + p.short + '</span></span>';
+    b.addEventListener("click", function(){ selectPhase(i); });
+    stepsEl.appendChild(b); stepBtns.push(b);
+  });
+  function selectPhase(i){
+    stepBtns.forEach(function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    var p = phases[i];
+    var lis = p.items.map(function(it){
+      return '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>' + it[0] + '</b> ' + it[1] + '</span></li>';
+    }).join("");
+    cardEl.innerHTML =
+      '<div class="fig"><span class="mono">Fase ' + (i+1) + ' de 5 · Bitácora del proyecto</span><span class="deliv">' + p.items[0][1] + '</span></div>' +
+      '<h3>' + p.title + '</h3><p>' + p.body + '</p><ul>' + lis + '</ul>';
+  }
+  selectPhase(0);
+
+  /* ============ Routes ============ */
+  var routes = {
+    biblio: {
+      label:"Ruta · Bibliometría",
+      title:"Mapea un campo científico completo y encuentra tu lugar en él",
+      body:"Analizas la literatura publicada de tu tema — artículos, autores, revistas, instituciones y citas — para responder con datos cómo evoluciona un campo, quién lo lidera y qué falta por investigar.",
+      qLabel:"Pregunta tipo de esta ruta",
+      q:"«¿Cómo ha evolucionado la investigación sobre mi tema en la última década, qué redes de autores la sostienen y qué vacíos de evidencia quedan por ocupar?»",
+      side:[
+        ["Fuentes principales","Artículos y revisiones en PubMed, Scopus y Web of Science, con su red completa de citas."],
+        ["Lo que produces","Mapas de coautoría, co-citación y palabras clave; rankings de autores y revistas; frentes de investigación."],
+        ["Te sirve para","Elegir tema de tesis, encontrar dónde publicar, identificar grupos y anticipar tendencias de tu área."]
+      ]
+    },
+    tecno: {
+      label:"Ruta · Tecnovigilancia",
+      title:"Sigue la pista de las tecnologías antes de que lleguen",
+      body:"Vigilas de forma sistemática patentes, dispositivos, soluciones digitales y desarrollos emergentes de tu sector. No reaccionas a la tecnología cuando ya llegó: la ves venir, con fuentes verificables y señales tempranas.",
+      qLabel:"Pregunta tipo de esta ruta",
+      q:"«¿Qué tecnologías están emergiendo en mi área, quién las está patentando y desarrollando, y qué tan cerca están de aplicarse en la práctica?»",
+      side:[
+        ["Fuentes principales","Bases de patentes como Lens y Google Patents, literatura científica y registros de dispositivos y soluciones."],
+        ["Lo que produces","Mapas de madurez tecnológica, actores y solicitantes clave, líneas de tiempo de patentes y alertas de vigilancia."],
+        ["Te sirve para","Detectar oportunidades, evitar reinventar lo que ya existe y tomar decisiones con evidencia sobre adopción tecnológica."]
+      ]
+    }
+  };
+  var routeMain = document.getElementById("routeMain");
+  var routeSide = document.getElementById("routeSide");
+  var routeBtns = document.querySelectorAll(".route-switch button");
+  var builderRoute = "biblio";
+  function renderRoute(key){
+    var r = routes[key];
+    routeMain.innerHTML =
+      '<span class="rlabel">' + r.label + '</span><h3>' + r.title + '</h3><p>' + r.body + '</p>' +
+      '<div class="q"><span class="mono">' + r.qLabel + '</span><p>' + r.q + '</p></div>';
+    routeSide.innerHTML = r.side.map(function(s){
+      return '<div class="mini"><span class="mono">' + s[0] + '</span><h4 style="display:none"></h4><p>' + s[1] + '</p></div>';
+    }).join("");
+    routeBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-route") === key ? "true" : "false"); });
+    setBuilderRoute(key);
+  }
+  routeBtns.forEach(function(b){
+    b.addEventListener("click", function(){ renderRoute(b.getAttribute("data-route")); });
+  });
+
+  /* ============ Title builder ============ */
+  var temaInput = document.getElementById("temaInput");
+  var paperBody = document.getElementById("paperBody");
+  var segBiblio = document.getElementById("segBiblio");
+  var segTecno = document.getElementById("segTecno");
+  function setBuilderRoute(key){
+    builderRoute = key;
+    segBiblio.setAttribute("aria-pressed", key === "biblio" ? "true" : "false");
+    segTecno.setAttribute("aria-pressed", key === "tecno" ? "true" : "false");
+    renderPaper();
+  }
+  segBiblio.addEventListener("click", function(){ setBuilderRoute("biblio"); syncTabs("biblio"); });
+  segTecno.addEventListener("click", function(){ setBuilderRoute("tecno"); syncTabs("tecno"); });
+  function syncTabs(key){
+    routeBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-route") === key ? "true" : "false"); });
+    var r = routes[key];
+    routeMain.innerHTML =
+      '<span class="rlabel">' + r.label + '</span><h3>' + r.title + '</h3><p>' + r.body + '</p>' +
+      '<div class="q"><span class="mono">' + r.qLabel + '</span><p>' + r.q + '</p></div>';
+    routeSide.innerHTML = r.side.map(function(s){
+      return '<div class="mini"><span class="mono">' + s[0] + '</span><p>' + s[1] + '</p></div>';
+    }).join("");
+  }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function renderPaper(){
+    var tema = temaInput.value.trim();
+    if(!tema){
+      paperBody.innerHTML = '<p class="empty">Tu ficha aparece aquí. Escribe un tema y observa la estructura que seguiría tu proyecto final.</p>';
+      return;
+    }
+    var t = cap(tema);
+    if(builderRoute === "biblio"){
+      paperBody.innerHTML =
+        '<p class="ttl">“' + escapeHtml(t) + ': un análisis bibliométrico de su evolución, redes de colaboración y frentes de investigación”</p>' +
+        '<p class="rq">Pregunta guía: ¿qué se ha publicado, quién lo lidera y qué vacío puede ocupar tu trabajo?</p>' +
+        '<p class="rq">Entregable final: manuscrito con mapas de red + presentación.</p>';
+    } else {
+      paperBody.innerHTML =
+        '<p class="ttl">“Vigilancia tecnológica en ' + escapeHtml(tema) + ': patentes, actores emergentes y madurez de las soluciones”</p>' +
+        '<p class="rq">Pregunta guía: ¿qué viene, quién lo está construyendo y qué tan cerca está de aplicarse?</p>' +
+        '<p class="rq">Entregable final: informe de vigilancia con línea de tiempo + presentación.</p>';
+    }
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  temaInput.addEventListener("input", renderPaper);
+  renderRoute("biblio");
+})();
+</script>
+</body>
+</html>
