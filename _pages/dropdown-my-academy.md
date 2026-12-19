@@ -1,6 +1,6 @@
 ---
 layout: page
-title: My Academy
+title: my academy
 nav: true
 nav_order: 1.5
 dropdown: true
