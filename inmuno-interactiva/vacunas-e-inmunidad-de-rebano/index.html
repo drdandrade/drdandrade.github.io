@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Vacunas e inmunidad de rebaño — Janeway Cap. 9 y 14</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+  --c1:#e14b3a; --c1soft:#fdecea;
+  --c2:#c77400; --c2fill:#e08a00; --c2soft:#fef3e2;
+  --c3:#6d4bd8; --c3soft:#efeafd;
+  --c4:#078475; --c4soft:#e0f4f1;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff;
+    --c1soft:#3a1e1a; --c2soft:#382a12; --c3soft:#261e4a; --c4soft:#10332f; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button,[role=button],select{ min-height:44px }
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface2);font-size:13px;font-weight:700;border:1px solid var(--line)}
+.series-bar{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 18px;margin-top:18px}
+.series-bar .series-icon{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:24px}
+.series-bar .series-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.85;line-height:1}
+.series-bar .series-name{font-family:"Archivo",sans-serif;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.series-bar .series-sub{font-size:13px;opacity:.9;line-height:1.3}
+.series-bar .series-badge{margin-left:auto;flex:0 0 auto;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;white-space:nowrap}
+@media(max-width:560px){.series-bar .series-badge{display:none}.series-bar .series-name{font-size:19px}}
+/* HERO */
+.hero{background:var(--navy);color:#ffffff;padding:42px 0 48px;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin-top:22px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin:14px 0 12px;color:#ffffff}
+.hero h1 em{font-family:"Lora",serif;font-style:italic;font-weight:600;color:var(--yellow)}
+.hero .chip{background:#182a40;border-color:#35506e;color:#d6e2ef}
+.hero .btn-primary{background:var(--yellow);color:var(--navy)}
+.hero .btn-ghost{background:transparent;border:1px solid #35506e;color:#ffffff}
+.lead{font-size:18px;color:#d6e2ef;max-width:620px}
+.lead strong{color:#ffffff}
+.janeway-box{background:#182a40;border:1px solid #35506e;color:#e8eef5;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.janeway-box h3{color:white;margin:0 0 8px;font-size:18px}
+.janeway-box p{font-size:14px;opacity:.9;margin:0}
+.janeway-box ul{margin:12px 0 0;padding-left:18px;font-size:14px;opacity:.95}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.kpi{background:#182a40;border:1px solid #35506e;border-radius:18px;padding:14px}
+.kpi b{font-family:"Archivo",sans-serif;font-size:22px;display:block;color:#ffffff}
+.kpi span{font-size:12px;color:#d6e2ef;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+/* Sections */
+section{padding:36px 0}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.num{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--surface2);color:var(--ink);display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:800}
+#memoria .num{background:var(--c1soft);color:var(--c1)}
+#tipos .num{background:var(--c2soft);color:var(--c2)}
+#simulador .num{background:var(--c3soft);color:var(--c3)}
+#quiz .num{background:var(--c4soft);color:var(--c4)}
+.kick{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sec-head h2{margin:0;font-size:28px}
+.sec-head p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+#memoria .card{border-top:6px solid var(--c1)}
+#tipos .card{border-top:6px solid var(--c2fill)}
+#simulador .card{border-top:6px solid var(--c3)}
+#quiz .card{border-top:6px solid var(--c4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+/* Memory */
+.toggle{display:flex;background:var(--surface2);padding:5px;border-radius:999px;gap:5px}
+.toggle button{flex:1;border:1px solid transparent;border-radius:999px;padding:10px;font-weight:700;cursor:pointer;background:transparent;color:var(--ink)}
+.toggle button.active{background:var(--surface);border-color:var(--line)}
+.memory-chart{background:var(--navy);border-radius:20px;padding:16px;color:white}
+.bar-row{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+.bar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .6s ease}
+/* Vaccine types */
+.vax-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vax-tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.vax-tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.vax-detail{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:760px){.vax-detail{grid-template-columns:1fr}}
+.tag{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--c2soft);color:var(--c2)}
+/* Simulator */
+.simulator{background:var(--navy);color:#e8eef5;border-radius:24px;padding:22px;overflow:hidden}
+.simulator h2,.simulator h3{color:white}
+.sim-top{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+@media(max-width:860px){.sim-top{grid-template-columns:1fr}}
+canvas#popCanvas{width:100%;aspect-ratio:4/3;background:#182a40;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block}
+canvas#curveCanvas{width:100%;height:110px;background:#182a40;border-radius:14px;border:1px solid rgba(255,255,255,.1);display:block}
+.controls{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px}
+.controls label{font-size:13px;font-weight:700;letter-spacing:.02em;display:flex;justify-content:space-between;margin-top:16px}
+.controls label:first-child{margin-top:0}
+.controls output{color:var(--yellow)}
+input[type=range]{width:100%;accent-color:var(--yellow);height:36px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.preset{flex:1;min-width:100px;background:white;color:var(--navy);border:0;border-radius:12px;padding:10px 8px;font-weight:700;cursor:pointer;font-size:13px;line-height:1.2}
+.preset small{display:block;font-weight:400;opacity:.7}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:12px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:24px;display:block;font-family:"Archivo",sans-serif}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:14px;font-weight:700;line-height:1.4}
+.verdict.safe{background:var(--c4)}
+.verdict.risk{background:#7f1d1d;border:1px solid #ef4444}
+.threshold-bar{height:18px;background:rgba(255,255,255,.15);border-radius:999px;position:relative;margin-top:10px;overflow:visible}
+.threshold-fill{height:100%;background:#2dd4bf;border-radius:999px;transition:width .3s}
+.threshold-mark{position:absolute;top:-6px;width:3px;height:30px;background:var(--yellow);border-radius:2px}
+.threshold-mark::after{content:"Umbral";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--yellow);white-space:nowrap;font-weight:800}
+/* Quiz */
+.quiz-opt{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin:8px 0;cursor:pointer;font-size:15px;font-weight:600}
+.quiz-opt.correct{border-color:var(--c4);background:var(--c4soft)}
+.quiz-opt.wrong{border-color:var(--c1);background:var(--c1soft)}
+.feedback{padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:14px;display:none}
+/* Footer */
+.site-footer{background:var(--navy);border-top:1px solid var(--line)}
+.footer-note{font-size:13px;color:#cbd8e6;text-align:center;padding:26px 0;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- SERIE: INMUNO INTERACTIVA -->
+  <div class="series-bar" role="banner" aria-label="Serie Inmuno Interactiva">
+    <div class="series-icon" aria-hidden="true">🧬</div>
+    <div>
+      <div class="series-label">Serie · Recursos libres de inmunología</div>
+      <div class="series-name">Inmuno Interactiva</div>
+      <div class="series-sub">Aprende inmunología participando: simulaciones, juegos y retos por tema</div>
+    </div>
+    <span class="series-badge">Recurso libre</span>
+  </div>
+</div>
+  <!-- HERO -->
+  <div class="hero">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="chip">Inmuno Interactiva</span>
+      <span class="chip">Janeway's Immunobiology · 10ª ed.</span>
+      <span class="chip">Cap. 9 + Cap. 14</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Vacunas e<br><em>inmunidad de rebaño</em></h1>
+        <p class="lead">Una vacuna no solo te protege a ti: entrena a tu memoria inmunológica y, cuando suficientes personas están inmunes, corta las cadenas de transmisión. Aquí lo vas a <strong>ver pasar</strong> — mueve la cobertura y el R<sub>0</sub> y comprueba si el brote se apaga o explota.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <a href="#simulador" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">▶ Ir al simulador</a>
+          <a href="#memoria" class="btn btn-ghost" style="text-decoration:none;display:inline-flex;align-items:center">Primero: ¿cómo recuerda el sistema inmune?</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>1 − 1/R₀</b><span>Umbral de rebaño</span></div>
+          <div class="kpi"><b>93–95%</b><span>Cobertura para sarampión</span></div>
+          <div class="kpi"><b>10–100×</b><span>Más anticuerpos en 2ª respuesta</span></div>
+        </div>
+      </div>
+      <div class="janeway-box">
+        <h3>¿Qué cubren estos capítulos?</h3>
+        <p><strong>Cap. 9 — Dynamics of Adaptive Immunity:</strong> cómo se forma la memoria, por qué la respuesta secundaria es más rápida, intensa y de mayor afinidad, y cómo persiste la protección.</p>
+        <ul>
+          <li>Respuesta primaria vs. secundaria</li>
+          <li>Células B y T de memoria, plasmáticas de larga vida</li>
+        </ul>
+        <p style="margin-top:14px"><strong>Cap. 14 — Manipulation of the Immune Response:</strong> cómo usamos ese conocimiento para diseñar vacunas, qué tipos existen y cómo la inmunidad poblacional protege a quien no puede vacunarse.</p>
+        <ul>
+          <li>Vacunas vivas, inactivadas, de subunidades, conjugadas, toxoides, ARNm y vectores</li>
+          <li>Adyuvantes, refuerzos e inmunidad colectiva</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+<div class="wrap">
+
+  <!-- 1 MEMORIA -->
+  <section id="memoria">
+    <div class="sec-head"><div class="num">1</div><div><span class="kick">Janeway Cap. 9 · Memoria inmunológica</span><h2>La memoria es la vacuna antes de la vacuna</h2><p>Janeway Cap. 9 · Sin memoria no hay vacuna que funcione. Compara las dos respuestas.</p></div></div>
+    <div class="card">
+      <div class="toggle" role="tablist" aria-label="Tipo de respuesta">
+        <button id="btnPrimary" class="active" onclick="setMemory('primary')">1ª exposición — Respuesta primaria</button>
+        <button id="btnSecondary" onclick="setMemory('secondary')">2ª exposición — Respuesta secundaria</button>
+      </div>
+      <div class="grid2" style="margin-top:18px;align-items:start">
+        <div>
+          <h3 id="memTitle" style="margin-top:0">Lenta, modesta y con IgM al frente</h3>
+          <p id="memText">Tras el primer contacto, los linfocitos naive deben activarse, proliferar y diferenciarse. Hay un periodo de latencia de 5–10 días. Predomina IgM, con afinidad relativamente baja. Al final quedan las protagonistas de esta historia: <strong>células de memoria y plasmáticas de larga vida en médula ósea</strong>.</p>
+          <ul id="memList" style="padding-left:18px;color:var(--muted)">
+            <li>Latencia larga · Pico bajo · IgM &gt; IgG</li>
+            <li>Maduración de afinidad apenas iniciando en el centro germinal</li>
+            <li>Es lo que una vacuna busca provocar <em>sin causar la enfermedad</em></li>
+          </ul>
+          <div style="background:var(--surface2);border-radius:14px;padding:14px;font-size:14px">
+            <strong>Idea clave de Janeway:</strong> vacunar es darle al sistema inmune su “primera vez” de forma segura, para que la primera vez real con el patógeno ya sea, inmunológicamente, la segunda.
+          </div>
+        </div>
+        <div class="memory-chart">
+          <div style="font-weight:800;font-family:Archivo">Producción de anticuerpos</div>
+          <div class="bar-row"><span>Velocidad</span><div class="bar"><i id="barSpeed" style="width:25%;background:#f59e0b"></i></div><b id="valSpeed">Baja</b></div>
+          <div class="bar-row"><span>Magnitud</span><div class="bar"><i id="barMag" style="width:30%;background:#38bdf8"></i></div><b id="valMag">Baja</b></div>
+          <div class="bar-row"><span>Afinidad</span><div class="bar"><i id="barAff" style="width:28%;background:#a78bfa"></i></div><b id="valAff">Baja</b></div>
+          <div class="bar-row"><span>IgG dominante</span><div class="bar"><i id="barIgG" style="width:20%;background:#34d399"></i></div><b id="valIgG">No</b></div>
+          <p id="memCaption" style="font-size:13px;opacity:.85;margin:10px 0 0">Curva clásica Fig. 9.x de Janeway: la primaria tarda y se apaga; la secundaria despega en 1–3 días.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 TIPOS DE VACUNA -->
+  <section id="tipos">
+    <div class="sec-head"><div class="num">2</div><div><span class="kick">Janeway Cap. 14 · Plataformas vacunales</span><h2>Construye tu vacuna: 7 estrategias</h2><p>Janeway Cap. 14 · Todas buscan lo mismo — memoria sin enfermedad — pero llegan por caminos muy distintos. Toca cada una.</p></div></div>
+    <div class="vax-tabs" id="vaxTabs"></div>
+    <div class="card">
+      <div class="vax-detail">
+        <div>
+          <span class="tag" id="vaxTag">Estrategia</span>
+          <h3 id="vaxName" style="font-size:26px;margin:8px 0"></h3>
+          <p id="vaxHow" style="color:var(--muted);margin:0"></p>
+          <p id="vaxMemory" style="margin-top:12px"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" id="vaxExamples"></div>
+        </div>
+        <div>
+          <div style="background:var(--surface2);border-radius:14px;padding:16px">
+            <div style="font-weight:800;margin-bottom:8px">✅ Ventajas</div><div id="vaxPros" style="font-size:14px"></div>
+            <div style="font-weight:800;margin:14px 0 8px">⚠️ A tener en cuenta</div><div id="vaxCons" style="font-size:14px"></div>
+          </div>
+          <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800">Inmunidad celular</div><b id="vaxCell"></b></div>
+            <div style="border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800">Refuerzos</div><b id="vaxBoost"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SIMULADOR -->
+  <section id="simulador">
+    <div class="sec-head"><div class="num">3</div><div><span class="kick">Simulador interactivo · Inmunidad colectiva</span><h2>El simulador de rebaño</h2><p>La parte central. Cada punto es una persona. Los teal ya son inmunes por vacuna. Introduce un caso y observa.</p></div></div>
+    <div class="simulator">
+      <div class="sim-top">
+        <div>
+          <canvas id="popCanvas" width="640" height="480"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#2dd4bf"></i>Inmune (vacunado eficaz)</span>
+            <span><i class="dot" style="background:#cbd5e1"></i>Susceptible</span>
+            <span><i class="dot" style="background:#ef4444"></i>Infectado</span>
+            <span><i class="dot" style="background:#f59e0b"></i>Recuperado</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="statImm">0</b><span>Inmunes</span></div>
+            <div class="stat"><b id="statSus">0</b><span>Susceptibles</span></div>
+            <div class="stat"><b id="statInf">0</b><span>Infectados ahora</span></div>
+            <div class="stat"><b id="statTot">0</b><span>Total infectados</span></div>
+          </div>
+          <div style="margin-top:14px"><div style="font-size:12px;font-weight:800;letter-spacing:.05em;opacity:.8">CURVA EPIDÉMICA — INFECTADOS EN EL TIEMPO</div><canvas id="curveCanvas" width="640" height="110" style="margin-top:6px"></canvas></div>
+        </div>
+        <div class="controls">
+          <label>Cobertura vacunal <output id="outCov">75%</output></label>
+          <input type="range" id="rngCov" min="0" max="100" value="75" step="1">
+          <label>Eficacia de la vacuna <output id="outEff">95%</output></label>
+          <input type="range" id="rngEff" min="50" max="100" value="95" step="1">
+          <label>R₀ — contagios por caso <output id="outR0">3.0</output></label>
+          <input type="range" id="rngR0" min="1" max="18" value="3" step="0.5">
+          <div style="font-size:12px;opacity:.75;margin-top:2px">R₀ = número medio de personas que contagia un caso en una población totalmente susceptible.</div>
+
+          <div style="margin-top:18px;font-weight:800;font-size:13px;letter-spacing:.04em">ELIGE UNA ENFERMEDAD</div>
+          <div class="presets">
+            <button class="preset" onclick="setDisease(1.4,'Influenza')">Influenza<small>R₀ 1.4 · Umbral 29%</small></button>
+            <button class="preset" onclick="setDisease(3,'COVID ancestral')">COVID-19<small>R₀ 3 · Umbral 67%</small></button>
+            <button class="preset" onclick="setDisease(5,'Varicela / Viruela')">Varicela<small>R₀ 5 · Umbral 80%</small></button>
+            <button class="preset" onclick="setDisease(15,'Sarampión')">Sarampión<small>R₀ 15 · Umbral 93%</small></button>
+          </div>
+
+          <div style="margin-top:18px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Inmunidad poblacional efectiva</span><b id="effImmLabel">71%</b></div>
+            <div class="threshold-bar"><div class="threshold-fill" id="thFill" style="width:71%"></div><div class="threshold-mark" id="thMark" style="left:66%"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;font-size:13px">
+              <div style="background:rgba(255,255,255,.07);padding:10px;border-radius:10px">Umbral teórico<br><b id="thVal" style="font-size:18px">66.7%</b></div>
+              <div style="background:rgba(255,255,255,.07);padding:10px;border-radius:10px">R efectivo (R<sub>e</sub>)<br><b id="reVal" style="font-size:18px">0.86</b></div>
+            </div>
+          </div>
+
+          <div id="verdict" class="verdict safe">✅ R<sub>e</sub> &lt; 1 — Cada caso contagia a menos de una persona. El brote tiende a apagarse y los susceptibles quedan protegidos indirectamente.</div>
+
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn" style="background:#ef4444;color:white;flex:1" onclick="introduceCase()">🦠 Introducir caso índice</button>
+            <button class="btn" style="background:white;color:#111;flex:1" onclick="resetSim()">↺ Reiniciar población</button>
+          </div>
+          <div id="simMsg" style="display:none;margin-top:10px;background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600"></div>
+          <button class="btn" id="btnPause" style="background:transparent;color:white;border:1.5px solid rgba(255,255,255,.3);width:100%;margin-top:8px" onclick="togglePause()">⏸ Pausar movimiento</button>
+          <p style="font-size:12px;opacity:.7;margin:12px 0 0">Prueba esto: deja el sarampión (R₀ 15) con 75% de cobertura y lanza el caso. Luego sube a 96% y repite. Esa diferencia es la inmunidad de rebaño en acción.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><h3 style="margin-top:0">¿A quién protege el rebaño?</h3><p style="color:var(--muted);font-size:14px;margin:0">A quien no puede generar su propia memoria: recién nacidos, personas en quimioterapia, trasplantados, inmunodeficiencias primarias. Ellos dependen de que a su alrededor casi no circule el patógeno.</p></div>
+      <div class="card"><h3 style="margin-top:0">Por qué no basta “yo me cuido”</h3><p style="color:var(--muted);font-size:14px;margin:0">La transmisión ocurre antes de los síntomas en muchas infecciones. La inmunidad colectiva no es altruismo abstracto: es epidemiología — reduce la probabilidad de encuentro entre un infectado y un susceptible.</p></div>
+      <div class="card"><h3 style="margin-top:0">Cuando el umbral no alcanza</h3><p style="color:var(--muted);font-size:14px;margin:0">Si la cobertura cae por debajo del umbral, se acumulan susceptibles año tras año hasta que un caso importado encuentra suficiente “combustible”. Así regresan brotes de sarampión en comunidades con coberturas bajas.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 QUIZ -->
+  <section id="quiz">
+    <div class="sec-head"><div class="num">4</div><div><span class="kick">Autoevaluación</span><h2>Comprueba lo aprendido</h2><p>4 preguntas rápidas, estilo Janeway. Sin nota — solo para fijar conceptos.</p></div></div>
+    <div class="card" id="quizBox"></div>
+    <div class="card" style="margin-top:14px;background:var(--navy);color:white">
+      <h3 style="color:white;margin-top:0">Para llevarte — 3 frases</h3>
+      <ol style="margin:0;padding-left:20px;opacity:.95">
+        <li><strong>Vacunar es inducir memoria sin pagar el costo de la enfermedad</strong> (Cap. 9 → Cap. 14).</li>
+        <li><strong>El umbral de rebaño depende del R₀:</strong> a mayor contagiosidad, mayor cobertura necesaria: 1 − 1/R₀.</li>
+        <li><strong>Ninguna vacuna es 100% ni dura igual:</strong> por eso importan eficacia, refuerzos, adyuvantes y el tipo de vacuna elegido para cada patógeno.</li>
+      </ol>
+      <p style="font-size:13px;opacity:.75;margin-bottom:0">Referencia: Murphy & Weaver, <em>Janeway's Immunobiology</em>, 10ª ed., Caps. 9 y 14. Contenido educativo — no sustituye esquemas oficiales de vacunación de México (Cartilla Nacional de Salud / CENSIA).</p>
+    </div>
+  </section>
+</div>
+<footer class="site-footer"><div class="wrap"><p class="footer-note">Inmuno Interactiva · Recurso libre de inmunología para estudiantes de medicina — Daniel Sanchez Andrade / Omicademy</p></div></footer>
+
+<script>
+// MEMORIA
+function setMemory(type){
+  var isSec = type==='secondary';
+  document.getElementById('btnPrimary').classList.toggle('active',!isSec);
+  document.getElementById('btnSecondary').classList.toggle('active',isSec);
+  document.getElementById('memTitle').textContent = isSec ? 'Rápida, intensa y con IgG de alta afinidad' : 'Lenta, modesta y con IgM al frente';
+  document.getElementById('memText').innerHTML = isSec ? 'Las células B y T de memoria ya existen, están en mayor número y responden en 1–3 días. Las plasmáticas derivadas de memoria producen <strong>IgG (o IgA/IgE según el sitio) en cantidad 10–100× mayor</strong>, con afinidad madurada por hipermutación somática previa. Por eso muchas infecciones no se repiten — y por eso funcionan los refuerzos.' : 'Tras el primer contacto, los linfocitos naive deben activarse, proliferar y diferenciarse. Hay un periodo de latencia de 5–10 días. Predomina IgM, con afinidad relativamente baja. Al final quedan las protagonistas: <strong>células de memoria y plasmáticas de larga vida en médula ósea</strong>.';
+  document.getElementById('memList').innerHTML = isSec ? '<li>Latencia corta · Pico alto y sostenido · IgG &gt; IgM</li><li>Afinidad alta por selección previa en centro germinal</li><li>Base de los esquemas de refuerzo (boosters)</li>' : '<li>Latencia larga · Pico bajo · IgM &gt; IgG</li><li>Maduración de afinidad apenas iniciando en el centro germinal</li><li>Es lo que una vacuna busca provocar <em>sin causar la enfermedad</em></li>';
+  document.getElementById('barSpeed').style.width = isSec?'92%':'25%'; document.getElementById('valSpeed').textContent=isSec?'Alta':'Baja';
+  document.getElementById('barMag').style.width = isSec?'95%':'30%'; document.getElementById('valMag').textContent=isSec?'Muy alta':'Baja';
+  document.getElementById('barAff').style.width = isSec?'90%':'28%'; document.getElementById('valAff').textContent=isSec?'Alta':'Baja';
+  document.getElementById('barIgG').style.width = isSec?'88%':'20%'; document.getElementById('valIgG').textContent=isSec?'Sí':'No';
+  document.getElementById('memCaption').textContent = isSec ? 'La secundaria no es “otra” respuesta: es la misma, pero ejecutada por un ejército ya entrenado.' : 'Curva clásica de Janeway: la primaria tarda y se apaga; la secundaria despega en 1–3 días.';
+}
+
+// VACUNAS
+var VAX=[
+ {name:'Viva atenuada',tag:'Patógeno vivo debilitado',how:'El microorganismo se atenúa por pases en cultivo o ingeniería para que se replique sin causar enfermedad (o muy leve). Imita casi por completo la infección natural.',memory:'Memoria excelente y duradera, humoral + celular. A menudo basta 1–2 dosis. Es el patrón oro inmunológico — a cambio de exigir cadena de frío y precaución en inmunocomprometidos.',pros:'Respuesta amplia (IgG, IgA mucosa, CD8), larga duración',cons:'Contraindicada en inmunosupresión y embarazo; riesgo (raro) de reversión',cell:'Muy alta',boost:'Pocos',ex:['SRP (sarampión)','Varicela','Fiebre amarilla','BCG','Rotavirus']},
+ {name:'Inactivada',tag:'Patógeno muerto',how:'El patógeno completo se inactiva por calor o químicos (formaldehído). No se replica: es seguro, pero menos inmunógeno, por lo que suele necesitar adyuvante y refuerzos.',memory:'Predomina respuesta humoral. Memoria más corta que con vivas; los títulos caen y se requieren boosters para mantener plasmáticas y memoria B.',pros:'Segura en inmunocomprometidos, estable',cons:'Respuesta celular débil, varias dosis',cell:'Baja',boost:'Frecuentes',ex:['IPV (polio inyectable)','Hepatitis A','Influenza inyectable','Rabia']},
+ {name:'Subunidad / Recombinante',tag:'Solo una pieza del patógeno',how:'Se presenta solo el antígeno relevante — una proteína producida por ingeniería genética o purificada — sin el resto del microorganismo. Máxima seguridad, inmunogenicidad variable.',memory:'Memoria humoral dependiente de adyuvante y del antígeno. Ej.: la proteína S o el antígeno de superficie de hepatitis B (HBsAg) generan protección sólida con esquema completo.',pros:'Perfil de seguridad excelente, producción escalable',cons:'Necesita adyuvante; a veces respuesta menos duradera',cell:'Baja–Media',boost:'Según antígeno',ex:['Hepatitis B','VPH','Herpes zóster (Shingrix)','Pertussis acelular']},
+ {name:'Conjugada',tag:'Polisacárido + proteína portadora',how:'Los polisacáridos capsulares solos son antígenos T-independientes: pobres en lactantes y sin memoria. Al conjugarlos a una proteína (ej. CRM197), se recluta ayuda T y se logra memoria incluso en <2 años. Concepto estrella del Cap. 14.',memory:'Convierte una respuesta sin memoria en una con centro germinal, cambio de clase y memoria B. Revolucionó la prevención de meningitis bacteriana infantil.',pros:'Funciona en lactantes, genera memoria',cons:'Producción compleja, costo mayor',cell:'Media (ayuda T)',boost:'Esquema infantil',ex:['Hib','Neumococo (PCV)','Meningococo ACWY']},
+ {name:'Toxoide',tag:'La toxina, desactivada',how:'Algunas enfermedades las causa la toxina, no la invasión. El toxoide es la toxina inactivada que induce anticuerpos neutralizantes anti-toxina.',memory:'Anticuerpos neutralizantes protegen aunque la bacteria colonice. Como la inmunidad es anti-toxina y decae, el tétanos exige refuerzo cada 10 años.',pros:'Protección directa contra el mecanismo de daño',cons:'No evita colonización; refuerzos periódicos',cell:'Baja',boost:'Cada 10 años (Td)',ex:['Tétanos','Difteria']},
+ {name:'ARNm',tag:'Instrucciones, no antígeno',how:'ARN mensajero en nanopartículas lipídicas que hace que tus propias células produzcan transitoriamente el antígeno (ej. Spike). El ARNm se degrada en horas/días; no se integra al genoma.',memory:'Induce IgG neutralizante, respuesta T CD4 (Tfh) y CD8, y memoria B con maduración en centro germinal. La plataforma permite actualizar la secuencia ante variantes.',pros:'Diseño rapidísimo, respuesta humoral + celular, sin patógeno',cons:'Cadena de frío exigente (versiones iniciales), reactogenicidad transitoria',cell:'Alta',boost:'Según variante/riesgo',ex:['COVID-19 Pfizer-BioNTech','COVID-19 Moderna']},
+ {name:'Vector viral',tag:'Un virus lleva el gen',how:'Un adenovirus (u otro vector) no replicante transporta el gen del antígeno. La célula lo expresa y se monta respuesta humoral y celular potente.',memory:'Buena respuesta CD8 y humoral. La inmunidad previa contra el vector puede reducir eficacia — por eso se eligen adenovirus poco comunes en humanos.',pros:'Respuesta celular fuerte, una dosis en algunos casos',cons:'Inmunidad anti-vector; eventos adversos muy raros a vigilar',cell:'Alta',boost:'Heterólogos útiles',ex:['Ébola (rVSV / Ad26)','COVID-19 AstraZeneca','COVID-19 J&J']},
+];
+var vaxTabs=document.getElementById('vaxTabs');
+VAX.forEach(function(v,i){ var b=document.createElement('button'); b.className='vax-tab'+(i===0?' active':''); b.textContent=v.name; b.onclick=function(){ selectVax(i); }; vaxTabs.appendChild(b); });
+function selectVax(i){
+  var v=VAX[i];
+  document.querySelectorAll('.vax-tab').forEach(function(el,j){ el.classList.toggle('active',j===i); });
+  document.getElementById('vaxTag').textContent=v.tag;
+  document.getElementById('vaxName').textContent=v.name;
+  document.getElementById('vaxHow').textContent=v.how;
+  document.getElementById('vaxMemory').innerHTML='<strong>Memoria que deja:</strong> '+v.memory;
+  document.getElementById('vaxPros').textContent=v.pros;
+  document.getElementById('vaxCons').textContent=v.cons;
+  document.getElementById('vaxCell').textContent=v.cell;
+  document.getElementById('vaxBoost').textContent=v.boost;
+  document.getElementById('vaxExamples').innerHTML=v.ex.map(function(e){return '<span class="chip">'+e+'</span>'}).join('');
+}
+selectVax(0);
+
+// SIMULADOR
+var popC=document.getElementById('popCanvas'), pctx=popC.getContext('2d');
+var curveC=document.getElementById('curveCanvas'), cctx=curveC.getContext('2d');
+var N=170, agents=[], paused=false, curveHist=[], frame=0, totalInfectedEver=0;
+function getParams(){
+  var cov=+document.getElementById('rngCov').value/100;
+  var eff=+document.getElementById('rngEff').value/100;
+  var r0=+document.getElementById('rngR0').value;
+  return {cov:cov,eff:eff,r0:r0,immuneFrac:cov*eff,threshold: r0>1? (1-1/r0):0, re: r0*(1-cov*eff)};
+}
+function resetSim(){
+  var p=getParams(); agents=[]; curveHist=[]; frame=0; totalInfectedEver=0;
+  var immuneCount=Math.round(N*p.immuneFrac);
+  var states=[]; for(var k=0;k<N;k++) states.push(k<immuneCount?'immune':'susceptible');
+  // shuffle para distribuir inmunes al azar
+  for(var s=states.length-1;s>0;s--){ var j=Math.floor(Math.random()*(s+1)); var tmp=states[s]; states[s]=states[j]; states[j]=tmp; }
+  for(var i=0;i<N;i++){
+    agents.push({x:20+Math.random()*600,y:20+Math.random()*440,vx:(Math.random()-0.5)*1.6,vy:(Math.random()-0.5)*1.6,state: states[i],timer:0});
+  }
+  var msg=document.getElementById('simMsg'); if(msg) msg.style.display='none';
+  updateUI();
+}
+function introduceCase(){
+  var sus=agents.filter(function(a){return a.state==='susceptible'});
+  var msg=document.getElementById('simMsg');
+  if(sus.length===0){ if(msg){ msg.textContent='No quedan susceptibles: toda la población es inmune o ya se recuperó. Reinicia la población para probar otra cobertura.'; msg.style.display='block'; } return; }
+  if(msg) msg.style.display='none';
+  // if there's already infected, add one more anyway
+  var a=sus[Math.floor(Math.random()*sus.length)];
+  a.state='infected'; a.timer=0; totalInfectedEver++;
+  updateUI();
+}
+function setDisease(r0,name){
+  document.getElementById('rngR0').value=r0; syncLabels(); resetSim();
+}
+function syncLabels(){
+  var p=getParams();
+  document.getElementById('outCov').textContent=Math.round(p.cov*100)+'%';
+  document.getElementById('outEff').textContent=Math.round(p.eff*100)+'%';
+  document.getElementById('outR0').textContent=p.r0.toFixed(1);
+  document.getElementById('effImmLabel').textContent=Math.round(p.immuneFrac*100)+'%';
+  document.getElementById('thFill').style.width=(p.immuneFrac*100)+'%';
+  document.getElementById('thMark').style.left=(p.threshold*100)+'%';
+  document.getElementById('thVal').textContent=(p.threshold*100).toFixed(1)+'%';
+  document.getElementById('reVal').textContent=p.re.toFixed(2);
+  var v=document.getElementById('verdict');
+  if(p.re<1){ v.className='verdict safe'; v.innerHTML='✅ R<sub>e</sub> = '+p.re.toFixed(2)+' &lt; 1 — Cada caso contagia en promedio a menos de una persona. El brote tiende a apagarse: hay inmunidad de rebaño.'; }
+  else { v.className='verdict risk'; v.innerHTML='🔴 R<sub>e</sub> = '+p.re.toFixed(2)+' &gt; 1 — Cada caso contagia a más de una persona. Sin más inmunidad, el brote puede crecer exponencialmente.'; }
+}
+function updateUI(){
+  syncLabels();
+  var imm=agents.filter(function(a){return a.state==='immune'}).length;
+  var sus=agents.filter(function(a){return a.state==='susceptible'}).length;
+  var inf=agents.filter(function(a){return a.state==='infected'}).length;
+  var rec=agents.filter(function(a){return a.state==='recovered'}).length;
+  document.getElementById('statImm').textContent=imm+rec; // recuperados también inmunes (visual en ámbar separados, pero conteo inmune incluye)
+  // Para ser fieles: Inmunes = vacunados eficaces; recuperados aparte en total
+  document.getElementById('statImm').textContent=imm;
+  document.getElementById('statSus').textContent=sus;
+  document.getElementById('statInf').textContent=inf;
+  document.getElementById('statTot').textContent=totalInfectedEver;
+}
+['rngCov','rngEff','rngR0'].forEach(function(id){ document.getElementById(id).addEventListener('input',function(){ syncLabels(); if(id!=='rngR0' || true){ /* no auto-reset on R0 only? reset on cov/eff */ } }); document.getElementById(id).addEventListener('change',function(){ resetSim(); }); });
+function togglePause(){ paused=!paused; document.getElementById('btnPause').textContent= paused?'▶ Reanudar movimiento':'⏸ Pausar movimiento'; }
+
+function step(){
+  var p=getParams();
+  var infectiousFrames=320; // ~5.3s
+  // probabilidad de contagio por contacto por frame calibrada a R0
+  var pInf = 0.012 + (p.r0/18)*0.10; // R0 1.4 -> ~0.02, R0 15 -> ~0.095
+  if(!paused){
+    for(var i=0;i<agents.length;i++){
+      var a=agents[i];
+      a.x+=a.vx; a.y+=a.vy;
+      if(a.x<10||a.x>630) a.vx*=-1;
+      if(a.y<10||a.y>470) a.vy*=-1;
+      a.x=Math.max(8,Math.min(632,a.x)); a.y=Math.max(8,Math.min(472,a.y));
+      if(a.state==='infected'){ a.timer++; if(a.timer>infectiousFrames){ a.state='recovered'; } }
+    }
+    // contagio
+    var infected=agents.filter(function(a){return a.state==='infected'});
+    if(infected.length){
+      for(var s=0;s<agents.length;s++){
+        var su=agents[s]; if(su.state!=='susceptible') continue;
+        for(var k=0;k<infected.length;k++){
+          var inf=infected[k]; var dx=su.x-inf.x, dy=su.y-inf.y; var d2=dx*dx+dy*dy;
+          if(d2<196){ if(Math.random()<pInf){ su.state='infected'; su.timer=0; totalInfectedEver++; break; } }
+        }
+      }
+    }
+  }
+  // dibujar
+  pctx.clearRect(0,0,640,480);
+  for(var j=0;j<agents.length;j++){
+    var ag=agents[j]; pctx.beginPath(); pctx.arc(ag.x,ag.y, ag.state==='infected'?8:6,0,Math.PI*2);
+    pctx.fillStyle= ag.state==='immune' ? '#2dd4bf' : ag.state==='susceptible' ? '#cbd5e1' : ag.state==='infected' ? '#ef4444' : '#f59e0b';
+    pctx.fill();
+    if(ag.state==='infected'){ pctx.beginPath(); pctx.arc(ag.x,ag.y,13,0,Math.PI*2); pctx.strokeStyle='rgba(239,68,68,.45)'; pctx.lineWidth=2; pctx.stroke(); }
+  }
+  frame++;
+  if(frame%8===0){
+    var infNow=agents.filter(function(a){return a.state==='infected'}).length;
+    curveHist.push(infNow); if(curveHist.length>120) curveHist.shift();
+    // curva
+    cctx.clearRect(0,0,640,110); cctx.beginPath();
+    var maxV=Math.max(10,Math.max.apply(null,curveHist.concat([1])));
+    curveHist.forEach(function(v,idx){ var x=idx/(119)*630+5; var y=100-(v/maxV)*88; if(idx===0) cctx.moveTo(x,y); else cctx.lineTo(x,y); });
+    cctx.strokeStyle='#f87171'; cctx.lineWidth=2.5; cctx.stroke();
+    cctx.lineTo(635,105); cctx.lineTo(5,105); cctx.closePath(); cctx.fillStyle='rgba(248,113,113,.18)'; cctx.fill();
+    updateUI();
+  }
+  requestAnimationFrame(step);
+}
+resetSim(); requestAnimationFrame(step);
+
+// QUIZ
+var QUIZ=[
+ {q:'Una vacuna viva atenuada contra sarampión se aplica a una persona con inmunodeficiencia grave no diagnosticada. ¿Cuál es la preocupación principal (Janeway Cap. 14)?',opts:['Que no produzca IgM','Que el virus atenuado se replique sin control y cause enfermedad','Que se necesite un refuerzo a los 10 años','Que genere solo respuesta T-independiente'],ok:1,exp:'Las vivas atenuadas se replican. En inmunocompetentes eso es ventaja (imitan infección natural); en inmunosupresión grave puede ser peligroso. Por eso se prefieren inactivadas/subunidades en ese contexto.'},
+ {q:'El R₀ de una enfermedad es 4. ¿Cuál es el umbral teórico de inmunidad de rebaño?',opts:['50%','67%','75%','90%'],ok:2,exp:'Umbral = 1 − 1/R₀ = 1 − 1/4 = 0.75 → 75% de población inmune (no solo vacunada: cobertura × eficacia).'},
+ {q:'¿Por qué una vacuna conjugada (Hib) funciona en lactantes y la de polisacárido puro no?',opts:['Porque lleva ARNm','Porque el polisacárido conjugado a proteína recluta ayuda T, centro germinal y memoria','Porque no necesita adyuvante nunca','Porque evita la respuesta primaria'],ok:1,exp:'Los polisacáridos son T-independientes: sin memoria y pobres en <2 años. La conjugación los vuelve T-dependientes.'},
+ {q:'Tras un refuerzo (booster), la respuesta de anticuerpos comparada con la primaria es…',opts:['Más lenta y con más IgM','Similar en magnitud, menor afinidad','Más rápida, mayor, con IgG de alta afinidad','Inexistente si hubo memoria'],ok:2,exp:'Es la respuesta secundaria del Cap. 9: células de memoria + plasmáticas de larga vida → latencia corta, pico alto, IgG afinado.'},
+];
+var quizBox=document.getElementById('quizBox'); var score=0, answered=0;
+QUIZ.forEach(function(item,qi){
+  var div=document.createElement('div'); div.style.marginBottom='22px';
+  div.innerHTML='<div style="font-weight:800;margin-bottom:6px">'+(qi+1)+'. '+item.q+'</div>';
+  var fb=document.createElement('div'); fb.className='feedback';
+  item.opts.forEach(function(opt,oi){
+    var b=document.createElement('button'); b.className='quiz-opt'; b.textContent=opt;
+    b.onclick=function(){
+      if(b.parentElement.dataset.done) return; b.parentElement.dataset.done='1'; answered++;
+      var btns=b.parentElement.querySelectorAll('.quiz-opt');
+      btns.forEach(function(x,xi){ if(xi===item.ok) x.classList.add('correct'); });
+      if(oi===item.ok){ score++; } else { b.classList.add('wrong'); }
+      fb.style.display='block'; fb.innerHTML=(oi===item.ok?'✅ <strong>Correcto.</strong> ':'❌ <strong>No exactamente.</strong> ')+item.exp + (answered===QUIZ.length ? '<br><br><strong>Resultado final: '+score+' / '+QUIZ.length+'</strong> — '+(score===4?'Dominas memoria, vacunas y rebaño.':score>=3?'Muy bien, repasa el punto que falló.':'Vuelve al simulador y a la sección 1, y reinténtalo.') : '');
+    };
+    div.appendChild(b);
+  });
+  div.appendChild(fb); quizBox.appendChild(div);
+});
+</script>
+</body>
+</html>

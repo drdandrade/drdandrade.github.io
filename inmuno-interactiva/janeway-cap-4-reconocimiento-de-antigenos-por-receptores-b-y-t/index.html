@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
+<title>Janeway Cap. 4: Reconocimiento de antígenos por receptores B y T</title>
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}
+:root{
+--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef1f4;--ink:#131a22;--muted:#5b6b7c;--line:#dde3e9;
+--navy:#101c2c;--accent:#101c2c;--accent2:#e08a00;--accent3:#6d4bd8;--yellow:#ffd166;
+--c1:#e14b3a;--c1s:#fdecea;--c2:#c77400;--c2f:#e08a00;--c2s:#fef3e2;--c3:#6d4bd8;--c3s:#efeafd;--c4:#078475;--c4s:#e0f4f1;
+--good:#078475;--bad:#e14b3a;--warn:#c77400;
+--chip:#eef1f4;--radius:18px;
+--font-display:"Archivo","Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--font-body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0d141d;--surface:#16202e;--surface2:#1c2a3c;--ink:#eef2f6;--muted:#9fb0c3;--line:#2a3a4e;--accent:#ffffff;--chip:#1c2a3c;--c1s:#3a1e1a;--c2s:#382a12;--c3s:#261e4a;--c4s:#10332f}
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 0}
+.badge{font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.badge.area{background:var(--accent);color:#fff;border-color:transparent}
+.badge.book{background:var(--chip)}
+h1{font-family:var(--font-display);font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;margin:14px 0 8px}
+.lede{font-size:1.08rem;color:var(--muted);max-width:720px;margin:0 0 6px}
+.lede strong{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:20px 0}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h2,.card h3{font-family:var(--font-display);margin:0 0 10px}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.ideas{display:grid;gap:10px;margin-top:6px}
+.idea{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:12px 14px}
+.idea b.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.idea p{margin:0;font-size:.95rem}
+.idea p b{display:block}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+nav.toc a{padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+section{margin:34px 0}
+section>h2{font-family:var(--font-display);font-size:1.55rem;margin:0 0 6px}
+section>p.sub{color:var(--muted);margin:0 0 16px;max-width:720px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.92rem}
+.tab-btn[aria-selected="true"]{background:var(--accent);color:#fff;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+label.sl{display:block;font-weight:700;font-size:.92rem;margin:14px 0 2px}
+label.sl span{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+.hint{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+.btn{border:none;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:.95rem;background:var(--accent);color:#fff}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--accent2);color:#fff}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.meter{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.meter>i{display:block;height:100%;background:var(--accent);transition:width .35s}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.statrow{grid-template-columns:1fr}}
+.stat{background:var(--surface2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.verdict{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.97rem;border:1px solid var(--line);background:var(--surface2)}
+.verdict.good{border-color:var(--good)} .verdict.bad{border-color:var(--bad)}
+.feedback{border-radius:12px;padding:12px 14px;margin-top:12px;display:none;font-size:.95rem}
+.feedback.show{display:block}
+.feedback.ok{background:#dcfce7;color:#14532d}
+.feedback.no{background:#fee2e2;color:#7f1d1d}
+@media(prefers-color-scheme:dark){.feedback.ok{background:#14532d;color:#dcfce7}.feedback.no{background:#7f1d1d;color:#fee2e2}}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.q p.qtext{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:11px 14px;text-align:left;cursor:pointer;font-size:.95rem;width:100%}
+.opt.correct{border-color:var(--good);background:#dcfce7;color:#14532d}
+.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+@media(prefers-color-scheme:dark){.opt.correct{background:#14532d;color:#dcfce7}.opt.wrong{background:#7f1d1d;color:#fee2e2}}
+.scorebar{font-weight:800;font-size:1.05rem}
+.svgbox{background:var(--surface2);border-radius:12px;padding:10px}
+.partbtn{cursor:pointer}
+.partbtn:focus{outline:2px solid var(--accent);outline-offset:2px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:.82rem;background:var(--chip);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-weight:600}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.88rem}
+.dragitem{border:1.5px dashed var(--accent);background:var(--chip);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:grab;font-weight:600;font-size:.93rem}
+.dropzone{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:90px}
+.dropzone.over{border-color:var(--accent);background:var(--chip)}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem}
+/* ===== Rediseño: plantilla navy (Hipersensibilidades I–IV) ===== */
+body{line-height:1.6}
+.hero{background:var(--navy);color:#fff;padding:26px 0 38px}
+.hero .wrap{padding-bottom:0}
+.badges{padding:0}
+.badge{background:#182a40;border-color:#35506e;color:#fff}
+.badge.book{background:#182a40}
+.badge.area{background:var(--yellow);color:#101c2c;border-color:transparent}
+h1{font-weight:900;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;color:#fff;margin:16px 0 12px}
+h1 .h1it{display:block;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:.58em;line-height:1.15;letter-spacing:0;color:var(--yellow);margin-top:8px}
+.lede{color:#d6e2ef}
+.lede strong{color:#fff}
+nav.toc{margin:16px 0 2px}
+nav.toc a{background:#182a40;border-color:#35506e;color:#fff}
+.hero-grid{margin:22px 0 0}
+.hero .card{background:#182a40;border-color:#35506e;color:#eef2f6}
+.hero .card.featured{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero .kicker{color:#9fb0c3}
+.hero .idea{background:#1e3249}
+.hero .idea p{color:#d6e2ef}
+.hero .idea p b{color:#fff}
+.hero th{color:#9fb0c3}
+.hero th,.hero td{border-bottom-color:#35506e}
+.hero .small{color:#9fb0c3}
+.kicker{font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.card h2,.card h3{font-weight:800}
+section>h2{font-weight:800}
+.ideas .idea:nth-child(1) b.num{background:var(--c1)}
+.ideas .idea:nth-child(2) b.num{background:var(--c2f)}
+.ideas .idea:nth-child(3) b.num{background:var(--c3)}
+.ideas .idea:nth-child(4) b.num{background:var(--c4)}
+#lab .card,#epitopos .card,#repertorio .card,#bcr-tcr .card{border-radius:24px}
+.svgbox{border-radius:20px}
+#anticuerpo .card{border-top:6px solid var(--c1)}
+#bcr-tcr .card{border-top:6px solid var(--c3)}
+#epitopos .card{border-top:6px solid var(--c2f)}
+#lab .card{border-top:6px solid var(--c4)}
+#repertorio .card{border-top:6px solid var(--c3)}
+.feedback.ok{background:var(--c4s);color:var(--ink)}
+.feedback.no{background:var(--c1s);color:var(--ink)}
+.opt.correct{border-color:var(--c4);background:var(--c4s);color:var(--ink)}
+.opt.wrong{border-color:var(--c1);background:var(--c1s);color:var(--ink)}
+footer.sitefoot{background:var(--navy);color:#cbd8e6;border-top:none;margin-top:56px;padding:30px 0}
+footer.sitefoot .wrap{padding-bottom:0}
+footer.sitefoot p{margin:0}
+footer.sitefoot strong{color:#fff}
+@media(prefers-color-scheme:dark){
+.btn{color:#101c2c}
+.tab-btn[aria-selected="true"]{color:#101c2c}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+  <div class="badges">
+    <span class="badge area">Área · Inmuno Interactiva</span>
+    <span class="badge book">Janeway's Immunobiology · 10ª ed.</span>
+    <span class="badge">Capítulo 4</span>
+  </div>
+  <h1>Reconocimiento de antígenos <span class="h1it">por receptores B y T</span></h1>
+  <p class="lede">Dos receptores, dos lógicas opuestas. El <strong>anticuerpo (receptor B)</strong> toca directamente la superficie del antígeno, en su forma nativa. El <strong>TCR</strong> nunca ve el antígeno solo: solo reconoce un <strong>péptido corto presentado por una molécula MHC</strong>. Todo el capítulo 4 gira alrededor de esa diferencia — y de cómo una afinidad modesta se convierte en unión casi irreversible gracias a la <strong>avidez</strong>.</p>
+
+  <nav class="toc" aria-label="Contenido">
+    <a href="#overview">Overview</a><a href="#anticuerpo">Anatomía del anticuerpo</a><a href="#bcr-tcr">BCR vs TCR</a><a href="#epitopos">Epítopos</a><a href="#lab">Laboratorio afinidad–avidez</a><a href="#repertorio">Calculadora de repertorio</a><a href="#quiz">Quiz</a>
+  </nav>
+
+  <div class="hero-grid" id="overview">
+    <div class="card featured">
+      <p class="kicker">El capítulo en 4 ideas</p>
+      <div class="ideas">
+        <div class="idea"><b class="num">1</b><p><b>El sitio de unión lo forman 6 CDR</b>Tres bucles hipervariables de la cadena pesada y tres de la ligera (o de α y β en el TCR) crean una superficie complementaria al epítopo. El resto de la región variable es el andamiaje (framework).</p></div>
+        <div class="idea"><b class="num">2</b><p><b>B y T no reconocen lo mismo</b>El anticuerpo reconoce epítopos conformacionales en antígenos nativos — proteínas, polisacáridos, lípidos. El TCR solo reconoce epítopos lineales: péptidos de 8–25 aminoácidos anclados en MHC I o MHC II.</p></div>
+        <div class="idea"><b class="num">3</b><p><b>Afinidad ≠ avidez</b>La afinidad mide un solo sitio de unión (Kd). La avidez suma todos los sitios: una IgM pentamérica con afinidad baja por sitio puede unirse con más fuerza total que una IgG de alta afinidad.</p></div>
+        <div class="idea"><b class="num">4</b><p><b>El TCR no cambia; el anticuerpo sí mejora</b>El TCR no sufre hipermutación ni cambio de clase: lo que sale del timo es definitivo. El anticuerpo, en cambio, madura su afinidad y cambia de isotipo en el centro germinal.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="kicker">Mapa del capítulo</p>
+      <h3>Qué cubre Janeway en el Cap. 4</h3>
+      <table>
+        <tr><th>Sección</th><th>Idea central</th></tr>
+        <tr><td>4-1 a 4-4</td><td>Estructura del anticuerpo: cadenas, dominios Ig, Fab y Fc, región bisagra</td></tr>
+        <tr><td>4-5 a 4-8</td><td>Interacción antígeno–anticuerpo: epítopos, afinidad, avidez y reactividad cruzada</td></tr>
+        <tr><td>4-9 a 4-11</td><td>Estructura del TCR: cadenas αβ (y γδ), complejo CD3 y correceptores CD4/CD8</td></tr>
+        <tr><td>4-12 a 4-14</td><td>Reconocimiento TCR–péptido:MHC: restricción por MHC y geometría de unión diagonal</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">Idea para estudiar: si un enunciado dice “reconoce el antígeno nativo sin procesamiento”, es B. Si dice “requiere presentación y es restringido por MHC”, es T. Esa sola frase resuelve la mitad de las preguntas del capítulo.</p>
+    </div>
+  </div>
+</div>
+</header>
+<div class="wrap">
+
+  <!-- ANTICUERPO INTERACTIVO -->
+  <section id="anticuerpo">
+    <h2>Anatomía del anticuerpo: toca cada parte</h2>
+    <p class="sub">Una inmunoglobulina son 2 cadenas pesadas + 2 ligeras unidas por puentes disulfuro. Toca (o haz clic en) cada región del esquema para ver qué hace. Fíjate dónde queda el sitio de unión: en las puntas de la Y, nunca en el tallo.</p>
+    <div class="grid2">
+      <div class="card svgbox" role="group" aria-label="Esquema interactivo de un anticuerpo IgG">
+        <svg viewBox="0 0 320 306" width="100%" role="img" aria-label="IgG en forma de Y con regiones seleccionables">
+          <!-- Fab left -->
+          <g class="partbtn" data-part="cdr" tabindex="0" role="button" aria-label="CDR y sitio de unión">
+            <rect x="52" y="18" width="52" height="26" rx="12" fill="#e08a00"/>
+            <text x="78" y="36" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">CDR</text>
+          </g>
+          <g class="partbtn" data-part="fab" tabindex="0" role="button" aria-label="Fragmento Fab">
+            <path d="M78 44 L96 130 L118 130 L96 44 Z" fill="#078475" opacity=".85"/>
+            <path d="M78 44 L60 130 L84 130 L96 44 Z" fill="#6d4bd8" opacity=".7"/>
+          </g>
+          <!-- Fab right -->
+          <g class="partbtn" data-part="cdr" tabindex="0" role="button" aria-label="CDR y sitio de unión">
+            <rect x="216" y="18" width="52" height="26" rx="12" fill="#e08a00"/>
+            <text x="242" y="36" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">CDR</text>
+          </g>
+          <g class="partbtn" data-part="fab" tabindex="0" role="button" aria-label="Fragmento Fab">
+            <path d="M242 44 L224 130 L202 130 L224 44 Z" fill="#078475" opacity=".85"/>
+            <path d="M242 44 L260 130 L236 130 L224 44 Z" fill="#6d4bd8" opacity=".7"/>
+          </g>
+          <!-- hinge + Fc -->
+          <g class="partbtn" data-part="bisagra" tabindex="0" role="button" aria-label="Región bisagra">
+            <rect x="138" y="128" width="44" height="16" rx="6" fill="#e08a00" opacity=".65"/>
+          </g>
+          <g class="partbtn" data-part="fc" tabindex="0" role="button" aria-label="Fragmento Fc">
+            <rect x="140" y="144" width="40" height="118" rx="10" fill="#078475" opacity=".45"/>
+            <text x="160" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Fc</text>
+          </g>
+          <text x="78" y="290" text-anchor="middle" font-size="11" fill="currentColor">Fab (une antígeno)</text>
+          <text x="242" y="290" text-anchor="middle" font-size="11" fill="currentColor">Fab (une antígeno)</text>
+        </svg>
+        <div class="chiprow"><span class="chip">Cadena pesada (verde)</span><span class="chip">Cadena ligera κ/λ (morado)</span><span class="chip">CDR (ámbar)</span></div>
+      </div>
+      <div class="card" aria-live="polite">
+        <p class="kicker">Región seleccionada</p>
+        <h3 id="partTitle">CDR — el sitio de unión</h3>
+        <p id="partText">Las 6 regiones determinantes de complementariedad (CDR1–3 de VH y de VL) forman el paratopo. La CDR3 es la más variable: es donde la recombinación V(D)J y las uniones imprecisas concentran la diversidad. Por eso dos anticuerpos contra el mismo antígeno casi siempre difieren más en CDR3.</p>
+        <p class="small" id="partFact"><strong>Dato Janeway:</strong> el sitio de unión acomoda epítopos de ~15–22 aminoácidos en superficie (o 5–6 azúcares en un polisacárido).</p>
+        <div class="btnrow">
+          <button class="btn secondary" data-part="fab">Fab</button>
+          <button class="btn secondary" data-part="fc">Fc</button>
+          <button class="btn secondary" data-part="bisagra">Bisagra</button>
+          <button class="btn secondary" data-part="dominios">Dominios Ig</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BCR vs TCR -->
+  <section id="bcr-tcr">
+    <h2>BCR vs TCR: la comparación que organiza todo</h2>
+    <p class="sub">Cambia de pestaña y compara. Después clasifica las afirmaciones en el juego de abajo: cada una pertenece a B, a T… o a ambos.</p>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="bcr">Receptor B (anticuerpo)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tcr">TCR αβ</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tabla">Tabla lado a lado</button>
+      </div>
+      <div id="tab-bcr">
+        <h3>Reconoce el mundo tal como es</h3>
+        <p>El BCR es una inmunoglobulina de membrana (IgM o IgD en el linfocito B virgen) asociada a Igα/Igβ (CD79), que son quienes señalizan. Une antígenos <strong>nativos y sin procesar</strong>: proteínas en su conformación 3D, polisacáridos capsulares, lípidos y ácidos nucleicos. Su versión secretada es el anticuerpo: mismo sitio de unión, con tallo Fc que recluta complemento y receptores Fc.</p>
+        <div class="chiprow"><span class="chip">Valencia IgG: 2</span><span class="chip">IgM secretada: 10 sitios</span><span class="chip">Afinidad tras maduración: Kd hasta 10⁻¹⁰ M</span><span class="chip">Cambio de clase: sí</span></div>
+      </div>
+      <div id="tab-tcr" hidden>
+        <h3>Reconoce solo péptidos “en vitrina”</h3>
+        <p>El TCR αβ es un heterodímero de membrana asociado al complejo <strong>CD3</strong> (que señaliza) y a los correceptores <strong>CD4 o CD8</strong>, que se unen a la parte invariante del MHC II o MHC I. Nunca se secreta, es <strong>monovalente</strong> y su afinidad es modesta (Kd ~10⁻⁵ a 10⁻⁷ M): compensa con avidez por contacto prolongado, correceptores y moléculas de adhesión en la sinapsis inmunológica. Está <strong>restringido por MHC propio</strong>: un TCR dado solo reconoce su péptido en el MHC correcto.</p>
+        <div class="chiprow"><span class="chip">Valencia: 1</span><span class="chip">Secretado: nunca</span><span class="chip">Afinidad típica: Kd 10⁻⁵–10⁻⁷ M</span><span class="chip">Hipermutación: no</span><span class="chip">TCR γδ: minoría, sin restricción MHC clásica</span></div>
+      </div>
+      <div id="tab-tabla" hidden>
+        <table>
+          <tr><th>Característica</th><th>Anticuerpo / BCR</th><th>TCR</th></tr>
+          <tr><td>Antígeno</td><td>Nativo, conformacional</td><td>Péptido lineal en MHC</td></tr>
+          <tr><td>Procesamiento previo</td><td>No</td><td>Sí, obligatorio</td></tr>
+          <tr><td>Forma secretada</td><td>Sí (anticuerpo)</td><td>No</td></tr>
+          <tr><td>Valencia</td><td>2–10 según isotipo</td><td>1</td></tr>
+          <tr><td>Señalización</td><td>Igα/Igβ</td><td>CD3 (+ CD4/CD8)</td></tr>
+          <tr><td>Diversificación posterior</td><td>Hipermutación + cambio de clase</td><td>Ninguna</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p class="kicker">Juego de clasificación</p>
+      <h3>¿B, T o ambos? Elige y comprueba</h3>
+      <div id="classGame"></div>
+      <p class="scorebar" id="classScore">Puntuación: 0 / 6</p>
+    </div>
+  </section>
+
+  <!-- EPITOPOS -->
+  <section id="epitopos">
+    <h2>Epítopos: lineal o conformacional</h2>
+    <p class="sub">Un epítopo lineal sobrevive a la desnaturalización (los aminoácidos siguen vecinos en la secuencia). Uno conformacional se destruye al desplegar la proteína, porque lo forman residuos lejanos en secuencia pero juntos en 3D. Prueba con el experimento clásico:</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Experimento: desnaturaliza la proteína</h3>
+        <label class="sl">Desnaturalización (calor / urea) <span id="denatVal">0%</span></label>
+        <input type="range" id="denat" min="0" max="100" value="0" step="5" aria-label="Nivel de desnaturalización"/>
+        <div class="statrow">
+          <div class="stat"><b id="bindConf">100%</b><span>Unión a epítopo conformacional</span></div>
+          <div class="stat"><b id="bindLin">100%</b><span>Unión a epítopo lineal</span></div>
+          <div class="stat"><b id="bindT">100%</b><span>Reconocimiento por TCR (tras procesar)</span></div>
+        </div>
+        <div class="verdict" id="denatVerdict">Proteína nativa: el anticuerpo anti-conformacional se une perfecto. El TCR todavía no entra en escena: necesita que una APC procese y presente el péptido.</div>
+      </div>
+      <div class="card">
+        <h3>Lo que esto explica en clínica</h3>
+        <p><strong>Western blot vs ELISA nativo:</strong> en el Western la proteína va desnaturalizada (SDS), así que solo detectas anticuerpos anti-epítopos lineales. Un suero puede ser negativo en Western y positivo contra la proteína nativa.</p>
+        <p><strong>Por qué el TCR “no se entera”:</strong> a la célula T le da igual la conformación original — la APC despliega y corta la proteína de todos modos. Para el TCR, desnaturalizar incluso <em>ayuda</em> al procesamiento.</p>
+        <p><strong>Reactividad cruzada:</strong> dos antígenos distintos que comparten un epítopo (o uno parecido) pueden unir el mismo anticuerpo. Es la base de fenómenos como la fiebre reumática tras infección estreptocócica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB AFINIDAD AVIDEZ -->
+  <section id="lab">
+    <h2>Laboratorio: afinidad vs avidez</h2>
+    <p class="sub">Mueve los controles y observa la fracción de antígeno unido. La afinidad es propiedad de <em>un</em> sitio; la avidez emerge cuando varios sitios agarran a la vez y para soltar el antígeno hay que romper <em>todos</em> simultáneamente.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="sl">Afinidad por sitio — Kd <span id="kdVal">10⁻⁸ M</span></label>
+        <input type="range" id="kd" min="4" max="10" value="8" step="0.5" aria-label="Constante de disociación, exponente"/>
+        <p class="hint">Kd menor = afinidad mayor. Arrastra a la izquierda para una afinidad débil (10⁻⁴, típica de TCR o IgM primaria); a la derecha, alta (10⁻¹⁰, IgG madurada).</p>
+        <label class="sl">Valencia (sitios de unión) <span id="valVal">2 (IgG)</span></label>
+        <input type="range" id="valencia" min="1" max="10" value="2" step="1" aria-label="Número de sitios de unión"/>
+        <p class="hint">1 = Fab aislado o TCR · 2 = IgG/IgE/IgD · 4 = IgA dimérica · 10 = IgM pentamérica.</p>
+        <label class="sl">Concentración de antígeno <span id="agVal">10 nM</span></label>
+        <input type="range" id="ag" min="0" max="3" value="1" step="0.25" aria-label="Concentración de antígeno, exponente sobre nanomolar"/>
+        <div class="btnrow">
+          <button class="btn secondary" id="presetTCR">Preset TCR</button>
+          <button class="btn secondary" id="presetIgM">Preset IgM primaria</button>
+          <button class="btn secondary" id="presetIgG">Preset IgG madurada</button>
+        </div>
+      </div>
+      <div class="card" aria-live="polite">
+        <p class="kicker">Resultado</p>
+        <h3>Fracción de antígeno unido</h3>
+        <div class="meter"><i id="bindBar" style="width:50%"></i></div>
+        <div class="statrow">
+          <div class="stat"><b id="bindPct">50%</b><span>unido (con avidez)</span></div>
+          <div class="stat"><b id="bindMono">50%</b><span>si fuera monovalente</span></div>
+          <div class="stat"><b id="bonus">×1</b><span>ganancia por avidez</span></div>
+        </div>
+        <div class="verdict" id="labVerdict"></div>
+        <p class="small">Modelo didáctico: unión monovalente por ley de acción de masas, θ = [Ag]/([Ag]+Kd); la avidez se modela como Kd efectiva que mejora con cada sitio adicional comprometido. Los valores ilustran el principio de Janeway, no una medición de laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPERTORIO -->
+  <section id="repertorio">
+    <h2>Calculadora de repertorio: ¿de dónde salen tantos receptores?</h2>
+    <p class="sub">La diversidad combinatoria multiplica segmentos génicos. Elige cuántos segmentos V, D y J usar y mira el producto — y compáralo con lo que añaden las uniones imprecisas (nucleótidos P y N) en la CDR3.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="sl">Segmentos V <span id="vVal">40</span></label>
+        <input type="range" id="segV" min="5" max="65" value="40" step="1"/>
+        <label class="sl">Segmentos D (0 si es cadena ligera o α) <span id="dVal">23</span></label>
+        <input type="range" id="segD" min="0" max="27" value="23" step="1"/>
+        <label class="sl">Segmentos J <span id="jVal">6</span></label>
+        <input type="range" id="segJ" min="4" max="61" value="6" step="1"/>
+        <div class="btnrow">
+          <button class="btn secondary" id="presetHeavy">Cadena pesada humana (≈)</button>
+          <button class="btn secondary" id="presetLight">Cadena ligera κ (≈)</button>
+          <button class="btn secondary" id="presetBeta">Cadena β del TCR (≈)</button>
+        </div>
+      </div>
+      <div class="card" aria-live="polite">
+        <p class="kicker">Diversidad combinatoria</p>
+        <h3 id="comboOut">5,520 combinaciones</h3>
+        <p id="comboExplain">40 V × 23 D × 6 J = 5,520 cadenas pesadas distintas solo por combinación. Al aparearse con una cadena ligera igualmente diversa, el repertorio de anticuerpos supera 10⁶ combinaciones… y la diversidad de unión (nucleótidos añadidos al azar por TdT en las juntas) lo dispara a más de 10¹¹ especificidades potenciales: más que linfocitos hay en el cuerpo, por eso cada clon es raro y la selección clonal funciona.</p>
+        <div class="verdict">La CDR3 abarca justo las juntas V-D y D-J: por eso es la región más diversa y la que más contribuye al contacto con el antígeno/péptido.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>Quiz del capítulo</h2>
+    <p class="sub">Cinco preguntas estilo examen. Responde todas y revisa tu puntuación.</p>
+    <div id="quizBox"></div>
+    <p class="scorebar" id="quizScore">Puntuación: 0 / 5</p>
+    <div class="btnrow"><button class="btn" id="resetQuiz">Reiniciar quiz</button></div>
+  </section>
+
+  <div class="card">
+    <p class="kicker">Para cerrar el capítulo</p>
+    <h3 style="font-family:var(--font-display);margin:0 0 8px">La frase que resume el Cap. 4</h3>
+    <p style="margin:0">“El anticuerpo reconoce superficies; el TCR reconoce péptidos en contexto.” Si además recuerdas que la afinidad se mide por sitio (Kd), que la avidez multiplica sitios, y que solo el linaje B puede mejorar su receptor después de activarse, tienes el esqueleto completo sobre el que Janeway cuelga los capítulos 5 (generación de diversidad) y 6 (presentación de antígeno).</p>
+  </div>
+
+</div>
+<footer class="sitefoot">
+  <div class="wrap">
+    <p><strong>Área · Inmuno Interactiva</strong> — Serie Janeway's Immunobiology, 10ª edición (Murphy, Weaver &amp; Berg). Capítulo 4: <em>Antigen Recognition by B-cell and T-cell Receptors</em>. Material de estudio interactivo; los modelos numéricos son simplificaciones didácticas de los principios descritos en el libro.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+/* ---------- Anticuerpo interactivo ---------- */
+var PARTS={
+cdr:{t:"CDR — el sitio de unión",x:"Las 6 regiones determinantes de complementariedad (CDR1–3 de VH y de VL) forman el paratopo. La CDR3 es la más variable: es donde la recombinación V(D)J y las uniones imprecisas concentran la diversidad. Por eso dos anticuerpos contra el mismo antígeno casi siempre difieren más en CDR3.",f:"el sitio de unión acomoda epítopos de ~15–22 aminoácidos en superficie (o 5–6 azúcares en un polisacárido)."},
+fab:{t:"Fab — el brazo que reconoce",x:"Cada Fab contiene una cadena ligera completa y la mitad N-terminal de una pesada (VH + CH1). Es el fragmento que se obtiene cortando con papaína por encima de la bisagra. Los dos Fab de una IgG son idénticos: el anticuerpo es bivalente y simétrico.",f:"la papaína corta por encima de la bisagra → 2 Fab + 1 Fc; la pepsina corta por debajo → un F(ab')2 bivalente."},
+fc:{t:"Fc — el tallo que ejecuta",x:"El Fc (solo cadenas pesadas: CH2–CH3 en IgG) no toca al antígeno. Determina el isotipo y las funciones efectoras: activa complemento (C1q), se une a receptores Fc de fagocitos y NK, y en IgG cruza la placenta vía FcRn.",f:"cambiar el Fc (cambio de clase) conserva intacto el sitio de unión: mismo antígeno, otra función."},
+bisagra:{t:"Bisagra — flexibilidad con propósito",x:"La región bisagra, rica en prolinas y cisteínas, deja que los dos Fab se abran como pinzas y alcancen epítopos separados en la superficie de un patógeno. Sin esa flexibilidad, la unión bivalente (y la avidez) sería rara.",f:"la IgG3 tiene la bisagra más larga (~62 aa) y la mayor capacidad de activar complemento."},
+dominios:{t:"Dominios inmunoglobulina — el módulo repetido",x:"Cada dominio Ig tiene ~110 aminoácidos plegados en dos láminas β unidas por un puente disulfuro intracatenario. La superfamilia Ig reutiliza este módulo en anticuerpos, TCR, MHC, CD4, CD8 y decenas de moléculas de adhesión.",f:"los dominios variables (V) llevan los CDR como bucles en un extremo; los constantes (C) no varían entre anticuerpos del mismo isotipo."}};
+var pt=document.getElementById('partTitle'),px=document.getElementById('partText'),pf=document.getElementById('partFact');
+function showPart(k){var p=PARTS[k];if(!p)return;pt.textContent=p.t;px.textContent=p.x;pf.innerHTML="<strong>Dato Janeway:</strong> "+p.f;}
+document.querySelectorAll('[data-part]').forEach(function(el){
+ el.addEventListener('click',function(){showPart(el.getAttribute('data-part'));});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showPart(el.getAttribute('data-part'));}});
+});
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('.tab-btn').forEach(function(x){x.setAttribute('aria-selected','false');});
+  b.setAttribute('aria-selected','true');
+  ['bcr','tcr','tabla'].forEach(function(id){document.getElementById('tab-'+id).hidden=(id!==b.getAttribute('data-tab'));});
+ });
+});
+/* ---------- Juego clasificación ---------- */
+var CLAIMS=[
+ {t:"Reconoce polisacáridos capsulares sin procesar",a:"B"},
+ {t:"Su reconocimiento está restringido por el MHC propio",a:"T"},
+ {t:"Está formado por dominios de la superfamilia inmunoglobulina",a:"Ambos"},
+ {t:"Puede secretarse y actuar lejos de la célula que lo produce",a:"B"},
+ {t:"Señaliza a través del complejo CD3",a:"T"},
+ {t:"Su diversidad se genera por recombinación V(D)J",a:"Ambos"}];
+var cg=document.getElementById('classGame'),cs=0,cdone=0;
+CLAIMS.forEach(function(c,i){
+ var d=document.createElement('div');d.className='q';
+ d.innerHTML='<p class="qtext">'+(i+1)+'. '+c.t+'</p>';
+ var o=document.createElement('div');o.className='opts';o.style.gridTemplateColumns='repeat(3,1fr)';o.style.display='grid';
+ ['B','T','Ambos'].forEach(function(opt){
+  var btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.style.textAlign='center';
+  btn.addEventListener('click',function(){
+   if(d.dataset.done)return;d.dataset.done='1';cdone++;
+   if(opt===c.a){btn.classList.add('correct');cs++;}
+   else{btn.classList.add('wrong');o.querySelectorAll('.opt').forEach(function(x){if(x.textContent===c.a)x.classList.add('correct');});}
+   document.getElementById('classScore').textContent='Puntuación: '+cs+' / 6'+(cdone===6?(cs===6?' — Perfecto: la lógica B/T ya es tuya.':cs>=4?' — Muy bien. Revisa los que marcaste en rojo.':' — Repasa la tabla lado a lado y vuelve a intentarlo recargando la página.'):'');
+  });
+  o.appendChild(btn);
+ });
+ d.appendChild(o);cg.appendChild(d);
+});
+/* ---------- Desnaturalización ---------- */
+var den=document.getElementById('denat');
+function fmt(n){return Math.round(n)+'%';}
+function updDen(){
+ var v=+den.value;document.getElementById('denatVal').textContent=v+'%';
+ var conf=Math.max(0,100-v*1.15), lin=100-v*0.08, tt=Math.min(100,88+v*0.12);
+ document.getElementById('bindConf').textContent=fmt(conf);
+ document.getElementById('bindLin').textContent=fmt(lin);
+ document.getElementById('bindT').textContent=fmt(tt);
+ var vd=document.getElementById('denatVerdict');
+ if(v<25){vd.textContent='Proteína casi nativa: el anticuerpo anti-conformacional se une perfecto. El TCR todavía no entra en escena: necesita que una APC procese y presente el péptido.';vd.className='verdict good';}
+ else if(v<70){vd.textContent='La estructura 3D se está perdiendo: los epítopos conformacionales desaparecen, pero los lineales siguen ahí. Un Western blot todavía detectaría anticuerpos anti-lineales.';vd.className='verdict';}
+ else{vd.textContent='Proteína desplegada: adiós epítopos conformacionales. Los lineales resisten, y para la célula T no cambia nada esencial — la APC iba a cortarla en péptidos de todos modos.';vd.className='verdict bad';}
+}
+den.addEventListener('input',updDen);updDen();
+/* ---------- Lab afinidad-avidez ---------- */
+var kd=document.getElementById('kd'),val=document.getElementById('valencia'),ag=document.getElementById('ag');
+var valNames={1:'1 (Fab / TCR)',2:'2 (IgG)',3:'3',4:'4 (IgA dimérica)',5:'5',6:'6',7:'7',8:'8',9:'9',10:'10 (IgM pentamérica)'};
+function updLab(){
+ var kdExp=+kd.value, Kd=Math.pow(10,-kdExp);
+ var v=+val.value, agN=Math.pow(10,+ag.value); /* nM */
+ var agM=agN*1e-9;
+ document.getElementById('kdVal').textContent='10⁻'+kdExp+' M';
+ document.getElementById('valVal').textContent=valNames[v];
+ document.getElementById('agVal').textContent=agN>=1000?(agN/1000)+' µM':agN+' nM';
+ var mono=agM/(agM+Kd);
+ var kdEff=Kd/Math.pow(40,v-1); /* ganancia didáctica por sitio extra */
+ var avid=agM/(agM+kdEff);
+ document.getElementById('bindBar').style.width=(avid*100)+'%';
+ document.getElementById('bindPct').textContent=fmt(avid*100);
+ document.getElementById('bindMono').textContent=fmt(mono*100);
+ var bonus=mono>0.01?Math.min(999,Math.round((avid/Math.max(mono,0.001)))):1;
+ document.getElementById('bonus').textContent='×'+Math.max(1,bonus);
+ var vd=document.getElementById('labVerdict');
+ if(v===1){vd.textContent='Monovalente: lo que ves es afinidad pura. Así se une un TCR a su péptido:MHC — por eso su Kd de 10⁻⁵ a 10⁻⁷ M solo alcanza para una unión transitoria que la sinapsis debe reforzar.';vd.className='verdict';}
+ else if(avid>0.9){vd.textContent='Unión casi total. Con esta combinación, el antígeno prácticamente no se suelta: para liberarse tendría que romper todos los sitios a la vez, un evento muy improbable.';vd.className='verdict good';}
+ else if(avid>0.5){vd.textContent='Unión sólida. Observa la brecha con el escenario monovalente: esa diferencia es la avidez trabajando, sin que la afinidad de ningún sitio haya cambiado.';vd.className='verdict good';}
+ else if(avid>0.2){vd.textContent='Unión parcial. Sube la valencia (piensa en IgM) o baja el Kd (piensa en maduración de afinidad) y mira cómo rescata la unión.';vd.className='verdict';}
+ else{vd.textContent='Casi no hay unión: afinidad débil y pocos sitios. Es el escenario de un anticuerpo primario de baja afinidad en su forma monomérica — la razón de ser de la IgM pentamérica en la respuesta temprana.';vd.className='verdict bad';}
+}
+[kd,val,ag].forEach(function(el){el.addEventListener('input',updLab);});
+function preset(k,v2,a){kd.value=k;val.value=v2;ag.value=a;updLab();}
+document.getElementById('presetTCR').addEventListener('click',function(){preset(5.5,1,1);});
+document.getElementById('presetIgM').addEventListener('click',function(){preset(6,10,1);});
+document.getElementById('presetIgG').addEventListener('click',function(){preset(9.5,2,1);});
+updLab();
+/* ---------- Repertorio ---------- */
+var sV=document.getElementById('segV'),sD=document.getElementById('segD'),sJ=document.getElementById('segJ');
+function updRep(){
+ var V=+sV.value,D=+sD.value,J=+sJ.value;
+ document.getElementById('vVal').textContent=V;document.getElementById('dVal').textContent=D;document.getElementById('jVal').textContent=J;
+ var total=V*Math.max(D,1)*J;
+ document.getElementById('comboOut').textContent=total.toLocaleString('es-MX')+' combinaciones';
+ var ex=document.getElementById('comboExplain');
+ if(D===0){ex.textContent=V+' V × '+J+' J = '+total.toLocaleString('es-MX')+' cadenas por combinación (sin segmento D, como las cadenas ligeras y la α del TCR). La diversidad extra viene del apareamiento con la otra cadena y de la diversidad de unión en la CDR3.';}
+ else{ex.textContent=V+' V × '+D+' D × '+J+' J = '+total.toLocaleString('es-MX')+' cadenas distintas solo por combinación. Al aparearse con la otra cadena, el repertorio supera 10⁶ combinaciones… y la diversidad de unión (nucleótidos P y N añadidos por TdT) lo dispara a más de 10¹¹ especificidades potenciales.';}
+}
+[sV,sD,sJ].forEach(function(el){el.addEventListener('input',updRep);});
+document.getElementById('presetHeavy').addEventListener('click',function(){sV.value=40;sD.value=23;sJ.value=6;updRep();});
+document.getElementById('presetLight').addEventListener('click',function(){sV.value=40;sD.value=0;sJ.value=5;updRep();});
+document.getElementById('presetBeta').addEventListener('click',function(){sV.value=48;sD.value=2;sJ.value=13;updRep();});
+updRep();
+/* ---------- Quiz ---------- */
+var QUIZ=[
+ {q:"Un anticuerpo pierde toda su unión al antígeno cuando la proteína se desnaturaliza con calor. Su epítopo era, con mayor probabilidad:",o:["Lineal","Conformacional","Un péptido presentado por MHC","Un hapteno"],a:1,e:"Al desplegarse la proteína, solo se destruyen los epítopos conformacionales (residuos lejanos en secuencia, juntos en 3D)."},
+ {q:"¿Por qué la IgM es tan eficaz al inicio de una respuesta si la afinidad de cada sitio es baja?",o:["Porque secreta 10 anticuerpos a la vez","Por avidez: 10 sitios de unión compensan la baja afinidad","Porque su Fc activa solo linfocitos T","Porque no necesita antígeno"],a:1,e:"La IgM pentamérica suma 10 sitios: la avidez total es alta aunque cada sitio tenga Kd modesto."},
+ {q:"¿Cuál afirmación sobre el TCR es correcta?",o:["Se secreta como el anticuerpo","Reconoce antígeno nativo sin procesar","Reconoce péptidos unidos a MHC y señaliza vía CD3","Sufre hipermutación somática en el centro germinal"],a:2,e:"El TCR es de membrana, monovalente, restringido por MHC y asociado a CD3; nunca se secreta ni hipermutata."},
+ {q:"Un Kd de 10⁻¹⁰ M frente a uno de 10⁻⁶ M significa que el primer receptor…",o:["Tiene menor afinidad","Tiene mayor afinidad (se disocia menos)","Es necesariamente una IgM","Es un TCR"],a:1,e:"Kd es constante de disociación: cuanto menor, menos se disocia el complejo y mayor es la afinidad."},
+ {q:"La región del anticuerpo responsable de activar complemento y unirse a receptores Fc es:",o:["El Fab","La CDR3","El Fc","La región bisagra"],a:2,e:"El Fc concentra las funciones efectoras; el Fab reconoce y la bisagra da flexibilidad."}];
+var qb=document.getElementById('quizBox'),qs=0,qdone=0;
+function buildQuiz(){
+ qb.innerHTML='';qs=0;qdone=0;document.getElementById('quizScore').textContent='Puntuación: 0 / 5';
+ QUIZ.forEach(function(item,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<p class="qtext">'+(i+1)+'. '+item.q+'</p>';
+  var o=document.createElement('div');o.className='opts';
+  item.o.forEach(function(txt,j){
+   var b=document.createElement('button');b.className='opt';b.textContent=txt;
+   b.addEventListener('click',function(){
+    if(d.dataset.done)return;d.dataset.done='1';qdone++;
+    var fb=d.querySelector('.feedback');
+    if(j===item.a){b.classList.add('correct');qs++;fb.className='feedback show ok';fb.textContent='Correcto. '+item.e;}
+    else{b.classList.add('wrong');o.children[item.a].classList.add('correct');fb.className='feedback show no';fb.textContent='No del todo. '+item.e;}
+    document.getElementById('quizScore').textContent='Puntuación: '+qs+' / 5'+(qdone===5?(qs===5?' — Dominas el capítulo.':qs>=3?' — Buen nivel; revisa las explicaciones en rojo.':' — Vuelve al laboratorio de afinidad–avidez y a la tabla B/T.'):'');
+   });
+   o.appendChild(b);
+  });
+  d.appendChild(o);
+  var fb=document.createElement('div');fb.className='feedback';d.appendChild(fb);
+  qb.appendChild(d);
+ });
+}
+buildQuiz();
+document.getElementById('resetQuiz').addEventListener('click',buildQuiz);
+})();
+</script>
+</body>
+</html>

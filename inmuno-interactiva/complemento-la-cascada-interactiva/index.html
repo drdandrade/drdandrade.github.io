@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Complemento: la cascada interactiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4;
+        --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+        --navy:#101c2c; --accent:#101c2c; --hero-yellow:#ffd166;
+        --c1:#e14b3a; --c1-soft:#fdecea;
+        --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+        --c3:#6d4bd8; --c3-soft:#efeafd;
+        --c4:#078475; --c4-soft:#e0f4f1;
+        /* alias legados usados por estilos en línea y clases existentes */
+        --ink2:var(--muted); --bg2:var(--surface2);
+        --teal:var(--c4); --teal-dark:var(--navy); --teal-soft:var(--c4-soft);
+        --blue:var(--c1); --violet:var(--c3); --green:var(--c4);
+        --coral:var(--c1); --coral-soft:var(--c1-soft);
+        --amber:var(--c2); --amber-soft:var(--c2-soft);
+        --red:var(--c1); --red-soft:var(--c1-soft); --green-soft:var(--c4-soft);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c;
+          --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+          --accent:#ffffff;
+          --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+      .mono{font-family:"IBM Plex Mono",monospace}
+      h1,h2,h3,h4{font-family:"Archivo",sans-serif}
+      main{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+      /* ---------- HERO ---------- */
+      .hero{margin:0;padding:44px 20px 36px;background:var(--navy);color:#ffffff;position:relative;overflow:hidden}
+      .hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+      .hero .dots{display:none}
+      .area-badge{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:#ffd166;color:#101c2c;border:1px solid #ffd166;border-radius:999px;padding:7px 14px 7px 10px;font-weight:700;font-size:.88rem;letter-spacing:.02em;margin:0 0 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+      .area-badge .area-dot{width:9px;height:9px;border-radius:50%;background:#101c2c;flex:0 0 auto}
+      .area-badge .area-name{color:#101c2c;text-transform:uppercase;letter-spacing:.09em;font-size:.84rem;font-weight:800}
+      .area-badge .area-sub{font-weight:600;color:#101c2c;font-size:.86rem}
+      .hero h1{font-family:"Archivo",sans-serif;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;font-weight:900;max-width:14em;color:#ffffff}
+      .hero h1 .hl{font-family:"Lora",serif;font-style:italic;font-weight:500;color:#ffd166;letter-spacing:0}
+      .hero p{font-size:clamp(1rem,2.4vw,1.18rem);max-width:44em;margin:0 0 20px;color:#d6e2ef}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}
+      .chip{border:1px solid #35506e;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem;background:#182a40;color:#ffffff}
+      .chip b{color:#ffd166}
+      .navpills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+      .navpills a{color:#ffffff;text-decoration:none;font-weight:600;font-size:.92rem;border-bottom:2px solid #ffd166;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+
+      /* ---------- SECTIONS ---------- */
+      section{margin-top:44px}
+      .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+      .sec-num{font-family:"Archivo",sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1.45rem,3.6vw,2rem);margin:0;line-height:1.15;letter-spacing:-.01em}
+      .sec-sub{color:var(--muted);max-width:62em;margin:6px 0 18px}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+
+      /* ---------- SIMULATOR ---------- */
+      .sim{padding:18px;border-radius:24px}
+      .sim-top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap}
+      .tab{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+      .tab small{display:block;font-weight:500;font-size:.76rem;color:var(--muted)}
+      .tab[aria-pressed="true"]{color:#fff;border-color:transparent}
+      .tab[data-path="clasica"][aria-pressed="true"]{background:var(--c1)}
+      .tab[data-path="lectinas"][aria-pressed="true"]{background:var(--c3)}
+      .tab[data-path="alterna"][aria-pressed="true"]{background:var(--c4)}
+      .tab[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+      .target-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+      .target-toggle button{border:0;background:var(--surface2);color:var(--muted);font:inherit;font-weight:700;padding:10px 16px;cursor:pointer;min-height:46px}
+      .target-toggle button[aria-pressed="true"]{background:var(--navy);color:#ffffff}
+      @media (prefers-color-scheme: dark){.target-toggle button[aria-pressed="true"]{background:#ffffff;color:#101c2c}}
+      .path-desc{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin:14px 0 4px;font-size:.95rem}
+      .path-desc b{color:var(--ink)}
+
+      .cascade{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:18px 0 6px}
+      .node{flex:1 1 118px;min-width:112px;border:1px solid var(--line);background:var(--surface2);border-radius:18px;padding:10px 10px 8px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);position:relative;transition:background .3s,border-color .3s,transform .3s}
+      .node .n{font-family:"Archivo",sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.08em;color:var(--muted);display:block}
+      .node .t{font-weight:700;font-size:.88rem;line-height:1.25;display:block;margin-top:2px}
+      .node .s{font-size:.76rem;color:var(--muted);display:block;margin-top:2px;line-height:1.3}
+      .arrow{align-self:center;padding:0 3px;color:var(--muted);font-weight:700;flex:0 0 auto}
+      .node.done{border-color:var(--c4);background:var(--c4-soft)}
+      .node.active{border-color:var(--c1);background:var(--c1-soft);transform:scale(1.04);z-index:1}
+      .node.mac-node.done{border-color:var(--c1);background:var(--c1-soft)}
+      .step-detail{background:var(--c2-soft);border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:12px;min-height:64px}
+      .step-detail h3{margin:0 0 4px;font-size:1rem}
+      .step-detail p{margin:0;font-size:.94rem}
+
+      .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+      @media (max-width:840px){.sim-grid{grid-template-columns:1fr}}
+      .cellbox{padding:16px;display:flex;flex-direction:column;border-radius:24px}
+      .cellbox h3,.panel h3{margin:0 0 4px;font-size:1.02rem}
+      .cellbox .hint,.panel .hint{font-size:.86rem;color:var(--muted);margin:0 0 10px}
+      .cell-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 0}
+      .cell-stage svg{width:100%;max-width:330px;height:auto}
+      .meters{display:grid;gap:10px;margin-top:6px}
+      .meter label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:3px}
+      .meter label .val{font-family:"IBM Plex Mono",monospace}
+      .bar{height:14px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+      .bar i{display:block;height:100%;width:0%;border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.3,1)}
+      .bar .f-teal{background:var(--c4)} .bar .f-amber{background:var(--c2-fill)} .bar .f-coral{background:var(--c1)} .bar .f-red{background:var(--c1)}
+
+      .panel{padding:16px;border-radius:24px}
+      .slider-group{margin-bottom:14px}
+      .slider-group>h4{margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .slider-row{margin-bottom:12px}
+      .slider-row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+      .slider-row .lab b{font-size:.93rem}
+      .slider-row .lab .val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+      .slider-row p{margin:2px 0 4px;font-size:.8rem;color:var(--muted)}
+      .slider-row.dim{opacity:.45}
+      .slider-row input[type=range]{width:100%;accent-color:var(--navy);height:36px;cursor:pointer;margin:0}
+      @media (prefers-color-scheme: dark){.slider-row input[type=range]{accent-color:#ffffff}}
+      .tag-noef{font-size:.72rem;font-weight:700;color:var(--c1);border:1px solid var(--c1);border-radius:999px;padding:0 7px;white-space:nowrap}
+      .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+      .btn{border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:700;cursor:pointer;padding:12px 22px;min-height:48px}
+      .btn-primary{background:var(--navy);color:#fff;font-size:1.02rem;border-color:var(--navy)}
+      @media (prefers-color-scheme: dark){.btn-primary{background:#ffffff;color:#101c2c;border-color:#ffffff}}
+      .btn-primary:active{transform:scale(.98)}
+      .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+      .speed{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--muted)}
+      .speed input{accent-color:var(--navy)}
+      @media (prefers-color-scheme: dark){.speed input{accent-color:#ffffff}}
+      .verdict{margin-top:16px;border-radius:20px;padding:14px 16px;font-size:.97rem;border:1px solid var(--line);background:var(--surface2)}
+      .verdict h3{margin:0 0 4px;font-size:1.05rem}
+      .verdict p{margin:0}
+      .verdict.good{border-color:var(--c4);background:var(--c4-soft)}
+      .verdict.bad{border-color:var(--c1);background:var(--c1-soft)}
+      .verdict.warn{border-color:var(--c2-fill);background:var(--c2-soft)}
+      .verdict ul{margin:8px 0 0;padding-left:20px}
+
+      /* ---------- SALIDAS ---------- */
+      .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      @media (max-width:840px){.outs{grid-template-columns:1fr}}
+      .out{padding:18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+      .outs .out:nth-child(1){border-top:6px solid var(--c4)}
+      .outs .out:nth-child(2){border-top:6px solid var(--c2-fill)}
+      .outs .out:nth-child(3){border-top:6px solid var(--c1)}
+      .out .big{font-size:1.7rem;font-weight:800;font-family:"Archivo",sans-serif}
+      .out h3{margin:6px 0 6px;font-size:1.05rem}
+      .out p{margin:0;font-size:.92rem;color:var(--muted)}
+      .out.sel{outline:3px solid var(--c2-fill);outline-offset:2px}
+      .out .fx{margin-top:10px;font-size:.85rem;font-weight:700}
+
+      /* ---------- ESCENARIOS ---------- */
+      .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      @media (max-width:960px){.scen{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:620px){.scen{grid-template-columns:1fr}}
+      .sc{padding:16px;display:flex;flex-direction:column;gap:6px}
+      .scen .sc:nth-child(1){border-top:6px solid var(--c4)}
+      .scen .sc:nth-child(2){border-top:6px solid var(--c2-fill)}
+      .scen .sc:nth-child(3){border-top:6px solid var(--c1)}
+      .scen .sc:nth-child(4){border-top:6px solid var(--c3)}
+      .scen .sc:nth-child(5){border-top:6px solid var(--c2-fill)}
+      .scen .sc:nth-child(6){border-top:6px solid var(--c1)}
+      .sc .k{font-family:"Archivo",sans-serif;font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+      .sc h3{margin:0;font-size:1.02rem;line-height:1.3}
+      .sc p{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+      .sc button{align-self:flex-start;margin-top:8px}
+
+      /* ---------- RETO ---------- */
+      .reto{padding:20px;border-radius:24px}
+      .reto .case-k{font-family:"Archivo",sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+      .reto h3{margin:4px 0 8px;font-size:1.2rem}
+      .reto .vignette{font-size:1rem;max-width:60em}
+      .reto .mission{background:var(--c4-soft);border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin:12px 0;font-size:.95rem}
+      .reto .mission b{color:var(--ink)}
+      .dots-progress{display:flex;gap:8px;margin:14px 0}
+      .dots-progress span{width:38px;height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+      .dots-progress span.ok{background:var(--c4);border-color:var(--c4)}
+      .dots-progress span.now{background:var(--c2-fill);border-color:var(--c2-fill)}
+      .feedback{margin-top:12px;border-radius:20px;padding:12px 16px;display:none;font-size:.95rem}
+      .feedback.show{display:block}
+      .feedback.ok{background:var(--c4-soft);border:1px solid var(--c4)}
+      .feedback.no{background:var(--c1-soft);border:1px solid var(--c1)}
+
+      /* ---------- RESUMEN ---------- */
+      .table-wrap{display:grid;gap:12px}
+      .via-row{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+      .via-row>div{padding:12px 14px;font-size:.92rem;border-left:1px solid var(--line)}
+      .via-row>div:first-child{border-left:0;font-weight:800;color:#fff;font-family:"Archivo",sans-serif}
+      .via-row .vh-clasica{background:var(--c1)} .via-row .vh-lectinas{background:var(--c3)} .via-row .vh-alterna{background:var(--c4)}
+      .via-row b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px;font-weight:700}
+      @media (max-width:700px){.via-row{grid-template-columns:1fr}.via-row>div{border-left:0;border-top:1px solid var(--line)}.via-row>div:first-child{border-top:0}}
+      .script-card{padding:20px;margin-top:16px;border-radius:20px}
+      .script-card blockquote{margin:0 0 14px;font-size:1.05rem;line-height:1.6;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+      .pearls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+      @media (max-width:700px){.pearls{grid-template-columns:1fr}}
+      .pearl{padding:16px}
+      .pearl h3{margin:0 0 6px;font-size:1rem}
+      .pearl p{margin:0;font-size:.92rem;color:var(--muted)}
+      footer{margin:48px calc(50% - 50vw) -56px;width:100vw;background:var(--navy);color:#cbd8e6;font-size:.88rem;text-align:center;padding:28px 20px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      footer p{margin:0 auto;max-width:1120px}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .bar i{transition:none}
+        .node{transition:none}
+      }
+      .cell-lysing{animation:shake .5s ease 2}
+      @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+      @media (prefers-reduced-motion: reduce){.cell-lysing{animation:none}}
+</style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="area-badge"><span class="area-dot" aria-hidden="true"></span><span>Área</span><span class="area-name">Inmuno Interactiva</span><span class="area-sub">· Capítulo de Inmunología</span></div>
+        <h1>El complemento: <span class="hl">la cascada que no se detiene</span>… si nadie la frena</h1>
+        <p>Unas 30 proteínas plasmáticas que se activan en cadena, como fichas de dominó. Tres vías la encienden, todas convergen en <b>C3</b>, y el final puede ser un poro que revienta a la bacteria: el <b>MAC</b>. Aquí no lo lees: <b>lo enciendes tú</b>, mueves los frenos y ves qué pasa.</p>
+        <div class="chips">
+          <span class="chip"><b>3</b> vías de activación</span>
+          <span class="chip"><b>1</b> centro: C3</span>
+          <span class="chip"><b>3</b> salidas: opsonizar · inflamar · lisar</span>
+          <span class="chip"><b>4</b> frenos que lo controlan todo</span>
+        </div>
+        <nav class="navpills" aria-label="Secciones">
+          <a href="#simulador">El simulador</a>
+          <a href="#salidas">Las 3 salidas</a>
+          <a href="#escenarios">Escenarios clínicos</a>
+          <a href="#reto">El reto</a>
+          <a href="#resumen">Resumen</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= SIMULADOR ================= -->
+      <section id="simulador">
+        <div class="sec-head"><span class="sec-num">01</span><h2>Enciende la cascada</h2></div>
+        <p class="sec-sub">Elige una vía, decide a quién ataca (una bacteria o una célula tuya), pulsa <b>Activar cascada</b> y observa paso a paso. Después mueve los reguladores y repite: la misma cascada puede salvarte… o volverse contra ti.</p>
+
+        <div class="card sim">
+          <div class="sim-top">
+            <div class="tabs" role="group" aria-label="Vía de activación">
+              <button class="tab" data-path="clasica" aria-pressed="true">Vía clásica<small>Anticuerpos IgM / IgG</small></button>
+              <button class="tab" data-path="lectinas" aria-pressed="false">Vía de las lectinas<small>MBL + manosa</small></button>
+              <button class="tab" data-path="alterna" aria-pressed="false">Vía alterna<small>Espontánea, sin anticuerpos</small></button>
+            </div>
+            <div>
+              <div style="font-size:.8rem;font-weight:700;color:var(--ink2);margin-bottom:4px">¿A QUIÉN ATACA?</div>
+              <div class="target-toggle" role="group" aria-label="Blanco de la cascada">
+                <button id="tgtBacteria" aria-pressed="true">Bacteria</button>
+                <button id="tgtPropia" aria-pressed="false">Célula propia</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="path-desc" id="pathDesc"></div>
+
+          <div class="cascade" id="cascade" aria-label="Pasos de la cascada"></div>
+
+          <div class="step-detail" id="stepDetail">
+            <h3>Toca cualquier paso para ver qué hace</h3>
+            <p>O pulsa «Activar cascada» y mira cómo se enciende la cadena completa, ficha a ficha.</p>
+          </div>
+
+          <div class="controls">
+            <button class="btn btn-primary" id="btnRun">▶ Activar cascada</button>
+            <button class="btn btn-ghost" id="btnStep">Paso a paso →</button>
+            <button class="btn btn-ghost" id="btnReset">Reiniciar</button>
+            <label class="speed">Velocidad
+              <input type="range" id="speed" min="1" max="3" step="1" value="2" aria-label="Velocidad de la animación" />
+            </label>
+          </div>
+
+          <div class="sim-grid">
+            <div class="card cellbox" style="box-shadow:none">
+              <h3 id="cellTitle">El blanco: una bacteria</h3>
+              <p class="hint" id="cellHint">La bacteria no tiene frenos propios: todo el C3b que le cae encima se queda.</p>
+              <div class="cell-stage">
+                <svg id="cellSvg" viewBox="0 0 300 220" role="img" aria-label="Representación del blanco de la cascada">
+                  <!-- bacteria -->
+                  <g id="bacterium">
+                    <g stroke="#0d9263" stroke-width="3" stroke-linecap="round">
+                      <line x1="52" y1="70" x2="30" y2="52"/><line x1="60" y1="150" x2="38" y2="168"/>
+                      <line x1="248" y1="70" x2="270" y2="52"/><line x1="240" y1="150" x2="262" y2="168"/>
+                      <line x1="150" y1="52" x2="150" y2="28"/>
+                    </g>
+                    <rect x="55" y="55" width="190" height="110" rx="55" fill="#bfe8d2" stroke="#0d9263" stroke-width="4"/>
+                    <path d="M95 110 q15 -18 30 0 q15 18 30 0 q15 -18 30 0 q15 18 20 8" fill="none" stroke="#0d9263" stroke-width="3" opacity=".55"/>
+                    <text x="150" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#07573a">BACTERIA</text>
+                  </g>
+                  <!-- own cell -->
+                  <g id="ownCell" style="display:none">
+                    <circle cx="150" cy="110" r="78" fill="#f6cfd6" stroke="#c65b6e" stroke-width="4"/>
+                    <circle cx="150" cy="110" r="30" fill="#e79dab" stroke="#c65b6e" stroke-width="3"/>
+                    <text x="150" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2436">CÉLULA PROPIA</text>
+                    <g id="ownShields" font-size="9.5" font-weight="700" fill="#0a5c64">
+                      <text x="86" y="52">CD55</text><text x="196" y="52">CD59</text>
+                      <text x="80" y="182">CD55</text><text x="200" y="182">CD59</text>
+                    </g>
+                  </g>
+                  <g id="c3bLayer"></g>
+                  <g id="poreLayer"></g>
+                  <g id="cracks" style="display:none" stroke="#7c2436" stroke-width="2.5" fill="none">
+                    <path d="M110 50 l14 20 l-10 14 l16 16"/><path d="M205 140 l-18 8 l-4 20"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="meters">
+                <div class="meter"><label>Opsonización (C3b que marca al blanco) <span class="val" id="mOpsVal">0%</span></label><div class="bar"><i class="f-teal" id="mOps"></i></div></div>
+                <div class="meter"><label>Inflamación (C3a + C5a, anafilotoxinas) <span class="val" id="mInfVal">0%</span></label><div class="bar"><i class="f-amber" id="mInf"></i></div></div>
+                <div class="meter"><label>MAC y lisis del blanco <span class="val" id="mMacVal">0%</span></label><div class="bar"><i class="f-coral" id="mMac"></i></div></div>
+                <div class="meter"><label>Daño a tejido propio <span class="val" id="mSelfVal">0%</span></label><div class="bar"><i class="f-red" id="mSelf"></i></div></div>
+              </div>
+            </div>
+
+            <div class="card panel" style="box-shadow:none">
+              <h3>El laboratorio de reguladores</h3>
+              <p class="hint">Mueve los sliders y vuelve a activar la cascada. 100 = nivel normal-alto · 0 = ausente.</p>
+
+              <div class="slider-group">
+                <h4>El disparo y la maquinaria</h4>
+                <div class="slider-row">
+                  <div class="lab"><b>Intensidad del activador</b><span class="val" id="vAct">70</span></div>
+                  <p id="actHint">Cuántos complejos antígeno–anticuerpo hay sobre el blanco.</p>
+                  <input type="range" id="sAct" min="0" max="100" value="70" />
+                </div>
+                <div class="slider-row">
+                  <div class="lab"><b>Nivel de C3</b><span class="val" id="vC3">100</span></div>
+                  <p>La pieza central: sin C3 no hay cascada por ninguna vía.</p>
+                  <input type="range" id="sC3" min="0" max="100" value="100" />
+                </div>
+                <div class="slider-row">
+                  <div class="lab"><b>Componentes terminales C5–C9</b><span class="val" id="vTerm">100</span></div>
+                  <p>La materia prima del MAC. Sin ellos hay opsonización, pero no lisis.</p>
+                  <input type="range" id="sTerm" min="0" max="100" value="100" />
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <h4>Los frenos</h4>
+                <div class="slider-row">
+                  <div class="lab"><b>C1-INH</b><span class="val" id="vC1">70</span></div>
+                  <p>Frena a C1 (vía clásica) y a las MASP (lectinas). También frena la calicreína que produce bradicinina.</p>
+                  <input type="range" id="sC1" min="0" max="100" value="70" />
+                </div>
+                <div class="slider-row">
+                  <div class="lab"><b>Factor H</b><span class="val" id="vFH">70</span></div>
+                  <p>El freno de la vía alterna: desarma la convertasa C3bBb y ayuda a degradar C3b.</p>
+                  <input type="range" id="sFH" min="0" max="100" value="70" />
+                </div>
+                <div class="slider-row" id="rowCD55">
+                  <div class="lab"><b>CD55 (DAF)</b><span class="val" id="vCD55">80</span></div>
+                  <p>Escudo de membrana: acelera la destrucción de las convertasas sobre células propias.</p>
+                  <input type="range" id="sCD55" min="0" max="100" value="80" />
+                </div>
+                <div class="slider-row" id="rowCD59">
+                  <div class="lab"><b>CD59 (protectina)</b><span class="val" id="vCD59">80</span></div>
+                  <p>El último escudo: impide que C9 se polimerice y forme el poro del MAC.</p>
+                  <input type="range" id="sCD59" min="0" max="100" value="80" />
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <h4>El acelerador</h4>
+                <div class="slider-row">
+                  <div class="lab"><b>Properdina</b><span class="val" id="vProp">40</span></div>
+                  <p>El único regulador positivo: estabiliza la convertasa de la vía alterna y alimenta el bucle de amplificación.</p>
+                  <input type="range" id="sProp" min="0" max="100" value="40" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verdict" id="verdict">
+            <h3>Esperando activación…</h3>
+            <p>Pulsa «Activar cascada» y aquí aparecerá el diagnóstico de tu experimento: qué se formó, a quién dañó y por qué.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SALIDAS ================= -->
+      <section id="salidas">
+        <div class="sec-head"><span class="sec-num">02</span><h2>Una cascada, tres salidas</h2></div>
+        <p class="sec-sub">Todo el complemento se resume en tres productos. Toca cada tarjeta y mira qué medidor del simulador se mueve con ella.</p>
+        <div class="outs">
+          <button class="out card" data-meter="mOps">
+            <span class="big" style="color:var(--teal)">C3b</span>
+            <h3>Opsonización</h3>
+            <p>C3b recubre al microbio como una etiqueta de «cómeme». El fagocito tiene receptores para C3b y lo engulle mucho más rápido.</p>
+            <span class="fx" style="color:var(--teal)">→ Medidor: Opsonización</span>
+          </button>
+          <button class="out card" data-meter="mInf">
+            <span class="big" style="color:var(--amber)">C3a · C5a</span>
+            <h3>Inflamación</h3>
+            <p>Los fragmentos pequeños que se desprenden en cada corte son anafilotoxinas: degranulan mastocitos y C5a es el imán más potente para atraer neutrófilos.</p>
+            <span class="fx" style="color:var(--amber)">→ Medidor: Inflamación</span>
+          </button>
+          <button class="out card" data-meter="mMac">
+            <span class="big" style="color:var(--coral)">C5b-9</span>
+            <h3>MAC: lisis directa</h3>
+            <p>C5b recluta C6, C7, C8 y muchos C9 que se polimerizan en un poro. Entra agua, la célula se hincha y revienta. Es la única salida que mata sin ayuda de nadie.</p>
+            <span class="fx" style="color:var(--coral)">→ Medidor: MAC y lisis</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= ESCENARIOS ================= -->
+      <section id="escenarios">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Escenarios clínicos: rompe el sistema a propósito</h2></div>
+        <p class="sec-sub">Cada tarjeta carga una enfermedad real en el simulador: ajusta los reguladores como están en ese paciente y dispara la cascada. Así se aprende para qué sirve cada freno: por lo que pasa cuando falta.</p>
+        <div class="scen">
+          <div class="card sc">
+            <span class="k">El control sano</span>
+            <h3>Persona sana vs. bacteria</h3>
+            <p>Todos los frenos en su sitio y el blanco es una bacteria sin escudos. El resultado esperado: opsonización, inflamación útil y lisis.</p>
+            <button class="btn btn-ghost" data-preset="sana">Cargar escenario</button>
+          </div>
+          <div class="card sc">
+            <span class="k">Falta un freno · C1-INH</span>
+            <h3>Angioedema hereditario</h3>
+            <p>Sin C1-INH, la calicreína queda libre y produce bradicinina sin parar: edema de labios, lengua o intestino que <b>no responde a antihistamínicos</b>.</p>
+            <button class="btn btn-ghost" data-preset="angioedema">Cargar escenario</button>
+          </div>
+          <div class="card sc">
+            <span class="k">Faltan los escudos · CD55/CD59</span>
+            <h3>Hemoglobinuria paroxística nocturna</h3>
+            <p>Una mutación en PIGA deja a los eritrocitos sin CD55 ni CD59. La vía alterna, que nunca duerme, los perfora: hemólisis y orina oscura por la mañana.</p>
+            <button class="btn btn-ghost" data-preset="hpn">Cargar escenario</button>
+          </div>
+          <div class="card sc">
+            <span class="k">Falta el freno de la alterna · Factor H</span>
+            <h3>Síndrome hemolítico urémico atípico</h3>
+            <p>Sin factor H, el bucle de amplificación ataca el endotelio renal: anemia hemolítica, trombocitopenia y falla renal.</p>
+            <button class="btn btn-ghost" data-preset="shua">Cargar escenario</button>
+          </div>
+          <div class="card sc">
+            <span class="k">Falta el centro · C3</span>
+            <h3>Deficiencia de C3</h3>
+            <p>Da igual qué vía se encienda: sin C3 no hay convertasa que valga. El resultado: infecciones piógenas recurrentes desde la infancia.</p>
+            <button class="btn btn-ghost" data-preset="defc3">Cargar escenario</button>
+          </div>
+          <div class="card sc">
+            <span class="k">Falta el final · C5–C9</span>
+            <h3>Deficiencia de componentes terminales</h3>
+            <p>Se opsoniza bien, pero no se forma el MAC. Casi todo se compensa… excepto <i>Neisseria</i>: meningitis meningocócica recurrente.</p>
+            <button class="btn btn-ghost" data-preset="defterm">Cargar escenario</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RETO ================= -->
+      <section id="reto">
+        <div class="sec-head"><span class="sec-num">04</span><h2>El reto: reproduce el laboratorio del paciente</h2></div>
+        <p class="sec-sub">Lee el caso, sube al simulador, deja los reguladores <b>como están en ese paciente</b> (y elige el blanco correcto) y vuelve aquí a comprobar. Cuatro casos, cuatro mecanismos distintos.</p>
+        <div class="card reto">
+          <span class="case-k" id="caseK">CASO 1 DE 4</span>
+          <h3 id="caseTitle"></h3>
+          <p class="vignette" id="caseText"></p>
+          <div class="mission" id="caseMission"></div>
+          <div class="dots-progress" id="caseDots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="controls" style="margin-top:0">
+            <button class="btn btn-primary" id="btnCheck">Comprobar mi simulador</button>
+            <button class="btn btn-ghost" id="btnNextCase" style="display:none">Siguiente caso →</button>
+          </div>
+          <div class="feedback" id="caseFeedback" role="status"></div>
+        </div>
+      </section>
+
+      <!-- ================= RESUMEN ================= -->
+      <section id="resumen">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Las tres vías, lado a lado</h2></div>
+        <p class="sec-sub">Si solo memorizas una fila, que sea esta: qué enciende cada vía y cómo se llama su convertasa de C3. Todo lo demás converge.</p>
+        <div class="table-wrap">
+          <div class="via-row">
+            <div class="vh-clasica">Vía clásica</div>
+            <div><b>Se enciende con</b>IgM o IgG unidas al antígeno (y PCR)</div>
+            <div><b>Pieza inicial</b>C1q · C1r · C1s</div>
+            <div><b>Convertasa de C3</b><span class="mono">C4b2a</span></div>
+          </div>
+          <div class="via-row">
+            <div class="vh-lectinas">Vía de las lectinas</div>
+            <div><b>Se enciende con</b>MBL o ficolinas sobre manosa microbiana</div>
+            <div><b>Pieza inicial</b>MASP-1 · MASP-2</div>
+            <div><b>Convertasa de C3</b><span class="mono">C4b2a</span> (la misma)</div>
+          </div>
+          <div class="via-row">
+            <div class="vh-alterna">Vía alterna</div>
+            <div><b>Se enciende con</b>Ella sola: hidrólisis espontánea de C3 (<i>tick-over</i>)</div>
+            <div><b>Pieza inicial</b>Factor B · Factor D</div>
+            <div><b>Convertasa de C3</b><span class="mono">C3bBb</span> (+ properdina)</div>
+          </div>
+        </div>
+        <p class="sec-sub" style="margin-top:14px">Y las tres comparten el final: convertasa de C5 (<span class="mono">C4b2a3b</span> o <span class="mono">C3bBb3b</span>) → C5b → C6, C7, C8, C9 → <b>MAC</b>.</p>
+
+        <div class="card script-card">
+          <h3 style="margin:0 0 10px">Explícalo en 30 segundos</h3>
+          <blockquote id="script30">«El complemento es un dominó de proteínas que ya traes en la sangre. Tres cosas lo empujan: un anticuerpo, una lectina que reconoce azúcares de microbios, o él solo, por pura inercia. Todas las rutas llegan al mismo centro, C3, y de ahí salen tres cosas: una etiqueta que dice “cómeme” para los fagocitos, una alarma que llama neutrófilos, y un poro que revienta a la bacteria. ¿Y por qué no te revienta a ti? Porque tus células traen frenos puestos: CD55 y CD59. Cuando un freno falta, la enfermedad te dice exactamente cuál era.»</blockquote>
+          <button class="btn btn-ghost" id="btnCopy">Copiar el guion</button>
+          <span id="copyMsg" style="margin-left:10px;font-weight:600;color:var(--teal)"></span>
+        </div>
+
+        <div class="pearls">
+          <div class="card pearl">
+            <h3>La idea que lo ordena todo</h3>
+            <p>La vía alterna nunca se apaga del todo: el <i>tick-over</i> deposita C3b sobre <b>todas</b> las superficies, también las tuyas. Lo que te protege no es que no te ataque, es que tus frenos (factor H, CD55, CD59) lo desarman a tiempo. La bacteria no tiene frenos: por eso pierde.</p>
+          </div>
+          <div class="card pearl">
+            <h3>El fármaco que confirma el mecanismo</h3>
+            <p><b>Eculizumab</b>, un anticuerpo anti-C5, se usa en HPN y en SHUa: bloquea la salida terminal y detiene la hemólisis. Su precio fisiológico lo confirma todo: quien lo recibe debe vacunarse contra meningococo, porque sin C5 no hay MAC… y sin MAC, <i>Neisseria</i> gana.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Área Inmuno Interactiva · Complemento: la cascada interactiva — Pack 1: Complemento, MHC y Linfocito T · Material de apoyo para estudiantes de inmunología.</p>
+      </footer>
+    </main>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(id){ return document.getElementById(id); };
+
+      /* ============ DATA ============ */
+      var PATHS = {
+        clasica: {
+          name: "Vía clásica",
+          desc: "<b>Vía clásica:</b> necesita anticuerpos. Una IgM (o dos IgG) unidas al antígeno cambian de forma y exponen el sitio donde se acopla <b>C1q</b>. Es el puente entre la inmunidad adaptativa y este sistema innato.",
+          actHint: "Cuántos complejos antígeno–anticuerpo hay sobre el blanco.",
+          steps: [
+            {t:"IgM / IgG + antígeno", s:"El anticuerpo marca al blanco", d:"La IgM es la gran activadora: una sola molécula unida al antígeno basta. De IgG hacen falta al menos dos, muy juntas. Sin anticuerpo, esta vía no arranca."},
+            {t:"C1q · C1r · C1s", s:"El complejo C1 se enciende", d:"C1q se acopla al Fc del anticuerpo y activa a C1r y C1s, que son proteasas. Aquí actúa el freno C1-INH: si falta, este paso (y la producción de bradicinina) se descontrola."},
+            {t:"C4 → C4b + C4a", s:"C4b se pega a la superficie", d:"C1s corta C4: C4a se va como señal inflamatoria débil y C4b se une covalentemente a la membrana del blanco. Lo que no se pega en microsegundos, se inactiva."},
+            {t:"C2 → C4b2a", s:"Nace la convertasa de C3", d:"C1s corta también C2 y su fragmento grande se une a C4b: C4b2a es la convertasa de C3 de la vía clásica (y de las lectinas). Su única misión: cortar C3 en masa."},
+            {t:"C3 → C3b + C3a", s:"El centro de todo el sistema", d:"Cada convertasa corta cientos de moléculas de C3. C3b se deposita sobre el blanco (opsonización) y C3a sale como anafilotoxina. Este es el paso que ninguna vía puede saltarse."},
+            {t:"C4b2a3b", s:"Convertasa de C5", d:"Cuando un C3b cae justo al lado de la convertasa, cambia su dieta: ahora corta C5. Es el punto de no retorno hacia la lisis."},
+            {t:"C5 → C5b + C5a", s:"C5a: la alarma mayor", d:"C5a es la anafilotoxina más potente: degranula mastocitos y es el quimiotáctico estrella para neutrófilos. C5b, en cambio, se queda e inicia el ensamblaje del poro."},
+            {t:"C5b-9 · MAC", s:"El poro que revienta la célula", d:"C5b recluta C6, C7 y C8, y sobre esa base se polimerizan 10–16 moléculas de C9: un tubo que atraviesa la membrana. Entra agua y la célula se lisa. En células propias, CD59 bloquea justo la entrada de C9.", mac:true}
+          ]
+        },
+        lectinas: {
+          name: "Vía de las lectinas",
+          desc: "<b>Vía de las lectinas:</b> sin anticuerpos. La MBL (o las ficolinas) reconoce manosa, un azúcar que abunda en microbios y casi no se expone en tus células. A partir de C4, es idéntica a la clásica.",
+          actHint: "Cuánta manosa microbiana reconocen la MBL y las ficolinas.",
+          steps: [
+            {t:"MBL / ficolinas + manosa", s:"Reconocimiento sin anticuerpos", d:"La lectina unidora de manosa (MBL) patrulla el plasma y se posa sobre patrones de manosa de bacterias, hongos y virus. Es reconocimiento innato puro: nadie tuvo que fabricar un anticuerpo."},
+            {t:"MASP-1 · MASP-2", s:"Las proteasas asociadas", d:"Las MASP hacen el mismo trabajo que C1r/C1s en la vía clásica — y comparten su freno: también las inhibe el C1-INH."},
+            {t:"C4 → C4b + C4a", s:"C4b se pega a la superficie", d:"MASP-2 corta C4 igual que C1s. Desde aquí, la vía de las lectinas y la clásica son la misma autopista."},
+            {t:"C2 → C4b2a", s:"Nace la convertasa de C3", d:"C4b2a, la convertasa de C3 compartida. Por eso una deficiencia de C4 o de C2 afecta a dos vías a la vez."},
+            {t:"C3 → C3b + C3a", s:"El centro de todo el sistema", d:"C3b opsoniza y C3a inflama. El depósito de C3b además alimenta la vía alterna: las vías no son compartimentos, se amplifican entre sí."},
+            {t:"C4b2a3b", s:"Convertasa de C5", d:"Un C3b extra junto a la convertasa la convierte en convertasa de C5. Empieza la fase terminal."},
+            {t:"C5 → C5b + C5a", s:"C5a: la alarma mayor", d:"C5a atrae neutrófilos y activa mastocitos; C5b inicia el MAC."},
+            {t:"C5b-9 · MAC", s:"El poro que revienta la célula", d:"C5b + C6 + C7 + C8 + poli-C9. En células propias lo frena CD59; la bacteria no tiene ese escudo.", mac:true}
+          ]
+        },
+        alterna: {
+          name: "Vía alterna",
+          desc: "<b>Vía alterna:</b> la única que se enciende sola. C3 se hidroliza espontáneamente todo el tiempo (<i>tick-over</i>) y deposita C3b sobre cualquier superficie. Tus células lo desarman con sus frenos; la bacteria, no. Por eso es también el <b>bucle de amplificación</b> de las otras dos vías.",
+          actHint: "Cuánto C3b del tick-over logra asentarse en la superficie del blanco.",
+          steps: [
+            {t:"C3(H₂O) · tick-over", s:"C3 se activa solo, siempre", d:"En el plasma, C3 se hidroliza espontáneamente a un ritmo bajo pero constante. No necesita anticuerpos ni reconocimiento: es un motor en ralentí que nunca se apaga."},
+            {t:"Factor B + Factor D", s:"Se arma la convertasa inicial", d:"El factor B se une al C3 activado y el factor D lo corta: queda el fragmento Bb dentro del complejo. La properdina lo estabiliza; el factor H lo desarma."},
+            {t:"C3bBb", s:"Convertasa de C3 de la alterna", d:"C3bBb corta más C3 y genera más C3b… que forma más convertasa. Este es el bucle de amplificación: exponencial si nadie lo frena."},
+            {t:"Bucle de amplificación", s:"Más C3b → más convertasa → más C3b", d:"Hasta el 80–90% del C3b total puede venir de este bucle, aunque la cascada haya empezado por la vía clásica. Factor H y CD55 son los frenos que lo mantienen en ralentí sobre tus células."},
+            {t:"C3 → C3b + C3a", s:"El centro de todo el sistema", d:"Opsonización masiva del blanco y C3a inflamatorio. Si el blanco es una célula propia sin CD55/CD59 (como en la HPN), este bucle la destruye."},
+            {t:"C3bBb3b", s:"Convertasa de C5", d:"Con un C3b adicional, la convertasa de la alterna pasa a cortar C5."},
+            {t:"C5 → C5b + C5a", s:"C5a: la alarma mayor", d:"C5a recluta neutrófilos; C5b arranca el ensamblaje terminal."},
+            {t:"C5b-9 · MAC", s:"El poro que revienta la célula", d:"El mismo final de siempre. La diferencia de la alterna no es el final: es que empieza sin permiso y se amplifica sola.", mac:true}
+          ]
+        }
+      };
+
+      /* ============ STATE ============ */
+      var pathway = "clasica";
+      var target = "bacteria"; // or "propia"
+      var currentStep = -1;
+      var timer = null;
+      var finished = false;
+
+      var sliders = { act:$("sAct"), c3:$("sC3"), term:$("sTerm"), c1:$("sC1"), fh:$("sFH"), cd55:$("sCD55"), cd59:$("sCD59"), prop:$("sProp") };
+      var vals = { act:$("vAct"), c3:$("vC3"), term:$("vTerm"), c1:$("vC1"), fh:$("vFH"), cd55:$("vCD55"), cd59:$("vCD59"), prop:$("vProp") };
+
+      function readSliders(){
+        var o = {};
+        for (var k in sliders) o[k] = parseInt(sliders[k].value, 10);
+        return o;
+      }
+      function syncVals(){
+        var o = readSliders();
+        for (var k in vals) vals[k].textContent = o[k];
+        var own = (target === "propia");
+        $("rowCD55").classList.toggle("dim", !own);
+        $("rowCD59").classList.toggle("dim", !own);
+        markNoEffect("rowCD55", !own);
+        markNoEffect("rowCD59", !own);
+      }
+      function markNoEffect(rowId, on){
+        var row = $(rowId), lab = row.querySelector(".lab b");
+        var tag = row.querySelector(".tag-noef");
+        if (on && !tag){
+          var s = document.createElement("span"); s.className = "tag-noef"; s.textContent = "sin efecto en bacterias";
+          lab.parentNode.appendChild(s);
+        } else if (!on && tag){ tag.remove(); }
+      }
+      for (var key in sliders){ sliders[key].addEventListener("input", syncVals); }
+
+      /* ============ CASCADE RENDER ============ */
+      function renderCascade(){
+        var wrap = $("cascade"); wrap.innerHTML = "";
+        var steps = PATHS[pathway].steps;
+        steps.forEach(function(st, i){
+          if (i > 0){
+            var a = document.createElement("span"); a.className = "arrow"; a.textContent = "→"; wrap.appendChild(a);
+          }
+          var b = document.createElement("button");
+          b.className = "node" + (st.mac ? " mac-node" : "");
+          b.innerHTML = '<span class="n">PASO ' + (i+1) + '</span><span class="t">' + st.t + '</span><span class="s">' + st.s + '</span>';
+          b.addEventListener("click", function(){ showStep(i); });
+          wrap.appendChild(b);
+        });
+        $("pathDesc").innerHTML = PATHS[pathway].desc;
+        $("actHint").textContent = PATHS[pathway].actHint;
+      }
+      function nodeEls(){ return $("cascade").querySelectorAll(".node"); }
+      function paintNodes(){
+        var els = nodeEls();
+        for (var i = 0; i < els.length; i++){
+          els[i].classList.toggle("done", finished || i < currentStep);
+          els[i].classList.toggle("active", i === currentStep && !finished);
+          if (finished) els[i].classList.add("done");
+        }
+      }
+      function showStep(i){
+        currentStep = i; finished = false; paintNodes();
+        var st = PATHS[pathway].steps[i];
+        $("stepDetail").innerHTML = "<h3>Paso " + (i+1) + " · " + st.t + "</h3><p>" + st.d + "</p>";
+      }
+
+      /* ============ OUTCOME MODEL ============ */
+      function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+      function compute(){
+        var v = readSliders();
+        var act = v.act/100, c3lvl = v.c3/100, term = v.term/100;
+        var c1 = v.c1/100, fh = v.fh/100, d55 = v.cd55/100, d59 = v.cd59/100, prop = v.prop/100;
+        var own = (target === "propia");
+        var drive;
+        if (pathway === "alterna"){
+          drive = (0.25 + 0.75*act);            // tick-over siempre aporta base
+          drive *= (1 - 0.62*fh);               // factor H frena
+          drive *= (1 + 0.85*prop);             // properdina acelera
+        } else {
+          drive = act * (1 - 0.55*c1);          // C1-INH frena clásica y lectinas
+          drive *= (1 + 0.30*prop);             // amplificación alterna secundaria
+          drive *= (1 - 0.12*fh);
+        }
+        if (own) drive *= (1 - 0.58*d55);       // CD55 desarma convertasas propias
+        var c3act = clamp01(drive * (0.25 + 0.75*c3lvl) * (c3lvl <= 0.02 ? 0 : 1));
+        if (v.c3 <= 2) c3act = 0;
+        var c5act = clamp01(c3act * 1.05);
+        var mac = c5act * term;
+        if (own) mac *= (1 - 0.88*d59);         // CD59 bloquea el poro
+        var ops = c3act;
+        var infl = clamp01(c3act*0.55 + c5act*0.65);
+        var self;
+        if (own){ self = mac; }
+        else {
+          // daño colateral: desborde de anafilotoxinas / amplificación sin freno
+          var runaway = (pathway === "alterna") ? clamp01((1-fh)*prop*1.4 + (drive-0.85)) : clamp01((1-c1)*0.45 + (drive-0.9));
+          self = clamp01(infl * 0.35 * runaway + Math.max(0, drive-1) * 0.4);
+        }
+        var brady = (v.c1 <= 22 && pathway !== "alterna");
+        return { ops:ops, infl:infl, mac:mac, self:self, c3act:c3act, brady:brady, drive:drive, v:v, own:own };
+      }
+
+      /* ============ CELL VISUAL ============ */
+      var C3B_POS_BACT = [[80,80],[120,62],[180,62],[225,85],[230,135],[185,158],[120,158],[75,132],[150,58],[150,162]];
+      var C3B_POS_OWN = [[95,60],[205,60],[228,110],[205,162],[95,162],[72,110],[150,34],[150,188]];
+      var PORE_POS_BACT = [[100,58],[200,58],[242,110],[200,162],[100,162],[58,110],[150,56],[150,164]];
+      var PORE_POS_OWN = [[150,32],[205,55],[228,110],[205,165],[150,188],[95,165],[72,110],[95,55]];
+      function drawOnCell(o){
+        var pos = o.own ? C3B_POS_OWN : C3B_POS_BACT;
+        var n = Math.round(o.ops * pos.length);
+        var g = $("c3bLayer"); g.innerHTML = "";
+        for (var i = 0; i < n; i++){
+          var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+          c.setAttribute("cx", pos[i][0]); c.setAttribute("cy", pos[i][1]); c.setAttribute("r", 7);
+          c.setAttribute("fill", "#d98a16"); c.setAttribute("stroke", "#8a5a08"); c.setAttribute("stroke-width", "1.5");
+          g.appendChild(c);
+          var t = document.createElementNS("http://www.w3.org/2000/svg","text");
+          t.setAttribute("x", pos[i][0]); t.setAttribute("y", pos[i][1]+3); t.setAttribute("text-anchor","middle");
+          t.setAttribute("font-size","7"); t.setAttribute("font-weight","700"); t.setAttribute("fill","#fff");
+          t.textContent = "C3b"; g.appendChild(t);
+        }
+        var ppos = o.own ? PORE_POS_OWN : PORE_POS_BACT;
+        var np = Math.round(o.mac * ppos.length);
+        var pg = $("poreLayer"); pg.innerHTML = "";
+        for (var j = 0; j < np; j++){
+          var ring = document.createElementNS("http://www.w3.org/2000/svg","circle");
+          ring.setAttribute("cx", ppos[j][0]); ring.setAttribute("cy", ppos[j][1]); ring.setAttribute("r", 8);
+          ring.setAttribute("fill", "#10242a"); ring.setAttribute("stroke", "#e4572e"); ring.setAttribute("stroke-width", "3.5");
+          pg.appendChild(ring);
+        }
+        $("cracks").style.display = (o.mac >= 0.62) ? "block" : "none";
+        var svg = $("cellSvg");
+        svg.classList.remove("cell-lysing");
+        if (o.mac >= 0.62){ void svg.offsetWidth; svg.classList.add("cell-lysing"); }
+      }
+      function setMeter(barId, valId, frac){
+        var pct = Math.round(frac*100);
+        $(barId).style.width = pct + "%";
+        $(valId).textContent = pct + "%";
+      }
+      function applyOutcome(o){
+        setMeter("mOps","mOpsVal",o.ops);
+        setMeter("mInf","mInfVal",o.infl);
+        setMeter("mMac","mMacVal",o.mac);
+        setMeter("mSelf","mSelfVal",o.self);
+        drawOnCell(o);
+      }
+      function clearOutcome(){
+        var zero = {ops:0, infl:0, mac:0, self:0, own:(target==="propia")};
+        applyOutcome(zero);
+      }
+
+      /* ============ VERDICT ============ */
+      function verdict(o){
+        var box = $("verdict"), cls, title, body, notes = [];
+        var v = o.v;
+        if (o.brady) notes.push("<b>Bradicinina:</b> con el C1-INH tan bajo, la calicreína queda libre y genera bradicinina: es el mecanismo del <b>angioedema hereditario</b> (edema sin urticaria, que no responde a antihistamínicos).");
+        if (v.c3 <= 5) notes.push("<b>Sin C3 no hay sistema:</b> da igual la vía elegida; el paciente queda expuesto a infecciones piógenas recurrentes.");
+        if (v.term <= 10 && o.ops > 0.35) notes.push("<b>Opsoniza pero no lisa:</b> el eslabón que falta es el MAC. El patógeno que lo paga es <i>Neisseria</i> (meningococo y gonococo).");
+        if (o.own && v.cd59 <= 15 && v.cd55 <= 25) notes.push("<b>Eritrocito sin escudos:</b> es la fisiopatología de la <b>hemoglobinuria paroxística nocturna</b> (mutación PIGA → sin CD55 ni CD59).");
+        if (pathway === "alterna" && v.fh <= 22 && o.c3act > 0.4) notes.push("<b>Bucle sin freno:</b> sin factor H, la amplificación de la vía alterna daña endotelio: patrón del <b>SHU atípico</b>.");
+        var list = notes.length ? "<ul><li>" + notes.join("</li><li>") + "</li></ul>" : "";
+
+        if (o.c3act < 0.18){
+          cls = "warn"; title = "La cascada casi no arranca";
+          body = "Se deposita muy poco C3b: el blanco apenas queda marcado, no hay MAC y la inflamación es mínima. Como defensa, esto es un fracaso; pregúntate qué freno está demasiado alto o qué pieza falta.";
+        } else if (!o.own && o.mac >= 0.42){
+          cls = "good"; title = "¡Lisis lograda! La bacteria revienta";
+          body = "C3b la recubrió, C5a está llamando neutrófilos y el MAC perforó su membrana. Defensa completa: las tres salidas funcionando sobre un blanco que no tiene frenos.";
+        } else if (!o.own && o.mac < 0.25){
+          cls = "warn"; title = "La bacteria queda marcada, pero no lisada";
+          body = "Hay opsonización: los fagocitos pueden comérsela. Pero sin MAC suficiente, los patógenos que dependen de la lisis (como <i>Neisseria</i>) sobreviven. Revisa los componentes terminales y la convertasa de C5.";
+        } else if (o.own && o.mac >= 0.45){
+          cls = "bad"; title = "Desastre: el MAC está perforando una célula propia";
+          body = "La cascada no distingue «bueno» de «malo»: distingue superficies con frenos de superficies sin frenos. Esta célula perdió los suyos y el sistema la trata como enemiga.";
+        } else if (o.own && o.c3act >= 0.48 && v.fh <= 22){
+          cls = "warn"; title = "La célula propia está bajo fuego: amplificación sin freno";
+          body = "CD59 limita el poro final, pero la superficie está tapizada de C3b y la convertasa no se desarma: ese depósito continuo es el que daña el endotelio en el SHU atípico. No hace falta un MAC máximo para hacer daño; basta una cascada que no se apaga.";
+        } else if (o.own){
+          cls = "good"; title = "La célula propia sobrevive: los frenos funcionaron";
+          body = "El tick-over depositó C3b sobre ella (siempre lo hace), pero CD55 desarmó las convertasas, el factor H ayudó y CD59 bloqueó el poro. Así te protege el complemento de ti mismo, cada segundo de tu vida.";
+        } else if (o.self >= 0.4){
+          cls = "bad"; title = "La bacteria muere, pero el tejido paga el precio";
+          body = "La amplificación se desbordó: tanta anafilotoxina y activación sin freno daña también lo propio. Inflamación útil sí; inflamación sin control, enfermedad.";
+        } else {
+          cls = ""; title = "Activación parcial";
+          body = "La cascada avanzó a medias. Mueve un regulador a la vez y repite: así se aprende qué controla cada freno.";
+        }
+        box.className = "verdict " + cls;
+        box.innerHTML = "<h3>" + title + "</h3><p>" + body + "</p>" + list;
+      }
+
+      /* ============ RUN / STEP / RESET ============ */
+      function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+      function resetSim(){
+        stopTimer(); currentStep = -1; finished = false; paintNodes(); clearOutcome();
+        $("stepDetail").innerHTML = "<h3>Toca cualquier paso para ver qué hace</h3><p>O pulsa «Activar cascada» y mira cómo se enciende la cadena completa, ficha a ficha.</p>";
+        var box = $("verdict"); box.className = "verdict";
+        box.innerHTML = "<h3>Esperando activación…</h3><p>Pulsa «Activar cascada» y aquí aparecerá el diagnóstico de tu experimento.</p>";
+      }
+      function finishRun(){
+        finished = true; currentStep = PATHS[pathway].steps.length - 1; paintNodes();
+        var st = PATHS[pathway].steps[currentStep];
+        $("stepDetail").innerHTML = "<h3>Paso " + (currentStep+1) + " · " + st.t + "</h3><p>" + st.d + "</p>";
+        var o = compute(); applyOutcome(o); verdict(o);
+      }
+      function runCascade(){
+        stopTimer(); resetSim();
+        var speeds = {1:1500, 2:950, 3:480};
+        var delay = speeds[$("speed").value] || 950;
+        var total = PATHS[pathway].steps.length;
+        timer = setInterval(function(){
+          currentStep++;
+          if (currentStep >= total - 1){
+            stopTimer(); finishRun(); return;
+          }
+          paintNodes();
+          var st = PATHS[pathway].steps[currentStep];
+          $("stepDetail").innerHTML = "<h3>Paso " + (currentStep+1) + " · " + st.t + "</h3><p>" + st.d + "</p>";
+          // resultados parciales: C3b aparece a mitad de la cascada
+          if (currentStep >= 4){
+            var o = compute();
+            setMeter("mOps","mOpsVal",o.ops);
+            setMeter("mInf","mInfVal",o.infl * (currentStep >= 6 ? 1 : 0.6));
+            drawOnCell({ops:o.ops, mac:0, own:o.own});
+          }
+        }, delay);
+      }
+      function stepOnce(){
+        stopTimer();
+        if (finished){ resetSim(); return; }
+        currentStep++;
+        if (currentStep >= PATHS[pathway].steps.length - 1){ finishRun(); return; }
+        finished = false; paintNodes();
+        var st = PATHS[pathway].steps[currentStep];
+        $("stepDetail").innerHTML = "<h3>Paso " + (currentStep+1) + " · " + st.t + "</h3><p>" + st.d + "</p>";
+        if (currentStep >= 4){
+          var o = compute();
+          setMeter("mOps","mOpsVal",o.ops);
+          setMeter("mInf","mInfVal",o.infl*0.6);
+          drawOnCell({ops:o.ops, mac:0, own:o.own});
+        }
+      }
+      $("btnRun").addEventListener("click", runCascade);
+      $("btnStep").addEventListener("click", stepOnce);
+      $("btnReset").addEventListener("click", resetSim);
+      $("speed").addEventListener("change", function(){ if (timer) runCascade(); });
+
+      /* ============ PATHWAY & TARGET SWITCH ============ */
+      document.querySelectorAll(".tab").forEach(function(tab){
+        tab.addEventListener("click", function(){
+          pathway = tab.getAttribute("data-path");
+          document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+          renderCascade(); resetSim();
+        });
+      });
+      function setTarget(t){
+        target = t;
+        $("tgtBacteria").setAttribute("aria-pressed", t === "bacteria" ? "true" : "false");
+        $("tgtPropia").setAttribute("aria-pressed", t === "propia" ? "true" : "false");
+        $("bacterium").style.display = t === "bacteria" ? "block" : "none";
+        $("ownCell").style.display = t === "propia" ? "block" : "none";
+        $("cellTitle").textContent = t === "bacteria" ? "El blanco: una bacteria" : "El blanco: una célula propia";
+        $("cellHint").textContent = t === "bacteria"
+          ? "La bacteria no tiene frenos propios: todo el C3b que le cae encima se queda."
+          : "Tu célula sí trae escudos: CD55 y CD59 están en su membrana. Prueba a quitárselos con los sliders.";
+        syncVals(); resetSim();
+      }
+      $("tgtBacteria").addEventListener("click", function(){ setTarget("bacteria"); });
+      $("tgtPropia").addEventListener("click", function(){ setTarget("propia"); });
+
+      /* ============ SALIDAS (highlight meter) ============ */
+      document.querySelectorAll(".out").forEach(function(card){
+        card.addEventListener("click", function(){
+          document.querySelectorAll(".out").forEach(function(c){ c.classList.remove("sel"); });
+          card.classList.add("sel");
+          document.getElementById("simulador").scrollIntoView({behavior:"smooth", block:"start"});
+          var m = card.getAttribute("data-meter");
+          setTimeout(function(){ runCascade(); }, 350);
+        });
+      });
+
+      /* ============ PRESETS ============ */
+      var PRESETS = {
+        sana:      { path:"clasica", target:"bacteria", v:{act:70, c3:100, term:100, c1:70, fh:70, cd55:80, cd59:80, prop:40} },
+        angioedema:{ path:"clasica", target:"bacteria", v:{act:60, c3:100, term:100, c1:5,  fh:70, cd55:80, cd59:80, prop:40} },
+        hpn:       { path:"alterna", target:"propia",   v:{act:45, c3:100, term:100, c1:70, fh:70, cd55:0,  cd59:0,  prop:50} },
+        shua:      { path:"alterna", target:"propia",   v:{act:55, c3:100, term:100, c1:70, fh:5,  cd55:80, cd59:80, prop:75} },
+        defc3:     { path:"clasica", target:"bacteria", v:{act:85, c3:0,   term:100, c1:70, fh:70, cd55:80, cd59:80, prop:40} },
+        defterm:   { path:"clasica", target:"bacteria", v:{act:80, c3:100, term:0,   c1:70, fh:70, cd55:80, cd59:80, prop:40} }
+      };
+      function applyPreset(name){
+        var p = PRESETS[name]; if (!p) return;
+        pathway = p.path;
+        document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", t.getAttribute("data-path") === p.path ? "true" : "false"); });
+        renderCascade();
+        for (var k in p.v) sliders[k].value = p.v[k];
+        setTarget(p.target);
+        syncVals();
+        document.getElementById("simulador").scrollIntoView({behavior:"smooth", block:"start"});
+        setTimeout(runCascade, 450);
+      }
+      document.querySelectorAll("[data-preset]").forEach(function(btn){
+        btn.addEventListener("click", function(){ applyPreset(btn.getAttribute("data-preset")); });
+      });
+
+      /* ============ RETO ============ */
+      var CASES = [
+        {
+          title: "Edemas que no pican y no responden a antihistamínicos",
+          text: "Mujer de 24 años con episodios recurrentes de edema de labios y lengua, sin urticaria. En una crisis tuvo dolor abdominal intenso por edema de la pared intestinal. Su padre tuvo episodios iguales. Laboratorio: C4 bajo durante las crisis.",
+          mission: "Reprodúcelo: deja el <b>C1-INH en 20 o menos</b> en el simulador (el blanco puede ser la bacteria y la vía, la clásica).",
+          check: function(v){ return v.c1 <= 20; },
+          ok: "Exacto: es el angioedema hereditario. Sin C1-INH, la calicreína genera bradicinina sin freno — por eso no hay urticaria ni respuesta a antihistamínicos, y el C4 se consume (C4 bajo es la pista de laboratorio). El tratamiento agudo repone el freno: concentrado de C1-INH o icatibant (bloquea el receptor de bradicinina).",
+          no: "Todavía no. Piensa en el freno que controla a la vez a C1 y a la calicreína productora de bradicinina: ese slider tiene que quedar en 20 o menos."
+        },
+        {
+          title: "Orina oscura por las mañanas y anemia que no cuadra",
+          text: "Hombre de 31 años con anemia hemolítica, LDH elevada y hemoglobinuria matutina. Citometría de flujo de sus eritrocitos: ausencia de proteínas ancladas por GPI.",
+          mission: "Reprodúcelo: cambia el blanco a <b>célula propia</b> y deja <b>CD55 y CD59 en 15 o menos</b>.",
+          check: function(v){ return target === "propia" && v.cd55 <= 15 && v.cd59 <= 15; },
+          ok: "Eso es la hemoglobinuria paroxística nocturna: la mutación en PIGA impide el ancla GPI, y sin GPI no hay CD55 ni CD59 en la membrana. La vía alterna —que nunca se apaga— perfora los eritrocitos. Por eso el tratamiento es bloquear la salida terminal con eculizumab (anti-C5).",
+          no: "Casi. Revisa dos cosas: el blanco debe ser una célula propia (un eritrocito) y los dos escudos de membrana, CD55 y CD59, deben quedar prácticamente ausentes (≤15)."
+        },
+        {
+          title: "Riñón que falla con hemólisis y plaquetas bajas",
+          text: "Niño de 6 años, tras un cuadro diarreico ya resuelto, con anemia hemolítica microangiopática, trombocitopenia e insuficiencia renal. La toxina Shiga es negativa y el estudio genético encuentra una mutación con pérdida de función en un regulador de la vía alterna.",
+          mission: "Reprodúcelo: usa la <b>vía alterna</b> y deja el <b>factor H en 20 o menos</b>.",
+          check: function(v){ return pathway === "alterna" && v.fh <= 20; },
+          ok: "Correcto: SHU atípico. Sin factor H, el bucle de amplificación de la vía alterna ataca el endotelio glomerular. Fíjate en que CD59 estaba normal y aun así hubo daño: la convertasa descontrolada supera a los escudos. También se trata bloqueando C5 con eculizumab.",
+          no: "Aún no. La clave está en la vía alterna: actívala y quita su freno principal, el factor H (déjalo en 20 o menos)."
+        },
+        {
+          title: "La segunda meningitis meningocócica",
+          text: "Adolescente de 16 años con su segundo episodio de meningitis por Neisseria meningitidis. Entre episodios está sano; su inmunidad humoral y su C3 son normales.",
+          mission: "Reprodúcelo: deja los <b>componentes terminales C5–C9 en 15 o menos</b>, con el C3 normal (80 o más) y el blanco en bacteria.",
+          check: function(v){ return v.term <= 15 && v.c3 >= 80 && target === "bacteria"; },
+          ok: "Exacto: deficiencia de componentes terminales. Opsoniza perfectamente (C3 intacto), pero sin MAC no puede lisar a Neisseria, una bacteria que se defiende bien de la fagocitosis. La misma lógica explica por qué quien recibe eculizumab debe vacunarse contra meningococo.",
+          no: "Revisa el patrón: este paciente opsoniza bien pero no lisa. El C3 debe estar normal (≥80) y lo que falta es el final de la cascada: componentes terminales ≤15, sobre una bacteria."
+        }
+      ];
+      var caseIdx = 0, solved = [false,false,false,false];
+      function renderCase(){
+        var c = CASES[caseIdx];
+        $("caseK").textContent = "CASO " + (caseIdx+1) + " DE 4";
+        $("caseTitle").textContent = c.title;
+        $("caseText").textContent = c.text;
+        $("caseMission").innerHTML = c.mission;
+        var dots = $("caseDots").children;
+        for (var i = 0; i < dots.length; i++){
+          dots[i].className = solved[i] ? "ok" : (i === caseIdx ? "now" : "");
+        }
+        $("btnNextCase").style.display = "none";
+        var fb = $("caseFeedback"); fb.className = "feedback"; fb.innerHTML = "";
+      }
+      $("btnCheck").addEventListener("click", function(){
+        var c = CASES[caseIdx];
+        var fb = $("caseFeedback");
+        if (c.check(readSliders())){
+          solved[caseIdx] = true;
+          fb.className = "feedback show ok";
+          fb.innerHTML = "<b>¡Caso resuelto!</b> " + c.ok;
+          runCascade();
+          var dots = $("caseDots").children;
+          for (var i = 0; i < dots.length; i++) dots[i].className = solved[i] ? "ok" : (i === caseIdx ? "now" : "");
+          var remaining = solved.indexOf(false);
+          if (remaining !== -1){ $("btnNextCase").style.display = "inline-block"; }
+          else {
+            fb.innerHTML += "<br><br><b>Reto completo: 4 de 4.</b> Ya piensas en el complemento como lo que es: un equilibrio entre encendido y frenos. Cada enfermedad era un freno (o una pieza) que faltaba.";
+          }
+        } else {
+          fb.className = "feedback show no";
+          fb.innerHTML = "<b>Todavía no cuadra.</b> " + c.no;
+        }
+      });
+      $("btnNextCase").addEventListener("click", function(){
+        var next = solved.indexOf(false);
+        caseIdx = next === -1 ? (caseIdx+1) % 4 : next;
+        renderCase();
+        document.getElementById("reto").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      renderCase();
+
+      /* ============ COPY SCRIPT ============ */
+      $("btnCopy").addEventListener("click", function(){
+        var txt = $("script30").textContent.trim();
+        function done(){ $("copyMsg").textContent = "¡Copiado! Listo para tu clase o tus redes."; }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+        } else { fallback(); }
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch(e){ $("copyMsg").textContent = "Selecciona el texto y cópialo manualmente."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* ============ INIT ============ */
+      renderCascade();
+      syncVals();
+      resetSim();
+    })();
+    </script>
+  </body>
+</html>

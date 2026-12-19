@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Janeway Cap. 7: Señalización de los receptores de linfocitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+    --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+    --c1:#e14b3a; --c1-soft:#fdecea;
+    --c2:#c77400; --c2fill:#e08a00; --c2-soft:#fef3e2;
+    --c3:#6d4bd8; --c3-soft:#efeafd;
+    --c4:#078475; --c4-soft:#e0f4f1;
+    --btn-bg:#101c2c; --btn-ink:#ffffff;
+    /* legacy aliases */
+    --panel:var(--surface); --panel2:var(--surface2);
+    --teal:var(--c4); --teal-soft:var(--c4-soft);
+    --amber:var(--c2); --amber-soft:var(--c2-soft);
+    --rose:var(--c1); --rose-soft:var(--c1-soft);
+    --violet:var(--c3); --violet-soft:var(--c3-soft);
+    --blue:var(--c3); --good:var(--c4); --bad:var(--c1);
+    --shadow:none;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+      --line:#2a3a4e; --accent:#ffffff;
+      --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+      --btn-bg:#ffffff; --btn-ink:#101c2c;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.15;margin:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  .mono{font-family:"Archivo",sans-serif;letter-spacing:.04em}
+  /* HERO */
+  .hero{position:relative;padding:34px 0 30px;color:#ffffff}
+  .hero::before{content:"";position:absolute;top:-20px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--navy);z-index:-1}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .area-tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#101c2c;border:1px solid var(--yellow);border-radius:999px;padding:7px 15px;font-weight:800;font-size:.88rem}
+  .book-tag{display:inline-flex;align-items:center;gap:8px;background:#182a40;color:#ffffff;border:1px solid #35506e;border-radius:999px;padding:7px 15px;font-weight:600;font-size:.88rem}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--c4)}
+  .area-tag .dot{background:#101c2c}
+  .hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#ffffff;max-width:20ch}
+  .hero h1 em{display:block;font-family:"Lora",serif;font-style:italic;font-weight:500;font-size:.5em;line-height:1.15;letter-spacing:0;color:var(--yellow);margin-top:.18em}
+  .hero .en{font-family:"Archivo",sans-serif;font-size:.85rem;color:#9fb0c3;margin-top:14px;letter-spacing:.08em;text-transform:uppercase}
+  .hero p{color:#d6e2ef;font-size:1.05rem;max-width:64ch;margin:12px 0 0}
+  .hero p strong{color:#ffffff}
+  .sigchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .sigchip{border:1px solid #35506e;background:#182a40;color:#ffffff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;display:flex;gap:8px;align-items:center}
+  .d1{background:var(--c4)}.d2{background:var(--c2fill)}.d3{background:var(--c3)}.d4{background:var(--c3)}.d5{background:var(--c1)}
+  section{margin-top:44px}
+  .sec-head{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(1.35rem,3.4vw,1.8rem);font-weight:800;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);margin:6px 0 0;max-width:68ch}
+  /* OVERVIEW CARDS */
+  .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .idea{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .idea:nth-child(1){border-top:6px solid var(--c1)}
+  .idea:nth-child(2){border-top:6px solid var(--c2fill)}
+  .idea:nth-child(3){border-top:6px solid var(--c3)}
+  .idea:nth-child(4){border-top:6px solid var(--c4)}
+  .idea .n{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .idea:nth-child(1) .n{color:var(--c1)}
+  .idea:nth-child(2) .n{color:var(--c2)}
+  .idea:nth-child(3) .n{color:var(--c3)}
+  .idea:nth-child(4) .n{color:var(--c4)}
+  .idea h3{font-size:1.02rem;margin:6px 0 8px}
+  .idea p{font-size:.92rem;color:var(--muted);margin:0}
+  /* CHAPTER MAP */
+  .mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.mapgrid{grid-template-columns:1fr}}
+  .mapcol{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .mapcol:nth-child(1){border-top:6px solid var(--c4)}
+  .mapcol:nth-child(2){border-top:6px solid var(--c3)}
+  .mapcol h3{font-size:1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .mapcol ol{margin:0;padding:0;list-style:none;counter-reset:sec}
+  .mapcol li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem;display:flex;gap:10px}
+  .mapcol li:last-child{border-bottom:none}
+  .mapcol li .ref{font-family:"Archivo",sans-serif;font-size:.75rem;font-weight:700;color:var(--c4);flex:none;padding-top:2px;min-width:34px}
+  .mapcol:nth-child(2) li .ref{color:var(--c3)}
+  .mapcol li span{color:var(--ink)}
+  .mapcol li small{display:block;color:var(--muted);font-size:.82rem}
+  /* SIMULATOR */
+  .sim{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .scene{padding:12px 8px 0}
+  .scene svg{width:100%;height:auto;display:block}
+  .node rect{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:fill .3s,stroke .3s}
+  .node text{fill:var(--muted);font-family:"Manrope",sans-serif;font-weight:600;transition:fill .3s}
+  .node .sub{font-weight:400;font-size:10.5px}
+  .node.on rect{fill:var(--c4-soft);stroke:var(--c4);stroke-width:2.2}
+  .node.on text{fill:var(--ink)}
+  .node.blocked rect{fill:var(--c1-soft);stroke:var(--bad);stroke-width:2.2}
+  .node.blocked text{fill:var(--bad)}
+  .node.tf.on rect{fill:var(--c3-soft);stroke:var(--c3)}
+  .edge{stroke:var(--line);stroke-width:2;fill:none;transition:stroke .3s}
+  .edge.flow{stroke:var(--c4);stroke-width:2.6}
+  .edge.dead{stroke:var(--bad);stroke-dasharray:5 5}
+  .membrana{stroke:var(--line);stroke-width:2;stroke-dasharray:2 6}
+  .zonelab{font-family:"Archivo",sans-serif;font-size:10px;letter-spacing:.08em;fill:var(--muted)}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:16px}
+  .ctl{border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:var(--surface)}
+  .ctl h3{font-size:.98rem;display:flex;align-items:center;gap:8px}
+  .ctl p{font-size:.86rem;color:var(--muted);margin:6px 0 10px}
+  .switchrow{display:flex;gap:8px;flex-wrap:wrap}
+  .tgl{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;min-height:40px}
+  .tgl[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+  .tgl.warn[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
+  .playrow{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 4px}
+  .playbtn{background:var(--btn-bg);color:var(--btn-ink);border:none;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:44px}
+  .playbtn:disabled{opacity:.55;cursor:wait}
+  .resetbtn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;min-height:44px}
+  .outcome{margin:14px 16px 16px;border-radius:18px;padding:16px 18px;border:1px solid var(--line);background:var(--surface2)}
+  .outcome h3{font-size:1.2rem;margin-bottom:4px}
+  .outcome .verdict{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .outcome p{margin:6px 0 0}
+  .outcome.good{border-color:var(--c4);background:var(--c4-soft)}
+  .outcome.bad{border-color:var(--c1);background:var(--c1-soft)}
+  .outcome.mid{border-color:var(--c2fill);background:var(--c2-soft)}
+  .tfrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 16px 16px}
+  .tfchip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;background:var(--surface);color:var(--muted)}
+  .tfchip.on{border-color:var(--c3);background:var(--c3-soft);color:var(--ink)}
+  .tfchip small{font-weight:500;display:block;font-size:.72rem}
+  /* ITAM EXPLORER */
+  .itam{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}
+  .itamgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+  .chain{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:14px;font:inherit;cursor:pointer;text-align:left;min-height:44px}
+  .chain:hover{border-color:var(--c4)}
+  .chain .nm{font-weight:700;font-size:1rem;display:block}
+  .chain .ct{font-family:"Archivo",sans-serif;font-size:.8rem;color:var(--muted);display:block;margin-top:4px}
+  .chain.found{border-color:var(--c4);background:var(--c4-soft)}
+  .chain.found .ct{color:var(--c4);font-weight:700}
+  .itammeter{margin-top:16px}
+  .itammeter .bar{height:14px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .itammeter .bar i{display:block;height:100%;background:var(--c4);width:0;transition:width .4s}
+  .itammeter .lab{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .itammeter .lab b{color:var(--ink);font-family:"Archivo",sans-serif}
+  .itamnote{font-size:.92rem;color:var(--muted);margin:12px 0 0}
+  /* LAB PANELS (sliders) */
+  .lab{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}
+  .labgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:720px){.labgrid{grid-template-columns:1fr}}
+  .slider-block{margin-bottom:18px}
+  .slider-block label{font-weight:600;font-size:.93rem;display:flex;justify-content:space-between;gap:10px}
+  .slider-block label .val{font-family:"Archivo",sans-serif;color:var(--c4);white-space:nowrap}
+  .slider-block small{color:var(--muted);display:block;margin-top:2px}
+  input[type=range]{width:100%;accent-color:var(--c4);min-height:36px;cursor:pointer}
+  .rangelabels{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted)}
+  .fate{border-radius:18px;padding:18px;background:var(--c3-soft);border:1px solid var(--c3)}
+  .fate .big{font-family:"Archivo",sans-serif;font-size:1.55rem;font-weight:800;line-height:1.2}
+  .fate p{margin:8px 0 0;font-size:.93rem}
+  .vsbars{display:grid;gap:10px;margin-top:14px}
+  .vsbar .t{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:4px}
+  .vsbar .t .v{font-family:"Archivo",sans-serif}
+  .vsbar .track{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .vsbar .track i{display:block;height:100%;transition:width .35s}
+  .fill-teal{background:var(--c4)}.fill-rose{background:var(--c1)}
+  /* COMPARE TABLE */
+  .cmp{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .cmp th,.cmp td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp thead th{font-family:"Archivo",sans-serif;font-size:.98rem;background:var(--surface2)}
+  .cmp tbody th{font-weight:600;color:var(--muted);font-size:.86rem;white-space:nowrap}
+  .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:none}
+  @media (max-width:640px){
+    .cmp thead{display:none}
+    .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block}
+    .cmp tr{border-bottom:1px solid var(--line);padding:8px 4px}
+    .cmp td,.cmp th{border:none;padding:4px 12px}
+    .cmp tbody th{color:var(--c4);font-family:"Archivo",sans-serif;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .cmp td::before{content:attr(data-l);font-weight:700;margin-right:6px}
+  }
+  /* CASES */
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .case:nth-child(1){border-top:6px solid var(--c1)}
+  .case:nth-child(2){border-top:6px solid var(--c2fill)}
+  .case:nth-child(3){border-top:6px solid var(--c3)}
+  .case:nth-child(4){border-top:6px solid var(--c4)}
+  .case .tag{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .case:nth-child(1) .tag{color:var(--c1)}
+  .case:nth-child(2) .tag{color:var(--c2)}
+  .case:nth-child(3) .tag{color:var(--c3)}
+  .case:nth-child(4) .tag{color:var(--c4)}
+  .case h3{font-size:1.05rem;margin:6px 0 8px}
+  .case p{font-size:.93rem;color:var(--muted);margin:0 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:.9rem;font-weight:600;text-align:left;cursor:pointer;min-height:44px}
+  .opt:hover{border-color:var(--c4)}
+  .opt.right{border-color:var(--good);background:var(--c4-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--c1-soft)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .fb{font-size:.9rem;margin-top:10px;display:none}
+  .fb.show{display:block}
+  .fb b{color:var(--c4)}
+  /* QUIZ */
+  .quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+  .qbar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .qbar i{display:block;height:100%;background:var(--c4);width:0;transition:width .3s}
+  .quiz h3{font-size:1.12rem;margin-bottom:12px}
+  .qopts{display:grid;gap:8px}
+  .score{font-family:"Archivo",sans-serif;font-size:1.5rem;font-weight:800}
+  .quiz .nextbtn{margin-top:14px;background:var(--btn-bg);color:var(--btn-ink);border:none;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  /* SUMMARY */
+  .script30{background:var(--navy);color:#d6e2ef;border-radius:20px;padding:22px}
+  .script30 h2{color:#ffffff;font-size:1.35rem}
+  .script30 p{font-size:1.02rem;max-width:70ch;margin:10px 0 0}
+  .script30 b{color:var(--yellow)}
+  footer{position:relative;margin-top:56px;color:#cbd8e6;font-size:.88rem;padding:26px 0 4px}
+  footer::before{content:"";position:absolute;top:0;bottom:-56px;left:50%;width:100vw;transform:translateX(-50%);background:var(--navy);z-index:-1}
+  footer p{margin:0}
+  footer .badges{margin-bottom:10px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="badges">
+      <span class="area-tag"><span class="dot"></span>Área · Inmuno Interactiva</span>
+      <span class="book-tag">Janeway 10ª ed. · Capítulo 7</span>
+    </div>
+    <h1>Señalización de los receptores de linfocitos: <em>del antígeno al núcleo</em></h1>
+    <p class="en">JANEWAY'S IMMUNOBIOLOGY · CHAPTER 7 · LYMPHOCYTE RECEPTOR SIGNALING</p>
+    <p>Un linfocito no “ve” el antígeno y ya: lo convierte en una cascada de fosforilaciones. Este capítulo explica cómo el TCR y el BCR transforman un contacto de segundos en la membrana en decisiones nucleares —activarse, proliferar, volverse anérgico o quedarse en silencio— usando ITAM, quinasas, adaptadores y tres factores de transcripción que deben coincidir: <strong>NFAT, NF-κB y AP-1</strong>.</p>
+    <div class="sigchips">
+      <span class="sigchip"><span class="dot d1"></span>ITAM y quinasas Src</span>
+      <span class="sigchip"><span class="dot d2"></span>LAT: el andamiaje</span>
+      <span class="sigchip"><span class="dot d3"></span>Ca²⁺ → NFAT</span>
+      <span class="sigchip"><span class="dot d4"></span>PKC-θ → NF-κB · Ras → AP-1</span>
+      <span class="sigchip"><span class="dot d5"></span>CD28 acelera · CTLA-4 y PD-1 frenan</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section aria-labelledby="ov">
+    <div class="sec-head">
+      <h2 id="ov">El capítulo en 4 ideas</h2>
+      <p>Si entiendes estas cuatro ideas, tienes el mapa completo del capítulo; el resto son nombres de moléculas que ocupan su lugar en él.</p>
+    </div>
+    <div class="ideas">
+      <article class="idea">
+        <span class="n">IDEA 1</span>
+        <h3>El receptor no señaliza solo: delega en ITAM</h3>
+        <p>Las cadenas del TCR y del BCR que reconocen antígeno tienen colas citoplásmicas cortísimas. La señal la portan cadenas asociadas (CD3 y ζ en el T; Igα/Igβ en el B) con motivos <strong>ITAM</strong> que, al fosforilarse, se vuelven muelles de atraque para quinasas.</p>
+      </article>
+      <article class="idea">
+        <span class="n">IDEA 2</span>
+        <h3>Todo es un equilibrio quinasa–fosfatasa</h3>
+        <p>Las quinasas Src (Lck, Lyn) encienden; las fosfatasas (CD45, SHP-1) apagan. La sinapsis inmunológica inclina la balanza excluyendo físicamente a CD45 de la zona de contacto: sin ese truco espacial, la señal nunca despega.</p>
+      </article>
+      <article class="idea">
+        <span class="n">IDEA 3</span>
+        <h3>Un andamiaje, tres ramas, tres factores</h3>
+        <p>ZAP-70 (o Syk en el B) fosforila el adaptador LAT (o BLNK), que organiza tres ramas: PLC-γ → Ca²⁺ y <strong>NFAT</strong>; PKC → <strong>NF-κB</strong>; y Ras–MAPK → <strong>AP-1</strong>. El gen de IL-2 solo se enciende si los factores coinciden.</p>
+      </article>
+      <article class="idea">
+        <span class="n">IDEA 4</span>
+        <h3>Aceleradores y frenos deciden el destino</h3>
+        <p>CD28 amplifica y sostiene la activación; CTLA-4 y PD-1 la limitan. Señal del receptor sin coestimulación no produce inmunidad: produce <strong>anergia</strong>. Por eso los fármacos que tocan esta cascada —ciclosporina, ibrutinib, checkpoint inhibitors— son tan potentes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHAPTER MAP -->
+  <section aria-labelledby="mapa">
+    <div class="sec-head">
+      <h2 id="mapa">Mapa del capítulo</h2>
+      <p>Las 18 secciones del capítulo 7, en sus dos grandes bloques: primero la señalización del receptor T (7-1 a 7-12) y después la del receptor B (7-13 a 7-18), que reutiliza la misma lógica con otros nombres.</p>
+    </div>
+    <div class="mapgrid">
+      <div class="mapcol">
+        <h3><span class="dot d1"></span>Señalización del TCR</h3>
+        <ol>
+          <li><span class="ref">7-1</span><span>ITAM y quinasas de la familia Src<small>Los motivos ITAM de CD3/ζ y las quinasas Lck y Fyn abren la cascada.</small></span></li>
+          <li><span class="ref">7-2</span><span>Inicio de la señal al unirse el antígeno<small>Agregación del receptor y equilibrio con fosfatasas como CD45.</small></span></li>
+          <li><span class="ref">7-3</span><span>Lck y Fyn fosforilan los ITAM<small>Los correceptores CD4/CD8 acercan Lck al complejo TCR.</small></span></li>
+          <li><span class="ref">7-4</span><span>ZAP-70 se recluta y se activa<small>Sus dos dominios SH2 en tándem se unen al ITAM doblemente fosforilado de ζ.</small></span></li>
+          <li><span class="ref">7-5</span><span>LAT organiza la señal descendente<small>El adaptador transmembrana reúne PLC-γ1, Grb2–SOS y SLP-76.</small></span></li>
+          <li><span class="ref">7-6</span><span>PKC-θ activa NF-κB<small>Vía CARMA1–BCL10–MALT1 e IKK: se degrada IκB.</small></span></li>
+          <li><span class="ref">7-7</span><span>PLC-γ1, calcio y NFAT<small>IP3 libera Ca²⁺, entra por canales CRAC y la calcineurina desfosforila NFAT.</small></span></li>
+          <li><span class="ref">7-8</span><span>Ras, la cascada MAPK y AP-1<small>RasGRP y SOS activan Ras; ERK induce Fos, socio de Jun en AP-1.</small></span></li>
+          <li><span class="ref">7-9</span><span>Correceptores y adaptadores pequeños<small>CD4/CD8 y adaptadores como SLP-76 afinan la señal.</small></span></li>
+          <li><span class="ref">7-10</span><span>Receptores coestimuladores: CD28<small>CD80/CD86 → PI3K–Akt: más IL-2, supervivencia y metabolismo.</small></span></li>
+          <li><span class="ref">7-11</span><span>Receptores inhibidores<small>CTLA-4 compite por CD80/86; PD-1 recluta SHP-2 y desfosforila la señal.</small></span></li>
+          <li><span class="ref">7-12</span><span>Reordenamiento del citoesqueleto<small>La sinapsis inmunológica concentra receptores y excluye fosfatasas.</small></span></li>
+        </ol>
+      </div>
+      <div class="mapcol">
+        <h3><span class="dot d4"></span>Señalización del BCR</h3>
+        <ol>
+          <li><span class="ref">7-13</span><span>La señal del BCR es paralela a la del TCR<small>Misma arquitectura: ITAM, Src, Syk-family, adaptador, PLC-γ.</small></span></li>
+          <li><span class="ref">7-14</span><span>Syk hace el papel de ZAP-70<small>Lyn fosforila los ITAM de Igα/Igβ; Syk se recluta y activa BLNK.</small></span></li>
+          <li><span class="ref">7-15</span><span>El correceptor del linfocito B amplifica<small>CD19–CD21–CD81: si el antígeno trae C3d, el umbral de activación cae en picado.</small></span></li>
+          <li><span class="ref">7-16</span><span>Antígenos T-independientes tipo 2<small>Polisacáridos repetitivos entrecruzan tanto el BCR que no hace falta ayuda T.</small></span></li>
+          <li><span class="ref">7-17</span><span>Los TLR contribuyen a la activación B<small>Antígenos microbianos que co-estimulan vía receptores tipo Toll (T-independientes tipo 1).</small></span></li>
+          <li><span class="ref">7-18</span><span>Receptores inhibidores del linfocito B<small>CD22 y FcγRIIB, con motivos ITIM, reclutan fosfatasas que frenan la señal.</small></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SIMULATOR -->
+  <section aria-labelledby="sim">
+    <div class="sec-head">
+      <h2 id="sim">Simulador: enciende la cascada del TCR</h2>
+      <p>Pulsa «Enviar señal» y observa cómo el reconocimiento del péptido–MHC viaja de la membrana al núcleo. Después rompe la cascada donde quieras —bloquea una quinasa, añade ciclosporina, quita la coestimulación— y comprueba qué factores de transcripción llegan y qué destino le espera a la célula.</p>
+    </div>
+    <div class="sim">
+      <div class="scene">
+        <svg viewBox="0 0 780 600" role="img" aria-label="Diagrama de la cascada de señalización del TCR: del complejo TCR-CD3 al núcleo">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"></path>
+            </marker>
+            <marker id="arrdim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--line)"></path>
+            </marker>
+          </defs>
+          <text class="zonelab" x="16" y="24">CÉLULA PRESENTADORA</text>
+          <text class="zonelab" x="764" y="182" text-anchor="end">MEMBRANA DEL LINFOCITO T</text>
+          <line class="membrana" x1="0" y1="158" x2="780" y2="158"></line>
+          <text class="zonelab" x="16" y="182">CITOPLASMA</text>
+          <text class="zonelab" x="16" y="540">NÚCLEO</text>
+          <line class="membrana" x1="0" y1="548" x2="780" y2="548"></line>
+
+          <!-- Edges -->
+          <path class="edge" id="e-apc-tcr" d="M390,66 L390,86" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-tcr-lck" d="M448,104 C500,112 520,120 548,132" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-lck-itam" d="M548,168 C520,182 500,186 452,192" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-itam-zap" d="M390,224 L390,244" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-zap-lat" d="M390,282 L390,302" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-lat-plcg" d="M330,336 C260,348 190,352 148,362" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-lat-pkc" d="M390,338 L390,360" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-lat-ras" d="M450,336 C520,348 590,352 632,362" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-plcg-ca" d="M130,398 L130,418" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-ca-nfat" d="M130,458 L130,478" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-pkc-nfkb" d="M390,398 L390,478" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-ras-ap1" d="M650,398 L650,478" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-cd28-nfkb" d="M205,168 C185,255 235,325 306,356" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-nfat-il2" d="M168,498 C260,520 320,528 356,534" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-nfkb-il2" d="M390,516 L390,530" marker-end="url(#arrdim)"></path>
+          <path class="edge" id="e-ap1-il2" d="M612,498 C520,520 460,528 424,534" marker-end="url(#arrdim)"></path>
+
+          <!-- Nodes -->
+          <g class="node" id="n-apc">
+            <rect x="300" y="30" width="180" height="36" rx="10"></rect>
+            <text x="390" y="46" text-anchor="middle" font-size="13.5">Péptido–MHC</text>
+            <text class="sub" x="390" y="61" text-anchor="middle">en la célula presentadora</text>
+          </g>
+          <g class="node" id="n-tcr">
+            <rect x="300" y="86" width="180" height="38" rx="10"></rect>
+            <text x="390" y="102" text-anchor="middle" font-size="13.5">TCR + CD3</text>
+            <text class="sub" x="390" y="117" text-anchor="middle">reconoce el antígeno</text>
+          </g>
+          <g class="node" id="n-lck">
+            <rect x="548" y="130" width="130" height="38" rx="10"></rect>
+            <text x="613" y="146" text-anchor="middle" font-size="13.5">Lck</text>
+            <text class="sub" x="613" y="161" text-anchor="middle">quinasa Src · llega con CD4</text>
+          </g>
+          <g class="node" id="n-itam">
+            <rect x="296" y="190" width="188" height="36" rx="10"></rect>
+            <text x="390" y="206" text-anchor="middle" font-size="13.5">ITAM de ζ y CD3</text>
+            <text class="sub" x="390" y="220" text-anchor="middle">fosforilados en tirosina</text>
+          </g>
+          <g class="node" id="n-zap">
+            <rect x="310" y="244" width="160" height="38" rx="10"></rect>
+            <text x="390" y="260" text-anchor="middle" font-size="13.5">ZAP-70</text>
+            <text class="sub" x="390" y="275" text-anchor="middle">se une al ITAM-P y se activa</text>
+          </g>
+          <g class="node" id="n-lat">
+            <rect x="300" y="302" width="180" height="36" rx="10"></rect>
+            <text x="390" y="318" text-anchor="middle" font-size="13.5">LAT + SLP-76</text>
+            <text class="sub" x="390" y="332" text-anchor="middle">el andamiaje que reparte la señal</text>
+          </g>
+          <g class="node" id="n-plcg">
+            <rect x="55" y="360" width="150" height="38" rx="10"></rect>
+            <text x="130" y="376" text-anchor="middle" font-size="13.5">PLC-γ1</text>
+            <text class="sub" x="130" y="391" text-anchor="middle">PIP₂ → IP₃ + DAG</text>
+          </g>
+          <g class="node" id="n-pkc">
+            <rect x="315" y="360" width="150" height="38" rx="10"></rect>
+            <text x="390" y="376" text-anchor="middle" font-size="13.5">PKC-θ</text>
+            <text class="sub" x="390" y="391" text-anchor="middle">activada por el DAG</text>
+          </g>
+          <g class="node" id="n-ras">
+            <rect x="575" y="360" width="150" height="38" rx="10"></rect>
+            <text x="650" y="376" text-anchor="middle" font-size="13.5">Ras → MAPK</text>
+            <text class="sub" x="650" y="391" text-anchor="middle">RasGRP y SOS · Raf–MEK–ERK</text>
+          </g>
+          <g class="node" id="n-ca">
+            <rect x="45" y="418" width="170" height="40" rx="10"></rect>
+            <text x="130" y="434" text-anchor="middle" font-size="13.5">Ca²⁺ → Calcineurina</text>
+            <text class="sub" x="130" y="449" text-anchor="middle">IP₃ + canales CRAC (ORAI1)</text>
+          </g>
+          <g class="node tf" id="n-nfat">
+            <rect x="55" y="478" width="150" height="38" rx="10"></rect>
+            <text x="130" y="494" text-anchor="middle" font-size="14">NFAT</text>
+            <text class="sub" x="130" y="509" text-anchor="middle">desfosforilado → al núcleo</text>
+          </g>
+          <g class="node tf" id="n-nfkb">
+            <rect x="315" y="478" width="150" height="38" rx="10"></rect>
+            <text x="390" y="494" text-anchor="middle" font-size="14">NF-κB</text>
+            <text class="sub" x="390" y="509" text-anchor="middle">IκB degradado → libre</text>
+          </g>
+          <g class="node tf" id="n-ap1">
+            <rect x="575" y="478" width="150" height="38" rx="10"></rect>
+            <text x="650" y="494" text-anchor="middle" font-size="14">AP-1</text>
+            <text class="sub" x="650" y="509" text-anchor="middle">Fos + Jun</text>
+          </g>
+          <g class="node" id="n-cd28b">
+            <rect x="80" y="130" width="170" height="38" rx="10"></rect>
+            <text x="165" y="146" text-anchor="middle" font-size="13.5">CD28 ← CD80/86</text>
+            <text class="sub" x="165" y="161" text-anchor="middle">señal 2 · PI3K–Akt</text>
+          </g>
+          <g class="node tf" id="n-il2">
+            <rect x="310" y="530" width="160" height="38" rx="10"></rect>
+            <text x="390" y="546" text-anchor="middle" font-size="14">Gen IL2 → IL-2</text>
+            <text class="sub" x="390" y="561" text-anchor="middle">expansión clonal</text>
+          </g>
+        </svg>
+      </div>
+      <div class="playrow">
+        <button class="playbtn" id="playBtn" type="button">▶ Enviar señal</button>
+        <button class="resetbtn" id="resetBtn" type="button">Reiniciar</button>
+      </div>
+      <div class="controls">
+        <div class="ctl">
+          <h3><span class="dot d1"></span>Señal 2: coestimulación</h3>
+          <p>La presentadora expresa CD80/CD86 y el CD28 del linfocito los reconoce. Sin señal 2, la señal 1 sola conduce a anergia.</p>
+          <div class="switchrow">
+            <button class="tgl" id="tglCD28" type="button" aria-pressed="true">CD28 activo</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <h3><span class="dot d5"></span>Bloquea la cascada</h3>
+          <p>Interruptores tipo «fármaco o mutación»: cada bloqueo apaga todo lo que quede río abajo de ese punto.</p>
+          <div class="switchrow">
+            <button class="tgl warn" id="blkLck" type="button" aria-pressed="false">Bloquear Lck</button>
+            <button class="tgl warn" id="blkZap" type="button" aria-pressed="false">Bloquear ZAP-70</button>
+            <button class="tgl warn" id="blkCsA" type="button" aria-pressed="false">Ciclosporina</button>
+            <button class="tgl warn" id="blkRas" type="button" aria-pressed="false">Bloquear Ras–MAPK</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <h3><span class="dot d2"></span>Qué hace cada bloqueo</h3>
+          <p><strong>Lck:</strong> nadie fosforila los ITAM. <strong>ZAP-70:</strong> su deficiencia causa una inmunodeficiencia combinada (faltan CD8 y los CD4 no funcionan). <strong>Ciclosporina:</strong> inhibe la calcineurina y NFAT no se desfosforila — así se protege un trasplante. <strong>Ras–MAPK:</strong> sin AP-1, NFAT actúa solo.</p>
+        </div>
+      </div>
+      <div class="tfrow" aria-label="Factores de transcripción en el núcleo">
+        <span class="tfchip" id="chipNfat">NFAT<small>en el núcleo</small></span>
+        <span class="tfchip" id="chipNfkb">NF-κB<small>en el núcleo</small></span>
+        <span class="tfchip" id="chipAp1">AP-1<small>en el núcleo</small></span>
+      </div>
+      <div class="outcome" id="simOutcome" role="status">
+        <span class="verdict">Esperando señal</span>
+        <h3>La célula está en reposo</h3>
+        <p>Configura los interruptores y pulsa «Enviar señal» para ver hasta dónde llega la cascada y qué decide el linfocito T.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITAM EXPLORER -->
+  <section aria-labelledby="itam">
+    <div class="sec-head">
+      <h2 id="itam">Cuenta los ITAM: la amplificación empieza en el receptor</h2>
+      <p>Un solo complejo TCR–CD3 esconde <strong>10 motivos ITAM</strong>. Toca cada cadena para descubrir cuántos aporta y por qué el complejo es una máquina de amplificar: cada ITAM fosforilado es un punto de atraque más para ZAP-70.</p>
+    </div>
+    <div class="itam">
+      <div class="itamgrid" id="itamGrid">
+        <button class="chain" type="button" data-chain="ge"><span class="nm">CD3 γε</span><span class="ct">Toca para revelar</span></button>
+        <button class="chain" type="button" data-chain="de"><span class="nm">CD3 δε</span><span class="ct">Toca para revelar</span></button>
+        <button class="chain" type="button" data-chain="zz"><span class="nm">ζζ (CD247)</span><span class="ct">Toca para revelar</span></button>
+        <button class="chain" type="button" data-chain="tcr"><span class="nm">¿Y el TCR αβ?</span><span class="ct">Toca para revelar</span></button>
+      </div>
+      <div class="itammeter">
+        <div class="bar"><i id="itamBar"></i></div>
+        <div class="lab"><span>ITAM descubiertos</span><b><span id="itamCount">0</span> / 10</b></div>
+      </div>
+      <p class="itamnote" id="itamNote">El heterodímero TCR αβ reconoce el antígeno, pero sus colas citoplásmicas son demasiado cortas para señalizar: todo el trabajo lo hacen estas cadenas asociadas.</p>
+    </div>
+  </section>
+
+  <!-- CD28 vs CTLA-4 LAB -->
+  <section aria-labelledby="frenos">
+    <div class="sec-head">
+      <h2 id="frenos">El acelerador y el freno compiten por el mismo pedal</h2>
+      <p>CD28 y CTLA-4 se unen a los mismos ligandos, CD80 y CD86, pero con efectos opuestos. CD28 está siempre en la superficie; CTLA-4 vive dentro de la célula y solo sale tras la activación — y encima se une con mucha más afinidad. Mueve el tiempo y mira quién se queda con los ligandos (sección 7-11).</p>
+    </div>
+    <div class="lab">
+      <div class="labgrid">
+        <div>
+          <div class="slider-block">
+            <label for="timeSlider">Tiempo desde la activación <span class="val" id="timeVal">0 h</span></label>
+            <input type="range" id="timeSlider" min="0" max="72" step="2" value="0">
+            <div class="rangelabels"><span>0 h · primer contacto</span><span>72 h · respuesta en curso</span></div>
+            <small>Al activarse, el linfocito T sintetiza CTLA-4 y lo exporta a la superficie; además, los Treg lo expresan de forma constitutiva.</small>
+          </div>
+          <div class="vsbars">
+            <div class="vsbar">
+              <div class="t"><span>CD80/86 ocupados por CD28 (acelerador)</span><span class="v" id="cd28Pct">100%</span></div>
+              <div class="track"><i class="fill-teal" id="cd28Bar" style="width:100%"></i></div>
+            </div>
+            <div class="vsbar">
+              <div class="t"><span>CD80/86 ocupados por CTLA-4 (freno)</span><span class="v" id="ctlaPct">0%</span></div>
+              <div class="track"><i class="fill-rose" id="ctlaBar" style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="fate" id="ctlaFate">
+          <div class="big">CD28 manda: activación a toda máquina</div>
+          <p>Con CTLA-4 aún dentro de la célula, CD28 monopoliza CD80/86: PI3K–Akt refuerza NF-κB, sube la IL-2 y reprograma el metabolismo hacia la glucólisis. Es el momento de expandirse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BCR SECTION -->
+  <section aria-labelledby="bcr">
+    <div class="sec-head">
+      <h2 id="bcr">Y en el linfocito B: la misma partitura, otros músicos</h2>
+      <p>La señalización del BCR (secciones 7-13 a 7-18) es un calco de la del TCR: cambian los nombres, no la lógica. Compara ambas columnas y luego juega con el correceptor CD19–CD21: cuando el antígeno llega opsonizado con C3d, el linfocito B necesita muchísimo menos antígeno para activarse.</p>
+    </div>
+    <table class="cmp">
+      <thead>
+        <tr><th scope="col">Pieza de la cascada</th><th scope="col">Linfocito T</th><th scope="col">Linfocito B</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Receptor</th><td data-l="T:">TCR αβ (+ CD3)</td><td data-l="B:">IgM / IgD de membrana</td></tr>
+        <tr><th scope="row">Cadenas con ITAM</th><td data-l="T:">CD3 γ, δ, ε y ζζ — 10 ITAM</td><td data-l="B:">Igα e Igβ (CD79a/b) — 1 ITAM cada una</td></tr>
+        <tr><th scope="row">Quinasa Src inicial</th><td data-l="T:">Lck (y Fyn)</td><td data-l="B:">Lyn</td></tr>
+        <tr><th scope="row">Quinasa que lee el ITAM</th><td data-l="T:">ZAP-70</td><td data-l="B:">Syk</td></tr>
+        <tr><th scope="row">Andamiaje</th><td data-l="T:">LAT + SLP-76</td><td data-l="B:">BLNK (SLP-65)</td></tr>
+        <tr><th scope="row">Quinasa Tec</th><td data-l="T:">Itk</td><td data-l="B:">Btk — su deficiencia causa la agammaglobulinemia ligada al X</td></tr>
+        <tr><th scope="row">Fosfolipasa</th><td data-l="T:">PLC-γ1</td><td data-l="B:">PLC-γ2</td></tr>
+        <tr><th scope="row">Correceptor amplificador</th><td data-l="T:">CD4 / CD8 (acercan Lck) y CD28</td><td data-l="B:">CD19–CD21–CD81 (detecta C3d del complemento)</td></tr>
+        <tr><th scope="row">Frenos con ITIM</th><td data-l="T:">CTLA-4 y PD-1</td><td data-l="B:">CD22 y FcγRIIB (reclutan SHP-1 y SHIP)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="lab" style="margin-top:14px">
+      <div class="labgrid">
+        <div>
+          <div class="slider-block">
+            <label for="agSlider">Concentración de antígeno <span class="val" id="agVal">10⁻⁸ M</span></label>
+            <input type="range" id="agSlider" min="-10" max="-4" step="0.5" value="-8">
+            <div class="rangelabels"><span>10⁻¹⁰ M · casi nada</span><span>10⁻⁴ M · muchísimo</span></div>
+            <small>Escala logarítmica: cada paso multiplica la concentración por ~3.</small>
+          </div>
+          <div class="slider-block">
+            <label>¿El antígeno trae C3d pegado?</label>
+            <div class="switchrow" style="margin-top:8px">
+              <button class="tgl" id="tglC3d" type="button" aria-pressed="false">Antígeno opsonizado con C3d</button>
+            </div>
+            <small style="margin-top:8px">Si el complemento marcó el antígeno, CD21 (CR2) lo reconoce y el correceptor CD19 se une al BCR: la señal se amplifica y el umbral baja hasta ~1000 veces.</small>
+          </div>
+          <div class="vsbars">
+            <div class="vsbar">
+              <div class="t"><span>Señal del BCR</span><span class="v" id="bcrPct">0%</span></div>
+              <div class="track"><i class="fill-teal" id="bcrBar" style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="fate" id="bcrFate">
+          <div class="big">Silencio: no hay suficiente señal</div>
+          <p>Con esa concentración, el entrecruzamiento del BCR no basta para que Lyn fosforile los ITAM de Igα/Igβ de forma sostenida. Sube el antígeno… u opsonízalo con C3d y observa el atajo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section aria-labelledby="casos">
+    <div class="sec-head">
+      <h2 id="casos">Cuando la cascada falla (o la bloqueamos a propósito)</h2>
+      <p>Cada caso es una pieza del capítulo rota en una persona real — o bloqueada por un fármaco. Elige el mecanismo correcto.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <span class="tag">Caso 1 · Inmunodeficiencia</span>
+        <h3>CD4 presentes, CD8 ausentes… y los CD4 no responden</h3>
+        <p>Un lactante con infecciones graves tiene linfocitos T CD4 en número casi normal pero incapaces de proliferar ante antígenos, y prácticamente ningún CD8. ¿Qué pieza de la cascada proximal está mutada?</p>
+        <div class="opts" data-case>
+          <button class="opt" type="button" data-ok="1">ZAP-70</button>
+          <button class="opt" type="button">Btk</button>
+          <button class="opt" type="button">La cadena pesada μ</button>
+        </div>
+        <p class="fb"><b>Exacto.</b> Sin ZAP-70, los ITAM fosforilados de ζ no tienen lector: los timocitos CD8 no se seleccionan y los CD4, aunque salen del timo, no pueden señalizar. Es una inmunodeficiencia combinada grave (sección 7-4).</p>
+      </article>
+      <article class="case">
+        <span class="tag">Caso 2 · Trasplante</span>
+        <h3>El riñón trasplantado se salva apagando un factor</h3>
+        <p>Una paciente trasplantada toma ciclosporina y sus linfocitos T dejan de producir IL-2. ¿Cuál es el blanco molecular del fármaco?</p>
+        <div class="opts" data-case>
+          <button class="opt" type="button">La quinasa Lck</button>
+          <button class="opt" type="button" data-ok="1">La calcineurina: NFAT nunca se desfosforila</button>
+          <button class="opt" type="button">El proteasoma que degrada IκB</button>
+        </div>
+        <p class="fb"><b>Correcto.</b> La ciclosporina (y el tacrolimus) inhibe la fosfatasa calcineurina. El Ca²⁺ entra igual, pero NFAT permanece fosforilado en el citoplasma y el gen IL2 no se transcribe (sección 7-7).</p>
+      </article>
+      <article class="case">
+        <span class="tag">Caso 3 · Niño sin anticuerpos</span>
+        <h3>Infecciones bacterianas y ni un linfocito B maduro</h3>
+        <p>Un niño varón sufre infecciones bacterianas recurrentes desde los 6 meses; no tiene linfocitos B maduros ni inmunoglobulinas. La señal de su receptor de pre-B y de B está interrumpida en la quinasa Tec. ¿Cuál?</p>
+        <div class="opts" data-case>
+          <button class="opt" type="button">Itk</button>
+          <button class="opt" type="button" data-ok="1">Btk — agammaglobulinemia ligada al X</button>
+          <button class="opt" type="button">ZAP-70</button>
+        </div>
+        <p class="fb"><b>Así es.</b> Btk es la quinasa Tec del linfocito B (la análoga de Itk en el T): sin ella, PLC-γ2 no se activa bien y el desarrollo B se detiene. Hoy su inhibidor, el ibrutinib, se usa contra leucemias B (sección 7-14).</p>
+      </article>
+      <article class="case">
+        <span class="tag">Caso 4 · El calcio que no entra</span>
+        <h3>El retículo se vacía, pero el calcio no se sostiene</h3>
+        <p>Un paciente con inmunodeficiencia combinada libera Ca²⁺ del retículo endoplásmico con normalidad, pero la entrada sostenida de Ca²⁺ desde fuera falla y NFAT no se activa. ¿Qué canal está defectuoso?</p>
+        <div class="opts" data-case>
+          <button class="opt" type="button">El receptor de IP3</button>
+          <button class="opt" type="button">La bomba SERCA</button>
+          <button class="opt" type="button" data-ok="1">El canal CRAC (ORAI1), detectado por STIM1</button>
+        </div>
+        <p class="fb"><b>Correcto.</b> STIM1 nota el retículo vacío y abre los canales CRAC formados por ORAI1. Sin esa entrada sostenida, la calcineurina se apaga enseguida y NFAT no llega al núcleo (sección 7-7).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section aria-labelledby="quiz">
+    <div class="sec-head">
+      <h2 id="quiz">Quiz del capítulo</h2>
+      <p>Seis preguntas rápidas para fijar la cascada. Sin prisa: cada respuesta trae su explicación.</p>
+    </div>
+    <div class="quiz" id="quizBox">
+      <div class="qbar"><i id="qBarFill"></i></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section aria-labelledby="resumen">
+    <div class="script30">
+      <h2 id="resumen">El capítulo en 30 segundos</h2>
+      <p>El TCR y el BCR no señalizan por sí mismos: delegan en cadenas con <b>ITAM</b> que las quinasas Src (<b>Lck</b>, Lyn) fosforilan. <b>ZAP-70</b> o Syk leen esos ITAM y fosforilan un andamiaje (<b>LAT</b>, BLNK) del que cuelgan tres ramas: <b>PLC-γ</b> libera Ca²⁺ y activa <b>NFAT</b> vía calcineurina; el DAG activa PKC y libera <b>NF-κB</b>; y Ras–MAPK produce <b>AP-1</b>. Si los tres factores coinciden y hay coestimulación por <b>CD28</b>, hay IL-2 y expansión clonal; si NFAT actúa solo o falta la señal 2, hay <b>anergia</b>; y cuando la respuesta debe terminar, <b>CTLA-4</b> y <b>PD-1</b> aplican el freno.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="badges">
+      <span class="area-tag"><span class="dot"></span>Área · Inmuno Interactiva</span>
+      <span class="book-tag">Janeway 10ª ed. · Capítulo 7</span>
+    </div>
+    <p>App interactiva de estudio basada en <em>Janeway's Immunobiology</em>, 10ª edición (Murphy, Weaver &amp; Berg), capítulo 7: <em>Lymphocyte Receptor Signaling</em>. Contenido con fines educativos; los valores de los simuladores son modelos simplificados para aprender los mecanismos, no datos experimentales.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id){ return document.getElementById(id); }
+  function setPressed(btn, on){ btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+
+  /* ============ TCR CASCADE SIMULATOR ============ */
+  var state = { cd28:true, blkLck:false, blkZap:false, blkCsA:false, blkRas:false };
+  var running = false;
+
+  var nodeIds = ["n-apc","n-tcr","n-lck","n-itam","n-zap","n-lat","n-plcg","n-pkc","n-ras","n-ca","n-nfat","n-nfkb","n-ap1","n-cd28b","n-il2"];
+  var edgeIds = ["e-apc-tcr","e-tcr-lck","e-lck-itam","e-itam-zap","e-zap-lat","e-lat-plcg","e-lat-pkc","e-lat-ras","e-plcg-ca","e-ca-nfat","e-pkc-nfkb","e-ras-ap1","e-cd28-nfkb","e-nfat-il2","e-nfkb-il2","e-ap1-il2"];
+
+  function resetSim(){
+    nodeIds.forEach(function(id){ var n=$(id); if(n) n.classList.remove("on","blocked"); });
+    edgeIds.forEach(function(id){ var e=$(id); if(e) e.classList.remove("flow","dead"); });
+    ["chipNfat","chipNfkb","chipAp1"].forEach(function(id){ $(id).classList.remove("on"); });
+    var out = $("simOutcome");
+    out.className = "outcome";
+    out.innerHTML = '<span class="verdict">Esperando señal</span><h3>La célula está en reposo</h3><p>Configura los interruptores y pulsa «Enviar señal» para ver hasta dónde llega la cascada y qué decide el linfocito T.</p>';
+  }
+  function on(id){ var n=$(id); if(n) n.classList.add("on"); }
+  function blocked(id){ var n=$(id); if(n) n.classList.add("blocked"); }
+  function flow(id){ var e=$(id); if(e){ e.classList.add("flow"); e.setAttribute("marker-end","url(#arr)"); } }
+  function dead(id){ var e=$(id); if(e) e.classList.add("dead"); }
+
+  function bindToggle(id, key, labelOn, labelOff){
+    var btn = $(id);
+    btn.addEventListener("click", function(){
+      state[key] = !state[key];
+      setPressed(btn, state[key]);
+      if(labelOn) btn.textContent = state[key] ? labelOn : labelOff;
+      if(running) return;
+      resetSim();
+    });
+  }
+  bindToggle("tglCD28","cd28","CD28 activo","CD28 apagado");
+  bindToggle("blkLck","blkLck");
+  bindToggle("blkZap","blkZap");
+  bindToggle("blkCsA","blkCsA");
+  bindToggle("blkRas","blkRas");
+
+  function computeOutcome(res){
+    var out = $("simOutcome");
+    if(res.nfat) $("chipNfat").classList.add("on");
+    if(res.nfkb) $("chipNfkb").classList.add("on");
+    if(res.ap1) $("chipAp1").classList.add("on");
+    if(res.stop === "lck"){
+      out.className = "outcome bad";
+      out.innerHTML = '<span class="verdict">Cascada interrumpida · Paso 1</span><h3>Sin Lck no hay ni primer fósforo</h3><p>Nadie fosforila los ITAM de CD3 y ζ, ZAP-70 no encuentra dónde atracar y la señal muere en la membrana. Es el equivalente a un linfocito que «oye» el antígeno pero no puede transcribirlo a señal.</p>';
+    } else if(res.stop === "zap"){
+      out.className = "outcome bad";
+      out.innerHTML = '<span class="verdict">Cascada interrumpida · Paso 2</span><h3>ITAM fosforilados… y nadie que los lea</h3><p>Los ITAM de ζ están fosforilados, pero sin ZAP-70 funcional no se fosforila LAT y las tres ramas quedan en silencio. Es exactamente la inmunodeficiencia del Caso 1: CD8 ausentes y CD4 mudos.</p>';
+    } else if(res.nfat && res.ap1 && state.cd28){
+      out.className = "outcome good";
+      out.innerHTML = '<span class="verdict">Destino · Activación completa</span><h3>IL-2 y expansión clonal</h3><p>NFAT, NF-κB y AP-1 coinciden en el promotor de IL2, reforzados por CD28 (PI3K–Akt y más NF-κB). El linfocito produce IL-2, expresa su receptor de alta afinidad y se divide: nace un clon efector.</p>';
+    } else if(res.nfat && res.ap1 && !state.cd28){
+      out.className = "outcome mid";
+      out.innerHTML = '<span class="verdict">Destino · Anergia</span><h3>Señal 1 sin señal 2: la célula se apaga a sí misma</h3><p>Los tres factores llegan, pero sin la coestimulación de CD28 la respuesta aborta: poca IL-2, supervivencia pobre y un programa de anergia que deja al linfocito refractario a futuros encuentros. Así se tolera lo propio cuando falta contexto de peligro.</p>';
+    } else if(res.nfat && !res.ap1){
+      out.className = "outcome mid";
+      out.innerHTML = '<span class="verdict">Destino · Anergia</span><h3>NFAT solo no activa: desprograma</h3><p>Sin AP-1 (rama Ras–MAPK bloqueada), NFAT se asocia a otros socios y enciende el programa de anergia: ubiquitina ligasas como Cbl-b y GRAIL que desarman la maquinaria de señalización. El mismo factor, con distinta compañía, produce el destino opuesto.</p>';
+    } else if(!res.nfat && (res.nfkb || res.ap1)){
+      out.className = "outcome mid";
+      out.innerHTML = '<span class="verdict">Destino · Respuesta incompleta</span><h3>Sin NFAT no hay IL-2</h3><p>' + (state.blkCsA ? 'La ciclosporina inhibió la calcineurina: el Ca²⁺ subió, pero NFAT quedó fosforilado en el citoplasma. ' : 'La rama de calcio falló y NFAT no llegó al núcleo. ') + 'NF-κB y AP-1 solos no bastan para transcribir IL2: el linfocito se «entera» a medias, pero no se expande. Es el principio de la inmunosupresión postrasplante.</p>';
+    } else {
+      out.className = "outcome bad";
+      out.innerHTML = '<span class="verdict">Destino · Sin respuesta</span><h3>Ningún factor llegó al núcleo</h3><p>Con las ramas clave bloqueadas, el reconocimiento del antígeno no se traduce en transcripción: la célula permanece en reposo.</p>';
+    }
+  }
+
+  function runSim(){
+    if(running) return;
+    running = true;
+    var btn = $("playBtn");
+    btn.disabled = true;
+    resetSim();
+    var res = { nfat:false, nfkb:false, ap1:false, stop:null };
+    var steps = [];
+    function step(delay, fn){ steps.push({delay:delay, fn:fn}); }
+
+    step(0, function(){ on("n-apc"); });
+    step(350, function(){ flow("e-apc-tcr"); on("n-tcr"); if(state.cd28){ on("n-cd28b"); flow("e-cd28-nfkb"); } });
+    step(400, function(){
+      flow("e-tcr-lck");
+      if(state.blkLck){ blocked("n-lck"); dead("e-lck-itam"); res.stop = "lck"; }
+      else on("n-lck");
+    });
+    step(450, function(){
+      if(res.stop) return;
+      flow("e-lck-itam"); on("n-itam");
+    });
+    step(450, function(){
+      if(res.stop) return;
+      flow("e-itam-zap");
+      if(state.blkZap){ blocked("n-zap"); res.stop = "zap"; }
+      else on("n-zap");
+    });
+    step(450, function(){
+      if(res.stop) return;
+      flow("e-zap-lat"); on("n-lat");
+    });
+    step(500, function(){
+      if(res.stop) return;
+      flow("e-lat-plcg"); on("n-plcg");
+      flow("e-lat-pkc"); on("n-pkc");
+      if(state.blkRas){ blocked("n-ras"); dead("e-lat-ras"); }
+      else { flow("e-lat-ras"); on("n-ras"); }
+    });
+    step(500, function(){
+      if(res.stop) return;
+      flow("e-plcg-ca");
+      if(state.blkCsA){ blocked("n-ca"); dead("e-ca-nfat"); }
+      else on("n-ca");
+      flow("e-pkc-nfkb");
+      if(!state.blkRas) flow("e-ras-ap1");
+    });
+    step(550, function(){
+      if(res.stop) return;
+      if(!state.blkCsA){ on("n-nfat"); res.nfat = true; }
+      on("n-nfkb"); res.nfkb = true;
+      if(!state.blkRas){ on("n-ap1"); res.ap1 = true; }
+    });
+    step(500, function(){
+      if(res.stop) return;
+      if(res.nfat && res.ap1){ flow("e-nfat-il2"); flow("e-ap1-il2"); flow("e-nfkb-il2"); on("n-il2"); }
+      else if(res.nfat){ flow("e-nfat-il2"); }
+      computeOutcome(res);
+    });
+
+    if(reduced){
+      steps.forEach(function(s){ s.fn(); });
+      running = false; btn.disabled = false;
+      return;
+    }
+    var t = 0;
+    steps.forEach(function(s){
+      t += s.delay;
+      setTimeout(function(){
+        s.fn();
+        if(s === steps[steps.length-1]){ running = false; btn.disabled = false; }
+      }, t);
+    });
+  }
+  $("playBtn").addEventListener("click", runSim);
+  $("resetBtn").addEventListener("click", function(){ if(!running) resetSim(); });
+
+  /* ============ ITAM EXPLORER ============ */
+  var chains = {
+    ge: { n:2, txt:"CD3γ aporta 1 ITAM y CD3ε aporta 1: el heterodímero γε suma 2." },
+    de: { n:2, txt:"CD3δ aporta 1 ITAM y el segundo CD3ε aporta 1 más: el heterodímero δε suma otros 2." },
+    zz: { n:6, txt:"El homodímero ζζ es el gigante silencioso: cada cadena ζ lleva 3 ITAM, así que el dímero aporta 6 de los 10. Por eso ZAP-70, cuyos SH2 en tándem leen ITAM doblemente fosforilados, se recluta sobre todo a ζ." },
+    tcr: { n:0, txt:"El TCR αβ aporta 0 ITAM: sus colas citoplásmicas tienen apenas unos pocos aminoácidos. Reconoce, pero no señaliza — para eso está todo el complejo CD3/ζ a su alrededor." }
+  };
+  var itamTotal = 0;
+  document.querySelectorAll("#itamGrid .chain").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-chain");
+      var c = chains[key];
+      if(!c || btn.classList.contains("found")) return;
+      btn.classList.add("found");
+      btn.querySelector(".ct").textContent = c.n > 0 ? ("+ " + c.n + " ITAM") : "0 ITAM";
+      itamTotal += c.n;
+      $("itamCount").textContent = itamTotal;
+      $("itamBar").style.width = (itamTotal * 10) + "%";
+      $("itamNote").textContent = c.txt;
+      if(itamTotal >= 10){
+        $("itamNote").textContent = "Total: 10 ITAM por complejo TCR–CD3 (γ 1 + δ 1 + ε 2 + ζ 6). Ningún otro receptor inmune concentra tantos: es una plataforma de amplificación — cada ITAM fosforilado puede reclutar otra molécula de ZAP-70.";
+      }
+    });
+  });
+
+  /* ============ CD28 vs CTLA-4 LAB ============ */
+  var timeSlider = $("timeSlider");
+  function updateCtla(){
+    var t = parseFloat(timeSlider.value);
+    $("timeVal").textContent = t + " h";
+    // CTLA-4 surface expression rises sigmoidally after activation; affinity advantage ~20x over CD28.
+    var expr = 1 / (1 + Math.exp(-(t - 30) / 9)); // 0..1
+    var ctlaWeight = expr * 1.4 * 20;             // expression × relative abundance × affinity
+    var cd28Weight = 20;                          // constitutive CD28, affinity = 1 unit scaled
+    var ctlaShare = Math.round(100 * ctlaWeight / (ctlaWeight + cd28Weight));
+    var cd28Share = 100 - ctlaShare;
+    $("ctlaPct").textContent = ctlaShare + "%";
+    $("cd28Pct").textContent = cd28Share + "%";
+    $("ctlaBar").style.width = ctlaShare + "%";
+    $("cd28Bar").style.width = cd28Share + "%";
+    var fate = $("ctlaFate");
+    if(t < 12){
+      fate.innerHTML = '<div class="big">CD28 manda: activación a toda máquina</div><p>Con CTLA-4 aún dentro de la célula, CD28 monopoliza CD80/86: PI3K–Akt refuerza NF-κB, sube la IL-2 y reprograma el metabolismo hacia la glucólisis. Es el momento de expandirse.</p>';
+    } else if(t < 36){
+      fate.innerHTML = '<div class="big">La competencia empieza</div><p>CTLA-4 llega a la superficie y, aunque aún es minoritario, su afinidad por CD80/86 es mucho mayor que la de CD28: cada molécula de CTLA-4 «roba» ligandos de forma desproporcionada y empieza a recortar la coestimulación.</p>';
+    } else {
+      fate.innerHTML = '<div class="big">CTLA-4 domina: toca frenar</div><p>Con la respuesta en marcha, CTLA-4 captura la mayoría de CD80/86 (incluso los arranca de la presentadora por trans-endocitosis) y la señal de CD28 se desploma. La expansión se detiene antes de dañar tejidos: bloquear este freno con anticuerpos es la base de la inmunoterapia anti-CTLA-4 (ipilimumab).</p>';
+    }
+  }
+  timeSlider.addEventListener("input", updateCtla);
+  updateCtla();
+
+  /* ============ BCR THRESHOLD LAB ============ */
+  var c3d = false;
+  var agSlider = $("agSlider");
+  var sup = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹",".":"·"};
+  function supStr(s){ return s.split("").map(function(ch){ return sup[ch] || ch; }).join(""); }
+  function updateBcr(){
+    var logC = parseFloat(agSlider.value);
+    $("agVal").textContent = "10" + supStr(String(logC)) + " M";
+    var threshold = c3d ? -9 : -6; // coreceptor lowers threshold ~1000x
+    var signal = Math.max(0, Math.min(100, (logC - (threshold - 2)) / 2 * 100));
+    $("bcrBar").style.width = signal + "%";
+    $("bcrPct").textContent = Math.round(signal) + "%";
+    var fate = $("bcrFate");
+    if(signal >= 60){
+      fate.innerHTML = '<div class="big">¡Activación del linfocito B!</div><p>' + (c3d
+        ? 'Con el correceptor CD19–CD21 unido al C3d, esa concentración basta de sobra: CD19 se fosforila, recluta PI3K y la señal del BCR se amplifica hasta cruzar el umbral. El complemento acaba de «recomendar» este antígeno.'
+        : 'Hay suficiente entrecruzamiento del BCR: Lyn fosforila los ITAM de Igα/Igβ, Syk toma el relevo y BLNK organiza la llegada de Btk y PLC-γ2. La célula B se activa y buscará ayuda T.') + '</p>';
+    } else if(signal >= 25){
+      fate.innerHTML = '<div class="big">Señal débil: por debajo del umbral</div><p>Algunos ITAM se fosforilan, pero las fosfatasas (CD45, y CD22 vía SHP-1) ganan el pulso y la señal se extingue. ' + (c3d ? 'Ni siquiera con correceptor llega: hace falta más antígeno.' : 'Prueba a opsonizar el antígeno con C3d: el correceptor baja el umbral unas 1000 veces.') + '</p>';
+    } else {
+      fate.innerHTML = '<div class="big">Silencio: no hay suficiente señal</div><p>Con esa concentración, el entrecruzamiento del BCR no basta para que Lyn fosforile los ITAM de Igα/Igβ de forma sostenida. Sube el antígeno… ' + (c3d ? 'aunque el correceptor ya está ayudando.' : 'u opsonízalo con C3d y observa el atajo.') + '</p>';
+    }
+  }
+  agSlider.addEventListener("input", updateBcr);
+  $("tglC3d").addEventListener("click", function(){
+    c3d = !c3d;
+    setPressed(this, c3d);
+    updateBcr();
+  });
+  updateBcr();
+
+  /* ============ CASES ============ */
+  document.querySelectorAll("[data-case]").forEach(function(group){
+    var fb = group.parentElement.querySelector(".fb");
+    group.querySelectorAll(".opt").forEach(function(opt){
+      opt.addEventListener("click", function(){
+        group.querySelectorAll(".opt").forEach(function(o){
+          o.disabled = true;
+          if(o.hasAttribute("data-ok")) o.classList.add("right");
+        });
+        if(!opt.hasAttribute("data-ok")) opt.classList.add("wrong");
+        if(fb) fb.classList.add("show");
+      });
+    });
+  });
+
+  /* ============ QUIZ ============ */
+  var quiz = [
+    {
+      q:"¿Cuántos motivos ITAM tiene en total un complejo TCR–CD3?",
+      opts:["2, uno por cadena ζ","4, uno por cada cadena CD3","10: γ, δ y dos ε aportan 1 cada uno, y cada ζ aporta 3","Ninguno: los ITAM son del BCR"],
+      ok:2,
+      fb:"10 ITAM (1+1+2+6). Esa redundancia es la primera amplificación de la señal: un solo complejo puede reclutar muchas moléculas de ZAP-70."
+    },
+    {
+      q:"ZAP-70 se recluta a la membrana porque sus dos dominios SH2 en tándem reconocen…",
+      opts:["El DAG de la membrana","Un ITAM de ζ doblemente fosforilado en tirosina","La cola citoplásmica de CD28","El Ca²⁺ liberado del retículo"],
+      ok:1,
+      fb:"Los SH2 en tándem de ZAP-70 encajan con las dos tirosinas fosforiladas de un mismo ITAM de ζ; después, Lck fosforila y activa a ZAP-70."
+    },
+    {
+      q:"PLC-γ1 corta PIP₂ y produce dos segundos mensajeros. ¿Cuáles?",
+      opts:["AMPc y prostaglandina E₂","IP₃ y DAG","PIP₃ y óxido nítrico","Ceramida y esfingosina"],
+      ok:1,
+      fb:"IP₃ libera Ca²⁺ del retículo (→ calcineurina → NFAT) y el DAG activa PKC-θ (→ NF-κB) y RasGRP (→ Ras → AP-1). Un solo corte, tres ramas."
+    },
+    {
+      q:"La tacrolimus y la ciclosporina previenen el rechazo de trasplantes porque…",
+      opts:["Bloquean el canal CRAC ORAI1","Inhiben la calcineurina y NFAT no puede desfosforilarse","Destruyen LAT en el proteasoma","Imitan a CTLA-4 en la superficie"],
+      ok:1,
+      fb:"Ambos fármacos inhiben la fosfatasa calcineurina: NFAT queda fosforilado en el citoplasma, no entra al núcleo y no hay transcripción de IL2."
+    },
+    {
+      q:"Un linfocito T recibe señal del TCR con NFAT activo pero sin AP-1 (por ejemplo, si falla la vía Ras). El resultado esperado es…",
+      opts:["Expansión clonal máxima","Anergia: NFAT sin AP-1 enciende el programa de desactivación","Muerte inmediata por apoptosis","Conversión a linfocito B"],
+      ok:1,
+      fb:"NFAT necesita a AP-1 como socio para el programa de activación; en solitario se asocia a otros factores y transcribe genes de anergia (Cbl-b, GRAIL, DGK-α)."
+    },
+    {
+      q:"El antígeno llega opsonizado con C3d. En el linfocito B, eso activa el correceptor CD19–CD21–CD81 y…",
+      opts:["Bloquea por completo al BCR","Baja el umbral de antígeno necesario hasta ~1000 veces","Convierte la respuesta en T-independiente tipo 1","Desfosforila los ITAM de Igα/Igβ"],
+      ok:1,
+      fb:"CD21 (CR2) reconoce C3d y acerca CD19 al BCR; la fosforilación de CD19 recluta PI3K y amplifica la señal, reduciendo drásticamente el antígeno necesario."
+    }
+  ];
+  var qi = 0, qScore = 0, qAnswered = false;
+  var quizBody = $("quizBody");
+  function renderQuiz(){
+    qAnswered = false;
+    $("qBarFill").style.width = (qi / quiz.length * 100) + "%";
+    if(qi >= quiz.length){
+      var msg = qScore === quiz.length ? "Dominas la cascada de principio a fin." :
+                qScore >= 4 ? "Muy bien: la arquitectura de la señal ya es tuya." :
+                qScore >= 2 ? "Buen comienzo: repasa el simulador rompiendo la cascada paso a paso." :
+                              "Vuelve al simulador y apaga piezas una a una: es la forma más rápida de fijar el mapa.";
+      quizBody.innerHTML = '<p class="score">' + qScore + ' / ' + quiz.length + '</p><p>' + msg + '</p><button class="nextbtn" type="button" id="qRestart">Repetir el quiz</button>';
+      $("qRestart").addEventListener("click", function(){ qi = 0; qScore = 0; renderQuiz(); });
+      return;
+    }
+    var item = quiz[qi];
+    var html = '<h3>' + (qi + 1) + '. ' + item.q + '</h3><div class="qopts">';
+    item.opts.forEach(function(o, i){ html += '<button class="opt" type="button" data-i="' + i + '">' + o + '</button>'; });
+    html += '</div><p class="fb" id="qFb"></p><button class="nextbtn hidden" type="button" id="qNext">' + (qi === quiz.length - 1 ? "Ver resultado" : "Siguiente pregunta") + '</button>';
+    quizBody.innerHTML = html;
+    quizBody.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(qAnswered) return;
+        qAnswered = true;
+        var i = parseInt(btn.getAttribute("data-i"), 10);
+        quizBody.querySelectorAll(".opt").forEach(function(b){
+          b.disabled = true;
+          if(parseInt(b.getAttribute("data-i"), 10) === item.ok) b.classList.add("right");
+        });
+        if(i === item.ok){ qScore++; } else { btn.classList.add("wrong"); }
+        var fb = $("qFb");
+        fb.innerHTML = (i === item.ok ? "<b>Correcto.</b> " : "<b>No exactamente.</b> ") + item.fb;
+        fb.classList.add("show");
+        $("qNext").classList.remove("hidden");
+      });
+    });
+    $("qNext").addEventListener("click", function(){ qi++; renderQuiz(); });
+  }
+  renderQuiz();
+
+  resetSim();
+})();
+</script>
+</body>
+</html>

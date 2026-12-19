@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rechazo de trasplante en el tiempo — Inmuno Interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+  --c1:#e14b3a; --c1-soft:#fdecea;
+  --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+  --c3:#6d4bd8; --c3-soft:#efeafd;
+  --c4:#078475; --c4-soft:#e0f4f1;
+  --radius:18px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+    --accent:#ffffff;
+    --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;line-height:1.1;margin:0}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.area-bar{margin-top:22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.area-bar .area-label{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.area-bar .area-name{font-family:"Archivo",sans-serif;font-size:1.35rem;font-weight:900;line-height:1}
+.area-bar .area-desc{font-size:.9rem;color:var(--muted);width:100%;margin:2px 0 0}
+.hero{background:var(--navy);color:#ffffff;margin:22px calc(50% - 50vw) 0;padding:42px calc(50vw - 50%) 36px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--yellow);color:#101c2c;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin:18px 0 14px;color:#ffffff}
+.hero h1 em{display:block;font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;color:var(--yellow)}
+.lede{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#d6e2ef;max-width:44em;margin:0}
+.lede strong{color:#ffffff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:#182a40;border:1px solid #35506e;color:#ffffff;border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600}
+.chip b{color:var(--yellow)}
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.sec-num{font-family:"Manrope",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:900;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);max-width:46em;margin:4px 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.tl-stage{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.tl-stage{grid-template-columns:1fr}}
+.kidney-box{text-align:center}
+.kidney-box svg{width:170px;max-width:60vw;height:auto}
+.kidney-cap{font-size:.85rem;color:var(--muted);margin-top:6px}
+.tl-clock{font-family:"Archivo",sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
+.tl-phase{display:inline-block;font-weight:800;font-size:.82rem;padding:5px 12px;border-radius:999px;margin:8px 0;border:1px solid var(--line)}
+.phase-hiper{background:var(--c1-soft);color:var(--c1)} .phase-agudo{background:var(--c2-soft);color:var(--c2)}
+.phase-cron{background:var(--c3-soft);color:var(--c3)} .phase-ok{background:var(--c4-soft);color:var(--c4)}
+input[type=range]{width:100%;accent-color:var(--accent);height:2.4rem}
+.tl-marks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-top:-4px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#ffffff;border-radius:999px;padding:9px 20px;font-weight:700}
+@media (prefers-color-scheme: dark){.btn{color:#101c2c}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:active{transform:scale(.98)}
+.tl-events{display:grid;gap:8px;margin-top:14px}
+.tl-ev{border-left:5px solid var(--line);background:var(--surface2);border-radius:0 12px 12px 0;padding:9px 13px;font-size:.92rem;opacity:.45;transition:.3s}
+.tl-ev.on{opacity:1;border-left-color:var(--c4)}
+.tl-ev b{display:block;font-size:.95rem}
+.rej{border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--surface)}
+.grid3 .rej:nth-child(1){border-top:6px solid var(--c1)}
+.grid3 .rej:nth-child(2){border-top:6px solid var(--c2-fill)}
+.grid3 .rej:nth-child(3){border-top:6px solid var(--c3)}
+.rej h3{font-size:1.3rem;font-weight:800;margin:6px 0 4px}
+.rej .when{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;font-weight:700}
+.rej ul{margin:8px 0 0;padding-left:18px;font-size:.93rem}
+.rej li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag-red{background:var(--c1-soft);color:var(--c1)} .tag-amber{background:var(--c2-soft);color:var(--c2)} .tag-violet{background:var(--c3-soft);color:var(--c3)}
+.hla-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media(max-width:560px){.hla-slots{grid-template-columns:1fr}}
+.locus{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px}
+.locus h4{margin:0 0 8px;font-size:.9rem;font-family:"Manrope",sans-serif;font-weight:800}
+.locus h4 span{color:var(--c4)}
+.slot{border:2px dashed var(--muted);border-radius:12px;min-height:52px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-weight:700;background:var(--surface);margin-top:8px;padding:6px;text-align:center;font-size:.9rem}
+.slot.filled{border-style:solid}
+.slot.match{border-color:var(--c4);background:var(--c4-soft)}
+.slot.miss{border-color:var(--c1);background:var(--c1-soft)}
+.slot.over{outline:3px solid var(--accent)}
+.pool{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;min-height:56px}
+.allele{background:var(--accent);color:#ffffff;border:1px solid var(--accent);border-radius:999px;padding:10px 16px;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:.92rem;touch-action:none}
+@media (prefers-color-scheme: dark){.allele{color:#101c2c}}
+.allele:active{cursor:grabbing}
+.allele.sel{outline:3px solid var(--c2-fill)}
+.meter{height:20px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.meter>i{display:block;height:100%;width:0%;background:var(--c4);transition:width .5s}
+.score-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700;margin-top:10px}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:fit-content;max-width:100%;background:var(--surface)}
+.seg button{border:none;background:var(--surface);color:var(--ink);padding:10px 18px;font-weight:800;flex:1}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#ffffff}
+@media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#101c2c}}
+.allo-stage{margin-top:16px}
+.allo-svg{width:100%;height:auto;background:var(--surface2);border:1px solid var(--line);border-radius:20px}
+.flow-step{display:flex;gap:12px;margin-top:12px;align-items:flex-start}
+.flow-step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#ffffff;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.flow-step .n{color:#101c2c}}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+.slider-row{margin:14px 0}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.slider-row label output{font-family:ui-monospace,Menlo,monospace;color:var(--c4);font-weight:700}
+.slider-row p{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.risk-bars{display:grid;gap:12px;margin-top:6px}
+.rbar label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;margin-bottom:4px}
+.rbar .meter>i.r-red{background:var(--c1)} .rbar .meter>i.r-amber{background:var(--c2-fill)} .rbar .meter>i.r-violet{background:var(--c3)}
+.verdict{margin-top:16px;border-radius:20px;border:1px solid var(--line);padding:14px 16px;font-weight:600;background:var(--c4-soft)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+.case h3{font-size:1.12rem;font-family:"Archivo",sans-serif;font-weight:800}
+.case p{font-size:.96rem}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px;font-weight:600;color:var(--ink)}
+.opt.correct{border-color:var(--c4);background:var(--c4-soft)}
+.opt.wrong{border-color:var(--c1);background:var(--c1-soft)}
+.feedback{display:none;margin-top:12px;border-radius:14px;padding:12px 14px;font-size:.93rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--c4-soft)} .feedback.bad{background:var(--c1-soft)}
+.progress{font-family:"Manrope",sans-serif;font-weight:800;color:var(--c4)}
+.idea{display:flex;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.idea:last-child{border-bottom:none}
+.idea .n{flex:0 0 34px;height:34px;border-radius:10px;background:var(--accent);color:#ffffff;font-family:ui-monospace,Menlo,monospace;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.idea .n{color:#101c2c}}
+footer{background:var(--navy);color:#cbd8e6;margin:52px calc(50% - 50vw) -56px;padding:26px calc(50vw - 50%) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.88rem}
+footer strong{color:#ffffff}
+.small{font-size:.86rem;color:var(--muted)}
+.kbd-note{background:var(--c2-soft);border:1px solid var(--line);border-radius:18px;padding:11px 14px;font-size:.9rem;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="area-bar" aria-label="Área a la que pertenece este capítulo">
+  <span class="area-label">Área</span>
+  <span class="area-name">Inmuno Interactiva</span>
+  <p class="area-desc">Este capítulo forma parte de <strong>Inmuno Interactiva</strong>, el área que reúne todos los capítulos y aplicaciones de inmunología.</p>
+</div>
+
+<header class="hero">
+  <span class="badge">Inmuno Interactiva · Janeway · Cap. 13</span>
+  <h1>Rechazo de trasplante <em>en el tiempo</em></h1>
+  <p class="lede">Un injerto no se rechaza de una sola manera: se rechaza <strong>distinto según el reloj</strong>. En minutos actúan anticuerpos que ya existían; en semanas, linfocitos T que reconocen lo ajeno; en años, una respuesta indirecta que va estrangulando los vasos. Recorre la línea de tiempo, empareja HLA con tus manos y aprende a leer el reloj del mecanismo — como lo organiza el Capítulo 13 de <em>Janeway's Immunobiology</em> (10.ª ed.): <em>Autoimmunity and Transplantation</em>.</p>
+  <div class="chips">
+    <span class="chip">⏱ <b>3</b> tipos de rechazo</span>
+    <span class="chip">🧬 Matching <b>HLA-A · B · DR</b></span>
+    <span class="chip">🔀 Alorreconocimiento <b>directo e indirecto</b></span>
+    <span class="chip">🎯 <b>4</b> casos clínicos</span>
+  </div>
+</header>
+
+<!-- 1 TIMELINE -->
+<section id="tiempo">
+  <div class="sec-head"><span class="sec-num">01</span><h2>El reloj del rechazo</h2></div>
+  <p class="sec-sub">Mueve el control (o pulsa ▶ Reproducir) desde el momento del trasplante hasta 10 años después. Observa cómo cambia el injerto renal y qué mecanismo domina en cada ventana de tiempo. La escala es logarítmica: los primeros minutos pesan tanto como los últimos años.</p>
+  <div class="card">
+    <div class="tl-stage">
+      <div class="kidney-box">
+        <svg viewBox="0 0 200 210" role="img" aria-label="Ilustración de un riñón trasplantado cuyo color refleja su estado">
+          <path id="kidneyBody" d="M118 18 C160 30 178 70 172 112 C166 156 138 192 96 194 C58 196 30 168 34 128 C37 96 58 84 56 58 C54 32 82 8 118 18 Z" fill="#c0392b"/>
+          <path d="M62 62 C48 84 50 128 66 156" stroke="rgba(0,0,0,.25)" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path id="vessel" d="M150 96 C176 108 186 128 184 152" stroke="#7d3c98" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <g id="thrombi" opacity="0">
+            <circle cx="90" cy="70" r="9" fill="#4a1025"/><circle cx="128" cy="120" r="11" fill="#4a1025"/><circle cx="84" cy="140" r="7" fill="#4a1025"/>
+          </g>
+          <g id="infiltrate" opacity="0" fill="#f5b041">
+            <circle cx="80" cy="60" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="95" cy="110" r="5"/><circle cx="135" cy="145" r="5"/><circle cx="70" cy="120" r="5"/><circle cx="115" cy="165" r="5"/>
+          </g>
+          <path id="fibrosis" d="M55 95 C85 80 130 88 158 105 M52 140 C88 126 128 132 160 148" stroke="rgba(240,240,240,.75)" stroke-width="6" fill="none" opacity="0" stroke-linecap="round"/>
+        </svg>
+        <div class="kidney-cap" id="kidneyCap">Injerto recién perfundido: rosado y funcionante.</div>
+      </div>
+      <div>
+        <div class="tl-clock" id="tlClock">t = 0 · momento del trasplante</div>
+        <div><span class="tl-phase phase-ok" id="tlPhase">Sin rechazo</span></div>
+        <p id="tlText" style="margin:6px 0 0">Se restablece el flujo sanguíneo. Si el receptor ya traía anticuerpos contra este donante, el desastre puede empezar <strong>ahora mismo</strong>.</p>
+        <div class="tl-events" id="tlEvents"></div>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <input type="range" id="tlRange" min="0" max="1000" value="0" aria-label="Tiempo desde el trasplante, escala logarítmica de minutos a 10 años">
+      <div class="tl-marks"><span>0 min</span><span>1 h</span><span>24 h</span><span>1 sem</span><span>1 mes</span><span>6 meses</span><span>1 año</span><span>10 años</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" id="tlPlay" type="button">▶ Reproducir la línea de tiempo</button>
+        <button class="btn ghost" id="tlReset" type="button">↺ Volver a t = 0</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 THREE REJECTIONS -->
+<section id="tipos">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Los tres rechazos, lado a lado</h2></div>
+  <p class="sec-sub">Janeway los distingue por <strong>tiempo, efector y blanco</strong>. Memoriza esa tripleta y podrás clasificar casi cualquier caso de examen.</p>
+  <div class="grid3">
+    <article class="rej">
+      <span class="tag tag-red">Hiperagudo</span>
+      <h3>Minutos a horas</h3>
+      <div class="when" style="color:var(--red)">ANTICUERPOS PREFORMADOS</div>
+      <ul>
+        <li><b>Efector:</b> IgG/IgM del receptor que <em>ya existían</em> antes del trasplante: anti-ABO o anti-HLA (por embarazo, transfusiones o un trasplante previo).</li>
+        <li><b>Mecanismo:</b> se unen al endotelio del injerto → complemento → trombosis e infarto del órgano en la mesa de quirófano.</li>
+        <li><b>Aspecto:</b> injerto cianótico, flácido, sin orina.</li>
+        <li><b>Prevención:</b> tipificación ABO y <em>crossmatch</em> (prueba cruzada) antes de trasplantar. Hoy es raro gracias a ello.</li>
+      </ul>
+    </article>
+    <article class="rej">
+      <span class="tag tag-amber">Agudo</span>
+      <h3>Días a meses</h3>
+      <div class="when" style="color:var(--amber)">LINFOCITOS T + ANTICUERPOS NUEVOS</div>
+      <ul>
+        <li><b>Agudo celular:</b> alorreconocimiento <em>directo</em> — T CD8 citotóxicos y CD4 contra el endotelio y el parénquima del injerto.</li>
+        <li><b>Agudo mediado por anticuerpos:</b> anticuerpos anti-donante (DSA) de nueva síntesis + complemento (C4d en biopsia).</li>
+        <li><b>Clínica:</b> fiebre, dolor sobre el injerto, ↑ creatinina.</li>
+        <li><b>Tratamiento:</b> es el blanco de la inmunosupresión de mantenimiento (inhibidores de calcineurina, antiproliferativos, esteroides).</li>
+      </ul>
+    </article>
+    <article class="rej">
+      <span class="tag tag-violet">Crónico</span>
+      <h3>Meses a años</h3>
+      <div class="when" style="color:var(--violet)">VÍA INDIRECTA + FIBROSIS</div>
+      <ul>
+        <li><b>Efector:</b> T CD4 por vía <em>indirecta</em> y DSA persistentes contra el injerto.</li>
+        <li><b>Mecanismo:</b> inflamación vascular continua → proliferación de íntima, estrechamiento arterial y fibrosis intersticial.</li>
+        <li><b>Clínica:</b> deterioro lento e irreversible de la función; el injerto se “apaga” poco a poco.</li>
+        <li><b>Realidad:</b> es la principal causa de pérdida tardía del injerto y el más difícil de tratar.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 3 HLA GAME -->
+<section id="hla">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Manos a la obra: el matching HLA</h2></div>
+  <p class="sec-sub">El receptor ya está tipificado: <span class="mono"><b>HLA-A*02, A*24 · B*07, B*44 · DR*04, DR*15</b></span>. Abajo están los alelos del donante. <strong>Arrastra</strong> cada alelo del donante a su locus correcto (o tócalo y luego toca el hueco) y comprueba cuántas coincidencias logras. En clínica se cuentan los <em>mismatches</em> en A, B y DR (0–6): DR pesa más en el pronóstico, y cada incompatibilidad es un blanco potencial para el rechazo.</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+      <strong>🧬 Alelos del donante — arrástralos a su locus:</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="hlaNew" type="button">🎲 Donante nuevo</button>
+        <button class="btn ghost" id="hlaIdeal" type="button">★ Donante ideal</button>
+        <button class="btn ghost" id="hlaReset" type="button">↺ Reiniciar</button>
+      </div>
+    </div>
+    <div class="pool" id="hlaPool" aria-label="Alelos del donante disponibles"></div>
+    <div class="hla-slots" id="hlaSlots"></div>
+    <div class="meter" aria-hidden="true"><i id="hlaMeter"></i></div>
+    <div class="score-line"><span id="hlaScore">Coincidencias: 0 / 6 · Mismatches: 6</span><span id="hlaVerdict">Coloca los alelos para ver el pronóstico.</span></div>
+    <div class="kbd-note">💡 <b>Idea clave de Janeway:</b> un injerto HLA-idéntico (p. ej., entre gemelos idénticos o hermanos HLA-idénticos) puede aceptarse casi sin inmunosupresión; con 6 mismatches, el sistema inmune ve 6 familias de blancos extraños y el riesgo de rechazo agudo y de pérdida tardía sube de forma marcada.</div>
+  </div>
+</section>
+
+<!-- 4 ALLORECOGNITION -->
+<section id="allo">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Alorreconocimiento: directo vs. indirecto</h2></div>
+  <p class="sec-sub">¿Cómo “ve” el receptor al injerto? Janeway describe dos rutas — y cada una alimenta un tipo de rechazo distinto. Cambia de ruta y sigue el recorrido paso a paso.</p>
+  <div class="seg" role="group" aria-label="Tipo de alorreconocimiento">
+    <button type="button" id="btnDirect" aria-pressed="true">Vía directa</button>
+    <button type="button" id="btnIndirect" aria-pressed="false">Vía indirecta</button>
+  </div>
+  <div class="allo-stage">
+    <svg class="allo-svg" viewBox="0 0 720 240" role="img" aria-label="Diagrama animado del alorreconocimiento">
+      <!-- DIRECT -->
+      <g id="svgDirect">
+        <rect x="20" y="70" width="180" height="100" rx="14" fill="#e08a00" opacity=".22"/>
+        <text x="110" y="60" text-anchor="middle" font-weight="700" fill="currentColor">INJERTO (donante)</text>
+        <circle cx="110" cy="120" r="30" fill="#e08a00"/>
+        <text x="110" y="115" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">APC del</text>
+        <text x="110" y="132" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">donante</text>
+        <rect x="78" y="88" width="64" height="14" rx="7" fill="#fff" opacity=".85"/>
+        <text x="110" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#7a5510">MHC ajeno</text>
+        <circle class="pulse" cx="330" cy="120" r="16" fill="#101c2c"/>
+        <text x="330" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TCR del receptor</text>
+        <line x1="145" y1="120" x2="308" y2="120" stroke="#101c2c" stroke-width="3" stroke-dasharray="7 6"/>
+        <rect x="470" y="70" width="230" height="100" rx="14" fill="#e14b3a" opacity=".16"/>
+        <text x="585" y="60" text-anchor="middle" font-weight="700" fill="currentColor">ATAQUE TEMPRANO</text>
+        <text x="585" y="112" text-anchor="middle" font-size="13" fill="currentColor">T CD8 + CD4 activados</text>
+        <text x="585" y="134" text-anchor="middle" font-size="13" fill="currentColor">→ rechazo agudo celular</text>
+      </g>
+      <!-- INDIRECT -->
+      <g id="svgIndirect" style="display:none">
+        <rect x="20" y="70" width="180" height="100" rx="14" fill="#5b4bc4" opacity=".18"/>
+        <text x="110" y="60" text-anchor="middle" font-weight="700" fill="currentColor">INJERTO (donante)</text>
+        <text x="110" y="112" text-anchor="middle" font-size="13" fill="currentColor">Proteínas del donante</text>
+        <text x="110" y="134" text-anchor="middle" font-size="13" fill="currentColor">liberadas y captadas…</text>
+        <circle cx="330" cy="120" r="30" fill="#5b4bc4"/>
+        <text x="330" y="115" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">APC del</text>
+        <text x="330" y="132" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">receptor</text>
+        <rect x="292" y="82" width="76" height="14" rx="7" fill="#fff" opacity=".85"/>
+        <text x="330" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#3c2f8f">MHC propio</text>
+        <text x="330" y="168" text-anchor="middle" font-size="11" fill="currentColor">péptido = HLA ajeno procesado</text>
+        <line x1="205" y1="120" x2="295" y2="120" stroke="#5b4bc4" stroke-width="3" stroke-dasharray="7 6"/>
+        <rect x="470" y="70" width="230" height="100" rx="14" fill="#5b4bc4" opacity=".14"/>
+        <text x="585" y="60" text-anchor="middle" font-weight="700" fill="currentColor">ATAQUE TARDÍO Y CONTINUO</text>
+        <text x="585" y="112" text-anchor="middle" font-size="13" fill="currentColor">T CD4 → ayuda a B → DSA</text>
+        <text x="585" y="134" text-anchor="middle" font-size="13" fill="currentColor">→ rechazo crónico</text>
+      </g>
+    </svg>
+    <div id="alloSteps"></div>
+  </div>
+</section>
+
+<!-- 5 RISK SIM -->
+<section id="riesgo">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Simulador: ¿qué tan probable es cada rechazo?</h2></div>
+  <p class="sec-sub">Combina los factores que Janeway señala como determinantes — incompatibilidad HLA, sensibilización previa, re-trasplante y adherencia a la inmunosupresión — y mira cómo se reparte el riesgo. Es un modelo didáctico, no una calculadora clínica.</p>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <div class="slider-row">
+          <label>Mismatches HLA (A·B·DR) <output id="oMis">3</output></label>
+          <input type="range" id="rMis" min="0" max="6" step="1" value="3">
+          <p>Más incompatibilidades = más blancos para T y para anticuerpos.</p>
+        </div>
+        <div class="slider-row">
+          <label>Sensibilización (PRA / anticuerpos previos) <output id="oPra">20%</output></label>
+          <input type="range" id="rPra" min="0" max="100" step="5" value="20">
+          <p>Embarazos, transfusiones o trasplantes previos dejan anticuerpos anti-HLA listos.</p>
+        </div>
+        <div class="slider-row">
+          <label>Adherencia a la inmunosupresión <output id="oAdh">90%</output></label>
+          <input type="range" id="rAdh" min="0" max="100" step="5" value="90">
+          <p>Suspender el tratamiento es una causa clásica de rechazo agudo tardío.</p>
+        </div>
+      </div>
+      <div>
+        <div class="risk-bars">
+          <div class="rbar"><label><span>Hiperagudo (min–h)</span><span id="vHip">—</span></label><div class="meter"><i class="r-red" id="bHip"></i></div></div>
+          <div class="rbar"><label><span>Agudo (días–meses)</span><span id="vAgu">—</span></label><div class="meter"><i class="r-amber" id="bAgu"></i></div></div>
+          <div class="rbar"><label><span>Crónico (meses–años)</span><span id="vCro">—</span></label><div class="meter"><i class="r-violet" id="bCro"></i></div></div>
+        </div>
+        <div class="verdict" id="riskVerdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 QUIZ -->
+<section id="casos">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Ponte a prueba: lee el reloj</h2></div>
+  <p class="sec-sub">Cuatro viñetas al estilo de examen. En cada una, el dato que manda es <strong>cuándo</strong> ocurre y <strong>qué efector</strong> actúa. <span class="progress" id="quizScore">Aciertos: 0 / 4</span></p>
+  <div id="quiz"></div>
+</section>
+
+<!-- 7 KEY IDEAS -->
+<section id="ideas">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Ideas que debes llevarte (Cap. 13)</h2></div>
+  <div class="card" style="padding-top:8px;padding-bottom:8px">
+    <div class="idea"><span class="n">1</span><p><b>El tiempo es un dato inmunológico.</b> Minutos = anticuerpos preformados; semanas = T alorreactivos; años = vía indirecta y fibrosis. Ante un injerto que falla, pregunta primero <em>¿cuándo?</em></p></div>
+    <div class="idea"><span class="n">2</span><p><b>El alorreconocimiento directo es único en inmunología:</b> una fracción enorme de los T del receptor (1–10%) reconoce el MHC ajeno intacto sin procesamiento previo. Por eso el rechazo es tan rápido y tan intenso comparado con una respuesta a un patógeno.</p></div>
+    <div class="idea"><span class="n">3</span><p><b>La vía indirecta nunca se apaga:</b> mientras exista el injerto, las APC del receptor seguirán presentando péptidos del donante. Es el motor del rechazo crónico y de los anticuerpos anti-donante (DSA).</p></div>
+    <div class="idea"><span class="n">4</span><p><b>HLA importa, pero no lo es todo:</b> los antígenos menores de histocompatibilidad también provocan rechazo (incluso entre hermanos HLA-idénticos), y por eso casi siempre se necesita inmunosupresión de por vida.</p></div>
+    <div class="idea"><span class="n">5</span><p><b>Prevenir gana a tratar:</b> ABO compatible + crossmatch negativo evitan el hiperagudo; un buen matching y adherencia al tratamiento reducen el agudo y retrasan el crónico.</p></div>
+    <div class="idea"><span class="n">6</span><p><b>Inmunosupresión = equilibrio:</b> bloquear la respuesta anti-injerto (calcineurina → IL-2 → proliferación T) sin dejar al paciente indefenso ante infecciones y cáncer. Ese balance es el arte clínico del trasplante.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Inmuno Interactiva</strong> — área de inmunología · Este capítulo pertenece a Inmuno Interactiva, junto con todos los demás capítulos de inmunología. App alineada con <em>Janeway's Immunobiology</em>, 10.ª edición, Capítulo 13 (<em>Autoimmunity and Transplantation</em>). Contenido con fines educativos; los modelos de riesgo son didácticos y no sustituyen el juicio clínico ni las guías de trasplante vigentes.</p>
+  <p>Hecha para estudiantes de medicina · Omicademy · Inmuno Interactiva</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ============ 1. TIMELINE ============ */
+var range=document.getElementById('tlRange'), clock=document.getElementById('tlClock'),
+    phase=document.getElementById('tlPhase'), text=document.getElementById('tlText'),
+    cap=document.getElementById('kidneyCap'), body=document.getElementById('kidneyBody'),
+    thr=document.getElementById('thrombi'), inf=document.getElementById('infiltrate'),
+    fib=document.getElementById('fibrosis'), evBox=document.getElementById('tlEvents');
+// minutes: 0 .. 10 years (~5.26e6) log scale
+function minutesAt(v){ return Math.pow(10, (v/1000)*Math.log10(5256000+1))-1; }
+function fmtTime(m){
+  if(m<1) return 't = 0 · momento del trasplante';
+  if(m<60) return 't ≈ '+Math.round(m)+' minutos';
+  if(m<1440) return 't ≈ '+(m/60).toFixed(1).replace('.0','')+' horas';
+  if(m<43200) return 't ≈ '+Math.round(m/1440)+' días';
+  if(m<525600) return 't ≈ '+(m/43200).toFixed(1).replace('.0','')+' meses';
+  return 't ≈ '+(m/525600).toFixed(1).replace('.0','')+' años';
+}
+var stages=[
+ {max:0.5, phase:'Sin rechazo', cls:'phase-ok', color:'#c0392b', thr:0, inf:0, fib:0,
+  cap:'Injerto recién perfundido: rosado y funcionante.',
+  txt:'Se restablece el flujo sanguíneo. Si el receptor ya traía anticuerpos contra este donante, el desastre puede empezar <strong>ahora mismo</strong>.'},
+ {max:720, phase:'⚠ RECHAZO HIPERAGUDO', cls:'phase-hiper', color:'#5b2333', thr:1, inf:0, fib:0,
+  cap:'El injerto se torna cianótico y moteado: trombosis masiva.',
+  txt:'Los <strong>anticuerpos preformados</strong> (anti-ABO / anti-HLA) se fijan al endotelio, activan el complemento y disparan la coagulación. El órgano se infarta en minutos. Solo se evita <em>antes</em>: ABO compatible y crossmatch negativo.'},
+ {max:20160, phase:'Ventana de calma vigilada', cls:'phase-ok', color:'#c0392b', thr:0, inf:.25, fib:0,
+  cap:'Injerto funcionante bajo inmunosupresión.',
+  txt:'Las APC del donante que viajaron con el órgano (“leucocitos pasajeros”) migran a los ganglios del receptor y empiezan a presentar su MHC ajeno: la <strong>vía directa</strong> está despertando a los T alorreactivos.'},
+ {max:129600, phase:'⚠ RECHAZO AGUDO', cls:'phase-agudo', color:'#a93226', thr:0, inf:1, fib:0,
+  cap:'Infiltrado linfocitario denso: el parénquima está bajo ataque.',
+  txt:'<strong>T CD8 y CD4 alorreactivos</strong> infiltran el injerto (agudo celular); si además aparecen <strong>DSA nuevos</strong>, hay rechazo mediado por anticuerpos. Sube la creatinina. Es la ventana clásica: días a los primeros meses.'},
+ {max:1051200, phase:'Transición a lo crónico', cls:'phase-cron', color:'#922b21', thr:0, inf:.45, fib:.5,
+  cap:'Empieza la fibrosis: el daño se vuelve estructural.',
+  txt:'La <strong>vía indirecta</strong> toma el relevo: las APC del receptor presentan péptidos del donante de forma continua. Inflamación vascular de bajo grado, DSA persistentes y primeros puentes de fibrosis.'},
+ {max:1e12, phase:'⚠ RECHAZO CRÓNICO', cls:'phase-cron', color:'#6e2c3f', thr:0, inf:.3, fib:1,
+  cap:'Arterias estrechadas y tejido fibrótico: función en declive.',
+  txt:'Años de ataque indirecto = <strong>vasculopatía del injerto</strong> y fibrosis intersticial. La función cae de forma lenta e irreversible: es la principal causa de pérdida tardía del trasplante.'}
+];
+var events=[
+ {at:1, t:'Minutos — Crossmatch olvidado = catástrofe', d:'Con anticuerpos preformados, el hiperagudo ocurre en la propia mesa quirúrgica.'},
+ {at:2880, t:'Día 2–7 — Leucocitos pasajeros en acción', d:'Las APC del donante activan T del receptor por vía directa en los ganglios.'},
+ {at:20160, t:'Semana 2–12 — Pico del rechazo agudo celular', d:'La ventana de mayor riesgo si la inmunosupresión es insuficiente.'},
+ {at:259200, t:'Mes 6 — Pueden aparecer DSA de novo', d:'Marca de rechazo mediado por anticuerpos y puente hacia lo crónico.'},
+ {at:1576800, t:'Año 3+ — Vasculopatía y fibrosis dominan', d:'El rechazo crónico se convierte en la amenaza principal.'}
+];
+events.forEach(function(e){
+  var div=document.createElement('div'); div.className='tl-ev'; div.dataset.at=e.at;
+  div.innerHTML='<b>'+e.t+'</b>'+e.d; evBox.appendChild(div);
+});
+function renderTL(){
+  var m=minutesAt(parseFloat(range.value)), s=stages[stages.length-1];
+  for(var i=0;i<stages.length;i++){ if(m<=stages[i].max){ s=stages[i]; break; } }
+  clock.textContent=fmtTime(m);
+  phase.textContent=s.phase; phase.className='tl-phase '+s.cls;
+  text.innerHTML=s.txt; cap.textContent=s.cap;
+  body.setAttribute('fill',s.color);
+  thr.setAttribute('opacity',s.thr); inf.setAttribute('opacity',s.inf); fib.setAttribute('opacity',s.fib);
+  var evs=evBox.children;
+  for(var j=0;j<evs.length;j++){ evs[j].classList.toggle('on', m>=parseFloat(evs[j].dataset.at)); }
+}
+range.addEventListener('input',renderTL); renderTL();
+var playing=false, raf=null;
+var playBtn=document.getElementById('tlPlay');
+function step(){
+  if(!playing) return;
+  var v=parseFloat(range.value)+3.2;
+  if(v>=1000){ v=1000; stopPlay(); }
+  range.value=v; renderTL();
+  if(playing) raf=requestAnimationFrame(step);
+}
+function stopPlay(){ playing=false; playBtn.textContent='▶ Reproducir la línea de tiempo'; if(raf)cancelAnimationFrame(raf); }
+playBtn.addEventListener('click',function(){
+  if(playing){ stopPlay(); return; }
+  if(parseFloat(range.value)>=1000) range.value=0;
+  playing=true; playBtn.textContent='⏸ Pausar'; raf=requestAnimationFrame(step);
+});
+document.getElementById('tlReset').addEventListener('click',function(){ stopPlay(); range.value=0; renderTL(); });
+
+/* ============ 2. HLA GAME ============ */
+var RECEPTOR={A:['A*02','A*24'], B:['B*07','B*44'], DR:['DR*04','DR*15']};
+var POOLS={A:['A*01','A*02','A*03','A*11','A*24','A*68'],
+           B:['B*07','B*08','B*35','B*44','B*51','B*57'],
+           DR:['DR*01','DR*04','DR*07','DR*11','DR*13','DR*15']};
+var slotsBox=document.getElementById('hlaSlots'), pool=document.getElementById('hlaPool');
+var slotState={}; // slotId -> allele or null
+var selected=null;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function buildSlots(){
+  slotsBox.innerHTML=''; slotState={};
+  ['A','B','DR'].forEach(function(loc){
+    var wrap=document.createElement('div'); wrap.className='locus';
+    wrap.innerHTML='<h4>Locus <span>HLA-'+loc+'</span> · receptor: '+RECEPTOR[loc].join(' / ')+'</h4>';
+    RECEPTOR[loc].forEach(function(rec,i){
+      var id=loc+i;
+      slotState[id]=null;
+      var s=document.createElement('div'); s.className='slot'; s.id='slot-'+id;
+      s.dataset.locus=loc; s.dataset.receptor=rec; s.textContent='Suelta aquí un HLA-'+loc;
+      s.addEventListener('dragover',function(e){ e.preventDefault(); s.classList.add('over'); });
+      s.addEventListener('dragleave',function(){ s.classList.remove('over'); });
+      s.addEventListener('drop',function(e){ e.preventDefault(); s.classList.remove('over'); var al=e.dataTransfer.getData('text/plain'); placeAllele(id,al); });
+      s.addEventListener('click',function(){ if(selected) placeAllele(id,selected); });
+      wrap.appendChild(s);
+    });
+    slotsBox.appendChild(wrap);
+  });
+}
+function makeDonor(ideal){
+  pool.innerHTML='';
+  var alleles=[];
+  ['A','B','DR'].forEach(function(loc){
+    var picks;
+    if(ideal){ picks=RECEPTOR[loc].slice(); }
+    else{
+      var others=POOLS[loc].filter(function(x){ return RECEPTOR[loc].indexOf(x)<0; });
+      var nMatch=Math.floor(Math.random()*3); // 0-2 matches per locus
+      picks=shuffle(RECEPTOR[loc].slice()).slice(0,nMatch).concat(shuffle(others.slice()).slice(0,2-nMatch));
+    }
+    picks.forEach(function(al){ alleles.push({al:al, loc:loc}); });
+  });
+  shuffle(alleles).forEach(function(o){
+    var b=document.createElement('button'); b.type='button'; b.className='allele'; b.textContent=o.al;
+    b.draggable=true; b.dataset.allele=o.al; b.dataset.locus=o.loc;
+    b.addEventListener('dragstart',function(e){ e.dataTransfer.setData('text/plain',o.al); });
+    b.addEventListener('click',function(){
+      if(selected===o.al){ selected=null; b.classList.remove('sel'); }
+      else{ selected=o.al; var all=pool.querySelectorAll('.allele'); for(var i=0;i<all.length;i++)all[i].classList.remove('sel'); b.classList.add('sel'); }
+    });
+    pool.appendChild(b);
+  });
+}
+function placeAllele(slotId, allele){
+  if(!allele) return;
+  var slot=document.getElementById('slot-'+slotId);
+  if(slot.dataset.locus !== allele.split('*')[0].replace('DR','DR')) { /* locus check below */ }
+  var alleleLocus = allele.indexOf('DR')===0 ? 'DR' : allele.charAt(0);
+  if(alleleLocus !== slot.dataset.locus){ flash(slot); return; }
+  // return previous allele in this slot to pool visibility: simply allow reuse check
+  // remove allele button from pool
+  var btns=pool.querySelectorAll('.allele'), removed=null;
+  for(var i=0;i<btns.length;i++){ if(btns[i].dataset.allele===allele && !removed){ removed=btns[i]; } }
+  // if slot had an allele, restore it to pool
+  if(slotState[slotId]){ addToPool(slotState[slotId]); }
+  if(removed) removed.remove();
+  slotState[slotId]=allele; selected=null;
+  updateSlot(slotId); scoreHLA();
+}
+function addToPool(allele){
+  var loc = allele.indexOf('DR')===0 ? 'DR' : allele.charAt(0);
+  var b=document.createElement('button'); b.type='button'; b.className='allele'; b.textContent=allele;
+  b.draggable=true; b.dataset.allele=allele; b.dataset.locus=loc;
+  b.addEventListener('dragstart',function(e){ e.dataTransfer.setData('text/plain',allele); });
+  b.addEventListener('click',function(){
+    if(selected===allele){ selected=null; b.classList.remove('sel'); }
+    else{ selected=allele; var all=pool.querySelectorAll('.allele'); for(var i=0;i<all.length;i++)all[i].classList.remove('sel'); b.classList.add('sel'); }
+  });
+  pool.appendChild(b);
+}
+function flash(slot){ slot.style.outline='3px solid var(--red)'; setTimeout(function(){ slot.style.outline=''; },450); }
+function updateSlot(slotId){
+  var slot=document.getElementById('slot-'+slotId), al=slotState[slotId];
+  slot.classList.remove('match','miss');
+  if(!al){ slot.textContent='Suelta aquí un HLA-'+slot.dataset.locus; slot.classList.remove('filled'); return; }
+  var isMatch = RECEPTOR[slot.dataset.locus].indexOf(al)>=0;
+  slot.textContent=al+(isMatch?' ✓ coincide':' ✗ mismatch');
+  slot.classList.add('filled', isMatch?'match':'miss');
+}
+function scoreHLA(){
+  var matches=0, placed=0;
+  Object.keys(slotState).forEach(function(id){
+    var al=slotState[id]; if(!al) return; placed++;
+    var loc=document.getElementById('slot-'+id).dataset.locus;
+    if(RECEPTOR[loc].indexOf(al)>=0) matches++;
+  });
+  var mism=6-matches;
+  document.getElementById('hlaMeter').style.width=(matches/6*100)+'%';
+  document.getElementById('hlaScore').textContent='Coincidencias: '+matches+' / 6 · Mismatches: '+mism+(placed<6?' · (faltan '+(6-placed)+' por colocar)':'');
+  var v=document.getElementById('hlaVerdict');
+  if(placed<6){ v.textContent='Sigue colocando alelos…'; return; }
+  if(mism===0) v.textContent='🏆 0 mismatches: compatibilidad excelente, el escenario de menor riesgo.';
+  else if(mism<=2) v.textContent='✅ Buen matching ('+mism+' mismatches): riesgo bajo-moderado de rechazo.';
+  else if(mism<=4) v.textContent='⚠️ Matching intermedio ('+mism+' mismatches): inmunosupresión plena y vigilancia estrecha.';
+  else v.textContent='🚨 Matching pobre ('+mism+' mismatches): alto riesgo de rechazo agudo y de DSA; valorar si hay mejor donante.';
+}
+document.getElementById('hlaNew').addEventListener('click',function(){ buildSlots(); makeDonor(false); scoreHLA(); });
+document.getElementById('hlaIdeal').addEventListener('click',function(){ buildSlots(); makeDonor(true); scoreHLA(); });
+document.getElementById('hlaReset').addEventListener('click',function(){ buildSlots(); makeDonor(false); scoreHLA(); });
+buildSlots(); makeDonor(false); scoreHLA();
+
+/* ============ 3. ALLORECOGNITION ============ */
+var stepsData={
+ direct:[
+  'Las APC del <b>donante</b> viajan con el injerto (leucocitos pasajeros) hasta los ganglios linfáticos del receptor.',
+  'Presentan su <b>MHC ajeno intacto</b> directamente al TCR: sin procesar, sin MHC propio de por medio.',
+  'Una fracción altísima de T responde (1–10% del repertorio) → expansión clonal explosiva.',
+  'Resultado dominante: <b>rechazo agudo celular</b> en días-semanas. Con el tiempo las APC del donante mueren y esta vía se agota.'
+ ],
+ indirect:[
+  'Las proteínas del donante (incluido su HLA desprendido) son captadas por las <b>APC del propio receptor</b>.',
+  'La APC del receptor las procesa y presenta <b>péptidos ajenos en su MHC propio</b> — como si fuera un patógeno cualquiera.',
+  'Responden T CD4 “convencionales”, que dan ayuda a linfocitos B para fabricar <b>anticuerpos anti-donante (DSA)</b>.',
+  'Resultado dominante: daño vascular continuo → <b>rechazo crónico</b>. Esta vía nunca se agota mientras exista el injerto.'
+ ]};
+var stepsBox=document.getElementById('alloSteps');
+function setAllo(mode){
+  document.getElementById('btnDirect').setAttribute('aria-pressed', mode==='direct');
+  document.getElementById('btnIndirect').setAttribute('aria-pressed', mode==='indirect');
+  document.getElementById('svgDirect').style.display = mode==='direct'?'':'none';
+  document.getElementById('svgIndirect').style.display = mode==='indirect'?'':'none';
+  stepsBox.innerHTML='';
+  stepsData[mode].forEach(function(s,i){
+    var d=document.createElement('div'); d.className='flow-step';
+    d.innerHTML='<span class="n">'+(i+1)+'</span><p style="margin:2px 0">'+s+'</p>';
+    stepsBox.appendChild(d);
+  });
+}
+document.getElementById('btnDirect').addEventListener('click',function(){ setAllo('direct'); });
+document.getElementById('btnIndirect').addEventListener('click',function(){ setAllo('indirect'); });
+setAllo('direct');
+
+/* ============ 4. RISK SIM ============ */
+function clamp(x){ return Math.max(2, Math.min(96, Math.round(x))); }
+function calcRisk(){
+  var mis=parseFloat(document.getElementById('rMis').value),
+      pra=parseFloat(document.getElementById('rPra').value),
+      adh=parseFloat(document.getElementById('rAdh').value);
+  document.getElementById('oMis').textContent=mis;
+  document.getElementById('oPra').textContent=pra+'%';
+  document.getElementById('oAdh').textContent=adh+'%';
+  var hip=clamp(pra*0.85 + (pra>70?10:0));
+  var agu=clamp(12 + mis*9 + pra*0.25 + (100-adh)*0.55);
+  var cro=clamp(10 + mis*7 + pra*0.3 + (100-adh)*0.35);
+  document.getElementById('bHip').style.width=hip+'%';
+  document.getElementById('bAgu').style.width=agu+'%';
+  document.getElementById('bCro').style.width=cro+'%';
+  document.getElementById('vHip').textContent=hip+'%';
+  document.getElementById('vAgu').textContent=agu+'%';
+  document.getElementById('vCro').textContent=cro+'%';
+  var msg;
+  if(pra>=70) msg='🔴 Paciente <b>hipersensibilizado</b>: el peligro inmediato es el hiperagudo. Crossmatch estricto, posible desensibilización y búsqueda de donante compatible antes que cualquier otra cosa.';
+  else if(adh<60) msg='🟠 El factor que más pesa aquí es la <b>falta de adherencia</b>: dispara el rechazo agudo tardío y abre la puerta al crónico. Educación y simplificar el esquema valen tanto como otro fármaco.';
+  else if(mis>=5) msg='🟡 Con <b>'+mis+' mismatches</b>, el riesgo agudo y crónico sube aunque todo lo demás vaya bien: inmunosupresión completa y monitorización de DSA.';
+  else msg='🟢 Perfil favorable: buen matching, baja sensibilización y buena adherencia. Aun así, la vía indirecta mantiene un riesgo crónico basal de por vida.';
+  document.getElementById('riskVerdict').innerHTML=msg;
+}
+['rMis','rPra','rAdh'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcRisk); });
+calcRisk();
+
+/* ============ 5. QUIZ ============ */
+var cases=[
+ {t:'Caso 1 · En el quirófano', p:'A los 20 minutos de desclampar, el riñón trasplantado se vuelve cianótico, moteado y deja de producir orina. La receptora había tenido 3 embarazos y múltiples transfusiones.',
+  opts:['Rechazo hiperagudo','Rechazo agudo celular','Rechazo crónico','Infección del injerto'], a:0,
+  why:'<b>Hiperagudo.</b> Tiempo (minutos) + anticuerpos preformados por sensibilización previa (embarazos/transfusiones) que atacan el endotelio y trombosan el injerto. Se previene con crossmatch, no se trata: hay que retirar el órgano.'},
+ {t:'Caso 2 · Día 18 postrasplante', p:'Fiebre, dolor sobre el injerto y creatinina que sube de 1.1 a 2.3 mg/dL. La biopsia muestra infiltrado linfocitario denso con tubulitis, sin C4d.',
+  opts:['Rechazo hiperagudo','Rechazo agudo celular','Rechazo crónico','Nefrotoxicidad por fármacos'], a:1,
+  why:'<b>Agudo celular.</b> Ventana de semanas + infiltrado de linfocitos T (vía directa) atacando túbulos y endotelio. Responde a pulsos de esteroides y ajuste de la inmunosupresión.'},
+ {t:'Caso 3 · Cuatro años después', p:'Trasplantado renal con deterioro progresivo de la función en 2 años. Biopsia: fibrosis intersticial, atrofia tubular y arterias con íntima engrosada que estrecha la luz. DSA positivos persistentes.',
+  opts:['Rechazo hiperagudo','Rechazo agudo celular','Rechazo crónico','Recurrencia de la enfermedad original'], a:2,
+  why:'<b>Crónico.</b> Curso de años + vasculopatía y fibrosis: la firma de la vía indirecta y los DSA mantenidos. Es irreversible; la estrategia es prevenirlo desde el inicio (matching, adherencia, control de DSA).'},
+ {t:'Caso 4 · Semana 6, con un giro', p:'Sube la creatinina. La biopsia muestra inflamación de capilares peritubulares con depósito de C4d y en sangre aparecen anticuerpos anti-HLA del donante que no existían antes del trasplante.',
+  opts:['Rechazo agudo mediado por anticuerpos','Rechazo hiperagudo','Rechazo crónico','Rechazo agudo celular puro'], a:0,
+  why:'<b>Agudo mediado por anticuerpos (AMR).</b> La clave no es solo el tiempo: son DSA <em>de novo</em> + C4d. A diferencia del hiperagudo, los anticuerpos se fabricaron <em>después</em> del trasplante — por eso ocurre en semanas y no en minutos.'}
+];
+var quizBox=document.getElementById('quiz'), score=0, answered=0;
+cases.forEach(function(c,ci){
+  var div=document.createElement('div'); div.className='case';
+  div.innerHTML='<h3>'+c.t+'</h3><p>'+c.p+'</p>';
+  var opts=document.createElement('div'); opts.className='opts';
+  var fb=document.createElement('div'); fb.className='feedback';
+  c.opts.forEach(function(o,oi){
+    var b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o;
+    b.addEventListener('click',function(){
+      if(div.dataset.done) return; div.dataset.done='1'; answered++;
+      var all=opts.querySelectorAll('.opt');
+      all[c.a].classList.add('correct');
+      if(oi===c.a){ score++; fb.className='feedback show ok'; fb.innerHTML='✅ <b>Correcto.</b> '+c.why; }
+      else{ b.classList.add('wrong'); fb.className='feedback show bad'; fb.innerHTML='❌ No es ese. '+c.why; }
+      document.getElementById('quizScore').textContent='Aciertos: '+score+' / 4'+(answered===4?(score===4?' · 🏆 ¡Reloj dominado!':' · Revisa las tarjetas de la sección 02 y vuelve a intentarlo recargando la página.'):'');
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts); div.appendChild(fb); quizBox.appendChild(div);
+});
+})();
+</script>
+</body>
+</html>

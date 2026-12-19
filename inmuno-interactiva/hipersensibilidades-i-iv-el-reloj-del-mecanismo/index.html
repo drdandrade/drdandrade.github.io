@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hipersensibilidades I–IV: el reloj del mecanismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --c1:#e14b3a; --c1bg:#fdecea; --c2:#c77400; --c2bg:#fef3e2; --c3:#6d4bd8; --c3bg:#efeafd; --c4:#078475; --c4bg:#e0f4f1;
+  --navy:#101c2c; --accent:#101c2c; --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --c1bg:#3a1e1a; --c2bg:#382a12; --c3bg:#261e4a; --c4bg:#10332f; --accent:#fff; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:.95;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* HERO */
+.hero{background:var(--navy);color:#fff;padding:28px 0 0;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b9c9dc}
+.topbar span:last-child{color:#ffd166}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end;padding:36px 0 34px}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;overflow-wrap:break-word;hyphens:auto}
+.hero h1 em{font-family:"Lora",serif;font-weight:400;font-style:italic;color:#ffd166}
+.hero p.lead{font-size:1.08rem;color:#d6e2ef;max-width:36rem}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{border:1px solid #35506e;border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:700;background:#182a40}
+.clock-visual{background:#fff;color:#111;border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.clock-face{width:100%;aspect-ratio:1.55;background:radial-gradient(circle at 50% 120%,#ffe9a8 0 28%,#f4f6f8 29%);border-radius:16px;border:1px solid #e5e7eb;position:relative;overflow:hidden}
+.hand{position:absolute;left:50%;bottom:18%;width:4px;height:38%;background:#e14b3a;border-radius:99px;transform-origin:bottom center;transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.hand::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:16px;height:16px;background:#131a22;border-radius:50%}
+.ticks{position:absolute;inset:10px;display:flex;justify-content:space-between;font-size:.68rem;font-weight:800;color:#5b6b7c}
+.clock-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.clock-nums b{display:block;font-family:"Archivo";font-size:1.3rem}
+.clock-nums span{font-size:.72rem;color:#5b6b7c;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.strip{display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.strip{grid-template-columns:1fr 1fr}}
+.strip div{padding:16px 18px;color:#fff;font-weight:800;font-family:"Archivo"}
+.strip div small{display:block;font-family:"Manrope";font-weight:600;opacity:.92;font-size:.82rem}
+.s1{background:var(--c1)} .s2{background:#e08a00} .s3{background:var(--c3)} .s4{background:var(--c4)}
+/* NAV */
+nav.sticky{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.sticky .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.sticky a{white-space:nowrap;text-decoration:none;font-weight:800;font-size:.88rem;padding:10px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+section{padding:52px 0 8px}
+.kicker{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin-bottom:10px}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;max-width:18ch}
+.sub{color:var(--muted);max-width:44rem;margin-top:12px;font-size:1.02rem}
+/* TYPE CARDS */
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+@media(max-width:900px){.type-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.type-grid{grid-template-columns:1fr}}
+.tcard{background:var(--surface);border:1px solid var(--line);border-top:6px solid;border-radius:18px;padding:20px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.tcard:hover{transform:translateY(-2px)} .tcard{transition:transform .15s}
+.tcard[data-t="1"]{border-top-color:var(--c1)} .tcard[data-t="2"]{border-top-color:#e08a00} .tcard[data-t="3"]{border-top-color:var(--c3)} .tcard[data-t="4"]{border-top-color:var(--c4)}
+.tcard .num{font-family:"Archivo";font-size:2.2rem;font-weight:900}
+.tcard h3{font-size:1.15rem;margin:4px 0 8px}
+.tcard p{font-size:.92rem;color:var(--muted);margin:0}
+.tcard .time{margin-top:14px;font-weight:800;font-size:.85rem}
+/* CLOCK LAB */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:26px}
+.lab-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.time-display{font-family:"Archivo";font-weight:900;font-size:clamp(1.8rem,4vw,2.8rem)}
+.time-display small{font-size:1rem;color:var(--muted);font-family:"Manrope";font-weight:700}
+input[type=range]{width:100%;accent-color:#e14b3a;height:44px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bars{margin-top:20px;display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 86px;gap:12px;align-items:center}
+@media(max-width:600px){.bar-row{grid-template-columns:78px 1fr 64px;font-size:.82rem}}
+.bar-track{height:22px;background:var(--surface2);border-radius:99px;position:relative;overflow:hidden}
+.bar-fill{position:absolute;top:0;bottom:0;border-radius:99px;opacity:.28;transition:opacity .2s}
+.bar-fill.active{opacity:1}
+.bar-peak{font-weight:800;text-align:right;font-size:.85rem}
+.marker-note{margin-top:18px;border-radius:14px;padding:16px 18px;background:var(--surface2);font-size:.97rem}
+.marker-note b{font-family:"Archivo"}
+.playrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+/* EXPLORER */
+.explorer{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:26px}
+@media(max-width:800px){.explorer{grid-template-columns:1fr}}
+.tabs{display:grid;gap:10px;align-content:start}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;font-weight:800}
+.tab small{display:block;font-weight:600;color:var(--muted);margin-top:4px}
+.tab.sel{outline:3px solid var(--ink);outline-offset:1px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{font-size:1.7rem}
+.steps{margin-top:18px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:38px 1fr;gap:14px;position:relative;padding-bottom:20px}
+.step::before{content:"";position:absolute;left:18px;top:40px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step-dot{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-family:"Archivo";z-index:1;transition:all .3s}
+.step.on .step-dot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+.step{opacity:.45;transition:opacity .3s}.step.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--surface2);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+.fact{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:.94rem}
+/* TABLE */
+.table-wrap{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:"Archivo";background:var(--surface2)}
+@media(max-width:760px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border-bottom:8px solid var(--bg);padding:8px 0} td{border:0;padding:8px 16px} td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)} }
+/* GAMES */
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;font-weight:800}
+.scorebar output{font-family:"Archivo";font-size:1.4rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:760px){.case-grid{grid-template-columns:1fr}}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.case h3{font-size:1.05rem;line-height:1.25}
+.case p{color:var(--muted);font-size:.93rem}
+.case .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;font:inherit;font-weight:900;cursor:pointer;padding:10px 4px}
+.opt.correct{background:#15803d;color:#fff;border-color:#15803d}
+.opt.wrong{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.feedback{font-size:.9rem;margin-top:12px;display:none}.feedback.show{display:block}
+.mediator-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:760px){.mediator-grid{grid-template-columns:1fr}}
+.med{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.med b{font-family:"Archivo"}
+.med select{width:100%;margin-top:10px;font:inherit;padding:10px;border-radius:10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.med.ok{outline:3px solid #15803d}.med.bad{outline:3px solid #b91c1c}
+/* ALGORITHM */
+.algo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:800px){.algo{grid-template-columns:1fr}}
+.algo div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.algo b{font-family:"Archivo";font-size:1.05rem}
+.algo p{color:var(--muted);font-size:.93rem}
+footer{margin-top:60px;background:var(--navy);color:#cbd8e6;padding:28px 0 36px;font-size:.9rem}
+footer b{color:#fff}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar"><span>Inmuno Interactiva · Recurso libre</span><span>Janeway's Immunobiology · 10ª ed. · Cap. 12</span></div>
+    <div class="hero-grid">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#ffd166;color:#101c2c;font-weight:900;font-family:Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;padding:9px 16px;border-radius:999px;margin-bottom:16px">🧬 Inmuno Interactiva <span style="font-weight:700;text-transform:none;letter-spacing:0">· Serie de inmunología</span></div>
+        <h1>Hipersensibilidades I–IV:<br><em>el reloj del mecanismo</em></h1>
+        <p class="lead">Cuatro formas de hacer daño con el mismo sistema inmune. Lo que las separa no es solo <strong>qué</strong> participa — IgE, IgG, inmunocomplejos o linfocitos T — sino <strong>cuándo</strong>: minutos, horas o días. Aprende a leer ese reloj y podrás clasificar casi cualquier caso.</p>
+        <div class="hero-meta"><span class="pill">⏱ De 5 minutos a 10 días</span><span class="pill">Clasificación de Gell y Coombs</span><span class="pill">8 casos + 9 mediadores</span></div>
+      </div>
+      <div class="clock-visual" aria-hidden="true">
+        <div class="clock-face"><div class="ticks"><span>0 min</span><span>1 h</span><span>12 h</span><span>72 h</span></div><div class="hand" id="heroHand"></div></div>
+        <div class="clock-nums">
+          <div><b style="color:var(--c1)">I</b><span>Minutos</span></div>
+          <div><b style="color:#c77400">II</b><span>Horas</span></div>
+          <div><b style="color:var(--c3)">III</b><span>Horas–días</span></div>
+          <div><b style="color:var(--c4)">IV</b><span>1–3 días</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="s1">TIPO I<small>IgE · mastocito · inmediata</small></div>
+    <div class="s2">TIPO II<small>IgG/IgM anti-célula · citotóxica</small></div>
+    <div class="s3">TIPO III<small>Inmunocomplejos · complemento</small></div>
+    <div class="s4">TIPO IV<small>Linfocito T · retardada</small></div>
+  </div>
+</header>
+
+<nav class="sticky"><div class="wrap">
+  <a href="#reloj">🕐 El reloj</a><a href="#mecanismos">Mecanismos paso a paso</a><a href="#comparar">Comparar</a><a href="#casos">Casos clínicos</a><a href="#mediadores">Mediadores</a><a href="#algoritmo">Algoritmo</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- OVERVIEW -->
+<section style="padding-top:36px">
+  <p class="kicker">Panorama · Capítulo 12 de Janeway</p>
+  <h2>Una respuesta inmune útil, dirigida al blanco equivocado — o en exceso</h2>
+  <p class="sub">Janeway define las reacciones de hipersensibilidad como respuestas inmunes que dañan los propios tejidos. La clasificación de <strong>Gell y Coombs</strong>, que el libro adopta, las ordena por el mecanismo efector. Toca cada tarjeta para abrir su mecanismo completo abajo.</p>
+  <div class="type-grid">
+    <button class="tcard" data-t="1" onclick="selectType(1,true)"><span class="num" style="color:var(--c1)">I</span><h3>Inmediata · IgE</h3><p>IgE unida a mastocitos y basófilos se entrecruza con el alérgeno y libera histamina y leucotrienos. Es la alergia clásica.</p><div class="time" style="color:var(--c1)">⚡ 5–30 minutos · Ej.: anafilaxia, rinitis, asma</div></button>
+    <button class="tcard" data-t="2" onclick="selectType(2,true)"><span class="num" style="color:#c77400">II</span><h3>Citotóxica · anti-célula</h3><p>IgG o IgM contra antígenos de la superficie celular o la matriz: complemento, fagocitosis, ADCC o disfunción del receptor.</p><div class="time" style="color:#c77400">🩸 Minutos–horas · Ej.: anemia hemolítica, Goodpasture</div></button>
+    <button class="tcard" data-t="3" onclick="selectType(3,true)"><span class="num" style="color:var(--c3)">III</span><h3>Inmunocomplejos</h3><p>Complejos antígeno–anticuerpo se depositan en vasos y tejidos, activan complemento y reclutan neutrófilos que lesionan.</p><div class="time" style="color:var(--c3)">🧩 4 h – días · Ej.: enfermedad del suero, Arthus, LES</div></button>
+    <button class="tcard" data-t="4" onclick="selectType(4,true)"><span class="num" style="color:var(--c4)">IV</span><h3>Retardada · linfocito T</h3><p>Sin anticuerpos: linfocitos T sensibilizados (Th1, Th17 o citotóxicos) activan macrófagos o destruyen células diana.</p><div class="time" style="color:var(--c4)">🐢 24–72 horas · Ej.: dermatitis de contacto, PPD</div></button>
+  </div>
+</section>
+
+<!-- CLOCK -->
+<section id="reloj">
+  <p class="kicker">Simulación 1 · El reloj del mecanismo</p>
+  <h2>Mueve el tiempo y mira qué mecanismo está “encendido”</h2>
+  <p class="sub">Escala logarítmica, como en la clínica: los primeros minutos importan tanto como los días siguientes. Arrastra el control, o pulsa <em>Reproducir</em> y observa cómo se relevan los cuatro tipos.</p>
+  <div class="lab">
+    <div class="lab-head">
+      <div><div style="font-weight:800;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em">Tiempo desde la exposición</div><div class="time-display" id="timeDisplay">30 min <small>tras el contacto</small></div></div>
+      <div class="playrow" style="margin:0"><button class="btn" id="playBtn" onclick="togglePlay()">▶ Reproducir el reloj</button><button class="btn secondary" onclick="setTime(30)">Reiniciar</button></div>
+    </div>
+    <input type="range" id="timeSlider" min="0" max="1000" value="300" aria-label="Tiempo desde la exposición, escala logarítmica de 1 minuto a 10 días">
+    <div class="scale"><span>1 min</span><span>15 min</span><span>1 h</span><span>6 h</span><span>24 h</span><span>72 h</span><span>10 días</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="marker-note" id="clockNote"></div>
+    <p style="font-size:.86rem;color:var(--muted);margin:14px 0 0">Matiz de Janeway: la tipo I tiene <strong>dos fases</strong> — la inmediata (minutos, histamina) y la <strong>fase tardía</strong> (6–12 h, eosinófilos y citocinas Th2), clave en el asma persistente. Y la enfermedad del suero (tipo III sistémica) tarda 7–10 días porque primero hay que <em>fabricar</em> los anticuerpos.</p>
+  </div>
+</section>
+
+<!-- MECHANISMS -->
+<section id="mecanismos">
+  <p class="kicker">Simulación 2 · Mecanismo paso a paso</p>
+  <h2>Dispara la reacción y sigue la cadena</h2>
+  <p class="sub">Elige un tipo y pulsa iniciar: cada paso se enciende en orden, tal como ocurre in vivo. Fíjate en quién llega primero — esa es la pista del examen y de la clínica.</p>
+  <div class="explorer">
+    <div class="tabs" id="tabs"></div>
+    <div class="panel">
+      <h3 id="panelTitle"></h3>
+      <p id="panelIntro" style="color:var(--muted);margin-top:8px"></p>
+      <div class="chips" id="panelChips"></div>
+      <div class="steps" id="panelSteps"></div>
+      <div class="playrow"><button class="btn" id="runBtn" onclick="runSteps()">▶ Iniciar la reacción</button><button class="btn secondary" onclick="resetSteps()">Reiniciar</button></div>
+      <div class="fact" id="panelFact"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="comparar">
+  <p class="kicker">Tabla maestra</p>
+  <h2>Los cuatro tipos, lado a lado</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Tipo I</th><th>Tipo II</th><th>Tipo III</th><th>Tipo IV</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Dimensión"><b>Mediador principal</b></td><td data-l="Tipo I">IgE</td><td data-l="Tipo II">IgG / IgM anti-superficie</td><td data-l="Tipo III">Inmunocomplejos IgG/IgM</td><td data-l="Tipo IV">Linfocitos T (sin anticuerpos)</td></tr>
+      <tr><td><b>Célula efectora</b></td><td data-l="Tipo I">Mastocito, basófilo, eosinófilo</td><td data-l="Tipo II">Fagocitos, NK (ADCC), complemento</td><td data-l="Tipo III">Neutrófilo, complemento</td><td data-l="Tipo IV">Macrófago, linfocito T citotóxico</td></tr>
+      <tr><td><b>Inicio típico</b></td><td data-l="Tipo I">5–30 min (+ fase tardía 6–12 h)</td><td data-l="Tipo II">Minutos a horas</td><td data-l="Tipo III">4–10 h (Arthus) · 7–10 días (suero)</td><td data-l="Tipo IV">24–72 h</td></tr>
+      <tr><td><b>Mecanismo de lesión</b></td><td data-l="Tipo I">Degranulación: histamina, leucotrienos, PGD₂</td><td data-l="Tipo II">Lisis por complemento, opsonización, bloqueo/activación de receptores</td><td data-l="Tipo III">Depósito + C3a/C5a + enzimas neutrofílicas → vasculitis/necrosis</td><td data-l="Tipo IV">IFN-γ activa macrófagos; citotoxicidad directa; granulomas</td></tr>
+      <tr><td><b>Ejemplos (Janeway)</b></td><td data-l="Tipo I">Anafilaxia, rinitis alérgica, asma, urticaria, alergia alimentaria</td><td data-l="Tipo II">Anemia hemolítica autoinmune, Goodpasture, pénfigo, miastenia*, rechazo hiperagudo, reacción transfusional</td><td data-l="Tipo III">Enfermedad del suero, reacción de Arthus, LES, glomerulonefritis postestreptocócica</td><td data-l="Tipo IV">Dermatitis de contacto (níquel, hiedra), prueba de tuberculina, granuloma tuberculoso</td></tr>
+      <tr><td><b>Prueba / pista</b></td><td data-l="Tipo I">IgE total y específica, prick test</td><td data-l="Tipo II">Coombs directo positivo</td><td data-l="Tipo III">Complemento bajo (C3/C4 consumidos)</td><td data-l="Tipo IV">Prueba del parche, PPD a las 48–72 h</td></tr>
+    </tbody></table></div>
+  <p style="font-size:.86rem;color:var(--muted)">* Miastenia gravis y Graves son variantes de la tipo II por <em>disfunción de receptor</em> (el anticuerpo bloquea o activa sin destruir la célula) — Janeway las agrupa en este mecanismo.</p>
+</section>
+
+<!-- CASES -->
+<section id="casos">
+  <p class="kicker">Juego 1 · Coloca cada caso en su mecanismo</p>
+  <h2>El tiempo es la primera pista. El mediador, la segunda.</h2>
+  <p class="sub">Lee la viñeta, fíjate en <strong>cuánto tardó</strong> y en <strong>quién participa</strong>, y elige el tipo. Recibes la explicación al instante.</p>
+  <div class="scorebar"><span>🏆 Casos resueltos</span><output id="caseScore">0 / 8</output><button class="btn secondary" onclick="resetCases()">Reiniciar casos</button></div>
+  <div class="case-grid" id="caseGrid"></div>
+</section>
+
+<!-- MEDIATORS -->
+<section id="mediadores">
+  <p class="kicker">Juego 2 · Cada mediador en su mecanismo</p>
+  <h2>¿A qué tipo pertenece cada pieza?</h2>
+  <p class="sub">Asigna cada mediador, célula o hallazgo a su tipo y pulsa comprobar. Dominar estas asociaciones es dominar la clasificación entera.</p>
+  <div class="mediator-grid" id="medGrid"></div>
+  <div class="playrow"><button class="btn" onclick="checkMeds()">✓ Comprobar mediadores</button><button class="btn secondary" onclick="resetMeds()">Reiniciar</button><span id="medScore" style="font-weight:800;align-self:center"></span></div>
+</section>
+
+<!-- ALGORITHM -->
+<section id="algoritmo">
+  <p class="kicker">Para llevar · Algoritmo de 3 preguntas</p>
+  <h2>Ante cualquier caso, pregunta en este orden</h2>
+  <div class="algo">
+    <div><b>1 · ¿Hay anticuerpos?</b><p>No → es <strong>tipo IV</strong> (linfocito T). Sí → sigue. Esta sola pregunta separa la IV de las demás.</p></div>
+    <div><b>2 · ¿El anticuerpo es IgE?</b><p>Sí → <strong>tipo I</strong>. No (IgG/IgM) → sigue: ¿el antígeno está <em>fijo</em> en una célula/matriz o <em>circula</em> formando complejos?</p></div>
+    <div><b>3 · ¿Fijo o circulante?</b><p>Fijo en la célula → <strong>tipo II</strong>. Complejos que se depositan → <strong>tipo III</strong>. Y confirma con el reloj: minutos, horas o días.</p></div>
+  </div>
+  <div class="lab" style="margin-top:16px">
+    <h3 style="font-size:1.3rem">⚠️ Los errores clásicos</h3>
+    <ul style="margin:10px 0 0;padding-left:20px;color:var(--muted)">
+      <li><b style="color:var(--ink)">Confundir III con IV en el pulmón del granjero:</b> intervienen inmunocomplejos y también linfocitos T — Janeway lo presenta como ejemplo de mecanismos mixtos; las clasificaciones puras son un mapa, no el territorio.</li>
+      <li><b style="color:var(--ink)">Creer que toda alergia es tipo I:</b> la dermatitis por níquel “parece alergia” pero es tipo IV: tarda 48 h y no hay IgE.</li>
+      <li><b style="color:var(--ink)">Olvidar la fase tardía de la tipo I:</b> si el asma empeora 8 horas después del alérgeno, no es una nueva exposición: son eosinófilos y citocinas Th2.</li>
+      <li><b style="color:var(--ink)">Pedir IgE en una PPD:</b> la tuberculina se lee a las 48–72 h precisamente porque es celular (tipo IV).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>Hipersensibilidades I–IV: el reloj del mecanismo</b> · Inmuno Interactiva — recurso libre de inmunología.<br>
+  Contenido alineado con <i>Janeway's Immunobiology</i>, 10ª edición, Capítulo 12 «Allergy and Allergic Diseases» y la clasificación de hipersensibilidad de Gell y Coombs adoptada por el libro. Material educativo; no sustituye el juicio clínico.
+</div></footer>
+
+<script>
+/* ============ DATA (Janeway 10a ed., Cap. 12) ============ */
+var TYPES = {
+ 1:{name:"Tipo I — Inmediata (IgE)", color:"#e14b3a", bg:"var(--c1bg)",
+   intro:"El alérgeno entrecruza IgE ya fijada a mastocitos sensibilizados. No hay que fabricar nada: la respuesta estaba armada y esperando.",
+   chips:["IgE","Mastocito / basófilo","Histamina","Leucotrienos C4/D4/E4","PGD₂","Triptasa","IL-4 · IL-5 · IL-13 (Th2)"],
+   steps:[
+     ["Sensibilización (días–años antes)","El alérgeno induce respuesta Th2: IL-4 e IL-13 promueven el cambio de clase a IgE en linfocitos B."],
+     ["IgE se fija al mastocito","La IgE se une con alta afinidad al receptor FcεRI de mastocitos y basófilos. La célula queda sensibilizada."],
+     ["Reexposición: entrecruzamiento","El alérgeno multivalente puentea dos IgE vecinas → señalización inmediata del FcεRI."],
+     ["Degranulación en minutos","Se liberan mediadores preformados: histamina (vasodilatación, ↑ permeabilidad, prurito, broncoconstricción) y triptasa."],
+     ["Mediadores de nueva síntesis","Leucotrienos y PGD₂ prolongan broncoconstricción y edema. Resultado: habón, rinitis, asma o anafilaxia sistémica."],
+     ["Fase tardía (6–12 h)","Citocinas del mastocito reclutan eosinófilos y linfocitos Th2: inflamación persistente, típica del asma."]],
+   fact:"💡 Clave Janeway: la gravedad depende del territorio — el mismo mecanismo da un estornudo (rinitis) o un colapso cardiovascular (anafilaxia) según dónde y cuánto mastocito se active."},
+ 2:{name:"Tipo II — Citotóxica (anti-célula)", color:"#c77400", bg:"var(--c2bg)",
+   intro:"IgG o IgM reconocen un antígeno fijo: la superficie de una célula o una matriz extracelular. La célula marcada paga las consecuencias.",
+   chips:["IgG / IgM","Complemento (MAC C5b-9)","Fagocitos · opsonización C3b","NK · ADCC","Coombs directo +"],
+   steps:[
+     ["Anticuerpo contra antígeno fijo","IgG/IgM se unen a antígenos de membrana (eritrocito, plaqueta) o de matriz (membrana basal glomerular en Goodpasture)."],
+     ["Activación del complemento","La vía clásica genera C3b (opsonina) y el complejo de ataque a membrana C5b-9 → lisis celular."],
+     ["Fagocitosis y ADCC","Macrófagos y neutrófilos fagocitan células opsonizadas; las NK destruyen por citotoxicidad dependiente de anticuerpo."],
+     ["Lesión en minutos–horas","Hemólisis en una transfusión ABO incompatible, citopenias autoinmunes o hemorragia alveolar + glomerulonefritis en Goodpasture."],
+     ["Variante: disfunción de receptor","Sin destruir la célula: el anticuerpo bloquea (miastenia gravis, anti-receptor de acetilcolina) o activa (Graves, anti-receptor de TSH)."]],
+   fact:"💡 Clave Janeway: si el antígeno está FIJO en la célula es tipo II; si circula y se deposita, es tipo III. Esa distinción resuelve la mitad de las preguntas."},
+ 3:{name:"Tipo III — Inmunocomplejos", color:"#6d4bd8", bg:"var(--c3bg)",
+   intro:"Antígeno soluble + IgG forman complejos que la circulación no logra limpiar. Se depositan en paredes vasculares y el complemento hace el resto.",
+   chips:["Inmunocomplejos Ag–IgG","C3a / C5a (anafilatoxinas)","Neutrófilos","Complemento sérico ↓","Vasculitis"],
+   steps:[
+     ["Formación de complejos","Antígeno soluble en exceso relativo se une a IgG formando inmunocomplejos circulantes de tamaño intermedio."],
+     ["Depósito en tejidos","Los complejos se atascan en capilares glomerulares, articulaciones, piel y plexos coroideos — sitios de filtración y turbulencia."],
+     ["Complemento + neutrófilos","C3a y C5a reclutan neutrófilos, que liberan enzimas lisosomales y radicales contra la pared vascular: vasculitis y necrosis."],
+     ["Dos escalas de tiempo","Local (Arthus): 4–10 h tras inyección intradérmica en un individuo sensibilizado. Sistémica (enfermedad del suero): 7–10 días, lo que tarda en producirse la IgG."],
+     ["Ejemplos de Janeway","Enfermedad del suero, reacción de Arthus, lupus eritematoso sistémico y glomerulonefritis postestreptocócica."]],
+   fact:"💡 Clave Janeway: complemento sérico BAJO (consumido) + lesión en varios territorios a la vez = piensa en inmunocomplejos."},
+ 4:{name:"Tipo IV — Retardada (linfocito T)", color:"#078475", bg:"var(--c4bg)",
+   intro:"La única sin anticuerpos. Linfocitos T ya sensibilizados reconocen el antígeno y orquestan la lesión: por eso tarda lo que tarda en llegar y activarse un ejército celular.",
+   chips:["Linfocito Th1 · IFN-γ","Th17 · IL-17","Linfocito T citotóxico","Macrófago activado","Sin anticuerpos"],
+   steps:[
+     ["Sensibilización previa","Un hapteno (níquel, urushiol de la hiedra) modifica proteínas propias; las células dendríticas lo presentan y expanden linfocitos T específicos."],
+     ["Reexposición y reconocimiento","Los T de memoria llegan al tejido y reconocen el antígeno presentado por células presentadoras locales."],
+     ["Citocinas y reclutamiento (24 h)","Th1 libera IFN-γ que activa macrófagos; Th17 aporta IL-17 y recluta neutrófilos. La inflamación crece con lentitud."],
+     ["Pico a las 48–72 h","Induración palpable (no solo eritema): infiltrado celular denso. Así se lee la prueba de tuberculina (PPD)."],
+     ["Si el antígeno persiste: granuloma","Macrófagos activados se organizan en granulomas — la forma crónica de la tipo IV, como en la tuberculosis."]],
+   fact:"💡 Clave Janeway: induración a las 48–72 h = células, no anticuerpos. Por eso la prueba del parche y la PPD se leen días después, no a los 20 minutos como el prick test."}
+};
+
+var CASES=[
+ {t:"10 minutos tras comer cacahuate: urticaria generalizada, sibilancias y caída de la presión arterial.", d:"Anafilaxia alimentaria: IgE fijada a mastocitos se entrecruza con el alérgeno y la degranulación es sistémica.", a:1},
+ {t:"Durante una transfusión con sangre ABO incompatible: fiebre, dolor lumbar y hemólisis intravascular en la primera hora.", d:"Tipo II: IgM/IgG anti-A/B fijan complemento sobre el eritrocito transfundido y lo lisan (MAC).", a:2},
+ {t:"Mujer con fatiga e ictericia: anemia hemolítica con prueba de Coombs directo positiva.", d:"Tipo II: autoanticuerpos IgG opsonizan sus propios eritrocitos, destruidos por fagocitos esplénicos.", a:2},
+ {t:"Diez días después de recibir un antídoto heterólogo: fiebre, artralgias, exantema y proteinuria.", d:"Enfermedad del suero, tipo III: el tiempo es el que tarda en fabricar IgG y formar inmunocomplejos que se depositan.", a:3},
+ {t:"Niño, 2 semanas tras faringitis estreptocócica: hematuria, edema e hipertensión, con C3 sérico bajo.", d:"Glomerulonefritis postestreptocócica, tipo III: inmunocomplejos depositados en el glomérulo consumen complemento.", a:3},
+ {t:"Eccema pruriginoso exactamente bajo unos aretes nuevos, que aparece 48 horas después de estrenarlos.", d:"Dermatitis de contacto por níquel, tipo IV: hapteno + linfocitos T sensibilizados. Sin IgE y con retraso típico.", a:4},
+ {t:"Prueba de tuberculina: induración de 15 mm medida a las 72 horas de la inyección intradérmica.", d:"Tipo IV clásica: linfocitos Th1 de memoria activan macrófagos; la induración es infiltrado celular.", a:4},
+ {t:"Cada primavera, con el polen: estornudos en salva, rinorrea y conjuntivitis a los pocos minutos de salir al parque.", d:"Rinitis alérgica, tipo I: histamina de mastocitos nasales sensibilizados con IgE anti-polen.", a:1}
+];
+
+var MEDS=[
+ {n:"Histamina liberada por mastocitos", a:1},
+ {n:"IgE unida al receptor FcεRI", a:1},
+ {n:"Eosinófilos en la fase tardía (6–12 h)", a:1},
+ {n:"Anticuerpo anti-membrana basal glomerular", a:2},
+ {n:"Coombs directo positivo", a:2},
+ {n:"Lisis por complejo de ataque a membrana (C5b-9)", a:2},
+ {n:"Inmunocomplejos depositados en la pared vascular", a:3},
+ {n:"Complemento sérico bajo por consumo", a:3},
+ {n:"IFN-γ de linfocitos Th1 activando macrófagos", a:4}
+];
+
+/* ============ CLOCK ============ */
+var slider=document.getElementById('timeSlider');
+/* log scale: value 0..1000 -> minutes 1 .. 14400 (10 days) */
+function sliderToMin(v){ return Math.pow(10, (v/1000)*Math.log10(14400)); }
+function minToSlider(m){ return Math.round(1000*Math.log10(m)/Math.log10(14400)); }
+function fmt(min){
+  if(min<60) return Math.round(min)+" min";
+  if(min<1440) return (Math.round(min/6)/10)+" h";
+  return (Math.round(min/144)/10)+" días";
+}
+/* windows in minutes: [start, peak, end, label] */
+var WINDOWS=[
+ {t:1,start:2,peak:30,end:720,label:"5–30 min · fase tardía 6–12 h",color:"#e14b3a"},
+ {t:2,start:10,peak:240,end:1440,label:"minutos–horas",color:"#e08a00"},
+ {t:3,start:240,peak:600,end:14400,label:"4–10 h · suero: 7–10 días",color:"#6d4bd8"},
+ {t:4,start:1200,peak:2880,end:5760,label:"pico 48–72 h",color:"#078475"}
+];
+var barsEl=document.getElementById('bars');
+WINDOWS.forEach(function(w){
+  var left=100*Math.log10(Math.max(w.start,1))/Math.log10(14400);
+  var right=100*Math.log10(w.end)/Math.log10(14400);
+  var row=document.createElement('div'); row.className='bar-row';
+  row.innerHTML='<b>Tipo '+'I II III IV'.split(' ')[w.t-1]+'</b><div class="bar-track"><div class="bar-fill" id="fill'+w.t+'" style="left:'+left+'%;width:'+(right-left)+'%;background:'+w.color+'"></div><div id="cursor'+w.t+'" style="position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);display:none"></div></div><span class="bar-peak">'+w.label+'</span>';
+  barsEl.appendChild(row);
+});
+var NOTES=[
+ [45,"<b style='color:var(--c1)'>Territorio tipo I.</b> El mastocito ya estaba sensibilizado: histamina fuera, vasos dilatados, bronquio cerrado. Si es sistémico, es anafilaxia — adrenalina primero, preguntas después."],
+ [360,"<b style='color:#c77400'>La tipo II ya destruye células</b> (hemólisis transfusional) y la <b style='color:var(--c1)'>fase tardía de la I</b> se acerca: eosinófilos en camino. La tipo III local (Arthus) empieza a depositar complejos."],
+ [1500,"<b style='color:var(--c3)'>Territorio tipo III.</b> Complejos depositados, complemento consumido, neutrófilos lesionando vasos. La tipo IV apenas está reclutando células: todavía no se ve."],
+ [4500,"<b style='color:var(--c4)'>Territorio tipo IV.</b> 48–72 h: induración máxima de la PPD, eccema de contacto en su pico. Todo lo mediado por anticuerpos ya pasó."],
+ [99999,"<b style='color:var(--c3)'>Día 7–10: enfermedad del suero.</b> La IgG recién fabricada forma complejos con el antígeno aún circulante: fiebre, artralgias, exantema. El retraso era síntesis de anticuerpo, no lentitud celular."]];
+function renderClock(){
+  var min=sliderToMin(+slider.value);
+  document.getElementById('timeDisplay').innerHTML=fmt(min)+' <small>tras la exposición</small>';
+  document.getElementById('heroHand').style.transform='rotate('+(-60+ (Math.log10(min)/Math.log10(14400))*240)+'deg)';
+  WINDOWS.forEach(function(w){
+    var active = min>=w.start && min<=w.end;
+    document.getElementById('fill'+w.t).classList.toggle('active',active);
+    var cur=document.getElementById('cursor'+w.t);
+    cur.style.display='block'; cur.style.left=(100*Math.log10(Math.max(min,1))/Math.log10(14400))+'%';
+  });
+  for(var i=0;i<NOTES.length;i++){ if(min<=NOTES[i][0]){ document.getElementById('clockNote').innerHTML=NOTES[i][1]; break; } }
+}
+slider.addEventListener('input',renderClock);
+function setTime(m){ slider.value=minToSlider(m); renderClock(); }
+var playing=false, playTimer=null;
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('playBtn').textContent=playing?'⏸ Pausar':'▶ Reproducir el reloj';
+  if(playing){ if(+slider.value>980) slider.value=0;
+    playTimer=setInterval(function(){ slider.value=+slider.value+6; if(+slider.value>=1000){togglePlay();} renderClock(); },30);
+  } else clearInterval(playTimer);
+}
+renderClock();
+
+/* ============ EXPLORER ============ */
+var currentType=1, stepTimers=[];
+var tabsEl=document.getElementById('tabs');
+[1,2,3,4].forEach(function(n){
+  var b=document.createElement('button'); b.className='tab'; b.id='tab'+n;
+  b.innerHTML=TYPES[n].name+'<small>'+TYPES[n].chips.slice(0,3).join(' · ')+'</small>';
+  b.onclick=function(){selectType(n,false);};
+  tabsEl.appendChild(b);
+});
+function selectType(n,scroll){
+  currentType=n;
+  [1,2,3,4].forEach(function(k){document.getElementById('tab'+k).classList.toggle('sel',k===n);});
+  var T=TYPES[n];
+  document.getElementById('panelTitle').textContent=T.name;
+  document.getElementById('panelTitle').style.color=T.color;
+  document.getElementById('panelIntro').textContent=T.intro;
+  document.getElementById('panelChips').innerHTML=T.chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join('');
+  document.getElementById('panelSteps').innerHTML=T.steps.map(function(s,i){return '<div class="step" id="step'+i+'"><div class="step-dot">'+(i+1)+'</div><div><b>'+s[0]+'</b><p>'+s[1]+'</p></div></div>';}).join('');
+  var f=document.getElementById('panelFact'); f.textContent=T.fact; f.style.background=T.bg;
+  resetSteps();
+  if(scroll) document.getElementById('mecanismos').scrollIntoView({behavior:'smooth'});
+}
+function resetSteps(){ stepTimers.forEach(clearTimeout); stepTimers=[]; var T=TYPES[currentType]; T.steps.forEach(function(_,i){var el=document.getElementById('step'+i); if(el) el.classList.remove('on');}); }
+function runSteps(){ resetSteps(); var T=TYPES[currentType]; T.steps.forEach(function(_,i){ stepTimers.push(setTimeout(function(){document.getElementById('step'+i).classList.add('on');}, i*900)); }); }
+selectType(1,false);
+
+/* ============ CASES ============ */
+var caseDone={};
+function buildCases(){
+  var g=document.getElementById('caseGrid'); g.innerHTML='';
+  CASES.forEach(function(c,i){
+    var div=document.createElement('div'); div.className='case';
+    div.innerHTML='<h3>Caso '+(i+1)+'</h3><p>'+c.t+'</p><div class="opts">'+[1,2,3,4].map(function(n){return '<button class="opt" data-case="'+i+'" data-n="'+n+'" onclick="answerCase('+i+','+n+',this)">'+['I','II','III','IV'][n-1]+'</button>';}).join('')+'</div><div class="feedback" id="fb'+i+'"></div>';
+    g.appendChild(div);
+  });
+  document.getElementById('caseScore').textContent='0 / '+CASES.length;
+}
+function answerCase(i,n,btn){
+  if(caseDone[i]) return;
+  var c=CASES[i], fb=document.getElementById('fb'+i);
+  document.querySelectorAll('[data-case="'+i+'"]').forEach(function(b){ if(+b.dataset.n===c.a) b.classList.add('correct'); });
+  if(n===c.a){ caseDone[i]=true; fb.innerHTML='✅ <b>Correcto — tipo '+['I','II','III','IV'][c.a-1]+'.</b> '+c.d; }
+  else { btn.classList.add('wrong'); caseDone[i]=true; fb.innerHTML='❌ Elegiste el tipo '+['I','II','III','IV'][n-1]+'; era el <b>tipo '+['I','II','III','IV'][c.a-1]+'</b>. '+c.d; }
+  fb.classList.add('show');
+  document.getElementById('caseScore').textContent=Object.keys(caseDone).length+' / '+CASES.length;
+}
+function resetCases(){ caseDone={}; buildCases(); }
+buildCases();
+
+/* ============ MEDIATORS ============ */
+function buildMeds(){
+  var g=document.getElementById('medGrid'); g.innerHTML='';
+  MEDS.forEach(function(m,i){
+    var div=document.createElement('div'); div.className='med'; div.id='med'+i;
+    div.innerHTML='<b>'+m.n+'</b><select id="medsel'+i+'" aria-label="Tipo para: '+m.n+'"><option value="">Elige el tipo…</option><option value="1">Tipo I — IgE</option><option value="2">Tipo II — anti-célula</option><option value="3">Tipo III — inmunocomplejos</option><option value="4">Tipo IV — linfocito T</option></select>';
+    g.appendChild(div);
+  });
+  document.getElementById('medScore').textContent='';
+}
+function checkMeds(){
+  var ok=0;
+  MEDS.forEach(function(m,i){
+    var v=document.getElementById('medsel'+i).value, box=document.getElementById('med'+i);
+    box.classList.remove('ok','bad');
+    if(+v===m.a){ box.classList.add('ok'); ok++; } else box.classList.add('bad');
+  });
+  document.getElementById('medScore').textContent='🏆 '+ok+' / '+MEDS.length+(ok===MEDS.length?' — ¡Clasificación dominada!':' — revisa los marcados en rojo');
+}
+function resetMeds(){ buildMeds(); }
+buildMeds();
+</script>
+</body>
+</html>

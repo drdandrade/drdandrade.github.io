@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<title>Janeway Cap. 2: Inmunidad innata, las primeras líneas de defensa</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+</style>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4;
+  --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+  --c1:#e14b3a; --c1-soft:#fdecea;
+  --c2:#c77400; --c2-fill:#e08a00; --c2-soft:#fef3e2;
+  --c3:#6d4bd8; --c3-soft:#efeafd;
+  --c4:#078475; --c4-soft:#e0f4f1;
+  --btn-ink:#ffffff;
+  /* Alias del sistema anterior, remapeados a la nueva paleta (los usa el JS) */
+  --teal:var(--c4); --teal2:var(--navy); --teal-soft:var(--c4-soft);
+  --amber:var(--c2); --amber-soft:var(--c2-soft); --amber-bg:var(--c2-soft);
+  --coral:var(--c1); --coral-soft:var(--c1-soft);
+  --blue:var(--c3); --blue-soft:var(--c3-soft);
+  --violet:var(--c3); --violet-soft:var(--c3-soft);
+  --ok:var(--c4); --ok-soft:var(--c4-soft);
+  --bad:var(--c1); --bad-soft:var(--c1-soft);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c;
+    --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+    --accent:#ffffff;
+    --c1-soft:#3a1e1a; --c2-soft:#382a12; --c3-soft:#261e4a; --c4-soft:#10332f;
+    --btn-ink:#101c2c;
+  }
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{font-family:"Manrope", ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; font-size:16px}
+h1,h2,h3{font-family:"Archivo", ui-sans-system, sans-serif; line-height:1.12; margin:0}
+h2{font-weight:800; letter-spacing:-.01em}
+h3{font-weight:700}
+p{margin:0}
+a{color:var(--c4)}
+.wrap{max-width:1080px; margin:0 auto; padding:0 18px 8px}
+
+/* Hero */
+.topband{background:var(--navy); color:#ffffff; padding:34px 0 40px}
+.topband-inner{max-width:1080px; margin:0 auto; padding:0 18px}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+.badge{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; font-size:.82rem; font-weight:700; letter-spacing:.01em; min-height:36px; background:#182a40; border:1px solid #35506e; color:#ffffff}
+.badge-serie{background:var(--yellow); color:#101c2c; border-color:transparent}
+.topband h1{font-size:clamp(1.9rem,8vw,5.2rem); font-weight:900; line-height:.95; letter-spacing:-.02em; max-width:920px; color:#fff}
+.topband h1 .h1-alt{display:block; font-family:"Lora", Georgia, serif; font-style:italic; font-weight:600; letter-spacing:0; color:var(--yellow)}
+.topband .lede{margin-top:16px; max-width:760px; font-size:1.06rem; color:#d6e2ef}
+.topstats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:24px; background:#182a40; border:1px solid #35506e; border-radius:20px; padding:16px; box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stat{padding:6px 10px}
+.stat b{display:block; font-family:"Archivo",sans-serif; font-size:1.3rem; font-weight:800; color:#fff}
+.stat span{font-size:.84rem; color:#d6e2ef}
+@media(max-width:700px){ .topstats{grid-template-columns:1fr 1fr} }
+
+/* Nav chips */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:10px 0}
+.nav-inner{max-width:1080px; margin:0 auto; padding:0 18px; display:flex; gap:8px; flex-wrap:wrap}
+.nav a{text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:9px 13px; border-radius:999px; font-size:.88rem; font-weight:700; min-height:38px; display:inline-flex; align-items:center}
+.nav a:hover{border-color:var(--accent); color:var(--accent)}
+
+/* Sections */
+section{margin-top:38px}
+.sec-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:16px}
+.sec-num{flex:0 0 auto; width:44px; height:44px; border-radius:14px; background:var(--accent); color:var(--btn-ink); border:1px solid var(--line); display:grid; place-items:center; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.1rem}
+#barreras .sec-num{background:var(--c1); color:#fff; border-color:transparent}
+#prr .sec-num{background:var(--c2-fill); color:#101c2c; border-color:transparent}
+#fagocitos .sec-num{background:var(--c3); color:#fff; border-color:transparent}
+#complemento .sec-num{background:var(--c4); color:#fff; border-color:transparent}
+#inflamacion .sec-num{background:var(--c1); color:#fff; border-color:transparent}
+.kicker{display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+.sec-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.sec-head p{color:var(--muted); margin-top:4px; max-width:760px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:none}
+#barreras .card, #prr .card, #fagocitos .card, #complemento .card, #inflamacion .card, .time-wrap{border-radius:24px}
+#barreras .card{border-top:6px solid var(--c1)}
+#prr .card{border-top:6px solid var(--c2-fill)}
+#fagocitos .card{border-top:6px solid var(--c3)}
+#complemento .card{border-top:6px solid var(--c4)}
+#inflamacion .card{border-top:6px solid var(--c1)}
+.time-wrap{border-top:6px solid var(--accent)}
+.card h3{font-size:1.18rem; margin-bottom:8px}
+.small{font-size:.9rem; color:var(--muted)}
+.tag{display:inline-block; padding:3px 9px; border-radius:999px; font-size:.76rem; font-weight:800; background:var(--c4-soft); color:var(--c4)}
+
+/* Overview */
+.ideas{display:grid; grid-template-columns:1.25fr .95fr; gap:16px}
+@media(max-width:820px){ .ideas{grid-template-columns:1fr} }
+.idea-main{background:var(--navy); color:#ffffff; border:1px solid var(--navy); border-radius:var(--radius); padding:22px}
+.idea-main h3{color:#fff; font-size:1.35rem}
+.idea-main p{color:#d6e2ef; margin-top:8px}
+.idea-main ul{margin:14px 0 0; padding-left:20px; color:#ffffff}
+.idea-main li{margin:7px 0}
+.idea-list{display:grid; gap:12px}
+.idea-item{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px 18px; display:flex; gap:14px}
+.idea-item .n{font-family:"Archivo",sans-serif; font-weight:900; font-size:1.6rem; line-height:1; flex:0 0 auto}
+.idea-item:nth-child(1) .n{color:var(--c1)}
+.idea-item:nth-child(2) .n{color:var(--c2)}
+.idea-item:nth-child(3) .n{color:var(--c3)}
+.idea-item:nth-child(4) .n{color:var(--c4)}
+.idea-item b{display:block}
+.idea-item p{color:var(--muted); font-size:.94rem; margin-top:2px}
+
+/* Timeline */
+.time-wrap{margin-top:16px}
+input[type=range]{width:100%; accent-color:var(--c4); min-height:44px; cursor:pointer}
+.time-readout{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; margin-bottom:6px}
+.time-readout b{font-size:1.15rem}
+.phases{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+@media(max-width:700px){ .phases{grid-template-columns:1fr} }
+.phase{border:1px solid var(--line); border-radius:18px; padding:14px; background:var(--surface2); opacity:.55; transition:opacity .25s, border-color .25s, transform .25s}
+.phase.active{opacity:1; border-color:var(--c4); background:var(--surface); transform:translateY(-2px)}
+.phase h4{margin:0 0 6px; font-size:1rem; font-family:"Archivo",sans-serif}
+.phase p{font-size:.9rem; color:var(--muted)}
+.phase .when{font-size:.78rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--c2)}
+
+/* Barrier simulator */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:860px){ .grid2{grid-template-columns:1fr} }
+.slider-row{margin:14px 0}
+.slider-row label{display:flex; justify-content:space-between; font-weight:700; font-size:.94rem; gap:10px}
+.slider-row label output{color:var(--c4); font-weight:800}
+.slider-row .hint{font-size:.83rem; color:var(--muted)}
+select{width:100%; padding:11px 12px; border-radius:18px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:1rem; min-height:44px}
+.barrier-visual{border-radius:20px; overflow:hidden; border:1px solid var(--line)}
+.bv-row{display:flex; align-items:center; gap:10px; padding:10px 14px; font-size:.9rem; border-bottom:1px dashed var(--line); background:var(--surface)}
+.bv-row:last-child{border-bottom:none}
+.bv-row .dot{width:14px; height:14px; border-radius:50%; flex:0 0 auto}
+.meter{height:14px; background:var(--surface2); border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-top:8px}
+.meter i{display:block; height:100%; width:50%; background:var(--c4); transition:width .35s}
+.verdict{margin-top:14px; border-radius:20px; padding:16px; font-weight:600}
+.verdict.ok{background:var(--ok-soft); border:1px solid var(--ok)}
+.verdict.warn{background:var(--amber-soft); border:1px solid var(--amber)}
+.verdict.bad{background:var(--bad-soft); border:1px solid var(--bad)}
+.btn{appearance:none; border:1px solid var(--accent); background:var(--accent); color:var(--btn-ink); border-radius:999px; padding:11px 18px; font-size:.98rem; font-weight:800; cursor:pointer; min-height:44px}
+.btn:hover{opacity:.88}
+.btn.ghost{background:var(--surface); color:var(--ink); border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface2); opacity:1}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+
+/* PRR lab */
+.chipgrid{display:flex; flex-wrap:wrap; gap:9px; margin-top:10px}
+.chip{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:10px 14px; font-size:.92rem; font-weight:700; cursor:pointer; min-height:44px}
+.chip:hover{border-color:var(--accent)}
+.chip.sel{border-color:var(--accent); background:var(--surface2); color:var(--ink)}
+.chip.done{border-color:var(--ok); background:var(--ok-soft)}
+.scorebar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:12px 14px; margin-top:14px}
+.feedback{margin-top:12px; border-radius:20px; padding:13px 15px; display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-soft); border:1px solid var(--ok)}
+.feedback.bad{background:var(--bad-soft); border:1px solid var(--bad)}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:20px; padding:4px 14px}
+table{width:100%; border-collapse:collapse; font-size:.92rem}
+th,td{text-align:left; padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+@media(max-width:640px){
+  .table-scroll{border:none; padding:0}
+  .prr-table thead{display:none}
+  .prr-table tr{display:block; border:1px solid var(--line); border-radius:18px; margin-bottom:10px; padding:8px 6px; background:var(--surface)}
+  .prr-table td{display:block; border:none; padding:5px 10px}
+  .prr-table td::before{content:attr(data-l); display:block; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+}
+
+/* Phagocytosis */
+.stage-display{background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:20px; min-height:210px}
+.stage-visual{display:flex; align-items:center; justify-content:center; gap:8px; padding:14px 0 6px; flex-wrap:wrap}
+.cellshape{width:118px; height:118px; border-radius:48% 52% 55% 45%/52% 46% 54% 48%; background:var(--blue-soft); border:2.5px solid var(--blue); display:grid; place-items:center; font-size:2rem; position:relative; transition:all .4s}
+.bug{width:44px; height:44px; border-radius:50%; background:var(--coral-soft); border:2.5px solid var(--coral); display:grid; place-items:center; font-size:1.3rem; transition:all .4s}
+.arrow{font-size:1.4rem; color:var(--muted)}
+.dots{display:flex; gap:7px; justify-content:center; margin-top:12px}
+.dots i{width:11px; height:11px; border-radius:50%; background:var(--line)}
+.dots i.on{background:var(--accent)}
+.toggle-row{display:flex; gap:10px; align-items:flex-start; background:var(--amber-bg); border:1px solid var(--amber); border-radius:20px; padding:13px 15px; margin-top:14px}
+.toggle-row input{width:22px; height:22px; margin-top:2px; flex:0 0 auto; accent-color:var(--amber)}
+
+/* Complement */
+.path-btns{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+@media(max-width:640px){ .path-btns{grid-template-columns:1fr} }
+.path-btn{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:18px; padding:14px; text-align:left; cursor:pointer; min-height:64px}
+.path-btn b{display:block; font-size:1rem; font-family:"Archivo",sans-serif}
+.path-btn span{font-size:.86rem; color:var(--muted)}
+.path-btn.sel{border-color:var(--c4); background:var(--c4-soft)}
+.cascade{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px}
+.step{padding:9px 13px; border-radius:999px; border:1px solid var(--line); background:var(--surface2); font-weight:700; font-size:.92rem; opacity:.45; transition:all .3s}
+.step.lit{opacity:1; border-color:var(--c4); background:var(--c4-soft)}
+.step.final{border-color:var(--c1); background:var(--c1-soft)}
+.casc-arrow{color:var(--muted); font-weight:800}
+.outcomes{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+@media(max-width:700px){ .outcomes{grid-template-columns:1fr} }
+.outcome{border:1px solid var(--line); border-radius:18px; padding:14px; background:var(--surface)}
+.outcome b{color:var(--c4)}
+
+/* Inflammation */
+.signs{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+@media(max-width:860px){ .signs{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:440px){ .signs{grid-template-columns:1fr} }
+.sign{border:1px solid var(--line); background:var(--surface); border-radius:18px; padding:15px; cursor:pointer; text-align:left; color:var(--ink); min-height:96px}
+.sign .lat{font-family:"Lora", Georgia, serif; font-style:italic; color:var(--c2); font-size:.9rem}
+.sign b{display:block; font-size:1.05rem; margin:3px 0; font-family:"Archivo",sans-serif}
+.sign.sel{border-color:var(--c1); background:var(--c1-soft)}
+.sign-detail{margin-top:14px}
+
+/* Quiz */
+.q{border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:14px; background:var(--surface)}
+.q h4{margin:0 0 10px; font-size:1.02rem; font-family:"Archivo",sans-serif}
+.opts{display:grid; gap:8px}
+.opt{border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:18px; padding:12px 14px; text-align:left; cursor:pointer; font-size:.96rem; min-height:48px}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{border-color:var(--ok); background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt:disabled{cursor:default; opacity:.92}
+.qfb{display:none; margin-top:10px; font-size:.93rem; border-radius:20px; padding:11px 13px}
+.qfb.show{display:block}
+.qfb.ok{background:var(--ok-soft)} .qfb.bad{background:var(--bad-soft)}
+
+/* Footer */
+.site-footer{margin-top:48px; background:var(--navy); color:#cbd8e6; padding:30px 0 34px; font-size:.9rem}
+.footer-inner{max-width:1080px; margin:0 auto; padding:0 18px}
+.site-footer strong{color:#ffffff}
+.kbd-note{background:var(--amber-bg); border:1px solid var(--amber); border-radius:20px; padding:15px 17px; margin-top:16px}
+.kbd-note b{color:var(--amber)}
+</style>
+</head>
+<body>
+
+<header class="topband">
+  <div class="topband-inner">
+    <div class="badges">
+      <span class="badge badge-area">🧫 Área · Inmuno Interactiva</span>
+      <span class="badge badge-cap">Janeway's Immunobiology · 10ª ed.</span>
+      <span class="badge badge-serie">Serie por capítulos · Cap. 2 de 16</span>
+    </div>
+    <h1>Inmunidad innata: <span class="h1-alt">las primeras líneas de defensa</span></h1>
+    <p class="lede">Antes de que exista un solo anticuerpo, tu cuerpo ya está peleando. Este capítulo recorre la defensa que no necesita aprender: las barreras epiteliales, los sensores que reconocen patrones microbianos, los fagocitos que devoran y el complemento que perfora membranas — todo en las primeras horas de una infección.</p>
+    <div class="topstats">
+      <div class="stat"><b>0–4 h</b><span>Ventana en la que actúa la inmunidad innata inmediata</span></div>
+      <div class="stat"><b>3 vías</b><span>Clásica, lectina y alternativa convergen en C3</span></div>
+      <div class="stat"><b>10+ TLR</b><span>Receptores tipo Toll que vigilan superficie y endosomas</span></div>
+      <div class="stat"><b>24/7</b><span>Sin memoria, sin expansión clonal: siempre lista</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Secciones del capítulo">
+  <div class="nav-inner">
+    <a href="#panorama">Panorama</a>
+    <a href="#barreras">1 · Barreras</a>
+    <a href="#prr">2 · Sensores PRR</a>
+    <a href="#fagocitos">3 · Fagocitos</a>
+    <a href="#complemento">4 · Complemento</a>
+    <a href="#inflamacion">5 · Inflamación</a>
+    <a href="#quiz">Quiz final</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- PANORAMA -->
+  <section id="panorama">
+    <div class="sec-head">
+      <div class="sec-num">◈</div>
+      <div>
+        <span class="kicker">Capítulo 2 · Panorama</span><h2>El capítulo en una mirada</h2>
+        <p>La lógica del Capítulo 2 de Janeway es una cadena: <strong>impedir la entrada → detectar lo extraño → devorarlo y perforarlo → llamar refuerzos</strong>. Si entiendes esa cadena, entiendes el capítulo.</p>
+      </div>
+    </div>
+    <div class="ideas">
+      <div class="idea-main">
+        <h3>La idea central</h3>
+        <p>La inmunidad innata usa receptores <em>codificados en la línea germinal</em> que reconocen estructuras que los microbios no pueden cambiar sin dejar de ser viables: el LPS de las gramnegativas, el ARN de doble cadena viral, la flagelina. Por eso responde en minutos, igual en la primera infección que en la décima.</p>
+        <ul>
+          <li><strong>No es inespecífica:</strong> es específica para <em>patrones</em>, no para antígenos únicos.</li>
+          <li><strong>Distingue lo propio dañado:</strong> los DAMP de células necróticas también la activan.</li>
+          <li><strong>Enciende a la adaptativa:</strong> sin señales innatas, la respuesta de linfocitos T y B arranca mal o no arranca.</li>
+        </ul>
+      </div>
+      <div class="idea-list">
+        <div class="idea-item"><span class="n">1</span><div><b>Barreras primero</b><p>Piel, mucosas, moco, cilios, pH y péptidos antimicrobianos detienen a la mayoría de los microbios sin gastar una sola célula.</p></div></div>
+        <div class="idea-item"><span class="n">2</span><div><b>Reconocimiento de patrones</b><p>TLR, RLR, NLR y sensores de ADN detectan PAMP y DAMP y disparan NF-κB, interferones e inflamasomas.</p></div></div>
+        <div class="idea-item"><span class="n">3</span><div><b>Ejecutores inmediatos</b><p>Neutrófilos y macrófagos fagocitan; el complemento opsoniza, inflama y forma el complejo de ataque a membrana (MAC).</p></div></div>
+        <div class="idea-item"><span class="n">4</span><div><b>La inflamación recluta</b><p>TNF, IL-1, IL-6 y quimiocinas dilatan vasos, abren el endotelio y traen células y proteínas al foco.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card time-wrap">
+      <div class="time-readout">
+        <div><span class="tag">LÍNEA DE TIEMPO</span><h3 style="margin-top:6px">¿Quién defiende en cada momento?</h3></div>
+        <b id="timeLabel">Momento de la infección: 0 minutos</b>
+      </div>
+      <p class="small">Mueve el control y observa cómo cambia el protagonismo: la barrera actúa siempre, la innata domina las primeras horas y días, y la adaptativa tarda porque necesita expandirse clonalmente.</p>
+      <input type="range" id="timeSlider" min="0" max="100" value="0" aria-label="Tiempo desde la infección" />
+      <div class="phases">
+        <div class="phase" id="ph0"><span class="when">Siempre · 0 min</span><h4>🛡️ Barreras epiteliales</h4><p>Piel intacta, moco, movimiento ciliar, ácido gástrico, lisozima en lágrimas y saliva, defensinas. La primera — y más eficaz — línea.</p></div>
+        <div class="phase" id="ph1"><span class="when">Minutos – 4 días</span><h4>⚔️ Inmunidad innata inducida</h4><p>PRR activados, complemento, fagocitos reclutados, interferones antivirales y fiebre. Contiene la infección mientras llega ayuda.</p></div>
+        <div class="phase" id="ph2"><span class="when">≥ 4–5 días</span><h4>🎯 Inmunidad adaptativa</h4><p>Linfocitos T y B específicos se expanden, aparecen anticuerpos de alta afinidad y queda memoria. Tema de los capítulos siguientes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 BARRERAS -->
+  <section id="barreras">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <span class="kicker">Sección 01 · Barreras</span><h2>Barreras epiteliales: la muralla viva</h2>
+        <p>Janeway abre el capítulo recordando que la mayoría de los encuentros con microbios terminan aquí. Las superficies epiteliales combinan barreras <strong>físicas</strong> (uniones estrechas, queratina, flujo de fluidos), <strong>químicas</strong> (pH ácido, enzimas, péptidos antimicrobianos como defensinas y catelicidina LL-37) y <strong>mecánicas</strong> (cilios que barren, peristalsis, descamación).</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>🎮 Simulador: defiende la barrera</h3>
+        <p class="small">Elige la puerta de entrada y ajusta el estado de cada defensa. Tu objetivo: mantener la puntuación de defensa en zona segura.</p>
+        <div style="margin-top:12px">
+          <label for="portal" style="font-weight:650; font-size:.94rem">Puerta de entrada del patógeno</label>
+          <select id="portal" style="margin-top:6px">
+            <option value="piel">Piel con herida — Staphylococcus aureus</option>
+            <option value="respiratoria" selected>Vía respiratoria — virus influenza</option>
+            <option value="digestiva">Vía digestiva — Salmonella enterica</option>
+            <option value="urogenital">Vía urogenital — E. coli uropatógena</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label>Integridad física del epitelio <output id="oInt">80%</output></label>
+          <input type="range" id="sInt" min="0" max="100" value="80" />
+          <span class="hint">Uniones estrechas, queratina, ausencia de heridas o quemaduras.</span>
+        </div>
+        <div class="slider-row">
+          <label>Moco y aclaramiento mecánico <output id="oMoco">70%</output></label>
+          <input type="range" id="sMoco" min="0" max="100" value="70" />
+          <span class="hint">Moco que atrapa + cilios, tos, flujo urinario o peristalsis que expulsa.</span>
+        </div>
+        <div class="slider-row">
+          <label>Péptidos antimicrobianos <output id="oPep">60%</output></label>
+          <input type="range" id="sPep" min="0" max="100" value="60" />
+          <span class="hint">Defensinas α/β, catelicidina LL-37, lisozima, lactoferrina.</span>
+        </div>
+        <div class="slider-row">
+          <label>Hostilidad química (pH / enzimas) <output id="oPh">60%</output></label>
+          <input type="range" id="sPh" min="0" max="100" value="60" />
+          <span class="hint">Ácido gástrico, pH vaginal ácido, ácidos grasos de la piel, bilis.</span>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="btnBreach">🦠 Lanzar al patógeno</button>
+          <button class="btn ghost" id="btnWound">🩹 Simular daño: quemadura / tabaquismo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Estado de la muralla</h3>
+        <div class="barrier-visual" id="barrierVisual" aria-live="polite"></div>
+        <p style="margin-top:14px; font-weight:700">Puntuación de defensa <span id="scoreNum" style="color:var(--teal)">68 / 100</span></p>
+        <div class="meter"><i id="scoreBar"></i></div>
+        <div class="verdict ok" id="verdict">Elige tus defensas y lanza al patógeno para ver el resultado.</div>
+        <div class="kbd-note"><b>Perla clínica:</b> las quemaduras extensas, la fibrosis quística (moco espeso y aclaramiento ciliar fallido) y la aclorhidria muestran qué pasa cuando una sola capa de esta muralla cae: infecciones repetidas por los mismos patógenos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 PRR -->
+  <section id="prr">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div>
+        <span class="kicker">Sección 02 · Sensores PRR</span><h2>Reconocimiento de patrones: PAMP, DAMP y PRR</h2>
+        <p>Si el microbio cruza, hay que <em>verlo</em>. Los receptores de reconocimiento de patrones (PRR) detectan patrones moleculares asociados a patógenos (PAMP) — estructuras esenciales y conservadas del microbio — y patrones asociados a daño (DAMP) de nuestras propias células lesionadas. La ubicación del receptor sigue una lógica: los TLR de membrana vigilan el exterior y los endosomas; los sensores citosólicos (RLR, NLR, cGAS) vigilan el interior de la célula.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔬 Laboratorio PRR: empareja la señal con su sensor</h3>
+      <p class="small">Toca primero una molécula (PAMP/DAMP) y después el receptor que la reconoce. Acierta las 6 parejas para completar el laboratorio.</p>
+      <p style="margin-top:14px; font-weight:750">1 · Molécula detectada</p>
+      <div class="chipgrid" id="pampChips"></div>
+      <p style="margin-top:16px; font-weight:750">2 · Receptor (PRR)</p>
+      <div class="chipgrid" id="prrChips"></div>
+      <div class="scorebar"><span>✅ Parejas correctas: <b id="prrScore">0 / 6</b></span><button class="btn ghost" id="btnPrrReset">Reiniciar laboratorio</button></div>
+      <div class="feedback" id="prrFeedback" aria-live="polite"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Mapa de sensores del capítulo</h3>
+      <div class="table-scroll">
+      <table class="prr-table">
+        <thead><tr><th>Familia</th><th>Ejemplos</th><th>Ubicación</th><th>Detecta</th><th>Respuesta principal</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Familia"><b>TLR</b></td><td data-l="Ejemplos">TLR4, TLR5, TLR3, TLR7/8, TLR9</td><td data-l="Ubicación">Membrana plasmática y endosomas</td><td data-l="Detecta">LPS, flagelina, ARNdc, ARNmc, ADN CpG</td><td data-l="Respuesta">NF-κB (MyD88) → citocinas; IRF3/7 (TRIF) → interferón tipo I</td></tr>
+          <tr><td data-l="Familia"><b>RLR</b></td><td data-l="Ejemplos">RIG-I, MDA5</td><td data-l="Ubicación">Citosol</td><td data-l="Detecta">ARN viral de doble cadena / 5′-trifosfato</td><td data-l="Respuesta">MAVS → interferón tipo I antiviral</td></tr>
+          <tr><td data-l="Familia"><b>NLR</b></td><td data-l="Ejemplos">NOD1, NOD2, NLRP3</td><td data-l="Ubicación">Citosol</td><td data-l="Detecta">Fragmentos de peptidoglicano; cristales, ATP, toxinas (NLRP3)</td><td data-l="Respuesta">NF-κB; el inflamasoma activa caspasa-1 → IL-1β e IL-18</td></tr>
+          <tr><td data-l="Familia"><b>Sensores de ADN</b></td><td data-l="Ejemplos">cGAS–STING, AIM2</td><td data-l="Ubicación">Citosol</td><td data-l="Detecta">ADN de doble cadena fuera del núcleo</td><td data-l="Respuesta">Interferón tipo I (STING); inflamasoma (AIM2)</td></tr>
+          <tr><td data-l="Familia"><b>CLR y otros</b></td><td data-l="Ejemplos">Dectina-1, receptores de manosa</td><td data-l="Ubicación">Membrana de fagocitos</td><td data-l="Detecta">β-glucanos de hongos, carbohidratos microbianos</td><td data-l="Respuesta">Fagocitosis y citocinas antifúngicas</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small" style="margin-top:10px">Regla de oro de Janeway: un PAMP útil es <strong>esencial para el microbio, ausente en el hospedero y compartido por muchos patógenos</strong>. Por eso pocos receptores bastan para vigilar un mundo microbiano enorme.</p>
+    </div>
+  </section>
+
+  <!-- 3 FAGOCITOS -->
+  <section id="fagocitos">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div>
+        <span class="kicker">Sección 03 · Fagocitos</span><h2>Fagocitos: devorar y destruir</h2>
+        <p>Los macrófagos residentes vigilan los tejidos y los neutrófilos llegan en masa desde la sangre. Ambos fagocitan: reconocen al microbio (directamente por PRR o cubierto de opsoninas como C3b y anticuerpos), lo engloban en un fagosoma, lo fusionan con lisosomas y lo destruyen con el estallido respiratorio — la NADPH oxidasa genera superóxido y, vía mieloperoxidasa, hipoclorito. Como último recurso, el neutrófilo expulsa trampas extracelulares (NET) de ADN y enzimas.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🎮 Fagocitosis paso a paso</h3>
+      <p class="small">Avanza la simulación etapa por etapa. Al final, activa el “modo enfermedad” y repite: verás por qué un defecto de una sola enzima cambia el desenlace.</p>
+      <div class="stage-display">
+        <div class="stage-visual">
+          <div class="cellshape" id="cellShape">🔵</div>
+          <span class="arrow" id="stageArrow">➜</span>
+          <div class="bug" id="bugShape">🦠</div>
+        </div>
+        <h3 id="stageTitle" style="text-align:center">Etapa 1 · Reconocimiento y unión</h3>
+        <p id="stageText" style="text-align:center; max-width:640px; margin:6px auto 0">El fagocito detecta al microbio por sus PAMP y por las opsoninas que lo recubren (C3b, anticuerpos). Los receptores de membrana se agrupan y la membrana empieza a abrazarlo.</p>
+        <div class="dots" id="stageDots"></div>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="cgdToggle" />
+        <label for="cgdToggle"><b>Modo enfermedad granulomatosa crónica (EGC):</b> la NADPH oxidasa no funciona. El fagocito engloba, pero no puede generar el estallido respiratorio. Repite la simulación y compara el final.</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnPrevStage">← Anterior</button>
+        <button class="btn" id="btnNextStage">Siguiente etapa →</button>
+        <button class="btn ghost" id="btnAutoStage">▶ Reproducción automática</button>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div style="background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:15px">
+          <b>Neutrófilo</b>
+          <p class="small" style="margin-top:4px">El más abundante en sangre. Vida corta, llega primero, muere en el foco: el pus es, en gran parte, neutrófilos muertos. Gránulos con defensinas, lisozima y mieloperoxidasa.</p>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:15px">
+          <b>Macrófago</b>
+          <p class="small" style="margin-top:4px">Residente en tejidos (Kupffer, microglía, alveolar…). Fagocita, presenta antígeno y orquesta la reparación con citocinas. Es el “director de obra” de la inflamación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 COMPLEMENTO -->
+  <section id="complemento">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div>
+        <span class="kicker">Sección 04 · Complemento</span><h2>El complemento: tres caminos, un mismo C3</h2>
+        <p>Unas 30 proteínas plasmáticas que se activan en cascada. Las tres vías difieren solo en el arranque: la <strong>alternativa</strong> se activa sola sobre superficies microbianas, la de <strong>lectinas</strong> reconoce carbohidratos con MBL/ficolinas, y la <strong>clásica</strong> usa anticuerpos con C1q. Todas forman una C3 convertasa, y de C3 salen las tres grandes salidas: opsonización (C3b), inflamación (C3a, C5a) y lisis (MAC, C5b-9).</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🎮 Enciende una vía del complemento</h3>
+      <p class="small">Elige cómo arranca la cascada y observa cómo todas convergen en el mismo punto.</p>
+      <div class="path-btns" style="margin-top:12px">
+        <button class="path-btn" data-path="alternativa"><b>🌀 Vía alternativa</b><span>Siempre “en reposo activo”: C3 se hidroliza y se deposita en superficies sin reguladores propios.</span></button>
+        <button class="path-btn" data-path="lectina"><b>🌿 Vía de las lectinas</b><span>MBL y ficolinas reconocen azúcares microbianos; MASP-1/2 hacen el trabajo de C1.</span></button>
+        <button class="path-btn" data-path="clasica"><b>🎯 Vía clásica</b><span>C1q se une a anticuerpos sobre el microbio: el puente con la inmunidad adaptativa.</span></button>
+      </div>
+      <div class="cascade" id="cascade" aria-live="polite"></div>
+      <p id="cascadeNote" style="margin-top:12px" class="small">Selecciona una vía para ver su cascada paso a paso.</p>
+      <div class="outcomes">
+        <div class="outcome"><b>C3b · Opsonización</b><p class="small" style="margin-top:4px">Recubre al microbio y lo hace “comestible” para los fagocitos vía receptores CR1/CR3. La deficiencia de C3 causa infecciones piógenas graves y repetidas.</p></div>
+        <div class="outcome"><b>C3a + C5a · Inflamación</b><p class="small" style="margin-top:4px">Anafilatoxinas: activan mastocitos, dilatan vasos y C5a es el quimioatrayente más potente para neutrófilos.</p></div>
+        <div class="outcome"><b>C5b-9 · MAC</b><p class="small" style="margin-top:4px">El complejo de ataque a membrana perfora la membrana bacteriana. Sin C5-C9, el riesgo clásico es infección por <em>Neisseria</em>.</p></div>
+      </div>
+      <div class="kbd-note"><b>Control del complemento:</b> nuestras células se protegen con reguladores como CD59 (bloquea el MAC), CD55 y el factor H. Cuando CD59/CD55 faltan en los eritrocitos aparece la hemoglobinuria paroxística nocturna.</div>
+    </div>
+  </section>
+
+  <!-- 5 INFLAMACIÓN -->
+  <section id="inflamacion">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div>
+        <span class="kicker">Sección 05 · Inflamación</span><h2>Inflamación: llamar a los refuerzos</h2>
+        <p>La detección innata se traduce en inflamación: los macrófagos activados liberan TNF, IL-1 e IL-6; el endotelio se vuelve adhesivo y permeable; llegan neutrófilos siguiendo quimiocinas como CXCL8 (IL-8). Toca cada signo cardinal y descubre su mecanismo — el capítulo siguiente (Cap. 3) seguirá al neutrófilo en su viaje fuera del vaso.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="signs" id="signs">
+        <button class="sign" data-sign="rubor"><span class="lat">Rubor</span><b>🔴 Enrojecimiento</b><span class="small">Toca para ver el mecanismo</span></button>
+        <button class="sign" data-sign="calor"><span class="lat">Calor</span><b>🌡️ Calor local</b><span class="small">Toca para ver el mecanismo</span></button>
+        <button class="sign" data-sign="tumor"><span class="lat">Tumor</span><b>🫧 Hinchazón</b><span class="small">Toca para ver el mecanismo</span></button>
+        <button class="sign" data-sign="dolor"><span class="lat">Dolor</span><b>⚡ Dolor</b><span class="small">Toca para ver el mecanismo</span></button>
+        <button class="sign" data-sign="functio"><span class="lat">Functio laesa</span><b>🚫 Pérdida de función</b><span class="small">Toca para ver el mecanismo</span></button>
+      </div>
+      <div class="verdict warn sign-detail" id="signDetail">Selecciona un signo: detrás de cada uno hay vasodilatación, permeabilidad vascular y mediadores concretos (histamina, prostaglandinas, TNF, IL-1).</div>
+      <div class="grid2" style="margin-top:16px">
+        <div style="background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:15px">
+          <b>Efectos locales</b>
+          <p class="small" style="margin-top:4px">Vasodilatación y ↑ permeabilidad (TNF, IL-1, histamina) → plasma y células al tejido. El endotelio expresa selectinas e integrinas-ligando para capturar leucocitos.</p>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:15px">
+          <b>Efectos sistémicos</b>
+          <p class="small" style="margin-top:4px">IL-1, IL-6 y TNF actúan a distancia: fiebre (hipotálamo, vía prostaglandina E₂), proteínas de fase aguda hepáticas (PCR, fibrinógeno) y leucocitosis medular.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="sec-head">
+      <div class="sec-num">✓</div>
+      <div>
+        <span class="kicker">Cierre · Quiz final</span><h2>Quiz final del capítulo</h2>
+        <p>Seis preguntas estilo examen, todas con contenido del Capítulo 2. Responde y revisa la explicación al instante.</p>
+      </div>
+    </div>
+    <div id="quizBox"></div>
+    <div class="scorebar"><span>🏆 Puntuación: <b id="quizScore">0 / 6</b></span><button class="btn ghost" id="btnQuizReset">Reiniciar quiz</button></div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p><strong>Área · Inmuno Interactiva</strong> — Serie Janeway por capítulos. Contenido alineado con <em>Janeway's Immunobiology</em>, 10ª edición (Murphy, Weaver &amp; Berg), Capítulo 2: “Innate Immunity: The First Lines of Defense”. Material de estudio interactivo; no sustituye la lectura del capítulo ni la práctica clínica supervisada.</p>
+    <p style="margin-top:8px">Siguiente en la serie: Cap. 3 — La respuesta innata inducida frente a la infección.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- Timeline ---------- */
+var slider=$("timeSlider"), tLabel=$("timeLabel");
+var phases=[$("ph0"),$("ph1"),$("ph2")];
+function fmtTime(v){
+  if(v<18) return "Momento de la infección: "+Math.round(v*3.4)+" minutos";
+  if(v<55) return "Momento de la infección: "+(v*0.09).toFixed(1).replace(".",",")+" horas";
+  return "Momento de la infección: día "+Math.max(1,Math.round((v-50)/10)+1)+" de la infección";
+}
+function updTime(){
+  var v=+slider.value; tLabel.textContent=fmtTime(v);
+  phases[0].classList.add("active");
+  phases[1].classList.toggle("active", v>=14 && v<82);
+  phases[2].classList.toggle("active", v>=68);
+  if(v<14){ phases[1].classList.remove("active"); }
+}
+slider.addEventListener("input",updTime); updTime();
+
+/* ---------- Barrier simulator ---------- */
+var portalInfo={
+  piel:{name:"S. aureus por la piel", weak:"int", note:"En la piel manda la integridad física: una herida abre la puerta aunque todo lo demás esté perfecto."},
+  respiratoria:{name:"Influenza por vía respiratoria", weak:"moco", note:"En la vía aérea mandan el moco y el escalador mucociliar: si los cilios no barren, el virus se queda."},
+  digestiva:{name:"Salmonella por vía digestiva", weak:"ph", note:"En el tubo digestivo manda la química: sin ácido gástrico, el inóculo que sobrevive se multiplica."},
+  urogenital:{name:"E. coli por vía urogenital", weak:"moco", note:"En la vía urinaria manda el flujo mecánico: orinar y el flujo constante lavan; la retención favorece la infección."}
+};
+var keys=["int","moco","pep","ph"];
+var sliders={int:$("sInt"),moco:$("sMoco"),pep:$("sPep"),ph:$("sPh")};
+var outs={int:$("oInt"),moco:$("oMoco"),pep:$("oPep"),ph:$("oPh")};
+var labels={int:"Integridad física",moco:"Moco / aclaramiento",pep:"Péptidos antimicrobianos",ph:"Hostilidad química"};
+function defenseScore(){
+  var p=portalInfo[$("portal").value];
+  var vals={}; keys.forEach(function(k){ vals[k]=+sliders[k].value; outs[k].textContent=vals[k]+"%"; });
+  var avg=(vals.int+vals.moco+vals.pep+vals.ph)/4;
+  var weakVal=vals[p.weak];
+  var score=Math.round(avg*0.65+weakVal*0.35);
+  return {score:score, vals:vals, p:p};
+}
+function renderBarrier(attempted){
+  var r=defenseScore();
+  $("scoreNum").textContent=r.score+" / 100";
+  var bar=$("scoreBar"); bar.style.width=r.score+"%";
+  bar.style.background = r.score>=65 ? "var(--teal)" : (r.score>=42 ? "var(--amber)" : "var(--coral)");
+  var html="";
+  keys.forEach(function(k){
+    var v=r.vals[k];
+    var col= v>=60 ? "var(--ok)" : (v>=35 ? "var(--amber)" : "var(--bad)");
+    var crit = (r.p.weak===k) ? " · capa crítica aquí" : "";
+    html+='<div class="bv-row"><span class="dot" style="background:'+col+'"></span><span><b>'+labels[k]+'</b> — '+v+'%'+crit+'</span></div>';
+  });
+  $("barrierVisual").innerHTML=html;
+  if(!attempted) return;
+  var v=$("verdict");
+  if(r.score>=65){ v.className="verdict ok"; v.textContent="✅ Contenido en la barrera. "+r.p.name+" no logra establecerse: la combinación de defensas lo detiene antes de necesitar fagocitos. "+r.p.note; }
+  else if(r.score>=42){ v.className="verdict warn"; v.textContent="⚠️ Entrada parcial. Algunos microbios cruzan y ahora todo depende de la segunda fase: PRR, fagocitos y complemento deben contenerlos en las primeras 4 horas. "+r.p.note; }
+  else { v.className="verdict bad"; v.textContent="🚨 Brecha en la muralla. "+r.p.name+" se establece en el tejido: sin barrera eficaz, la carga microbiana crece más rápido de lo que la inmunidad innata puede eliminarla. "+r.p.note; }
+}
+keys.forEach(function(k){ sliders[k].addEventListener("input",function(){renderBarrier(false)}); });
+$("portal").addEventListener("change",function(){renderBarrier(false)});
+$("btnBreach").addEventListener("click",function(){renderBarrier(true)});
+$("btnWound").addEventListener("click",function(){
+  sliders.int.value=18; sliders.moco.value=25; sliders.pep.value=30;
+  renderBarrier(true);
+});
+renderBarrier(false);
+
+/* ---------- PRR lab ---------- */
+var pairs=[
+  {pamp:"LPS de gramnegativas", prr:"TLR4 (+ MD-2 / CD14)", loc:"Membrana plasmática", fx:"MyD88 y TRIF → NF-κB e IRF3: TNF, IL-6 e interferón-β. Es el sensor clásico del shock endotóxico."},
+  {pamp:"Flagelina bacteriana", prr:"TLR5", loc:"Membrana plasmática", fx:"MyD88 → NF-κB. Vigila el flagelo, una estructura que la bacteria móvil no puede perder."},
+  {pamp:"ARN viral de doble cadena", prr:"TLR3", loc:"Endosoma", fx:"TRIF → IRF3 → interferón tipo I: estado antiviral en la célula y sus vecinas."},
+  {pamp:"ADN con CpG sin metilar", prr:"TLR9", loc:"Endosoma", fx:"MyD88 → NF-κB e IRF7: en células dendríticas plasmocitoides produce grandes cantidades de IFN-α."},
+  {pamp:"Muramildipéptido (peptidoglicano)", prr:"NOD2", loc:"Citosol", fx:"RIPK2 → NF-κB. Sus variantes de pérdida de función se asocian a enfermedad de Crohn."},
+  {pamp:"Cristales de urato / ATP extracelular", prr:"Inflamasoma NLRP3", loc:"Citosol", fx:"Ensambla el inflamasoma → caspasa-1 → IL-1β e IL-18 maduras y piroptosis. Son DAMP: señales de daño propio."}
+];
+var selPamp=null, selPrr=null, solved={}, solvedCount=0;
+var pampBox=$("pampChips"), prrBox=$("prrChips"), fb=$("prrFeedback");
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildPrr(){
+  pampBox.innerHTML=""; prrBox.innerHTML="";
+  shuffle(pairs.slice()).forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"; b.textContent=p.pamp; b.dataset.v=p.pamp;
+    if(solved[p.pamp]){ b.classList.add("done"); b.disabled=true; b.textContent="✓ "+p.pamp; }
+    b.addEventListener("click",function(){ selPamp=p.pamp; markSel(); checkPair(); });
+    pampBox.appendChild(b);
+  });
+  shuffle(pairs.slice()).forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"; b.textContent=p.prr; b.dataset.v=p.prr;
+    var isSolved=false; pairs.forEach(function(q){ if(q.prr===p.prr && solved[q.pamp]) isSolved=true; });
+    if(isSolved){ b.classList.add("done"); b.disabled=true; b.textContent="✓ "+p.prr; }
+    b.addEventListener("click",function(){ selPrr=p.prr; markSel(); checkPair(); });
+    prrBox.appendChild(b);
+  });
+  $("prrScore").textContent=solvedCount+" / "+pairs.length;
+}
+function markSel(){
+  Array.prototype.forEach.call(pampBox.children,function(c){ c.classList.toggle("sel", c.dataset.v===selPamp); });
+  Array.prototype.forEach.call(prrBox.children,function(c){ c.classList.toggle("sel", c.dataset.v===selPrr); });
+}
+function checkPair(){
+  if(!selPamp||!selPrr) return;
+  var pair=null; pairs.forEach(function(p){ if(p.pamp===selPamp) pair=p; });
+  fb.classList.add("show");
+  if(pair.prr===selPrr){
+    solved[selPamp]=true; solvedCount++;
+    fb.className="feedback show ok";
+    fb.innerHTML="<b>✅ Correcto.</b> <b>"+pair.pamp+"</b> → <b>"+pair.prr+"</b> ("+pair.loc+"). "+pair.fx+(solvedCount===pairs.length?"<br><b>🎉 Laboratorio completo:</b> ya ubicas cada sensor en su compartimento, que es justo la lógica que usa Janeway para organizar los PRR.":"");
+    selPamp=null; selPrr=null; buildPrr();
+  } else {
+    fb.className="feedback show bad";
+    fb.innerHTML="<b>❌ Esa no es su pareja.</b> Pista: piensa en <em>dónde</em> estaría esa molécula (fuera de la célula, en un endosoma o en el citosol) y qué sensor vigila ese compartimento.";
+    selPamp=null; selPrr=null; markSel();
+  }
+}
+$("btnPrrReset").addEventListener("click",function(){ solved={}; solvedCount=0; selPamp=null; selPrr=null; fb.className="feedback"; buildPrr(); });
+buildPrr();
+
+/* ---------- Phagocytosis ---------- */
+var stages=[
+  {t:"Etapa 1 · Reconocimiento y unión", cell:"🔵", bug:"🦠", arrow:"➜", x:"El fagocito detecta al microbio por sus PAMP y por las opsoninas que lo recubren (C3b, anticuerpos). Los receptores se agrupan y la membrana empieza a abrazarlo."},
+  {t:"Etapa 2 · Englobamiento", cell:"🫧", bug:"🦠", arrow:"↪", x:"El citoesqueleto de actina empuja pseudópodos que rodean al microbio hasta encerrarlo por completo dentro de la célula."},
+  {t:"Etapa 3 · Fagosoma", cell:"🟣", bug:"🦠", arrow:"·", x:"El microbio queda dentro de una vacuola: el fagosoma. Todavía está vivo; la célula prepara ahora su maquinaria de destrucción."},
+  {t:"Etapa 4 · Fagolisosoma y estallido respiratorio", cell:"💥", bug:"☠️", arrow:"✦", x:"El fagosoma se fusiona con lisosomas. La NADPH oxidasa genera superóxido y peróxido; la mieloperoxidasa produce hipoclorito (¡lejía celular!). Enzimas y pH ácido completan la digestión."},
+  {t:"Etapa 5 · Resolución", cell:"😌", bug:"✓", arrow:"", x:"Microbio destruido. El macrófago presenta fragmentos y libera citocinas que llaman más ayuda y reparan el tejido; el neutrófilo, tras cumplir, muere y forma parte del pus."}
+];
+var stagesCGD=stages.slice();
+stagesCGD[3]={t:"Etapa 4 · Sin estallido respiratorio ⚠️", cell:"😟", bug:"🦠", arrow:"✗", x:"En la enfermedad granulomatosa crónica la NADPH oxidasa falla: no hay superóxido ni hipoclorito. Las bacterias catalasa-positivas (como S. aureus) destruyen el poco peróxido disponible y sobreviven dentro del fagocito."};
+stagesCGD[4]={t:"Etapa 5 · Granulomas", cell:"🧱", bug:"🦠", arrow:"", x:"El microbio persiste. El sistema inmune lo 'empareda' formando granulomas, y el paciente sufre infecciones recurrentes por bacterias y hongos catalasa-positivos. Un solo defecto enzimático, un fenotipo completo."};
+var stageIdx=0, autoTimer=null;
+var dotsBox=$("stageDots");
+stages.forEach(function(){ var d=document.createElement("i"); dotsBox.appendChild(d); });
+function renderStage(){
+  var list = $("cgdToggle").checked ? stagesCGD : stages;
+  var s=list[stageIdx];
+  $("stageTitle").textContent=s.t; $("stageText").textContent=s.x;
+  $("cellShape").textContent=s.cell; $("bugShape").textContent=s.bug; $("stageArrow").textContent=s.arrow||"";
+  Array.prototype.forEach.call(dotsBox.children,function(d,i){ d.classList.toggle("on", i<=stageIdx); });
+  $("btnPrevStage").disabled = stageIdx===0;
+  $("btnNextStage").textContent = stageIdx===list.length-1 ? "↺ Volver a empezar" : "Siguiente etapa →";
+}
+$("btnNextStage").addEventListener("click",function(){ var list=$("cgdToggle").checked?stagesCGD:stages; stageIdx = stageIdx>=list.length-1 ? 0 : stageIdx+1; renderStage(); });
+$("btnPrevStage").addEventListener("click",function(){ if(stageIdx>0) stageIdx--; renderStage(); });
+$("cgdToggle").addEventListener("change",function(){ stageIdx=0; renderStage(); });
+$("btnAutoStage").addEventListener("click",function(){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; this.textContent="▶ Reproducción automática"; return; }
+  this.textContent="⏸ Detener";
+  var btn=this;
+  autoTimer=setInterval(function(){
+    var list=$("cgdToggle").checked?stagesCGD:stages;
+    if(stageIdx>=list.length-1){ clearInterval(autoTimer); autoTimer=null; btn.textContent="▶ Reproducción automática"; return; }
+    stageIdx++; renderStage();
+  },2600);
+});
+renderStage();
+
+/* ---------- Complement ---------- */
+var cascades={
+  alternativa:{steps:["C3 → C3b espontáneo","C3b + factor B","Factor D → C3 convertasa (C3bBb)","Más C3b (amplificación)","C5 convertasa","C5b + C6-C9 → MAC"], note:"La vía alternativa no necesita anticuerpos ni reconocimiento específico: C3 se activa de forma continua en pequeña cantidad y solo prospera donde faltan los reguladores propios — es decir, sobre microbios."},
+  lectina:{steps:["MBL / ficolinas + MASP","MASP escinde C4 y C2","C3 convertasa (C4b2a)","C3b en la superficie","C5 convertasa","C5b + C6-C9 → MAC"], note:"La lectina de unión a manosa (MBL) reconoce patrones de azúcares que nuestras células no exponen. Es, en esencia, la vía clásica sin anticuerpos: innata pura."},
+  clasica:{steps:["Anticuerpo sobre el microbio","C1q + C1r/C1s","C1s escinde C4 y C2","C3 convertasa (C4b2a)","C3b en la superficie","C5 convertasa → MAC"], note:"La vía clásica conecta ambos mundos: usa anticuerpos (adaptativa) para encender una maquinaria efectora innata. También se activa con proteína C reactiva."}
+};
+var cascTimer=null;
+Array.prototype.forEach.call(document.querySelectorAll(".path-btn"),function(btn){
+  btn.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".path-btn"),function(b){b.classList.remove("sel")});
+    btn.classList.add("sel");
+    var data=cascades[btn.dataset.path];
+    var box=$("cascade"); box.innerHTML="";
+    data.steps.forEach(function(s,i){
+      var sp=document.createElement("span"); sp.className="step"+(i===data.steps.length-1?" final":""); sp.textContent=s; box.appendChild(sp);
+      if(i<data.steps.length-1){ var ar=document.createElement("span"); ar.className="casc-arrow"; ar.textContent="→"; box.appendChild(ar); }
+    });
+    $("cascadeNote").textContent=data.note;
+    if(cascTimer) clearInterval(cascTimer);
+    var steps=box.querySelectorAll(".step"); var idx=0;
+    steps[idx].classList.add("lit"); idx++;
+    cascTimer=setInterval(function(){ if(idx>=steps.length){ clearInterval(cascTimer); return; } steps[idx].classList.add("lit"); idx++; },650);
+  });
+});
+
+/* ---------- Inflammation signs ---------- */
+var signs={
+  rubor:{t:"🔴 Rubor — vasodilatación", x:"Histamina, prostaglandinas y óxido nítrico relajan el músculo liso arteriolar. Llega más sangre al foco y la piel se enrojece. Más sangre = más células y proteínas de defensa por minuto."},
+  calor:{t:"🌡️ Calor — más flujo, más metabolismo", x:"El aumento del flujo sanguíneo trae la temperatura central al tejido superficial, y el metabolismo leucocitario local suma. Localmente es calor; si IL-1, IL-6 y TNF llegan al hipotálamo, el resultado sistémico es fiebre."},
+  tumor:{t:"🫧 Tumor — permeabilidad vascular", x:"TNF, IL-1 e histamina contraen las células endoteliales y abren huecos: sale plasma rico en proteínas (exudado) al intersticio. Es edema útil: trae complemento, anticuerpos y fibrinógeno."},
+  dolor:{t:"⚡ Dolor — mediadores sobre nociceptores", x:"Prostaglandina E₂ y bradicinina sensibilizan y activan las terminaciones nociceptivas; la presión del edema ayuda. Por eso los AINE (que bloquean prostaglandinas) son analgésicos y antiinflamatorios a la vez."},
+  functio:{t:"🚫 Functio laesa — la consecuencia lógica", x:"Dolor + edema = la zona deja de usarse. No es un fallo: inmovilizar el tejido lesionado lo protege mientras neutrófilos y macrófagos limpian y reparan."}
+};
+Array.prototype.forEach.call(document.querySelectorAll(".sign"),function(btn){
+  btn.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".sign"),function(b){b.classList.remove("sel")});
+    btn.classList.add("sel");
+    var s=signs[btn.dataset.sign];
+    var d=$("signDetail"); d.className="verdict warn sign-detail"; d.innerHTML="<b>"+s.t+"</b><br>"+s.x;
+  });
+});
+
+/* ---------- Quiz ---------- */
+var quiz=[
+  {q:"¿Cuál de estas moléculas es un PAMP clásico y qué receptor lo reconoce?", opts:["LPS → TLR4","Histamina → TLR9","ADN propio nuclear → TLR5","Colesterol → NOD2"], ok:0, fx:"El lipopolisacárido de la membrana externa gramnegativa lo detecta TLR4 con MD-2 y CD14. La histamina es un mediador nuestro, y el ADN propio nuclear está secuestrado: solo el ADN en compartimentos anómalos (endosoma o citosol) alarma."},
+  {q:"Un niño tiene infecciones recurrentes por Staphylococcus aureus y Aspergillus, con granulomas. La prueba de dihidrorrodamina es anormal. ¿Qué falla?", opts:["La C3 convertasa","La NADPH oxidasa fagocítica","La lectina MBL","TLR3"], ok:1, fx:"Es la enfermedad granulomatosa crónica: sin NADPH oxidasa no hay estallido respiratorio, y los microbios catalasa-positivos sobreviven dentro del fagocito. El cuerpo responde emparedándolos en granulomas."},
+  {q:"Las tres vías del complemento convergen en…", opts:["La formación de la C3 convertasa","La síntesis de interferón","La producción de histamina","La expansión clonal"], ok:0, fx:"Clásica, lectina y alternativa difieren en el arranque pero todas generan una C3 convertasa. De C3 salen la opsonización (C3b), las anafilatoxinas (C3a/C5a) y, vía C5, el MAC."},
+  {q:"¿Por qué los TLR 3, 7, 8 y 9 están en endosomas y no en la superficie?", opts:["Porque detectan ácidos nucleicos, y ubicarlos dentro evita que reaccionen con nuestro propio ADN/ARN extracelular","Porque son receptores de hormonas","Porque ahí no necesitan adaptadores","Porque solo existen en neutrófilos"], ok:0, fx:"Exacto: es un problema de discriminación propio/no propio. Los ácidos nucleicos propios circulan fuera de la célula; secuestrar estos sensores en endosomas hace que solo 'vean' el material que fue internalizado, típicamente de un microbio o una partícula viral."},
+  {q:"La deficiencia de los componentes terminales C5–C9 predispone clásicamente a infecciones por…", opts:["Virus herpes","Neisseria (meningococo y gonococo)","Helmintos intestinales","Candida albicans"], ok:1, fx:"Sin MAC no hay lisis directa de la membrana, y Neisseria — gramnegativa de membrana vulnerable — es el patógeno que lo revela. En cambio, la deficiencia de C3 da infecciones piógenas amplias y graves."},
+  {q:"¿Cuál es la diferencia esencial entre inmunidad innata y adaptativa según Janeway?", opts:["La innata es más lenta","La innata usa receptores de línea germinal contra patrones conservados; la adaptativa genera receptores por recombinación somática contra antígenos específicos","Solo la innata tiene células","La adaptativa no necesita a la innata"], ok:1, fx:"Esa es la tesis del capítulo: pocos receptores heredados contra patrones que el microbio no puede cambiar, frente a millones de receptores generados al azar y seleccionados clonalmente. Y se necesitan mutuamente: la innata enciende y orienta a la adaptativa."}
+];
+var quizBox=$("quizBox"), quizDone=0, quizRight=0;
+function buildQuiz(){
+  quizBox.innerHTML=""; quizDone=0; quizRight=0; $("quizScore").textContent="0 / "+quiz.length;
+  quiz.forEach(function(item,qi){
+    var div=document.createElement("div"); div.className="q";
+    var h=document.createElement("h4"); h.textContent=(qi+1)+". "+item.q; div.appendChild(h);
+    var opts=document.createElement("div"); opts.className="opts";
+    var fb=document.createElement("div"); fb.className="qfb";
+    item.opts.forEach(function(text,oi){
+      var b=document.createElement("button"); b.className="opt"; b.textContent=text;
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(opts.children,function(c){ c.disabled=true; });
+        opts.children[item.ok].classList.add("correct");
+        quizDone++;
+        if(oi===item.ok){ quizRight++; fb.className="qfb show ok"; fb.innerHTML="<b>✅ Correcto.</b> "+item.fx; }
+        else { b.classList.add("wrong"); fb.className="qfb show bad"; fb.innerHTML="<b>❌ No.</b> "+item.fx; }
+        $("quizScore").textContent=quizRight+" / "+quiz.length+(quizDone===quiz.length ? (quizRight>=5 ? " — ¡Dominio del capítulo! 🎉" : quizRight>=3 ? " — Buen avance: repasa las secciones marcadas." : " — Vuelve a las simulaciones y reinténtalo.") : "");
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts); div.appendChild(fb); quizBox.appendChild(div);
+  });
+}
+$("btnQuizReset").addEventListener("click",buildQuiz);
+buildQuiz();
+})();
+</script>
+</body>
+</html>

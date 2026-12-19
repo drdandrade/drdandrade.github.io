@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
+<title>Janeway Cap. 3: Mecanismos celulares de la inmunidad innata</title>
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef1f4;--ink:#131a22;--muted:#5b6b7c;--line:#dde3e9;--navy:#101c2c;--accent:#101c2c;--c1:#e14b3a;--c1soft:#fdecea;--c2:#c77400;--c2fill:#e08a00;--c2soft:#fef3e2;--c3:#6d4bd8;--c3soft:#efeafd;--c4:#078475;--c4soft:#e0f4f1;--yellow:#ffd166;--green:#078475;--red:#e14b3a;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141d;--surface:#16202e;--surface2:#1c2a3c;--ink:#eef2f6;--muted:#9fb0c3;--line:#2a3a4e;--c1soft:#3a1e1a;--c2soft:#382a12;--c3soft:#261e4a;--c4soft:#10332f;--accent:#ffffff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;line-height:1.15;margin:0} a{color:var(--c4)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+.band-in{max-width:1080px;margin:0 auto;padding:0 18px}
+.heroband{background:var(--navy);color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 0}
+.pill{font-size:.78rem;font-weight:700;letter-spacing:.02em;border:1px solid #35506e;background:#182a40;color:#fff;border-radius:999px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center}
+.pill.area{background:var(--yellow);color:#101c2c;border-color:var(--yellow)}
+.hero{padding:22px 0 30px}.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#fff;max-width:16ch}
+.h1-accent{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;color:var(--yellow)}
+.hero p.lead{font-size:1.12rem;color:#d6e2ef;max-width:68ch;margin:14px 0 0}
+.hero p.lead strong{color:#fff}
+.navchips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.navchips a{text-decoration:none;background:#182a40;border:1px solid #35506e;border-radius:999px;padding:9px 14px;font-weight:600;font-size:.92rem;color:#fff;min-height:40px;display:inline-flex;align-items:center}
+section{margin-top:38px} .kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin:6px 0 8px} .sub{color:var(--muted);max-width:70ch;margin:0 0 16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.08rem;margin-bottom:6px}.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card .num{font-family:'Archivo',sans-serif;font-size:1.9rem;color:var(--accent);font-weight:800}
+.g4>.card:nth-child(1){border-top:6px solid var(--c1)}.g4>.card:nth-child(2){border-top:6px solid var(--c2fill)}.g4>.card:nth-child(3){border-top:6px solid var(--c3)}.g4>.card:nth-child(4){border-top:6px solid var(--c4)}
+.g4>.card:nth-child(1) .num{color:var(--c1)}.g4>.card:nth-child(2) .num{color:var(--c2)}.g4>.card:nth-child(3) .num{color:var(--c3)}.g4>.card:nth-child(4) .num{color:var(--c4)}
+.g2>.card:nth-child(1){border-top:6px solid var(--c1)}.g2>.card:nth-child(2){border-top:6px solid var(--c2fill)}.g2>.card:nth-child(3){border-top:6px solid var(--c3)}.g2>.card:nth-child(4){border-top:6px solid var(--c4)}
+.g3>.card:nth-child(1){border-top:6px solid var(--c1)}.g3>.card:nth-child(2){border-top:6px solid var(--c2fill)}.g3>.card:nth-child(3){border-top:6px solid var(--c3)}
+.timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:20px;display:grid;gap:14px}
+.tstep{position:relative}.tstep::before{content:"";position:absolute;left:-29px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c1);border:3px solid var(--bg)}
+.tstep:nth-child(2)::before{background:var(--c2fill)}.tstep:nth-child(3)::before{background:var(--c3)}.tstep:nth-child(4)::before{background:var(--c4)}.tstep:nth-child(5)::before{background:var(--c1)}
+.tstep b{display:block}
+.sim{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}
+.controls{display:grid;gap:14px}@media(min-width:760px){.controls{grid-template-columns:1fr 1fr}}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
+select,button{font:inherit}select{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;min-height:48px;background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.btn{background:#ffffff;color:#101c2c}}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--c1);color:#fff}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stage{background:var(--surface2);border-radius:20px;padding:16px;min-height:190px;position:relative;overflow:hidden;margin-top:16px}
+.phago-cell{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9c9,#f5b96b);border:3px solid #d99a3d;margin:10px auto;position:relative;transition:transform .6s}
+.nucleus{position:absolute;width:64px;height:52px;border-radius:50%;background:#7c4a9e;opacity:.85;top:48px;left:22px;transform:rotate(-18deg)}
+.bact{position:absolute;font-size:1.7rem;transition:all .8s ease}
+.meter{height:16px;background:var(--line);border-radius:999px;overflow:hidden}.meter>i{display:block;height:100%;background:var(--c4);width:0;transition:width .6s}
+.log{background:var(--navy);color:#d6e2ef;border-radius:12px;padding:14px;font-size:.93rem;min-height:74px;margin-top:14px;white-space:pre-line}
+.verdict{border-radius:14px;padding:14px 16px;font-weight:700;margin-top:12px;background:var(--c2soft);color:var(--ink)}
+.toggleRow{display:grid;gap:12px}@media(min-width:700px){.toggleRow{grid-template-columns:1fr 1fr}}
+.tgl{border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;text-align:left;cursor:pointer;min-height:56px;width:100%;color:var(--ink)}
+.tgl.on{border-color:var(--accent);background:var(--surface2)} .tgl small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;min-height:44px;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.balance{height:22px;border-radius:999px;background:linear-gradient(90deg,var(--c4) 0 50%,var(--c1) 50% 100%);position:relative;margin:10px 0}
+.balance i{position:absolute;top:-6px;width:6px;height:34px;background:var(--ink);border-radius:3px;transition:left .4s}
+.quizQ{border-top:1px solid var(--line);padding:16px 0}.quizQ:first-of-type{border-top:0}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;min-height:48px;color:var(--ink);width:100%}
+.opt.correct{border-color:var(--c4);background:var(--c4soft);color:var(--ink)}.opt.wrong{border-color:var(--c1);background:var(--c1soft);color:var(--ink)}
+.fb{font-size:.93rem;color:var(--muted);margin-top:8px;display:none}.fb.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+@media(max-width:640px){.tablewrap{padding:6px 10px}table,tbody,tr,td{display:block;width:100%}table tr:first-child{display:none}table tr{padding:8px 0;border-bottom:1px solid var(--line)}table td{border-bottom:0;padding:3px 2px}}
+.footband{background:var(--navy);color:#cbd8e6;margin-top:44px}
+.footband .band-in{padding-top:22px;padding-bottom:30px}
+.footband p{margin:0;font-size:.9rem}
+.footband b{color:#fff}
+.score{font-weight:800;font-size:1.05rem}
+</style>
+</head>
+<body>
+<header class="heroband"><div class="band-in">
+<div class="badges"><span class="pill area">Área · Inmuno Interactiva</span><span class="pill">Janeway · 10ª edición</span><span class="pill">Capítulo 3</span><span class="pill">Inmunidad innata celular</span></div>
+
+<div class="hero">
+<h1>Mecanismos celulares<br/><span class="h1-accent">de la inmunidad innata</span></h1>
+<p class="lead">El Capítulo 2 presentó las barreras y el reconocimiento. El Capítulo 3 responde la siguiente pregunta: <strong>una vez detectado el microbio, ¿qué hacen exactamente las células?</strong> Fagocitan, queman con especies reactivas, lanzan redes de ADN, liberan citocinas que reclutan refuerzos, activan el inflamasoma — y las células NK patrullan buscando células que perdieron su MHC-I. Aquí lo practicas, no solo lo lees.</p>
+<nav class="navchips" aria-label="Secciones">
+<a href="#panorama">Panorama</a><a href="#fagocitosis">Simulador de fagocitosis</a><a href="#inflamasoma">Inflamasoma</a><a href="#citocinas">Citocinas</a><a href="#nk">Laboratorio NK</a><a href="#quiz">Quiz</a>
+</nav>
+</div>
+</div></header>
+<div class="wrap">
+<section id="panorama">
+<p class="kicker">Overview del capítulo</p><h2>El capítulo en cuatro ideas</h2>
+<div class="grid g4">
+<article class="card"><div class="num">1</div><h3>Comer para matar</h3><p>Neutrófilos y macrófagos internalizan microbios en fagosomas que se fusionan con lisosomas. La opsonización con IgG y C3b multiplica la eficiencia vía FcγR y CR3.</p></article>
+<article class="card"><div class="num">2</div><h3>Matar tiene química</h3><p>Estallido respiratorio (NADPH oxidasa → superóxido → H₂O₂ → hipoclorito por mieloperoxidasa), óxido nítrico por iNOS y proteasas de gránulos. Si falla la oxidasa: enfermedad granulomatosa crónica.</p></article>
+<article class="card"><div class="num">3</div><h3>Alarmas que reclutan</h3><p>TNF, IL-1, IL-6, quimiocinas CXCL8 y CCL2, eicosanoides y el inflamasoma NLRP3 orquestan fiebre, extravasación leucocitaria y llegada de oleadas celulares al foco.</p></article>
+<article class="card"><div class="num">4</div><h3>NK: matar lo que se esconde</h3><p>Las NK integran señales inhibidoras (KIR–MHC-I) y activadoras (NKG2D, CD16). Una célula que baja su MHC-I para evadir linfocitos T se vuelve blanco NK: <em>missing-self</em>.</p></article>
+</div>
+
+<h3 style="margin:26px 0 12px;font-size:1.25rem">Mapa del capítulo — el recorrido de una bacteria en el tejido</h3>
+<div class="timeline">
+<div class="tstep"><b>1 · Detección y opsonización</b>PRR (TLR, NLR, receptores scavenger y de manosa) + complemento e IgG marcan al microbio.</div>
+<div class="tstep"><b>2 · Reclutamiento</b>Endotelio activado por TNF/IL-1: selectinas → rodamiento, integrinas → adhesión firme, quimiocinas → diapédesis.</div>
+<div class="tstep"><b>3 · Fagocitosis y muerte intracelular</b>Fagosoma + lisosoma = fagolisosoma; burst oxidativo, NO, defensinas, lactoferrina y pH ácido.</div>
+<div class="tstep"><b>4 · Amplificación</b>Inflamasoma → IL-1β e IL-18 maduras y piroptosis; IL-12 e IFN tipo I conectan con la respuesta adaptativa.</div>
+<div class="tstep"><b>5 · Vigilancia NK y resolución</b>NK eliminan células infectadas/estresadas; después, macrófagos reparadores, lipoxinas y resolvinas apagan la inflamación.</div>
+</div>
+
+<div class="tablewrap" style="margin-top:20px"><table>
+<tr><th>Célula</th><th>Papel en el Cap. 3</th><th>Marcador / clave clínica</th></tr>
+<tr><td><b>Neutrófilo</b></td><td>Primera oleada, fagocitosis, burst, NETosis; vida corta, forma el pus</td><td>CD66, gránulos azurófilos; su ausencia = neutropenia febril</td></tr>
+<tr><td><b>Macrófago</b></td><td>Fagocito residente, presenta antígeno, produce TNF/IL-1/IL-6/IL-12, repara</td><td>Deriva del monocito o de progenitores embrionarios tisulares</td></tr>
+<tr><td><b>Célula dendrítica</b></td><td>Puente innato–adaptativo: captura en periferia, madura y migra al ganglio</td><td>Expresa alto MHC-II y CD80/86 tras madurar</td></tr>
+<tr><td><b>Célula NK</b></td><td>Citotoxicidad sin sensibilización previa + IFN-γ temprano</td><td>CD56⁺ CD3⁻; CD16 media ADCC</td></tr>
+<tr><td><b>Mastocito / basófilo</b></td><td>Histamina, heparina, TNF preformado; defensa antihelmíntica y alergia</td><td>Gránulos metacromáticos, FcεRI</td></tr>
+</table></div>
+</section>
+
+<section id="fagocitosis">
+<p class="kicker">Simulación 1 · Participa</p><h2>Simulador de fagocitosis: ¿logras matar a la bacteria?</h2>
+<p class="sub">Elige la opsonización, el patógeno y el estado de la maquinaria de muerte. Luego lanza la fagocitosis y observa el destino dentro del fagolisosoma. Cambia una sola variable por vez: así se aprende el capítulo.</p>
+<div class="sim">
+<div class="controls">
+<div><label for="ops">Opsonización</label><select id="ops"><option value="0">Sin opsonizar</option><option value="25">Solo C3b (complemento)</option><option value="30">Solo IgG</option><option value="50" selected>IgG + C3b</option></select></div>
+<div><label for="path">Patógeno</label><select id="path"><option value="10">E. coli (sensible)</option><option value="30" selected>S. aureus (catalasa +)</option><option value="45">M. tuberculosis (inhibe fusión fagosoma-lisosoma)</option><option value="20">Candida albicans (hifa grande)</option></select></div>
+<div><label for="nadph">NADPH oxidasa (burst respiratorio)</label><select id="nadph"><option value="35">Funcionando</option><option value="0">Deficiente — como en enfermedad granulomatosa crónica</option></select></div>
+<div><label for="inos">iNOS / óxido nítrico + gránulos</label><select id="inos"><option value="20">Activos</option><option value="5">Reducidos</option></select></div>
+</div>
+<div class="stage" aria-live="polite"><div class="phago-cell" id="cell"><div class="nucleus"></div></div><span class="bact" id="b1" style="top:16px;right:22px">🦠</span><span class="bact" id="b2" style="bottom:18px;right:52px">🦠</span><span class="bact" id="b3" style="top:60px;left:18px">🦠</span><p style="text-align:center;color:var(--muted);margin:6px 0 0" id="stageLabel">El neutrófilo patrulla. Las bacterias están fuera.</p></div>
+<label style="margin-top:16px">Probabilidad estimada de muerte bacteriana</label>
+<div class="meter"><i id="killBar"></i></div><p class="score" id="killPct">—</p>
+<div class="btnrow"><button class="btn" id="runPhago">▶ Iniciar fagocitosis</button><button class="btn secondary" id="resetPhago">Reiniciar</button><button class="btn warn" id="netBtn">Lanzar NETosis</button></div>
+<div class="log" id="phagoLog">Listo. Consejo: prueba primero IgG + C3b contra S. aureus con todo funcionando, y después apaga la NADPH oxidasa. Esa diferencia ES la enfermedad granulomatosa crónica.</div>
+<div class="verdict" id="netBox" style="display:none">🕸️ <b>NETosis:</b> el neutrófilo expulsa su cromatina descondensada con elastasa, mieloperoxidasa e histonas citrulinadas (vía PAD4). Las NET atrapan bacterias extracelulares grandes — pero su exceso daña endotelio y favorece trombosis. Es el plan B cuando la bacteria no cabe en un fagosoma.</div>
+</div>
+</section>
+
+<section id="inflamasoma">
+<p class="kicker">Simulación 2 · Dos señales</p><h2>El inflamasoma NLRP3: nadie dispara con una sola señal</h2>
+<p class="sub">La pro-IL-1β no existe “lista” en reposo. Janeway lo subraya: se necesitan <b>señal 1 (priming)</b> y <b>señal 2 (activación)</b>. Actívalas en el orden que quieras y comprueba qué pasa.</p>
+<div class="sim">
+<div class="toggleRow">
+<button class="tgl" id="sig1" aria-pressed="false"><b>Señal 1 · Priming vía TLR4 / NF-κB</b><small>LPS bacteriano → se transcribe pro-IL-1β y NLRP3. Sin esto, no hay sustrato.</small><span>Estado: APAGADA</span></button>
+<button class="tgl" id="sig2" aria-pressed="false"><b>Señal 2 · Activación</b><small>ATP extracelular (P2X7), cristales de urato, salida de K⁺ → se ensambla NLRP3 + ASC + caspasa-1.</small><span>Estado: APAGADA</span></button>
+</div>
+<div class="verdict" id="inflaVerdict">Resultado: macrófago en reposo. No se secreta IL-1β madura.</div>
+<div class="grid g3" style="margin-top:14px">
+<article class="card"><h3>Caspasa-1</h3><p>Corta pro-IL-1β y pro-IL-18 a sus formas maduras y escinde gasdermina D.</p></article>
+<article class="card"><h3>Gasdermina D</h3><p>Sus poros en membrana liberan IL-1β y, si son muchos, causan <b>piroptosis</b>: muerte celular inflamatoria.</p></article>
+<article class="card"><h3>Clínica</h3><p>Gota (cristales de urato), síndromes CAPS por NLRP3 hiperactivo; anakinra bloquea el receptor de IL-1.</p></article>
+</div>
+</div>
+</section>
+
+<section>
+<p class="kicker">Explora</p><h2>Armas de muerte intracelular — toca cada una</h2>
+<div class="tabs" role="tablist">
+<button class="tab" data-w="burst" aria-selected="true">Burst respiratorio</button>
+<button class="tab" data-w="no" aria-selected="false">Óxido nítrico</button>
+<button class="tab" data-w="gran" aria-selected="false">Gránulos</button>
+<button class="tab" data-w="nutri" aria-selected="false">Secuestro de nutrientes</button>
+</div>
+<div class="card" id="weaponCard"><h3>NADPH oxidasa → especies reactivas de oxígeno</h3><p style="color:var(--muted)">El complejo flavocitocromo b558 + p47phox/p67phox/p40phox/Rac genera superóxido en el fagosoma. La superóxido dismutasa lo convierte en H₂O₂ y la mieloperoxidasa en hipoclorito (lejía). Falla genética = enfermedad granulomatosa crónica: infecciones por catalasa-positivos (S. aureus, Aspergillus, Burkholderia) y granulomas. Prueba diagnóstica clásica: DHR / NBT.</p></div>
+</section>
+
+<section id="citocinas">
+<p class="kicker">Explora</p><h2>Citocinas innatas: quién llama a quién</h2>
+<p class="sub">Selecciona una citocina y lee su trabajo en las primeras horas. Estas seis aparecen una y otra vez en el capítulo — y en los exámenes.</p>
+<div class="tabs" id="cytoTabs">
+<button class="tab" data-c="tnf" aria-selected="true">TNF</button><button class="tab" data-c="il1" aria-selected="false">IL-1</button><button class="tab" data-c="il6" aria-selected="false">IL-6</button><button class="tab" data-c="il12" aria-selected="false">IL-12</button><button class="tab" data-c="ifn1" aria-selected="false">IFN tipo I</button><button class="tab" data-c="cxcl8" aria-selected="false">CXCL8 (IL-8)</button>
+</div>
+<div class="card" id="cytoCard"><h3>TNF — el director local y el peligro sistémico</h3><p style="color:var(--muted)">De macrófagos activados. Local: activa endotelio (E-selectina, ICAM-1), aumenta permeabilidad y recluta neutrófilos. Sistémico en exceso: fiebre, caquexia y choque séptico. Por eso bloquearlo (infliximab, etanercept) apaga inflamación… y reactiva tuberculosis latente.</p></div>
+</section>
+
+<section id="nk">
+<p class="kicker">Simulación 3 · Balance de señales</p><h2>Laboratorio NK: ¿mata o perdona a esta célula?</h2>
+<p class="sub">La NK no tiene un receptor único “de matar”: integra. Mueve los tres diales como lo haría un virus o un tumor y observa el veredicto en vivo.</p>
+<div class="sim">
+<label>MHC-I en la célula diana (señal inhibidora vía KIR) — <span id="mhcVal">70</span>%</label>
+<input type="range" id="mhc" min="0" max="100" value="70"/>
+<label>Ligandos de estrés NKG2D — MICA/B, ULBP (señal activadora) — <span id="ligVal">20</span>%</label>
+<input type="range" id="lig" min="0" max="100" value="20"/>
+<label>Anticuerpo IgG opsonizando la diana (CD16 · ADCC) — <span id="adccVal">0</span>%</label>
+<input type="range" id="adcc" min="0" max="100" value="0"/>
+<div class="balance"><i id="needle" style="left:20%"></i></div>
+<p style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)"><span>← PERDONA (inhibición domina)</span><span>MATA (activación domina) →</span></p>
+<div class="verdict" id="nkVerdict">Veredicto: la NK perdona. MHC-I alto = “soy propia y estoy sana”.</div>
+<div class="btnrow"><button class="btn secondary" data-preset="virus">🦠 Preset: célula infectada por virus (baja MHC-I)</button><button class="btn secondary" data-preset="tumor">Preset: tumor con MICA alto</button><button class="btn secondary" data-preset="sana">Preset: célula sana</button></div>
+<p style="color:var(--muted);font-size:.93rem">Conceptos del capítulo que estás usando: <b>missing-self</b>, educación NK (<em>licensing</em>), ADCC por CD16 y potenciación por IL-12, IL-15 e IL-18 de macrófagos y dendríticas. Además la NK secreta IFN-γ que activa macrófagos: el circuito se cierra.</p>
+</div>
+</section>
+
+<section>
+<p class="kicker">Clínica integrada</p><h2>Cuando el capítulo falla, se ve así</h2>
+<div class="grid g2">
+<article class="card"><h3>Enfermedad granulomatosa crónica</h3><p>Defecto de NADPH oxidasa. Fagocitan bien, matan mal. Abscesos recurrentes, granulomas obstructivos, Aspergillus. Lo simulaste arriba apagando la oxidasa.</p></article>
+<article class="card"><h3>Deficiencia de adhesión leucocitaria (LAD-I)</h3><p>Defecto de integrina β2 (CD18): el neutrófilo circula pero no se adhiere ni transmigra. Infecciones sin pus, caída tardía del cordón umbilical, leucocitosis marcada.</p></article>
+<article class="card"><h3>Síndrome de Chédiak–Higashi</h3><p>LYST mutado: lisosomas gigantes que no se fusionan bien. Infecciones piógenas, albinismo parcial y fase acelerada hemofagocítica.</p></article>
+<article class="card"><h3>Deficiencia de mieloperoxidasa</h3><p>La más frecuente y a menudo asintomática: otros mecanismos compensan. En diabéticos puede dar candidiasis. Lección: redundancia del sistema.</p></article>
+</div>
+</section>
+
+<section id="quiz">
+<p class="kicker">Comprueba</p><h2>Quiz del capítulo · 6 preguntas</h2>
+<p class="sub">Sin prisa: cada respuesta trae su explicación. Acierta al menos 5 y dominas el esqueleto del Capítulo 3.</p>
+<div class="sim" id="quizBox"></div>
+<p class="score" id="quizScore" style="margin-top:12px"></p>
+</section>
+
+</div>
+<footer class="footband"><div class="band-in">
+<p><b>Área · Inmuno Interactiva</b> — Serie Janeway por capítulos. Contenido alineado a <i>Janeway's Immunobiology</i>, 10ª edición (Murphy, Weaver &amp; Berg), Capítulo 3: mecanismos celulares de la inmunidad innata — fagocitosis y muerte intracelular, inflamasoma, citocinas innatas, reclutamiento leucocitario y células NK. Material de estudio; no sustituye la lectura del capítulo ni la práctica clínica supervisada.</p>
+</div></footer>
+<script>
+var basePhago=15;
+function killCalc(){var o=+document.getElementById('ops').value,p=+document.getElementById('path').value,n=+document.getElementById('nadph').value,i=+document.getElementById('inos').value;var k=basePhago+o+n+i-p;if(k>97)k=97;if(k<3)k=3;return k;}
+function updateBar(){var k=killCalc();document.getElementById('killBar').style.width=k+'%';document.getElementById('killPct').textContent=k+'% de bacterias eliminadas (estimación del simulador)';}
+['ops','path','nadph','inos'].forEach(function(id){document.getElementById(id).addEventListener('change',updateBar);});updateBar();
+document.getElementById('runPhago').addEventListener('click',function(){
+ var k=killCalc(),log=document.getElementById('phagoLog'),lbl=document.getElementById('stageLabel');
+ var b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3');
+ lbl.textContent='Pseudópodos rodeando a las bacterias…';log.textContent='Paso 1 · Reconocimiento: receptores Fcγ y de complemento enganchan a la bacteria opsonizada.\nPaso 2 · Internalización: el citoesqueleto de actina cierra el fagosoma.';
+ [b1,b2,b3].forEach(function(b){b.style.top='70px';b.style.left='46%';b.style.right='auto';b.style.bottom='auto';});
+ setTimeout(function(){lbl.textContent='Fagosoma + lisosoma = fagolisosoma. Burst en curso…';log.textContent+='\nPaso 3 · Fusión con lisosomas y activación de la NADPH oxidasa: llueven superóxido, H₂O₂ e hipoclorito.';},900);
+ setTimeout(function(){
+   if(k>=65){lbl.textContent='Bacterias destruidas. El neutrófilo cumplió.';[b1,b2,b3].forEach(function(b){b.textContent='✦';});log.textContent+='\nResultado: muerte bacteriana del '+k+'%. Con opsonización completa y maquinaria intacta, el sistema es redundante y eficaz.';}
+   else if(k>=35){lbl.textContent='Muerte parcial: algunas bacterias sobreviven.';b1.textContent='✦';log.textContent+='\nResultado: solo '+k+'% eliminadas. Las supervivientes pueden replicarse dentro del fagocito: busca qué variable bajaste.';}
+   else{lbl.textContent='⚠️ Las bacterias sobreviven dentro del fagosoma.';log.textContent+='\nResultado: apenas '+k+'%. Este es el fenotipo de un defecto de muerte intracelular: la fagocitosis sin killing es una incubadora, no una defensa.';}
+ },1900);
+});
+document.getElementById('resetPhago').addEventListener('click',function(){location.reload();});
+document.getElementById('netBtn').addEventListener('click',function(){document.getElementById('netBox').style.display='block';document.getElementById('phagoLog').textContent='NETosis activada: el neutrófilo sacrifica su núcleo y tiende una red extracelular de ADN + enzimas. Útil contra hifas y bacterias grandes; costosa para el tejido.';});
+var s1=false,s2=false;
+function infla(){var v=document.getElementById('inflaVerdict');
+ if(s1&&s2)v.innerHTML='🔥 <b>Inflamasoma activo:</b> caspasa-1 madura IL-1β e IL-18 y la gasdermina D abre poros → secreción + piroptosis. Fiebre, reclutamiento y alarma máxima. Así responde el tejido a cristales de urato en la gota.';
+ else if(s1)v.innerHTML='Resultado: hay pro-IL-1β acumulada pero <b>nadie la corta</b>. Falta la señal 2. El macrófago está “cebado”, no disparando.';
+ else if(s2)v.innerHTML='Resultado: llegó la señal de peligro pero <b>no hay pro-IL-1β que madurar</b>. Falta el priming (señal 1). Por eso el sistema exige dos llaves: evita disparos accidentales.';
+ else v.innerHTML='Resultado: macrófago en reposo. No se secreta IL-1β madura.';}
+function bindToggle(id,setter){var el=document.getElementById(id);el.addEventListener('click',function(){var on=el.getAttribute('aria-pressed')!=='true';el.setAttribute('aria-pressed',on);el.classList.toggle('on',on);el.querySelector('span').textContent='Estado: '+(on?'ENCENDIDA':'APAGADA');setter(on);infla();});}
+bindToggle('sig1',function(v){s1=v;});bindToggle('sig2',function(v){s2=v;});
+var weapons={burst:['NADPH oxidasa → especies reactivas de oxígeno','El complejo flavocitocromo b558 + p47phox/p67phox/p40phox/Rac genera superóxido en el fagosoma. La superóxido dismutasa lo convierte en H₂O₂ y la mieloperoxidasa en hipoclorito (lejía). Falla genética = enfermedad granulomatosa crónica: infecciones por catalasa-positivos (S. aureus, Aspergillus, Burkholderia) y granulomas. Prueba: DHR / NBT.'],no:['iNOS → óxido nítrico (NO)','En macrófagos activados por IFN-γ + TNF, la sintasa inducible produce NO sostenido que se combina con superóxido formando peroxinitrito, muy microbicida — clave contra patógenos intracelulares como Leishmania y micobacterias. En humanos su peso es menor que en ratón: matiz favorito de examen.'],gran:['Gránulos: proteasas, defensinas y lisozima','Gránulos azurófilos del neutrófilo: elastasa, catepsinas, defensinas α, lisozima y mieloperoxidasa. Gránulos específicos: lactoferrina y colagenasa. Se vierten al fagosoma y también al exterior — de ahí parte del daño tisular de la inflamación.'],nutri:['Guerra por los nutrientes','Lactoferrina secuestra hierro, la calprotectina secuestra manganeso y zinc, y NRAMP1 bombea metales fuera del fagosoma. El patógeno no solo es atacado: es hambriento. S. aureus responde con sus propias sideróforos: coevolución pura.']};
+document.querySelectorAll('[data-w]').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('[data-w]').forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true');var w=weapons[t.getAttribute('data-w')];document.getElementById('weaponCard').innerHTML='<h3>'+w[0]+'</h3><p style="color:var(--muted)">'+w[1]+'</p>';});});
+var cytos={tnf:['TNF — el director local y el peligro sistémico','De macrófagos activados. Local: activa endotelio (E-selectina, ICAM-1), aumenta permeabilidad y recluta neutrófilos. Sistémico en exceso: fiebre, caquexia y choque séptico. Bloquearlo (infliximab, etanercept) apaga inflamación… y reactiva tuberculosis latente.'],il1:['IL-1 — la fiebre que se fabrica en dos pasos','IL-1α e IL-1β actúan sobre hipotálamo (fiebre), endotelio e hígado. La IL-1β exige inflamasoma para madurar. Su antagonista natural es IL-1Ra; su versión fármaco, anakinra.'],il6:['IL-6 — la que ordena la fase aguda','Instruye al hepatocito: PCR, fibrinógeno, hepcidina y complemento. Puente hacia lo adaptativo (diferenciación T y de células plasmáticas). Tocilizumab bloquea su receptor.'],il12:['IL-12 — el puente hacia Th1','De dendríticas y macrófagos. Activa NK (más IFN-γ) y sesga linfocitos T a Th1. El eje IL-12/IFN-γ es vital contra intracelulares: sus defectos causan susceptibilidad mendeliana a micobacterias.'],ifn1:['IFN tipo I (α/β) — el estado antiviral','Toda célula infectada por virus puede producirlos; las dendríticas plasmocitoides son las fábricas. Inducen proteínas antivirales (PKR, OAS), suben MHC-I y activan NK. También explican síntomas gripales.'],cxcl8:['CXCL8 / IL-8 — el GPS del neutrófilo','Quimiocina CXC que crea el gradiente que guía neutrófilos al foco vía CXCR1/2. Sin gradiente no hay llegada, por perfecta que sea la fagocitosis. CCL2 (MCP-1) hace el relevo llamando monocitos.']};
+document.querySelectorAll('[data-c]').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('[data-c]').forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true');var c=cytos[t.getAttribute('data-c')];document.getElementById('cytoCard').innerHTML='<h3>'+c[0]+'</h3><p style="color:var(--muted)">'+c[1]+'</p>';});});
+function nkCalc(){var m=+document.getElementById('mhc').value,l=+document.getElementById('lig').value,a=+document.getElementById('adcc').value;document.getElementById('mhcVal').textContent=m;document.getElementById('ligVal').textContent=l;document.getElementById('adccVal').textContent=a;var score=(l+a*0.9)-(m*0.9)+50;if(score>98)score=98;if(score<2)score=2;document.getElementById('needle').style.left=score+'%';var v=document.getElementById('nkVerdict');if(score>=58)v.innerHTML='🎯 <b>Veredicto: la NK MATA.</b> Perforina + granzimas → apoptosis de la diana, más IFN-γ. La activación superó a la inhibición.';else if(score>=42)v.innerHTML='Veredicto: <b>zona gris</b>. La NK duda: señales casi empatadas. En vivo, citocinas como IL-15 o más ligando desempatan.';else v.innerHTML='Veredicto: <b>la NK perdona</b>. El KIR inhibidor ocupado por MHC-I apaga la citotoxicidad (fosfatasas SHP-1).';}
+['mhc','lig','adcc'].forEach(function(id){document.getElementById(id).addEventListener('input',nkCalc);});nkCalc();
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-preset');if(p==='virus'){mhc.value=15;lig.value=55;adcc.value=10;}if(p==='tumor'){mhc.value=55;lig.value=90;adcc.value=20;}if(p==='sana'){mhc.value=85;lig.value=10;adcc.value=0;}nkCalc();});});
+var quiz=[
+{q:'Un niño tiene abscesos recurrentes por S. aureus y Aspergillus. La fagocitosis es normal pero la prueba DHR es plana. ¿Qué falla?',o:['La integrina β2 (CD18)','La NADPH oxidasa','El inflamasoma NLRP3','La producción de IgG'],a:1,f:'Enfermedad granulomatosa crónica: sin burst respiratorio no hay muerte de catalasa-positivos, aunque la ingestión sea perfecta.'},
+{q:'¿Por qué la IL-1β necesita dos señales?',o:['Porque se produce en dos células distintas','Priming transcribe pro-IL-1β y la activación ensambla el inflamasoma que la madura','Porque actúa solo de noche','Porque requiere IgE'],a:1,f:'Señal 1 = NF-κB y sustrato; señal 2 = NLRP3 + caspasa-1. Doble llave = menos disparos accidentales.'},
+{q:'Una célula infectada por un virus baja su MHC-I para evadir linfocitos T CD8. ¿Quién la castiga?',o:['El neutrófilo, siempre','La célula NK por missing-self','El mastocito','Nadie: queda invisible'],a:1,f:'Al perder MHC-I pierde la señal inhibidora KIR; si además expresa ligandos de estrés, la NK la elimina.'},
+{q:'El pus de un absceso está formado sobre todo por:',o:['Macrófagos reparadores','Neutrófilos muertos y detritos','Plaquetas','Linfocitos B'],a:1,f:'Oleadas de neutrófilos de vida corta que mueren tras fagocitar: el pus es su cementerio.'},
+{q:'¿Qué molécula ejecuta los poros de la piroptosis?',o:['Perforina','Gasdermina D escindida por caspasa-1','Mieloperoxidasa','Histamina'],a:1,f:'La caspasa-1 corta gasdermina D; su fragmento N-terminal forma poros que liberan IL-1β y lisan la célula.'},
+{q:'Paciente con infecciones bacterianas graves, SIN pus y caída del cordón umbilical a los 40 días. Sospechas:',o:['EGC','LAD-I (defecto de CD18)','Alergia tipo I','Déficit de C5'],a:1,f:'Sin integrina β2 no hay adhesión firme ni transmigración: los neutrófilos abundan en sangre pero nunca llegan al tejido.'}];
+var box=document.getElementById('quizBox'),answered=0,score=0;
+quiz.forEach(function(item,qi){var d=document.createElement('div');d.className='quizQ';d.innerHTML='<b>'+(qi+1)+'. '+item.q+'</b>';var opts=document.createElement('div');opts.className='opts';item.o.forEach(function(txt,oi){var btn=document.createElement('button');btn.className='opt';btn.textContent=txt;btn.addEventListener('click',function(){if(d.dataset.done)return;d.dataset.done='1';answered++;if(oi===item.a){btn.classList.add('correct');score++;}else{btn.classList.add('wrong');opts.children[item.a].classList.add('correct');}d.querySelector('.fb').classList.add('show');document.getElementById('quizScore').textContent='Puntuación: '+score+' / '+quiz.length+(answered===quiz.length?(score>=5?' — Excelente: dominas los mecanismos celulares innatos.':' — Repasa burst, inflamasoma y NK y reintenta recargando la página.'):'');});opts.appendChild(btn);});d.appendChild(opts);var fb=document.createElement('p');fb.className='fb';fb.textContent=item.f;d.appendChild(fb);box.appendChild(d);});
+</script>
+</body>
+</html>

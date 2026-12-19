@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Janeway Cap. 14: Enfermedades alérgicas y reacciones de hipersensibilidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+    --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --accent-ink:#ffffff; --yellow:#ffd166;
+    --c1:#e14b3a; --c1bg:#fdecea;
+    --c2:#c77400; --c2fill:#e08a00; --c2bg:#fef3e2;
+    --c3:#6d4bd8; --c3bg:#efeafd;
+    --c4:#078475; --c4bg:#e0f4f1;
+    --amber:var(--c2fill); --amber-bg:var(--c2bg); --red:var(--c1); --red-bg:var(--c1bg);
+    --violet:var(--c3); --violet-bg:var(--c3bg); --blue:var(--c4); --blue-bg:var(--c4bg); --teal-bg:var(--c4bg);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+      --line:#2a3a4e; --accent:#ffffff; --accent-ink:#101c2c;
+      --c1bg:#3a1e1a; --c2bg:#382a12; --c3bg:#261e4a; --c4bg:#10332f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif; line-height:1.12; margin:0}
+  h2{font-size:clamp(1.5rem,4.5vw,2rem); font-weight:800; letter-spacing:-.01em; margin-bottom:6px}
+  h3{font-size:1.18rem; font-weight:700}
+  p{margin:0 0 10px}
+  .mono{font-family:"Manrope",sans-serif; font-weight:700}
+  .kicker{display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy); color:#ffffff; padding:38px 0 42px}
+  .hero-inner{max-width:1080px; margin:0 auto; padding:0 18px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:700; letter-spacing:.02em;
+    padding:7px 12px; border-radius:999px; border:1px solid #35506e; background:#182a40; color:#d6e2ef}
+  .badge.area{background:var(--yellow); border-color:var(--yellow); color:var(--navy)}
+  .hero h1{font-size:clamp(1.9rem,8vw,5.2rem); font-weight:900; line-height:.95; letter-spacing:-.02em; color:#ffffff; max-width:20ch}
+  .hero h1 em{display:block; font-family:"Lora",Georgia,serif; font-style:italic; font-weight:500; color:var(--yellow); letter-spacing:0}
+  .lede{font-size:1.08rem; color:#d6e2ef; max-width:62ch; margin-top:16px}
+  .hero-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:24px;
+    background:#182a40; border:1px solid #35506e; border-radius:var(--radius); padding:16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .stat{padding:4px 6px}
+  .stat b{display:block; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.7rem; line-height:1; color:var(--yellow)}
+  .stat span{font-size:.8rem; color:#d6e2ef; font-weight:600}
+  @media (max-width:640px){ .hero-stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- Nav ---------- */
+  nav.toc{position:sticky; top:0; z-index:20; background:var(--bg); padding:12px 0 10px; margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:8px}
+  nav.toc a{flex:0 0 auto; text-decoration:none; color:var(--ink); font-weight:700; font-size:.86rem;
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:10px 14px; min-height:44px; display:inline-flex; align-items:center}
+  nav.toc a:active, nav.toc a:hover{border-color:var(--accent); color:var(--accent)}
+
+  section{margin-top:44px}
+  .sec-head{margin-bottom:16px}
+  .sec-head p{color:var(--muted); max-width:66ch}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+
+  /* ---------- Ideas ---------- */
+  .ideas{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  @media (max-width:640px){ .ideas{grid-template-columns:1fr} }
+  .idea{padding:18px}
+  .idea .num{font-weight:800; font-size:.78rem; color:var(--muted); letter-spacing:.08em}
+  .idea h3{margin:6px 0 6px}
+  .idea p{color:var(--muted); font-size:.95rem; margin:0}
+
+  /* ---------- Simulator layout ---------- */
+  .sim{display:grid; grid-template-columns:1fr 1fr; gap:0; overflow:hidden; border-radius:24px}
+  @media (max-width:760px){ .sim{grid-template-columns:1fr} }
+  .sim-visual{padding:20px; background:var(--surface2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px}
+  .sim-panel{padding:20px}
+  .phase-toggle{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px}
+  .phase-toggle button{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+    font:inherit; font-weight:700; font-size:.9rem; padding:10px; cursor:pointer}
+  .phase-toggle button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .ctl{margin-bottom:16px}
+  .ctl label{display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:4px}
+  .ctl label output{font-family:"Manrope",sans-serif; font-weight:800; color:var(--accent)}
+  .ctl input[type="range"]{width:100%; accent-color:var(--accent); min-height:36px; padding:0}
+  .ctl .hint{font-size:.8rem; color:var(--muted)}
+  .meter{height:16px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); overflow:hidden}
+  .meter > div{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--c2fill),var(--c1)); transition:width .45s ease}
+  .readout{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .readout .cell{background:var(--surface2); border-radius:20px; padding:10px 12px}
+  .readout .cell b{display:block; font-size:1.25rem; font-family:"Archivo",sans-serif; font-weight:800}
+  .readout .cell span{font-size:.78rem; color:var(--muted); font-weight:600}
+  .verdict{margin-top:14px; border-radius:20px; padding:12px 14px; font-weight:600; font-size:.95rem; background:var(--c4bg)}
+  .verdict.warn{background:var(--c2bg)} .verdict.danger{background:var(--c1bg)}
+  .steps{margin:0; padding-left:20px; color:var(--muted); font-size:.93rem}
+  .steps li{margin-bottom:5px}
+  .steps li.on{color:var(--ink); font-weight:700}
+
+  /* ---------- Hypersensitivity explorer ---------- */
+  .hs-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+  @media (max-width:760px){ .hs-grid{grid-template-columns:repeat(2,1fr)} }
+  .hs-btn{border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:14px 12px; cursor:pointer;
+    font:inherit; text-align:left; color:var(--ink)}
+  .hs-btn[data-type="I"]{border-top:6px solid var(--c1)}
+  .hs-btn[data-type="II"]{border-top:6px solid var(--c2fill)}
+  .hs-btn[data-type="III"]{border-top:6px solid var(--c3)}
+  .hs-btn[data-type="IV"]{border-top:6px solid var(--c4)}
+  .hs-btn .roman{font-family:"Archivo",sans-serif; font-weight:800; font-size:1.9rem; display:block; line-height:1}
+  .hs-btn .t{font-weight:800; font-size:.92rem; display:block; margin-top:6px}
+  .hs-btn .time{font-size:.78rem; color:var(--muted); font-weight:600}
+  .hs-btn[data-type="I"] .roman{color:var(--c1)} .hs-btn[data-type="II"] .roman{color:var(--c2)}
+  .hs-btn[data-type="III"] .roman{color:var(--c3)} .hs-btn[data-type="IV"] .roman{color:var(--c4)}
+  .hs-btn[aria-pressed="true"]{background:var(--surface2)}
+  .hs-detail{padding:20px}
+  .hs-detail h3{margin-bottom:4px}
+  .hs-detail .sub{color:var(--muted); font-weight:600; font-size:.9rem; margin-bottom:12px}
+  .kv{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  @media (max-width:640px){ .kv{grid-template-columns:1fr} }
+  .kv div{background:var(--surface2); border-radius:20px; padding:10px 12px}
+  .kv b{display:block; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:3px}
+  .kv span{font-size:.93rem}
+  .timeline{margin:18px 0 4px}
+  .timeline .track{position:relative; height:10px; border-radius:99px; background:linear-gradient(90deg,var(--c1),var(--c2fill),var(--c3),var(--c4))}
+  .timeline .dot{position:absolute; top:50%; width:22px; height:22px; border-radius:50%; background:var(--surface);
+    border:3px solid var(--ink); transform:translate(-50%,-50%); transition:left .5s ease}
+  .timeline .lbls{display:flex; justify-content:space-between; font-size:.74rem; color:var(--muted); font-weight:700; margin-top:8px}
+
+  /* ---------- Diseases ---------- */
+  .dz-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+  .dz-tabs button{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+    font:inherit; font-weight:700; font-size:.88rem; padding:9px 15px; cursor:pointer}
+  .dz-tabs button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .dz-detail{padding:20px}
+  .dz-detail h3{margin-bottom:2px}
+  .dz-detail .organ{color:var(--c1); font-weight:800; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0}
+  .chip{font-size:.78rem; font-weight:700; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:5px 10px}
+
+  /* ---------- Mediator game ---------- */
+  .game{padding:20px}
+  .game .prompt{font-size:1.05rem; margin-bottom:4px}
+  .game .prompt b{color:var(--accent)}
+  .game .sub{color:var(--muted); font-size:.9rem; margin-bottom:14px}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:560px){ .opts{grid-template-columns:1fr} }
+  .opts button{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; font:inherit;
+    font-weight:600; font-size:.93rem; padding:12px 14px; text-align:left; cursor:pointer}
+  .opts button.correct{border-color:var(--c4); background:var(--c4bg)}
+  .opts button.wrong{border-color:var(--c1); background:var(--c1bg)}
+  .opts button:disabled{cursor:default; opacity:.92}
+  .feedback{margin-top:14px; font-weight:600; min-height:1.4em}
+  .scorebar{display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:10px; flex-wrap:wrap}
+  .scorebar .score{font-family:"Manrope",sans-serif; font-weight:800}
+  .btn{border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); border-radius:999px; font:inherit; font-weight:800;
+    padding:11px 18px; cursor:pointer; font-size:.92rem}
+  .btn.ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+
+  /* ---------- Quiz ---------- */
+  .quiz-q{padding:20px; margin-bottom:12px}
+  .quiz-q .case{font-size:.8rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .quiz-q p.q{font-weight:600; font-size:1rem}
+  .quiz-q .opts{margin-top:10px}
+  .final-score{display:none; padding:20px; text-align:center}
+  .final-score.show{display:block}
+  .final-score .big{font-family:"Archivo",sans-serif; font-weight:900; font-size:2.4rem; color:var(--accent)}
+
+  /* ---------- Treatment ---------- */
+  .tx{display:grid; grid-template-columns:1fr 1fr; gap:0; overflow:hidden; border-radius:24px}
+  @media (max-width:760px){ .tx{grid-template-columns:1fr} }
+  .tx ol{margin:0; padding-left:22px}
+  .tx ol li{margin-bottom:8px}
+  .tx .note{font-size:.83rem; color:var(--muted); margin-top:12px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy); color:#cbd8e6; margin-top:56px; font-size:.9rem;
+    padding:26px 0 max(env(safe-area-inset-bottom,0px), var(--bottom-padding,26px))}
+  .footer-inner{max-width:1080px; margin:0 auto; padding:0 18px}
+  footer p{margin:0}
+  footer b{color:#ffffff}
+</style>
+</head>
+<body>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badges">
+      <span class="badge area">Área · Inmuno Interactiva</span>
+      <span class="badge cap">Janeway · Immunobiology 10ª ed.</span>
+      <span class="badge">Capítulo 14</span>
+    </div>
+    <h1>Enfermedades alérgicas y reacciones de <em>hipersensibilidad</em></h1>
+    <p class="lede">El sistema inmunitario también daña: este capítulo explica cómo una respuesta pensada para expulsar
+      parásitos — IgE, mastocitos y eosinófilos — se vuelve contra polen, alimentos o fármacos, y cómo las cuatro
+      reacciones de hipersensibilidad de Gell y Coombs organizan casi toda la inmunopatología clínica.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>4</b><span>tipos de hipersensibilidad (I–IV)</span></div>
+      <div class="stat"><b>2</b><span>fases de la alergia: sensibilización y provocación</span></div>
+      <div class="stat"><b>IgE</b><span>el anticuerpo protagonista del tipo I</span></div>
+      <div class="stat"><b>min → días</b><span>del broncoespasmo inmediato a la dermatitis tardía</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contenido del capítulo">
+    <a href="#ideas">Ideas clave</a>
+    <a href="#mastocito">Simulador: el mastocito</a>
+    <a href="#tipos">Hipersensibilidades I–IV</a>
+    <a href="#enfermedades">Enfermedades alérgicas</a>
+    <a href="#mediadores">Juego de mediadores</a>
+    <a href="#casos">Casos clínicos</a>
+    <a href="#tratamiento">Tratamiento</a>
+  </nav>
+
+  <!-- ================= IDEAS ================= -->
+  <section id="ideas">
+    <div class="sec-head">
+      <span class="kicker">Ideas clave</span>
+      <h2>El capítulo en cuatro ideas</h2>
+      <p>Si solo te quedas con esto, ya tienes el mapa mental del Capítulo 14 del Janeway.</p>
+    </div>
+    <div class="ideas">
+      <article class="card idea">
+        <span class="num">IDEA 01</span>
+        <h3>La alergia es una respuesta Th2 fuera de lugar</h3>
+        <p>Frente a antígenos inocuos (alérgenos), el individuo atópico monta una respuesta Th2: IL-4 e IL-13 inducen
+          el cambio de clase a <strong>IgE</strong>, e IL-5 recluta eosinófilos. Es la maquinaria antihelmíntica disparada contra el polen.</p>
+      </article>
+      <article class="card idea">
+        <span class="num">IDEA 02</span>
+        <h3>La IgE arma al mastocito antes del daño</h3>
+        <p>La IgE se fija al receptor de alta afinidad <strong>FcεRI</strong> de mastocitos y basófilos y espera, a veces meses.
+          La enfermedad aparece en la <em>reexposición</em>, cuando el alérgeno entrecruza esa IgE y el mastocito degranula en segundos.</p>
+      </article>
+      <article class="card idea">
+        <span class="num">IDEA 03</span>
+        <h3>Gell y Coombs: 4 mecanismos, 4 relojes</h3>
+        <p>Tipo I (IgE, minutos), tipo II (IgG contra antígenos celulares, horas), tipo III (inmunocomplejos, horas–días)
+          y tipo IV (linfocitos T, 24–72 h). El <strong>tiempo de aparición</strong> es la pista diagnóstica más rápida.</p>
+      </article>
+      <article class="card idea">
+        <span class="num">IDEA 04</span>
+        <h3>Atopia = genes × ambiente</h3>
+        <p>La predisposición es poligénica (IL-4, IL-13, FcεRI, filagrina…), pero el ambiente decide: la
+          <strong>hipótesis de la higiene</strong> y el microbioma explican por qué la alergia crece donde caen las infecciones infantiles.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= MASTOCYTE SIM ================= -->
+  <section id="mastocito">
+    <div class="sec-head">
+      <span class="kicker">Simulador</span>
+      <h2>Simulador: las dos fases de la alergia</h2>
+      <p>Alterna entre la primera exposición (sensibilización, sin síntomas) y la reexposición (provocación).
+        Mueve los controles y observa cuándo el mastocito cruza el umbral de degranulación.</p>
+    </div>
+    <div class="card sim">
+      <div class="sim-visual">
+        <svg id="mastSvg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Mastocito con gránulos de histamina">
+          <circle cx="120" cy="120" r="86" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="120" cy="120" r="34" fill="var(--violet-bg)" stroke="var(--violet)" stroke-width="2"/>
+          <g id="granules" fill="var(--amber)"></g>
+          <g id="igeMarks" stroke="var(--red)" stroke-width="3" stroke-linecap="round"></g>
+        </svg>
+        <div class="mono" id="mastLabel" style="font-size:.85rem; font-weight:600">Mastocito en reposo</div>
+        <div style="width:100%; max-width:300px">
+          <div style="display:flex; justify-content:space-between; font-size:.78rem; font-weight:700; margin-bottom:4px">
+            <span>Histamina liberada</span><span class="mono" id="histPct">0%</span>
+          </div>
+          <div class="meter"><div id="histBar"></div></div>
+        </div>
+      </div>
+      <div class="sim-panel">
+        <div class="phase-toggle" role="group" aria-label="Fase de la respuesta alérgica">
+          <button id="phase1Btn" aria-pressed="true">1ª exposición · Sensibilización</button>
+          <button id="phase2Btn" aria-pressed="false">Reexposición · Provocación</button>
+        </div>
+        <div class="ctl">
+          <label>Respuesta Th2 (IL-4 / IL-13) <output id="th2Out">50%</output></label>
+          <input type="range" id="th2" min="0" max="100" value="50">
+          <div class="hint">Más Th2 → más cambio de clase a IgE en el linfocito B.</div>
+        </div>
+        <div class="ctl">
+          <label>Dosis de alérgeno <output id="doseOut">40%</output></label>
+          <input type="range" id="dose" min="0" max="100" value="40">
+          <div class="hint">En la reexposición, la dosis decide cuánta IgE se entrecruza en el FcεRI.</div>
+        </div>
+        <div class="ctl">
+          <label>Reactividad del mastocito <output id="reacOut">50%</output></label>
+          <input type="range" id="reac" min="0" max="100" value="50">
+          <div class="hint">Densidad de FcεRI y umbral de activación: varía entre personas atópicas y no atópicas.</div>
+        </div>
+        <ol class="steps" id="phaseSteps"></ol>
+        <div class="verdict" id="mastVerdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HYPERSENSITIVITY ================= -->
+  <section id="tipos">
+    <div class="sec-head">
+      <span class="kicker">Clasificación · Gell y Coombs</span>
+      <h2>El reloj de la hipersensibilidad: tipos I–IV</h2>
+      <p>Clasificación de Gell y Coombs. Toca cada tipo y fíjate en cómo se mueve el marcador sobre la escala de tiempo:
+        esa es la lógica que usa el clínico ante una reacción.</p>
+    </div>
+    <div class="hs-grid" role="group" aria-label="Tipos de hipersensibilidad">
+      <button class="hs-btn" data-type="I" aria-pressed="true"><span class="roman">I</span><span class="t">Inmediata · IgE</span><span class="time">Segundos a minutos</span></button>
+      <button class="hs-btn" data-type="II" aria-pressed="false"><span class="roman">II</span><span class="t">Citotóxica · IgG/IgM</span><span class="time">Horas</span></button>
+      <button class="hs-btn" data-type="III" aria-pressed="false"><span class="roman">III</span><span class="t">Inmunocomplejos</span><span class="time">Horas a días</span></button>
+      <button class="hs-btn" data-type="IV" aria-pressed="false"><span class="roman">IV</span><span class="t">Celular · Linfocitos T</span><span class="time">24–72 horas</span></button>
+    </div>
+    <div class="card hs-detail">
+      <h3 id="hsTitle"></h3>
+      <p class="sub" id="hsSub"></p>
+      <div class="timeline" aria-hidden="true">
+        <div class="track"><div class="dot" id="hsDot" style="left:4%"></div></div>
+        <div class="lbls"><span>1 min</span><span>1 h</span><span>12 h</span><span>24 h</span><span>72 h</span><span>10 días</span></div>
+      </div>
+      <div class="kv" style="margin-top:16px">
+        <div><b>Mecanismo</b><span id="hsMech"></span></div>
+        <div><b>Efectores</b><span id="hsEff"></span></div>
+        <div><b>Ejemplos clínicos</b><span id="hsEx"></span></div>
+        <div><b>Prueba / pista diagnóstica</b><span id="hsTest"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DISEASES ================= -->
+  <section id="enfermedades">
+    <div class="sec-head">
+      <span class="kicker">Clínica</span>
+      <h2>Enfermedades alérgicas: mismo mecanismo, distinto órgano</h2>
+      <p>Casi todo el tipo I clínico es el mismo mastocito degranulando en sitios distintos. Cambia el órgano, cambia la enfermedad.</p>
+    </div>
+    <div class="dz-tabs" id="dzTabs" role="group" aria-label="Enfermedades alérgicas"></div>
+    <div class="card dz-detail">
+      <span class="organ" id="dzOrgan"></span>
+      <h3 id="dzName"></h3>
+      <p id="dzDesc" style="color:var(--muted)"></p>
+      <div class="chips" id="dzChips"></div>
+      <div class="kv">
+        <div><b>Fase temprana</b><span id="dzEarly"></span></div>
+        <div><b>Fase tardía</b><span id="dzLate"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEDIATOR GAME ================= -->
+  <section id="mediadores">
+    <div class="sec-head">
+      <span class="kicker">Juego</span>
+      <h2>Juego de mediadores: ¿quién hace qué?</h2>
+      <p>Los gránulos del mastocito traen mediadores preformados; otros se sintetizan al momento. Empareja cada mediador con su efecto principal.</p>
+    </div>
+    <div class="card game">
+      <p class="prompt">El mediador es <b id="medName">—</b> <span class="mono" id="medKind" style="font-size:.8rem; color:var(--muted)"></span></p>
+      <p class="sub" id="medProgress">Pregunta 1 de 6</p>
+      <div class="opts" id="medOpts"></div>
+      <p class="feedback" id="medFeedback" aria-live="polite"></p>
+      <div class="scorebar">
+        <span class="score" id="medScore">Aciertos: 0 / 6</span>
+        <button class="btn ghost" id="medRestart">Reiniciar juego</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASES QUIZ ================= -->
+  <section id="casos">
+    <div class="sec-head">
+      <span class="kicker">Casos clínicos</span>
+      <h2>Casos clínicos: clasifica el mecanismo</h2>
+      <p>Seis viñetas cortas. En cada una decide el tipo de hipersensibilidad (o el mecanismo dominante) antes de ver la explicación.</p>
+    </div>
+    <div id="quizBox"></div>
+    <div class="card final-score" id="finalScore">
+      <div class="big" id="finalBig">0 / 6</div>
+      <p id="finalMsg" style="color:var(--muted)"></p>
+      <button class="btn" id="quizRestart" style="margin-top:8px">Repetir los casos</button>
+    </div>
+  </section>
+
+  <!-- ================= TREATMENT ================= -->
+  <section id="tratamiento">
+    <div class="sec-head">
+      <span class="kicker">Tratamiento</span>
+      <h2>Tratamiento: del control de síntomas a modificar la enfermedad</h2>
+      <p>El Janeway cierra el capítulo con la lógica terapéutica: evitar el alérgeno, bloquear mediadores, desensibilizar
+        y — lo único que cambia el curso natural — la inmunoterapia específica.</p>
+    </div>
+    <div class="card tx">
+      <div class="sim-panel">
+        <div class="ctl">
+          <label>Escenario <output></output></label>
+          <div class="dz-tabs" style="margin:6px 0 4px">
+            <button id="txMild" aria-pressed="true">Rinitis estacional</button>
+            <button id="txAsthma" aria-pressed="false">Asma alérgica persistente</button>
+            <button id="txAna" aria-pressed="false">Anafilaxia</button>
+          </div>
+          <div class="hint">Elige un escenario y lee el plan escalonado a la derecha.</div>
+        </div>
+        <div class="ctl">
+          <label>Control con el escalón actual <output id="ctrlOut">60%</output></label>
+          <input type="range" id="ctrl" min="0" max="100" value="60">
+          <div class="hint">Si el control es pobre pese a buena adherencia, toca subir de escalón — no repetir el mismo.</div>
+        </div>
+        <p class="note"><strong>Ojo clínico:</strong> en anafilaxia el fármaco que salva vidas es la <strong>adrenalina intramuscular</strong>,
+          inmediata. Antihistamínicos y corticoides son coadyuvantes y nunca deben retrasarla.</p>
+      </div>
+      <div class="sim-panel" style="background:var(--surface2)">
+        <h3 id="txTitle" style="margin-bottom:10px"></h3>
+        <ol id="txSteps"></ol>
+        <div class="verdict" id="txVerdict"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p><b>Fuente:</b> Janeway's Immunobiology, 10ª edición (Murphy, Weaver &amp; Berg), Capítulo 14 —
+      <em>Allergy and Allergic Diseases</em>. Contenido reorganizado con fines educativos dentro del área
+      <b>Inmuno Interactiva</b>; los simuladores son modelos simplificados y no sustituyen el criterio clínico ni las guías vigentes.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ============ 1) Mast cell simulator ============ */
+  var granules = $("granules"), ige = $("igeMarks"), NS = "http://www.w3.org/2000/svg";
+  var i, g, l;
+  var granulePos = [];
+  for (i=0;i<26;i++){
+    var a = (i/26)*Math.PI*2, r = 48 + (i%3)*12;
+    granulePos.push({x:120+Math.cos(a)*r*0.82, y:120+Math.sin(a)*r*0.82, r:5+(i%4)});
+  }
+  granulePos.forEach(function(p){
+    var c = document.createElementNS(NS,"circle");
+    c.setAttribute("cx",p.x); c.setAttribute("cy",p.y); c.setAttribute("r",p.r);
+    granules.appendChild(c);
+  });
+  var igePos = [];
+  for (i=0;i<14;i++){
+    var a2 = (i/14)*Math.PI*2;
+    igePos.push({x1:120+Math.cos(a2)*86, y1:120+Math.sin(a2)*86, x2:120+Math.cos(a2)*100, y2:120+Math.sin(a2)*100});
+  }
+  igePos.forEach(function(p){
+    var ln = document.createElementNS(NS,"line");
+    ln.setAttribute("x1",p.x1); ln.setAttribute("y1",p.y1); ln.setAttribute("x2",p.x2); ln.setAttribute("y2",p.y2);
+    ln.setAttribute("opacity","0");
+    ige.appendChild(ln);
+  });
+
+  var phase = 1;
+  var stepsByPhase = {
+    1: ["El alérgeno entra por la mucosa y es captado por células dendríticas",
+        "Presentación a linfocitos Th vírgenes → diferenciación Th2",
+        "IL-4 e IL-13 → cambio de clase a IgE en el linfocito B",
+        "La IgE se fija al FcεRI del mastocito: queda sensibilizado",
+        "Sin síntomas: el daño aún no ocurre"],
+    2: ["El alérgeno regresa y entrecruza la IgE fijada al FcεRI",
+        "El mastocito degranula: histamina, triptasa, heparina",
+        "Se sintetizan prostaglandinas y leucotrienos (fase lipídica)",
+        "Vasodilatación, ↑ permeabilidad, broncoespasmo, prurito",
+        "Fase tardía (4–8 h): eosinófilos y Th2 sostienen la inflamación"]
+  };
+
+  function renderMast(){
+    var th2 = +$("th2").value, dose = +$("dose").value, reac = +$("reac").value;
+    $("th2Out").textContent = th2+"%"; $("doseOut").textContent = dose+"%"; $("reacOut").textContent = reac+"%";
+    var igeLevel = th2/100;
+    Array.prototype.forEach.call(ige.children, function(ln, idx){
+      ln.setAttribute("opacity", idx < Math.round(igeLevel*14) ? "1" : "0.08");
+    });
+    var degran = 0, verdict = $("mastVerdict"), label = $("mastLabel");
+    if (phase === 1){
+      degran = 0;
+      Array.prototype.forEach.call(granules.children, function(c){ c.setAttribute("opacity","1"); });
+      label.textContent = igeLevel > 0.15 ? "Mastocito sensibilizado (armado con IgE)" : "Mastocito casi sin IgE: difícilmente se activará";
+      verdict.className = "verdict";
+      verdict.textContent = igeLevel > 0.15
+        ? "Sensibilización completa: no hay síntomas todavía, pero el mastocito quedó armado. La enfermedad espera a la reexposición."
+        : "Con una respuesta Th2 tan débil apenas se produce IgE: este individuo probablemente nunca desarrolle alergia a este alérgeno.";
+    } else {
+      var cross = igeLevel * (dose/100) * (0.45 + reac/100*0.85);
+      degran = Math.max(0, Math.min(100, Math.round(cross*130)));
+      Array.prototype.forEach.call(granules.children, function(c, idx){
+        c.setAttribute("opacity", idx < Math.round((100-degran)/100*26) ? "1" : "0.12");
+      });
+      if (degran < 25){
+        label.textContent = "Entrecruzamiento insuficiente: el mastocito apenas responde";
+        verdict.className = "verdict";
+        verdict.textContent = "Poca IgE, poca dosis o mastocito poco reactivo: el entrecruzamiento de FcεRI no alcanza el umbral. Sin reacción clínica.";
+      } else if (degran < 60){
+        label.textContent = "Degranulación parcial: reacción local";
+        verdict.className = "verdict warn";
+        verdict.textContent = "Degranulación moderada: ronchas, prurito, estornudos o congestión local. Es la rinitis o la urticaria de cada primavera.";
+      } else if (degran < 85){
+        label.textContent = "Degranulación intensa: reacción sistémica inicial";
+        verdict.className = "verdict warn";
+        verdict.textContent = "Histamina y leucotrienos en varios territorios: urticaria generalizada, angioedema y broncoespasmo. Vigila la vía aérea.";
+      } else {
+        label.textContent = "Degranulación masiva: ¡anafilaxia!";
+        verdict.className = "verdict danger";
+        verdict.textContent = "Liberación masiva y sistémica: vasodilatación, fuga capilar e hipotensión. Esto es anafilaxia: adrenalina IM inmediata.";
+      }
+    }
+    $("histBar").style.width = degran+"%";
+    $("histPct").textContent = degran+"%";
+    var steps = $("phaseSteps"); steps.innerHTML = "";
+    stepsByPhase[phase].forEach(function(s, idx){
+      var li = document.createElement("li");
+      li.textContent = s;
+      if (phase===1 && idx===3 && igeLevel>0.15) li.className="on";
+      if (phase===2 && idx===1 && degran>=25) li.className="on";
+      steps.appendChild(li);
+    });
+  }
+  function setPhase(p){
+    phase = p;
+    $("phase1Btn").setAttribute("aria-pressed", p===1 ? "true":"false");
+    $("phase2Btn").setAttribute("aria-pressed", p===2 ? "true":"false");
+    renderMast();
+  }
+  $("phase1Btn").addEventListener("click", function(){ setPhase(1); });
+  $("phase2Btn").addEventListener("click", function(){ setPhase(2); });
+  ["th2","dose","reac"].forEach(function(id){ $(id).addEventListener("input", renderMast); });
+  renderMast();
+
+  /* ============ 2) Hypersensitivity explorer ============ */
+  var HS = {
+    "I": { title:"Tipo I — Inmediata, mediada por IgE", sub:"Segundos a minutos tras la reexposición · La «alergia» clásica",
+      mech:"El alérgeno entrecruza IgE fijada al FcεRI de mastocitos y basófilos → degranulación y síntesis de mediadores lipídicos.",
+      eff:"IgE, mastocitos, basófilos, eosinófilos (fase tardía); histamina, leucotrienos, prostaglandina D₂.",
+      ex:"Anafilaxia, rinitis alérgica, asma alérgica, urticaria aguda, alergia alimentaria.",
+      test:"Historia de inmediatez; prick test cutáneo, IgE específica sérica; triptasa en anafilaxia.", dot:4 },
+    "II": { title:"Tipo II — Citotóxica, IgG/IgM contra antígenos celulares", sub:"Minutos a horas · El anticuerpo marca células propias para destruirlas",
+      mech:"IgG o IgM se unen a antígenos de la superficie celular o de la matriz → activación del complemento, opsonización y citotoxicidad celular dependiente de anticuerpos (ADCC).",
+      eff:"IgG, IgM, complemento (C3b, MAC), macrófagos, células NK.",
+      ex:"Anemia hemolítica autoinmune, reacción transfusional, enfermedad hemolítica del recién nacido, trombocitopenia inmune, miastenia gravis (bloqueo funcional).",
+      test:"Coombs directo positivo en hemólisis; anticuerpos específicos contra el antígeno celular.", dot:32 },
+    "III": { title:"Tipo III — Por inmunocomplejos", sub:"Horas a días · Los complejos se depositan y el complemento hace el resto",
+      mech:"Complejos antígeno–anticuerpo solubles se depositan en vasos, glomérulos y articulaciones → complemento y neutrófilos lesionan el tejido (reacción de Arthus local o enfermedad del suero sistémica).",
+      eff:"Inmunocomplejos IgG, complemento, neutrófilos.",
+      ex:"Enfermedad del suero, reacción de Arthus, lupus eritematoso (componente), glomerulonefritis postestreptocócica, vasculitis por inmunocomplejos.",
+      test:"Complemento sérico bajo (C3/C4 consumidos); biopsia con depósitos inmunes granulares.", dot:58 },
+    "IV": { title:"Tipo IV — Celular, mediada por linfocitos T", sub:"24–72 horas · Sin anticuerpos: el daño lo hacen las células T y los macrófagos",
+      mech:"Linfocitos T sensibilizados (Th1, Th17 o Tc) reconocen el antígeno y reclutan/activan macrófagos o matan células diana. Es la única hipersensibilidad no mediada por anticuerpos.",
+      eff:"Linfocitos Th1/Th17, macrófagos activados, linfocitos T citotóxicos.",
+      ex:"Dermatitis de contacto (níquel, hiedra), prueba de tuberculina (PPD), rechazo celular de trasplantes, granulomas, algunas reacciones graves a fármacos (DRESS, Stevens-Johnson).",
+      test:"Pruebas epicutáneas (patch test); PPD leída a las 48–72 h; biopsia con infiltrado mononuclear.", dot:80 }
+  };
+  function showHS(t){
+    var d = HS[t];
+    document.querySelectorAll(".hs-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-type")===t ? "true":"false");
+    });
+    $("hsTitle").textContent = d.title; $("hsSub").textContent = d.sub;
+    $("hsMech").textContent = d.mech; $("hsEff").textContent = d.eff;
+    $("hsEx").textContent = d.ex; $("hsTest").textContent = d.test;
+    $("hsDot").style.left = d.dot+"%";
+  }
+  document.querySelectorAll(".hs-btn").forEach(function(b){
+    b.addEventListener("click", function(){ showHS(b.getAttribute("data-type")); });
+  });
+  showHS("I");
+
+  /* ============ 3) Diseases explorer ============ */
+  var DZ = [
+    { name:"Rinitis alérgica", organ:"Nariz y conjuntiva", desc:"El mastocito de la mucosa nasal responde a pólenes, ácaros o epitelios de animales. Es la enfermedad alérgica más frecuente y la puerta de entrada conceptual del capítulo.",
+      chips:["Estornudos en salva","Prurito nasal y ocular","Rinorrea acuosa","Congestión"],
+      early:"Histamina sobre receptores H₁: prurito, estornudos y secreción glandular en minutos.",
+      late:"A las 4–8 h llegan eosinófilos y Th2: la congestión sostenida que no cede con antihistamínicos solos." },
+    { name:"Asma alérgica", organ:"Vía aérea inferior", desc:"Inflamación Th2 crónica del bronquio con hiperreactividad: el mismo eje IgE–mastocito–eosinófilo, pero sobre músculo liso bronquial. Los leucotrienos son aquí protagonistas.",
+      chips:["Sibilancias","Opresión torácica","Tos nocturna","Reversible con broncodilatador"],
+      early:"Broncoespasmo en minutos por histamina, leucotrienos y PGD₂ tras inhalar el alérgeno.",
+      late:"Edema e hipersecreción con infiltrado eosinofílico; a la larga, remodelación de la vía aérea." },
+    { name:"Dermatitis atópica", organ:"Piel", desc:"Aquí manda la barrera: mutaciones de filagrina dejan pasar alérgenos por una piel seca y fisurada, que se sensibiliza por vía epicutánea. Eccema crónico con prurito intenso y liquenificación.",
+      chips:["Prurito dominante","Piel seca (xerosis)","Distribución flexural","Marcha atópica"],
+      early:"Sensibilización epicutánea: la barrera rota permite que el alérgeno encuentre células de Langerhans y desvíe a Th2.",
+      late:"Inflamación crónica con Th2/Th22, rascado y sobreinfección por Staphylococcus aureus que amplifica el ciclo." },
+    { name:"Alergia alimentaria", organ:"Tubo digestivo y sistémico", desc:"Fracasa la tolerancia oral: alimentos como cacahuate, leche, huevo o mariscos inducen IgE en vez de tolerancia. Las reacciones van de urticaria oral a anafilaxia, y no deben confundirse con intolerancias (sin mecanismo inmune).",
+      chips:["Inicio en minutos","Urticaria / angioedema","Vómito y dolor abdominal","Riesgo de anafilaxia"],
+      early:"El alimento entrecruza IgE en mastocitos de mucosa y piel: síntomas en los primeros 30 minutos.",
+      late:"En algunos fenotipos (esofagitis eosinofílica) domina una inflamación tardía rica en eosinófilos, no la IgE." },
+    { name:"Anafilaxia", organ:"Todo el organismo", desc:"La reacción tipo I sistémica y potencialmente mortal: liberación masiva de mediadores con vasodilatación, fuga capilar, broncoespasmo e hipotensión. Desencadenantes típicos: alimentos, fármacos (β-lactámicos) y veneno de himenópteros.",
+      chips:["Hipotensión","Broncoespasmo","Urticaria + compromiso sistémico","Adrenalina IM = tratamiento"],
+      early:"Degranulación masiva en minutos: el colapso cardiovascular puede preceder a los signos cutáneos.",
+      late:"Reacciones bifásicas: una segunda oleada 4–12 h después, sin nueva exposición. Por eso se observa al paciente." },
+    { name:"Urticaria y angioedema", organ:"Piel y tejidos profundos", desc:"Ronchas pruriginosas que palidecen al centro y duran <24 h cada una (urticaria) o edema de capas profundas en labios, párpados y lengua (angioedema). Si el angioedema es por bradicinina — como en el déficit de C1-inhibidor — no responde a antihistamínicos.",
+      chips:["Ronchas evanescentes","Prurito intenso","Angioedema de labios/lengua","Ojo: vía aérea"],
+      early:"Histamina sobre vasos dérmicos: vasodilatación y extravasación local de plasma.",
+      late:"La urticaria crónica espontánea (>6 semanas) suele ser autoinmune/autoinflamatoria, no una alergia a alimentos." }
+  ];
+  var dzTabs = $("dzTabs");
+  DZ.forEach(function(d, idx){
+    var b = document.createElement("button");
+    b.textContent = d.name; b.setAttribute("aria-pressed", idx===0 ? "true":"false");
+    b.addEventListener("click", function(){ showDZ(idx); });
+    dzTabs.appendChild(b);
+  });
+  function showDZ(idx){
+    var d = DZ[idx];
+    Array.prototype.forEach.call(dzTabs.children, function(b, i){
+      b.setAttribute("aria-pressed", i===idx ? "true":"false");
+    });
+    $("dzOrgan").textContent = d.organ; $("dzName").textContent = d.name; $("dzDesc").textContent = d.desc;
+    $("dzEarly").textContent = d.early; $("dzLate").textContent = d.late;
+    var chips = $("dzChips"); chips.innerHTML = "";
+    d.chips.forEach(function(c){
+      var s = document.createElement("span"); s.className="chip"; s.textContent=c; chips.appendChild(s);
+    });
+  }
+  showDZ(0);
+
+  /* ============ 4) Mediator game ============ */
+  var MEDS = [
+    { name:"Histamina", kind:"preformado · gránulo", answer:"Vasodilatación, ↑ permeabilidad vascular y prurito (receptores H₁)",
+      options:["Vasodilatación, ↑ permeabilidad vascular y prurito (receptores H₁)","Contracción sostenida del músculo liso bronquial por 24 h","Quimiotaxis selectiva de neutrófilos vía complemento","Síntesis de IgE en el linfocito B"],
+      why:"La histamina es el mediador de la roncha y el estornudo: actúa en minutos vía H₁ y la bloquean los antihistamínicos." },
+    { name:"Leucotrienos C₄, D₄ y E₄", kind:"sintetizado · vía del ácido araquidónico", answer:"Broncoconstricción potente y prolongada, ↑ secreción de moco",
+      options:["Degranulación directa del basófilo","Broncoconstricción potente y prolongada, ↑ secreción de moco","Inhibición de la fosfolipasa A₂","Fiebre por acción hipotalámica"],
+      why:"Los cisteinil-leucotrienos (la antigua «sustancia de reacción lenta») dominan el broncoespasmo del asma: diana de montelukast." },
+    { name:"Prostaglandina D₂", kind:"sintetizado · vía ciclooxigenasa", answer:"Broncoconstricción y reclutamiento de Th2 y eosinófilos",
+      options:["Broncoconstricción y reclutamiento de Th2 y eosinófilos","Lisis de células diana por perforinas","Activación del complemento por vía clásica","Coagulación intravascular"],
+      why:"PGD₂ es el prostanoide mayor del mastocito y, vía CRTH2, atrae justamente a las células de la inflamación alérgica." },
+    { name:"Triptasa", kind:"preformado · gránulo (proteasa)", answer:"Marcador sérico de degranulación: se eleva tras la anafilaxia",
+      options:["Broncodilatación de rescate","Marcador sérico de degranulación: se eleva tras la anafilaxia","Bloqueo del receptor H₁","Cambio de clase a IgG4"],
+      why:"La triptasa sérica elevada confirma que hubo degranulación masiva de mastocitos: útil en la anafilaxia perioperatoria." },
+    { name:"IL-4 e IL-13", kind:"citocinas Th2", answer:"Ordenan el cambio de clase a IgE e inducen moco y hiperreactividad",
+      options:["Activan la vía clásica del complemento","Destruyen helmintos por citotoxicidad directa","Ordenan el cambio de clase a IgE e inducen moco y hiperreactividad","Inducen tolerancia oral a alimentos"],
+      why:"Sin IL-4/IL-13 no hay IgE: son el interruptor de toda la cascada alérgica y diana de dupilumab (anti-IL-4Rα)." },
+    { name:"IL-5", kind:"citocina Th2", answer:"Maduración, reclutamiento y supervivencia de eosinófilos",
+      options:["Maduración, reclutamiento y supervivencia de eosinófilos","Producción de IgA secretora","Activación de macrófagos clásicos (M1)","Apoptosis de mastocitos"],
+      why:"IL-5 explica la eosinofilia de la fase tardía y del asma eosinofílica; la bloquean mepolizumab y benralizumab." }
+  ];
+  var medIdx = 0, medScore = 0, medDone = false;
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var j=a.length-1;j>0;j--){ var k = Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
+  function renderMed(){
+    medDone = false;
+    if (medIdx >= MEDS.length){
+      $("medName").textContent = "Fin del juego";
+      $("medKind").textContent = "";
+      $("medProgress").textContent = "Completaste los 6 mediadores.";
+      $("medOpts").innerHTML = "";
+      $("medFeedback").textContent = medScore >= 5 ? "Dominas la farmacia del mastocito. Así se razona un antihistamínico, un antileucotrieno y un biológico."
+        : medScore >= 3 ? "Buen avance: repasa qué mediador explica cada síntoma y lo cierras."
+        : "Vuelve al simulador del mastocito y observa qué sale del gránulo; luego reinténtalo.";
+      return;
+    }
+    var m = MEDS[medIdx];
+    $("medName").textContent = m.name; $("medKind").textContent = "· " + m.kind;
+    $("medProgress").textContent = "Pregunta " + (medIdx+1) + " de " + MEDS.length;
+    $("medFeedback").textContent = "";
+    var box = $("medOpts"); box.innerHTML = "";
+    shuffle(m.options).forEach(function(opt){
+      var b = document.createElement("button");
+      b.textContent = opt;
+      b.addEventListener("click", function(){
+        if (medDone) return; medDone = true;
+        var ok = (opt === m.answer);
+        if (ok) medScore++;
+        b.className = ok ? "correct" : "wrong";
+        Array.prototype.forEach.call(box.children, function(x){
+          x.disabled = true; if (x.textContent === m.answer) x.className = "correct";
+        });
+        $("medScore").textContent = "Aciertos: " + medScore + " / " + MEDS.length;
+        $("medFeedback").textContent = (ok ? "Correcto. " : "No exactamente. ") + m.why;
+        setTimeout(function(){ medIdx++; renderMed(); }, 2400);
+      });
+      box.appendChild(b);
+    });
+  }
+  $("medRestart").addEventListener("click", function(){
+    medIdx = 0; medScore = 0; $("medScore").textContent = "Aciertos: 0 / 6"; renderMed();
+  });
+  renderMed();
+
+  /* ============ 5) Clinical cases quiz ============ */
+  var CASES = [
+    { tag:"Caso 1 · Urgencias", q:"A los 10 minutos de comer cacahuate, un niño desarrolla urticaria generalizada, sibilancias e hipotensión. ¿Mecanismo?",
+      options:["Tipo I — IgE y mastocitos","Tipo II — IgG citotóxica","Tipo III — inmunocomplejos","Tipo IV — linfocitos T"], answer:0,
+      why:"Inmediatez + mastocito = tipo I. Es anafilaxia: adrenalina IM sin demora." },
+    { tag:"Caso 2 · Banco de sangre", q:"Durante una transfusión, una paciente presenta fiebre, hipotensión y hemoglobina libre en plasma por incompatibilidad ABO. ¿Mecanismo?",
+      options:["Tipo I — IgE y mastocitos","Tipo II — IgG/IgM y complemento contra el eritrocito","Tipo III — inmunocomplejos","Tipo IV — linfocitos T"], answer:1,
+      why:"Anticuerpos contra antígenos de la superficie del eritrocito con activación del complemento: tipo II clásico." },
+    { tag:"Caso 3 · Medicina interna", q:"Dos semanas después de un antisuero heterólogo, un paciente presenta fiebre, artralgias, exantema y proteinuria con C3 bajo. ¿Mecanismo?",
+      options:["Tipo I — IgE y mastocitos","Tipo II — IgG citotóxica","Tipo III — enfermedad del suero por inmunocomplejos","Tipo IV — linfocitos T"], answer:2,
+      why:"El tiempo (1–2 semanas, lo que tarda en formarse el anticuerpo), el consumo de complemento y el daño multisistémico definen el tipo III." },
+    { tag:"Caso 4 · Dermatología", q:"48 horas después de estrenar aretes de fantasía, una adolescente presenta eccema pruriginoso exactamente en los lóbulos. ¿Mecanismo?",
+      options:["Tipo I — IgE y mastocitos","Tipo II — IgG citotóxica","Tipo III — inmunocomplejos","Tipo IV — dermatitis de contacto por linfocitos T"], answer:3,
+      why:"Níquel + retraso de 24–72 h + distribución por contacto = tipo IV. La prueba confirmatoria es el patch test." },
+    { tag:"Caso 5 · Neumología", q:"Un niño con rinitis primaveral tiene una prueba de PPD que se lee a las 48 h con induración de 12 mm. La induración del PPD es un ejemplo de…",
+      options:["Tipo I — IgE y mastocitos","Tipo II — IgG citotóxica","Tipo III — inmunocomplejos","Tipo IV — hipersensibilidad retardada (Th1 y macrófagos)"], answer:3,
+      why:"El PPD no depende de anticuerpos: linfocitos Th1 de memoria reclutan macrófagos y producen la induración tardía." },
+    { tag:"Caso 6 · Alergología", q:"Una mujer con asma y pólipos nasales presenta broncoespasmo minutos después de tomar ibuprofeno, sin IgE detectable contra el fármaco. La explicación del Janeway es…",
+      options:["Tipo II contra plaquetas","Reacción pseudoalérgica: inhibir COX-1 desvía el araquidonato hacia leucotrienos","Tipo III por inmunocomplejos con AINE","Tipo IV retardada"], answer:1,
+      why:"No toda reacción inmediata es IgE: al bloquear la ciclooxigenasa sobra sustrato para leucotrienos broncoconstrictores (síndrome de Samter / EREA)." }
+  ];
+  var answered = 0, quizScore = 0;
+  function renderQuiz(){
+    answered = 0; quizScore = 0;
+    var box = $("quizBox"); box.innerHTML = "";
+    $("finalScore").className = "card final-score";
+    CASES.forEach(function(c, ci){
+      var card = document.createElement("article");
+      card.className = "card quiz-q";
+      var tag = document.createElement("div"); tag.className="case"; tag.textContent = c.tag;
+      var q = document.createElement("p"); q.className="q"; q.textContent = c.q;
+      var opts = document.createElement("div"); opts.className="opts";
+      var fb = document.createElement("p"); fb.className="feedback"; fb.setAttribute("aria-live","polite");
+      c.options.forEach(function(opt, oi){
+        var b = document.createElement("button");
+        b.textContent = opt;
+        b.addEventListener("click", function(){
+          if (b.disabled) return;
+          var ok = (oi === c.answer);
+          if (ok) quizScore++;
+          answered++;
+          Array.prototype.forEach.call(opts.children, function(x, xi){
+            x.disabled = true; if (xi === c.answer) x.className="correct";
+          });
+          if (!ok) b.className = "wrong";
+          fb.textContent = (ok ? "Correcto. " : "Ese no es el mecanismo dominante. ") + c.why;
+          if (answered === CASES.length){
+            $("finalBig").textContent = quizScore + " / " + CASES.length;
+            $("finalMsg").textContent = quizScore === 6 ? "Clasificación perfecta: ya piensas en mecanismos, no en listas."
+              : quizScore >= 4 ? "Muy bien. La clave que queda: usa siempre el reloj (minutos → horas → días) como primera pista."
+              : "Repasa el reloj de hipersensibilidades I–IV y vuelve: el tiempo de aparición resuelve la mitad de los casos.";
+            $("finalScore").className = "card final-score show";
+            $("finalScore").scrollIntoView({behavior:"smooth", block:"center"});
+          }
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(tag); card.appendChild(q); card.appendChild(opts); card.appendChild(fb);
+      box.appendChild(card);
+    });
+  }
+  $("quizRestart").addEventListener("click", function(){
+    renderQuiz(); window.scrollTo({top: $("casos").offsetTop, behavior:"smooth"});
+  });
+  renderQuiz();
+
+  /* ============ 6) Treatment scenarios ============ */
+  var TX = {
+    mild: { title:"Rinitis alérgica estacional", steps:[
+      "Medidas de evitación razonables: ventana cerrada en picos de polen, fundas antiácaros si el desencadenante es perenne.",
+      "Antihistamínico H₁ de 2ª generación (cetirizina, loratadina): bloquea la fase temprana — prurito, estornudos, rinorrea.",
+      "Si domina la congestión (fase tardía): corticoide intranasal, el fármaco más eficaz para la inflamación mucosa.",
+      "Control persistente pobre o deseo de modificar la enfermedad: inmunoterapia específica (subcutánea o sublingual) durante 3–5 años."] },
+    asthma: { title:"Asma alérgica persistente", steps:[
+      "Base antiinflamatoria: corticoide inhalado diario — tratar solo el broncoespasmo sin tratar la inflamación es el error clásico.",
+      "Broncodilatador de rescate (SABA) y, según escalón, LABA asociado; antileucotrieno si hay rinitis asociada o intolerancia a AINE.",
+      "Verificar técnica inhalatoria y adherencia antes de subir de escalón.",
+      "Fenotipo alérgico/eosinofílico grave: biológicos — omalizumab (anti-IgE), anti-IL-5 o dupilumab (anti-IL-4Rα)."] },
+    ana: { title:"Anafilaxia", steps:[
+      "ADRENALINA IM (cara anterolateral del muslo) inmediata y repetible cada 5–15 min: es lo único que revierte la vasodilatación y el broncoespasmo.",
+      "Posición supina con piernas elevadas, oxígeno, vía venosa y fluidos si hay hipotensión.",
+      "Coadyuvantes después, nunca en lugar de la adrenalina: antihistamínicos y corticoides.",
+      "Observación por reacción bifásica, prescripción de autoinyector de adrenalina y plan de acción escrito."] }
+  };
+  var txKey = "mild";
+  function renderTx(){
+    ["txMild","txAsthma","txAna"].forEach(function(id){
+      $(id).setAttribute("aria-pressed","false");
+    });
+    $({mild:"txMild", asthma:"txAsthma", ana:"txAna"}[txKey]).setAttribute("aria-pressed","true");
+    var d = TX[txKey];
+    $("txTitle").textContent = d.title;
+    var ol = $("txSteps"); ol.innerHTML = "";
+    d.steps.forEach(function(s){
+      var li = document.createElement("li"); li.textContent = s; ol.appendChild(li);
+    });
+    var ctrl = +$("ctrl").value;
+    $("ctrlOut").textContent = ctrl+"%";
+    var v = $("txVerdict");
+    if (txKey === "ana"){
+      v.className = "verdict danger";
+      v.textContent = "En anafilaxia no hay «escalones» que esperar: la adrenalina va primero, siempre. Cada minuto de retraso empeora el pronóstico.";
+    } else if (ctrl >= 75){
+      v.className = "verdict";
+      v.textContent = "Buen control: mantén el escalón, refuerza adherencia y plantea si el paciente es candidato a inmunoterapia para modificar la enfermedad.";
+    } else if (ctrl >= 40){
+      v.className = "verdict warn";
+      v.textContent = "Control parcial: revisa técnica, adherencia y exposición al alérgeno antes de subir un escalón farmacológico.";
+    } else {
+      v.className = "verdict warn";
+      v.textContent = "Mal control: sube de escalón y valora derivación a alergología — aquí es donde biológicos e inmunoterapia cambian el pronóstico.";
+    }
+  }
+  $("txMild").addEventListener("click", function(){ txKey="mild"; renderTx(); });
+  $("txAsthma").addEventListener("click", function(){ txKey="asthma"; renderTx(); });
+  $("txAna").addEventListener("click", function(){ txKey="ana"; renderTx(); });
+  $("ctrl").addEventListener("input", renderTx);
+  renderTx();
+})();
+</script>
+</body>
+</html>

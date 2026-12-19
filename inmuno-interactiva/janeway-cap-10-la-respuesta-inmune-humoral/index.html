@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
+<title>La respuesta inmune humoral — Janeway Cap. 10</title>
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+  --line:#dde3e9; --navy:#101c2c; --accent:#101c2c;
+  --c1:#e14b3a; --c1s:#fdecea;
+  --c2:#c77400; --c2f:#e08a00; --c2s:#fef3e2;
+  --c3:#6d4bd8; --c3s:#efeafd;
+  --c4:#078475; --c4s:#e0f4f1;
+  --hero-yellow:#ffd166;
+  --panel:var(--surface); --panel2:var(--surface2);
+  --accent2:var(--c2); --teal:var(--c4); --red:var(--c1); --gold:var(--hero-yellow);
+  --radius:18px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3;
+    --line:#2a3a4e; --accent:#ffffff;
+    --c1s:#3a1e1a; --c2s:#382a12; --c3s:#261e4a; --c4s:#10332f;
+  }
+  .btn.primary,.tabbtns button.on,.stepdots span.now{color:#101c2c}
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.sans{font-family:'Manrope',system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+/* ===== Hero (navy, todo ancho) ===== */
+.hero{background:var(--navy);color:#ffffff;padding:30px 0 36px}
+.hero-in{max-width:1060px;margin:0 auto;padding:0 16px}
+.series{display:flex;align-items:center;gap:12px;background:#182a40;color:#fff;border:1px solid #35506e;border-radius:18px;padding:12px 16px;margin-bottom:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.series .badge{font-size:1.5rem;line-height:1;background:var(--hero-yellow);border-radius:12px;padding:8px 10px}
+.series .sname{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:.01em;line-height:1.15}
+.series .ssub{font-size:.8rem;color:#d6e2ef}
+.series .stag{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--hero-yellow);color:#101c2c;padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){.series .stag{display:none}}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c3;font-weight:800}
+h1{font-family:'Archivo',sans-serif;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:.3em 0 .35em;font-weight:900;color:#ffffff}
+h1 em{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;color:var(--hero-yellow)}
+.lede{font-size:1.08rem;color:#d6e2ef;max-width:44em}
+.lede strong{color:#ffffff}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:.82rem}
+.meta span{background:#182a40;border:1px solid #35506e;color:#d6e2ef;border-radius:999px;padding:6px 12px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.toc a{color:#ffffff;text-decoration:none;background:#182a40;border:1px solid #35506e;padding:9px 14px;border-radius:999px;font-size:.88rem;font-weight:700}
+nav.toc a:hover{border-color:var(--hero-yellow);color:var(--hero-yellow)}
+/* ===== Secciones ===== */
+section{margin-top:34px}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.55rem;margin:0 0 6px;line-height:1.2}
+h2 .num{color:var(--muted);font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:800;display:block;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+h3{font-family:'Archivo',sans-serif;font-weight:700}
+.sub{color:var(--muted);max-width:46em;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;overflow:hidden}
+#mecanismos .card{border-top:6px solid var(--c1);border-radius:24px}
+#sim-curva .card{border-top:6px solid var(--c2f);border-radius:24px}
+#colaboracion .card{border-top:6px solid var(--c3);border-radius:24px}
+#isotipos .card{border-top:6px solid var(--c4);border-radius:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.concept{border-top:6px solid var(--c3);padding-top:12px}
+.concept:nth-child(2){border-top-color:var(--c4)}
+.concept:nth-child(3){border-top-color:var(--c2f)}
+.concept h3{margin:0 0 6px;font-size:1.05rem}
+.concept p{margin:0;color:var(--muted);font-size:.95rem}
+.controls{display:grid;gap:14px}
+.controls label{font-weight:700;font-size:.9rem;display:block}
+.controls output{font-weight:800;color:var(--c2f)}
+input[type=range]{width:100%;accent-color:var(--c2f);min-height:2rem}
+.btn{font-family:'Manrope',sans-serif;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:.95rem;min-height:2.75rem}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px 6px}
+.stat b{display:block;font-size:1.35rem;line-height:1.1;font-family:'Archivo',sans-serif}
+.stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;height:auto;display:block;background:var(--surface2);border:1px solid var(--line);border-radius:18px}
+.note{font-size:.9rem;background:var(--c2s);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.note b{color:var(--c2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.9rem;min-height:2.75rem}
+.chips button.on{background:var(--c4);color:#fff;border-color:var(--c4)}
+.tabbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabbtns button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.88rem;min-height:2.75rem}
+.tabbtns button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;display:block;overflow-x:auto;max-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+svg text{font-family:'Manrope',system-ui,sans-serif}
+.legend{font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.q p{margin:0 0 10px;font-weight:700}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:11px 13px;cursor:pointer;font-size:.92rem;min-height:2.75rem}
+.q .opts button.good{background:var(--c4s);border-color:var(--c4);color:var(--ink)}
+.q .opts button.bad{background:var(--c1s);border-color:var(--c1);color:var(--ink)}
+.q .fb{font-size:.88rem;margin-top:10px;display:none}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl b{color:var(--c3)}
+.stepdots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stepdots span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);font-weight:800;font-size:.85rem;background:var(--surface2)}
+.stepdots span.done{background:var(--c4);color:#fff;border-color:var(--c4)}
+.stepdots span.now{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* ===== Footer (navy, todo ancho) ===== */
+footer{background:var(--navy);color:#cbd8e6;margin-top:48px;padding:26px 0 32px;font-size:.88rem}
+footer p{max-width:1060px}
+.pill{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 10px;background:#182a40;border:1px solid #35506e;color:#cbd8e6}
+.score{font-weight:800;font-size:1.05rem}
+.small{font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+  <div class="series" role="banner" aria-label="Serie Inmuno Interactiva">
+    <span class="badge" aria-hidden="true">🦠</span>
+    <span><span class="sname">Inmuno Interactiva</span><br/><span class="ssub">Serie de aplicaciones interactivas de inmunología · Omicademy</span></span>
+    <span class="stag">Área · Inmuno Interactiva</span>
+  </div>
+  <div class="kicker">Inmuno Interactiva · Janeway's Immunobiology, 10ª ed. · Capítulo 10</div>
+  <h1>La respuesta inmune<br/><em>humoral</em>: anticuerpos en acción</h1>
+  <p class="lede">The Humoral Immune Response — Los patógenos extracelulares y sus toxinas no se combaten célula a célula: se combaten con <strong>anticuerpos</strong>. En este capítulo verás cómo una célula B ingenua se convierte en una fábrica de inmunoglobulinas, por qué la segunda respuesta es tan distinta de la primera, y cómo cada isotipo hace un trabajo diferente. No solo lo lees: <strong>simulas la curva de anticuerpos, diriges la colaboración T–B y eliges el mecanismo efector</strong>.</p>
+  <div class="meta">
+    <span>📖 Capítulo 10 · Janeway 10ª ed.</span><span>🎯 Neutralización · Opsonización · Complemento</span><span>🧬 Tfh · CD40L · FcRn</span><span>⏱️ 20–25 min interactivos</span>
+  </div>
+  <nav class="toc">
+    <a href="#mapa">Mapa del capítulo</a><a href="#mecanismos">1 · Mecanismos efectores</a><a href="#sim-curva">2 · Simula: primaria vs secundaria</a><a href="#colaboracion">3 · La colaboración T–B</a><a href="#isotipos">4 · Isotipos en acción</a><a href="#quiz">Quiz</a>
+  </nav>
+  </div>
+</header>
+<div class="wrap">
+
+<section id="mapa">
+  <h2><span class="num">Overview</span>El capítulo en una mirada</h2>
+  <p class="sub">La idea central del Capítulo 10: los anticuerpos son la rama <b>humoral</b> de la inmunidad adaptativa. Reconocen al patógeno con su región variable, pero lo eliminan con su región constante — y el sistema ajusta <b>cuánto</b>, <b>cuándo</b> y <b>de qué clase</b> produce según la ayuda de las células T.</p>
+  <div class="grid3">
+    <div class="card concept"><h3>1 · Tres formas de eliminar</h3><p>Un anticuerpo protege por <b>neutralización</b> (bloquea toxinas y la entrada del patógeno), <b>opsonización</b> (marca para fagocitosis vía receptores Fc) y <b>activación del complemento</b> (C1q sobre IgM e IgG agrupadas).</p></div>
+    <div class="card concept"><h3>2 · La célula B no actúa sola</h3><p>Frente a antígenos proteicos (dependientes de T), la célula B necesita <b>reconocimiento ligado</b>: presenta péptidos en MHC-II a una célula T colaboradora, que responde con <b>CD40L y citocinas</b>. Sin esa ayuda, la respuesta es débil y casi solo IgM.</p></div>
+    <div class="card concept"><h3>3 · Memoria humoral</h3><p>La respuesta secundaria es <b>más rápida, mayor, de IgG y de afinidad más alta</b>: las células B de memoria y las plasmáticas de vida larga (médula ósea) ya hicieron el trabajo pesado en la primera exposición. Es la base inmunológica de las vacunas.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="timeline">
+      <div class="tl"><b>Días 0–5</b><div><b>Fase de latencia.</b> El antígeno llega al ganglio, las células B específicas se activan y buscan ayuda T en el borde T–B. Aún no hay anticuerpo detectable en suero.</div></div>
+      <div class="tl"><b>Días 5–10</b><div><b>Foco extrafolicular.</b> Plasmablastos secretan la primera <b>IgM</b> de baja afinidad: respuesta rápida pero burda. Algunas células B inician el cambio de clase temprano.</div></div>
+      <div class="tl"><b>Semanas 1–3</b><div><b>Centro germinal.</b> Hipermutación y selección elevan la afinidad; el cambio de clase produce IgG, IgA o IgE según las citocinas de la Tfh.</div></div>
+      <div class="tl"><b>Meses–años</b><div><b>Legado duradero.</b> Plasmáticas de vida larga en médula ósea mantienen el título sérico; células B de memoria esperan la reexposición.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="mecanismos">
+  <h2><span class="num">Parte 1 · Explorador</span>Tres mecanismos, un mismo anticuerpo</h2>
+  <p class="sub">La región Fab decide <em>a qué</em> se une; la región Fc decide <em>qué pasa después</em>. Cambia de mecanismo y observa qué componente hace el trabajo en cada caso.</p>
+  <div class="card">
+    <div class="tabbtns" id="mechBtns">
+      <button data-m="neut" class="on">🛡️ Neutralización</button>
+      <button data-m="ops">🏷️ Opsonización</button>
+      <button data-m="comp">💥 Activación del complemento</button>
+      <button data-m="adcc">🎯 Citotoxicidad (ADCC)</button>
+    </div>
+    <div class="grid2">
+      <svg id="mechSvg" viewBox="0 0 420 260" role="img" aria-label="Diagrama del mecanismo efector" style="width:100%;height:auto"></svg>
+      <div>
+        <h3 id="mechTitle" style="margin-top:0"></h3>
+        <p id="mechText"></p>
+        <p class="legend" id="mechKey"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sim-curva">
+  <h2><span class="num">Parte 2 · Simulación</span>Primaria vs secundaria: la curva lo dice todo</h2>
+  <p class="sub">Pulsa <b>▶ Simular 60 días</b> y observa la respuesta primaria. Luego pulsa <b>Segunda exposición (día 60)</b> y compara: la memoria humoral cambia la latencia, el isotipo dominante, el título máximo y la afinidad. Ajusta la <b>ayuda T</b> y comprueba qué pasa con una respuesta dependiente de T cuando falta colaboración (por ejemplo, sin CD40L: síndrome de hiper-IgM).</p>
+  <div class="grid2">
+    <div class="card controls">
+      <div><label>Ayuda de células T (CD40L + citocinas) — <output id="oHelp">100%</output></label>
+      <input type="range" id="rHelp" min="0" max="100" value="100"/>
+      <div class="small">0% = antígeno independiente de T o defecto de CD40L · 100% = colaboración T–B completa</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="btnRun">▶ Simular 60 días</button>
+        <button class="btn primary" id="btnSecond" disabled>Segunda exposición (día 60)</button>
+        <button class="btn ghost" id="btnResetSim">Reiniciar</button>
+      </div>
+      <div class="statrow">
+        <div class="stat"><b id="stDay">0</b><span>día</span></div>
+        <div class="stat"><b id="stIgG">—</b><span>pico IgG (u. rel.)</span></div>
+        <div class="stat"><b id="stAff">—</b><span>afinidad media</span></div>
+      </div>
+      <p class="note" id="simMsg"><b>Predice antes de correr:</b> con ayuda T al 0%, ¿habrá cambio de clase a IgG y memoria? Corre la simulación y compruébalo.</p>
+    </div>
+    <div class="card">
+      <p class="sans" style="margin:0 0 8px;font-weight:700;font-size:.9rem">Título de anticuerpos en suero (escala relativa)</p>
+      <canvas id="cvCurve" width="520" height="300"></canvas>
+      <p class="small"><span style="color:var(--accent2);font-weight:800">— IgM</span> · <span style="color:var(--c3);font-weight:800">— IgG</span> · La línea vertical marca la segunda exposición. En la respuesta secundaria la IgG sube en 1–3 días, alcanza un título mucho mayor y se mantiene por la producción de plasmáticas de vida larga.</p>
+    </div>
+  </div>
+</section>
+
+<section id="colaboracion">
+  <h2><span class="num">Parte 3 · Paso a paso</span>La colaboración T–B: reconocimiento ligado</h2>
+  <p class="sub">Una célula B y una célula T colaboran solo si reconocen epítopos del <b>mismo antígeno</b> — eso es el reconocimiento ligado, la base de las vacunas conjugadas. Avanza paso a paso y responde el control de cada etapa.</p>
+  <div class="card">
+    <div class="stepdots" id="stepDots"></div>
+    <h3 id="stepTitle" style="margin-top:0"></h3>
+    <p id="stepText"></p>
+    <div id="stepCheck"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn ghost" id="btnPrevStep">← Paso anterior</button>
+      <button class="btn primary" id="btnNextStep">Siguiente paso →</button>
+    </div>
+    <p class="small" id="stepCount" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<section id="isotipos">
+  <h2><span class="num">Parte 4 · Explorador</span>Isotipos en acción: cada clase, un oficio</h2>
+  <p class="sub">La especificidad la pone la región variable; el <b>oficio</b> lo pone la región constante. Selecciona un isotipo y revisa dónde trabaja, cuánto dura y qué funciones efectoras domina.</p>
+  <div class="card">
+    <div class="chips" id="isoChips"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <h3 id="isoName" style="margin-top:0"></h3>
+        <p id="isoText"></p>
+        <p class="legend" id="isoKey"></p>
+      </div>
+      <div>
+        <table>
+          <tbody id="isoTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">🧪 Ponlo a prueba: ¿qué isotipo resuelve el caso?</h3>
+    <div id="isoCases"></div>
+    <p class="score" id="isoScore"></p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">Quiz final</span>Comprueba el capítulo</h2>
+  <p class="sub">Cinco preguntas estilo examen. Responde todas y revisa la retroalimentación: cada explicación remite al mecanismo del capítulo.</p>
+  <div id="quizBox"></div>
+  <p class="score" id="quizScore"></p>
+</section>
+
+</div>
+<footer>
+  <div class="hero-in">
+  <p><span class="pill">Área · Inmuno Interactiva</span> <span class="pill">Janeway's Immunobiology · 10ª ed. · Cap. 10</span></p>
+  <p>Aplicación de estudio basada en el Capítulo 10, «The Humoral Immune Response», de Janeway's Immunobiology (Murphy, Weaver &amp; Berg, 10ª edición). Valores de la simulación: modelo didáctico simplificado, no datos experimentales. Contenido educativo para estudiantes de medicina y ciencias de la salud · Omicademy.</p>
+</div>
+</footer>
+
+<script>
+"use strict";
+/* ============ Parte 1: mecanismos efectores ============ */
+var MECH = {
+  neut: {
+    title: "🛡️ Neutralización — bloquear antes de que actúe",
+    text: "El anticuerpo se une con su Fab a la toxina o a la superficie del virus/bacteria y <b>impide físicamente</b> su unión al receptor celular. No hace falta ninguna célula efectora: basta ocupar el sitio crítico. Es el mecanismo de las antitoxinas (difteria, tétanos), de muchos anticuerpos antivirales y de la IgA secretora que impide la adhesión a mucosas («exclusión inmune»).",
+    key: "<b>Clave Janeway:</b> la neutralización depende casi solo de la <b>afinidad y la concentración</b> del anticuerpo; la clase importa poco, aunque la IgA domina en mucosas y la IgG en sangre y tejidos.",
+    svg: '<circle cx="90" cy="130" r="42" fill="#e14b3a" opacity="0.85"/><text x="90" y="126" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">TOXINA</text><text x="90" y="144" text-anchor="middle" font-size="10" fill="#fff">o virus</text>' +
+      '<g stroke="#6d4bd8" stroke-width="7" stroke-linecap="round"><path d="M180 95 L205 128 M180 95 L152 126" fill="none"/><path d="M245 95 L220 128 M245 95 L272 126" fill="none"/></g><path d="M205 128 L220 128" stroke="#6d4bd8" stroke-width="7"/>' +
+      '<text x="212" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Anticuerpo</text>' +
+      '<rect x="330" y="80" width="70" height="100" rx="10" fill="var(--panel2)" stroke="var(--line)"/><text x="365" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Célula</text><text x="365" y="142" text-anchor="middle" font-size="10" fill="var(--muted)">receptor</text>' +
+      '<text x="290" y="135" font-size="20" fill="#e14b3a" font-weight="900">✕</text><text x="210" y="225" text-anchor="middle" font-size="11" fill="var(--muted)">Sitio de unión ocupado: no hay entrada ni efecto tóxico</text>'
+  },
+  ops: {
+    title: "🏷️ Opsonización — etiquetar para fagocitar",
+    text: "El anticuerpo recubre (opsoniza) la bacteria con su Fab y expone sus Fc hacia fuera. Los fagocitos —neutrófilos y macrófagos— tienen <b>receptores Fcγ (FcγR)</b> que agarran esa etiqueta y disparan la fagocitosis. La IgG es la opsonina principal en sangre; el complemento (C3b) coopera como segunda etiqueta.",
+    key: "<b>Clave Janeway:</b> la opsonización explica por qué las bacterias <b>encapsuladas</b> (neumococo, meningococo) son tan peligrosas sin anticuerpos: su cápsula resiste la fagocitosis salvo que haya IgG y C3b encima.",
+    svg: '<circle cx="120" cy="130" r="46" fill="#078475" opacity="0.8"/><text x="120" y="126" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">BACTERIA</text><text x="120" y="143" text-anchor="middle" font-size="10" fill="#fff">encapsulada</text>' +
+      '<g stroke="#6d4bd8" stroke-width="6" stroke-linecap="round"><path d="M168 100 L190 112 M172 140 L196 140 M164 172 L186 160" fill="none"/></g>' +
+      '<path d="M255 60 q90 20 95 70 q-3 55 -60 72 q-40 10 -70 -14" fill="none" stroke="#e08a00" stroke-width="10" stroke-linecap="round"/>' +
+      '<text x="330" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Fagocito</text><text x="330" y="225" text-anchor="middle" font-size="11" fill="var(--muted)">FcγR agarra el Fc → fagocitosis</text>' +
+      '<text x="120" y="225" text-anchor="middle" font-size="11" fill="var(--muted)">IgG sobre la superficie</text>'
+  },
+  comp: {
+    title: "💥 Complemento — la vía clásica empieza con anticuerpos",
+    text: "Cuando varias IgG —o una sola IgM pentamérica— se agrupan sobre la superficie del patógeno, <b>C1q</b> se une a sus Fc y arranca la vía clásica: C3b opsoniza, C3a/C5a inflaman y reclutan, y el complejo de ataque a membrana (MAC) perfora. Es el puente entre inmunidad humoral e innata (Cap. 2).",
+    key: "<b>Clave Janeway:</b> la IgM es la activadora más potente (un solo pentámero basta); la IgG necesita varias moléculas vecinas. IgA, IgE e IgD <b>no</b> activan la vía clásica.",
+    svg: '<rect x="40" y="150" width="340" height="26" rx="8" fill="#078475" opacity="0.55"/><text x="210" y="196" text-anchor="middle" font-size="11" fill="var(--muted)">superficie del patógeno</text>' +
+      '<g stroke="#6d4bd8" stroke-width="6" stroke-linecap="round"><path d="M110 105 L128 148 M110 105 L92 148 M190 105 L208 148 M190 105 L172 148 M270 105 L288 148 M270 105 L252 148" fill="none"/></g>' +
+      '<ellipse cx="190" cy="82" rx="62" ry="20" fill="#e08a00" opacity="0.9"/><text x="190" y="87" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">C1q</text>' +
+      '<circle cx="330" cy="120" r="16" fill="#e14b3a" opacity="0.85"/><text x="330" y="125" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">MAC</text>' +
+      '<text x="330" y="80" text-anchor="middle" font-size="11" fill="var(--muted)">C5b–C9 perfora</text>' +
+      '<text x="80" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">IgG agrupadas</text><text x="210" y="235" text-anchor="middle" font-size="12" fill="var(--muted)">C1q–Fc → C3b (opsonina) + C3a/C5a (inflamación) + MAC (lisis)</text>'
+  },
+  adcc: {
+    title: "🎯 ADCC — el anticuerpo señala, otra célula ejecuta",
+    text: "En la citotoxicidad celular dependiente de anticuerpos, la IgG recubre una célula infectada o tumoral y la célula <b>NK</b> se une por su <b>FcγRIII (CD16)</b>, liberando perforina y granzimas sobre la diana. El anticuerpo no mata: <b>designa el blanco</b>. Es también un mecanismo de acción de anticuerpos terapéuticos como rituximab o trastuzumab.",
+    key: "<b>Clave Janeway:</b> el FcγRIII de la NK tiene baja afinidad por IgG libre — solo se activa cuando muchos anticuerpos están agrupados sobre una superficie, igual que C1q. Patrón que se repite en todo el capítulo.",
+    svg: '<circle cx="120" cy="130" r="52" fill="#e14b3a" opacity="0.75"/><text x="120" y="124" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">CÉLULA</text><text x="120" y="141" text-anchor="middle" font-size="10" fill="#fff">infectada / tumoral</text>' +
+      '<g stroke="#6d4bd8" stroke-width="6" stroke-linecap="round"><path d="M176 100 L200 112 M182 140 L206 140 M174 172 L196 158" fill="none"/></g>' +
+      '<circle cx="300" cy="130" r="46" fill="#35506e" opacity="0.85"/><text x="300" y="126" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">NK</text><text x="300" y="143" text-anchor="middle" font-size="10" fill="#fff">CD16 = FcγRIII</text>' +
+      '<g fill="#ffd166"><circle cx="232" cy="112" r="4"/><circle cx="238" cy="140" r="4"/><circle cx="230" cy="162" r="4"/></g>' +
+      '<text x="235" y="90" text-anchor="middle" font-size="11" fill="var(--muted)">perforina + granzimas</text>' +
+      '<text x="210" y="228" text-anchor="middle" font-size="12" fill="var(--muted)">IgG designa el blanco; la NK lo destruye</text>'
+  }
+};
+var mechSvg = document.getElementById('mechSvg'), mechTitle = document.getElementById('mechTitle'),
+    mechText = document.getElementById('mechText'), mechKey = document.getElementById('mechKey');
+function showMech(k){
+  var m = MECH[k];
+  mechSvg.innerHTML = m.svg; mechTitle.innerHTML = m.title; mechText.innerHTML = m.text; mechKey.innerHTML = m.key;
+  var btns = document.querySelectorAll('#mechBtns button');
+  for (var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-m')===k);
+}
+document.getElementById('mechBtns').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (b) showMech(b.getAttribute('data-m'));
+});
+showMech('neut');
+</script>
+
+<script>
+"use strict";
+/* ============ Parte 2: simulación primaria vs secundaria ============ */
+var cv = document.getElementById('cvCurve'), cx = cv.getContext('2d');
+var W = cv.width, H = cv.height, PADL = 34, PADB = 26, PADT = 12;
+var sim = { day: 0, running: false, phase: 1, help: 1, igm: [], igg: [], peakG: 0, aff: 0, timer: null };
+var rHelp = document.getElementById('rHelp'), oHelp = document.getElementById('oHelp');
+var btnRun = document.getElementById('btnRun'), btnSecond = document.getElementById('btnSecond'), btnReset = document.getElementById('btnResetSim');
+var stDay = document.getElementById('stDay'), stIgG = document.getElementById('stIgG'), stAff = document.getElementById('stAff'), simMsg = document.getElementById('simMsg');
+
+function helpVal(){ return parseInt(rHelp.value,10)/100; }
+rHelp.addEventListener('input', function(){ oHelp.textContent = rHelp.value + '%'; });
+
+/* Modelo didáctico: curvas con latencia, ascenso, meseta y caída.
+   Primaria: IgM día ~5, pico modesto; IgG solo si hay ayuda T, tarde y menor.
+   Secundaria: latencia 1-3 días, IgG dominante, pico x5-10, afinidad alta. */
+function levelAt(phase, day, iso, help){
+  var t, peak, rise, decay;
+  if (phase === 1){
+    if (iso === 'm'){ t = day - 5; if (t < 0) return 0; peak = 42; rise = 6; decay = 0.055; }
+    else { if (help <= 0.02) return 0; t = day - 8; if (t < 0) return 0; peak = 34 * help; rise = 9; decay = 0.028; }
+  } else {
+    var d2 = day - 60;
+    if (iso === 'm'){ t = d2 - 2; if (t < 0) return levelAt(1, day, 'm', help) * 0.25; peak = 30; rise = 3; decay = 0.05; }
+    else { if (help <= 0.02) return levelAt(1, day, 'g', help); t = d2 - 1.5; if (t < 0) return levelAt(1, day, 'g', help) * 0.4; peak = 96 * (0.25 + 0.75 * help); rise = 3.2; decay = 0.012; }
+  }
+  var v = peak * (1 - Math.exp(-t / rise)) * Math.exp(-Math.max(0, t - 14) * decay);
+  if (phase === 2 && iso === 'g') v = Math.max(v, levelAt(1, day, 'g', help) * 0.4);
+  return Math.max(0, v);
+}
+function drawCurve(){
+  cx.clearRect(0,0,W,H);
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var grid = dark ? '#2a3a4e' : '#dde3e9', txt = dark ? '#9fb0c3' : '#5b6b7c';
+  cx.strokeStyle = grid; cx.fillStyle = txt; cx.font = '11px system-ui, sans-serif'; cx.lineWidth = 1;
+  var plotW = W - PADL - 8, plotH = H - PADT - PADB, maxDay = 120;
+  for (var g = 0; g <= 4; g++){
+    var y = PADT + plotH - (g/4) * plotH;
+    cx.beginPath(); cx.moveTo(PADL, y); cx.lineTo(PADL + plotW, y); cx.stroke();
+    cx.fillText(String(g * 25), 8, y + 4);
+  }
+  for (var d = 0; d <= maxDay; d += 20){
+    var x = PADL + (d / maxDay) * plotW;
+    cx.fillText('día ' + d, x - 12, H - 8);
+  }
+  if (sim.phase === 2 || sim.day > 60){
+    var x60 = PADL + (60 / maxDay) * plotW;
+    cx.strokeStyle = dark ? '#e08a00' : '#e08a00'; cx.setLineDash([4,4]);
+    cx.beginPath(); cx.moveTo(x60, PADT); cx.lineTo(x60, PADT + plotH); cx.stroke(); cx.setLineDash([]);
+  }
+  function plot(arr, color){
+    if (arr.length < 2) return;
+    cx.strokeStyle = color; cx.lineWidth = 2.5; cx.beginPath();
+    for (var i = 0; i < arr.length; i++){
+      var x = PADL + (arr[i][0] / maxDay) * plotW;
+      var y = PADT + plotH - (arr[i][1] / 100) * plotH;
+      if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+    }
+    cx.stroke(); cx.lineWidth = 1;
+  }
+  plot(sim.igm, dark ? '#e08a00' : '#e08a00');
+  plot(sim.igg, dark ? '#6d4bd8' : '#6d4bd8');
+}
+function simStep(){
+  sim.day += 1;
+  var h = sim.help;
+  var m = levelAt(sim.phase === 2 && sim.day > 60 ? 2 : 1, sim.day, 'm', h);
+  var g = levelAt(sim.phase === 2 && sim.day > 60 ? 2 : 1, sim.day, 'g', h);
+  if (sim.phase === 2 && sim.day <= 60){ m = levelAt(1, sim.day, 'm', h); g = levelAt(1, sim.day, 'g', h); }
+  sim.igm.push([sim.day, m]); sim.igg.push([sim.day, g]);
+  if (g > sim.peakG) sim.peakG = g;
+  /* Afinidad media (0-10): sube con centro germinal solo si hay ayuda T */
+  var target;
+  if (sim.day <= 60) target = 2 + 5.5 * h * Math.min(1, Math.max(0, (sim.day - 7)) / 30);
+  else target = 2 + 7.5 * h;
+  sim.aff += (target - sim.aff) * 0.04;
+  stDay.textContent = sim.day;
+  stIgG.textContent = sim.peakG > 0.5 ? Math.round(sim.peakG) : '—';
+  stAff.textContent = sim.aff > 2.2 ? sim.aff.toFixed(1) + ' / 10' : '—';
+  drawCurve();
+  var limit = sim.phase === 1 ? 60 : 120;
+  if (sim.day >= limit){
+    stopSim();
+    if (sim.phase === 1){
+      btnSecond.disabled = false;
+      simMsg.innerHTML = sim.help <= 0.02
+        ? '<b>Sin ayuda T:</b> solo hubo IgM, sin cambio de clase, sin centro germinal y <b>sin memoria</b>. Así se ve una respuesta independiente de T (o el síndrome de hiper-IgM por defecto de CD40L). Sube la ayuda T y reinicia para comparar.'
+        : '<b>Respuesta primaria completa:</b> IgM primero (día ~5), IgG después y en menor cantidad, afinidad en ascenso gracias al centro germinal. Ahora pulsa <b>Segunda exposición</b> y compara latencia, pico y afinidad.';
+    } else {
+      simMsg.innerHTML = sim.help <= 0.02
+        ? '<b>Sin memoria no hay respuesta secundaria:</b> la segunda exposición repite el patrón primario. La memoria humoral <b>depende</b> de la colaboración T–B de la primera vez.'
+        : '<b>Respuesta secundaria:</b> latencia de 1–3 días, IgG dominante con pico varias veces mayor y afinidad alta desde el inicio. Esa es la firma de las células B de memoria y las plasmáticas de vida larga — y el principio de las vacunas de refuerzo.';
+    }
+  }
+}
+function stopSim(){ sim.running = false; if (sim.timer){ clearInterval(sim.timer); sim.timer = null; } }
+function startSim(){
+  if (sim.running) return;
+  sim.help = helpVal(); sim.running = true;
+  sim.timer = setInterval(simStep, 55);
+}
+function resetSim(){
+  stopSim();
+  sim = { day: 0, running: false, phase: 1, help: helpVal(), igm: [], igg: [], peakG: 0, aff: 2, timer: null };
+  stDay.textContent = '0'; stIgG.textContent = '—'; stAff.textContent = '—';
+  btnSecond.disabled = true; btnRun.disabled = false;
+  simMsg.innerHTML = '<b>Predice antes de correr:</b> con ayuda T al 0%, ¿habrá cambio de clase a IgG y memoria? Corre la simulación y compruébalo.';
+  drawCurve();
+}
+btnRun.addEventListener('click', function(){ btnRun.disabled = true; startSim(); });
+btnSecond.addEventListener('click', function(){
+  btnSecond.disabled = true; sim.phase = 2; sim.day = 60;
+  sim.igm = sim.igm.filter(function(p){ return p[0] <= 60; });
+  sim.igg = sim.igg.filter(function(p){ return p[0] <= 60; });
+  startSim();
+});
+btnReset.addEventListener('click', resetSim);
+resetSim();
+</script>
+
+<script>
+"use strict";
+/* ============ Parte 3: colaboración T-B paso a paso ============ */
+var STEPS = [
+  { t: "1 · La célula B captura su antígeno",
+    x: "La célula B ingenua une con su BCR (IgM/IgD de membrana) el epítopo <b>conformacional</b> de una proteína microbiana. Internaliza el antígeno por endocitosis mediada por receptor — por eso el BCR es también una máquina de captura, no solo de señalización.",
+    q: "¿Qué reconoce directamente el BCR?", opts: ["El epítopo conformacional nativo de la proteína", "Un péptido presentado en MHC-II", "El antígeno solo si ya está opsonizado"], good: 0,
+    fb: "Correcto: el BCR une el antígeno <b>nativo</b>. Los péptidos en MHC-II son lo que reconoce el TCR de la célula T, en el paso siguiente." },
+  { t: "2 · Procesa y presenta: MHC-II cargado",
+    x: "El antígeno internalizado se degrada en endosomas y sus <b>péptidos</b> se cargan en moléculas <b>MHC-II</b> que llegan a la superficie. La célula B ahora «anuncia» qué capturó. Migra hacia el borde entre la zona T y el folículo, guiada por quimiocinas (sube CCR7).",
+    q: "¿Por qué es crucial que la célula B presente péptidos en MHC-II?", opts: ["Para activar el complemento", "Para que una célula T específica del mismo antígeno la reconozca", "Para secretar IgM más rápido"], good: 1,
+    fb: "Exacto: la presentación en MHC-II es el <b>puente</b> del reconocimiento ligado — la T debe ver un péptido derivado del mismo antígeno que el BCR capturó." },
+  { t: "3 · Encuentro cognado en el borde T–B",
+    x: "Una célula T colaboradora previamente activada por una célula dendrítica reconoce el complejo péptido:MHC-II con su TCR. Se forma una <b>sinapsis inmunológica</b> estable entre ambas células: es el encuentro «cognado». Si la T reconoce un antígeno distinto, no hay colaboración útil.",
+    q: "Una vacuna conjugada une un polisacárido a una proteína portadora. ¿Qué logra con eso?", opts: ["Que el polisacárido se vuelva tóxico", "Que la célula B anti-polisacárido presente péptidos de la proteína y reciba ayuda T", "Que ya no se necesiten células B"], good: 1,
+    fb: "¡Esa es la aplicación clínica del reconocimiento ligado! El polisacárido solo es independiente de T (sin memoria en lactantes); conjugado, la célula B presenta péptidos del portador y obtiene ayuda T completa." },
+  { t: "4 · CD40L + citocinas: la ayuda se entrega",
+    x: "La célula T expresa <b>CD40L</b>, que enciende CD40 en la célula B (supervivencia, proliferación, inducción de AID), y secreta citocinas: <b>IL-21</b> (la citocina Tfh por excelencia), IL-4, IFN-γ o TGF-β según el contexto, que orientarán el cambio de clase.",
+    q: "Un niño con mutación en CD40L (hiper-IgM ligado al X) tendrá…", opts: ["IgG, IgA e IgE casi ausentes, con IgM normal o alta", "Exceso de todos los isotipos", "Solo falta de IgD"], good: 0,
+    fb: "Correcto: sin la señal CD40 no hay centro germinal ni cambio de clase. IgM sí (respuesta independiente de T), pero IgG/IgA/IgE colapsan y aparecen infecciones por oportunistas como <i>Pneumocystis</i>." },
+  { t: "5 · Dos destinos: foco extrafolicular y centro germinal",
+    x: "La célula B activada elige caminos que se complementan: el <b>foco extrafolicular</b> genera plasmablastos de vida corta e IgM (y algo de IgG) inmediata; el <b>centro germinal</b> afina afinidad, cambia de clase y produce los productos duraderos: plasmáticas de vida larga y células B de memoria.",
+    q: "¿Qué producto NO sale del centro germinal?", opts: ["Células plasmáticas de vida larga", "Células B de memoria", "Neutrófilos específicos de antígeno"], good: 2,
+    fb: "Claro: los neutrófilos son inmunidad innata, nacen en médula ósea sin relación con el antígeno. Del centro germinal salen precisión (afinidad) y duración (memoria y plasmáticas longevas)." }
+];
+var stepIdx = 0, stepAnswered = {};
+var stepDots = document.getElementById('stepDots'), stepTitle = document.getElementById('stepTitle'),
+    stepText = document.getElementById('stepText'), stepCheck = document.getElementById('stepCheck'),
+    stepCount = document.getElementById('stepCount');
+function renderStep(){
+  var s = STEPS[stepIdx];
+  stepDots.innerHTML = '';
+  for (var i = 0; i < STEPS.length; i++){
+    var d = document.createElement('span');
+    d.textContent = i + 1;
+    if (i < stepIdx || stepAnswered[i]) d.className = 'done';
+    if (i === stepIdx) d.className = 'now';
+    stepDots.appendChild(d);
+  }
+  stepTitle.innerHTML = s.t; stepText.innerHTML = s.x;
+  stepCount.textContent = 'Paso ' + (stepIdx + 1) + ' de ' + STEPS.length;
+  document.getElementById('btnPrevStep').disabled = stepIdx === 0;
+  document.getElementById('btnNextStep').disabled = stepIdx === STEPS.length - 1;
+  stepCheck.innerHTML = '';
+  var p = document.createElement('p'); p.style.fontWeight = '700'; p.style.margin = '14px 0 8px';
+  p.textContent = '✔ Control: ' + s.q; stepCheck.appendChild(p);
+  var box = document.createElement('div'); box.className = 'opts'; box.style.display = 'grid'; box.style.gap = '8px';
+  s.opts.forEach(function(op, oi){
+    var b = document.createElement('button'); b.textContent = op;
+    b.style.cssText = 'text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:11px 13px;cursor:pointer;font-size:.92rem;font-family:system-ui,sans-serif;min-height:2.75rem';
+    b.addEventListener('click', function(){
+      var fb = stepCheck.querySelector('.fb');
+      if (oi === s.good){ b.style.background = 'var(--c4s)'; b.style.borderColor = 'var(--teal)'; stepAnswered[stepIdx] = true; }
+      else { b.style.background = 'var(--c1s)'; b.style.borderColor = 'var(--red)'; }
+      fb.style.display = 'block'; fb.innerHTML = s.fb; renderDotsOnly();
+    });
+    box.appendChild(b);
+  });
+  stepCheck.appendChild(box);
+  var fb = document.createElement('div'); fb.className = 'fb'; fb.style.display = 'none';
+  fb.style.cssText = 'font-family:system-ui,sans-serif;font-size:.88rem;margin-top:10px';
+  stepCheck.appendChild(fb);
+}
+function renderDotsOnly(){
+  var spans = stepDots.querySelectorAll('span');
+  for (var i = 0; i < spans.length; i++){
+    spans[i].className = (i === stepIdx) ? 'now' : (stepAnswered[i] || i < stepIdx ? 'done' : '');
+  }
+}
+document.getElementById('btnPrevStep').addEventListener('click', function(){ if (stepIdx > 0){ stepIdx--; renderStep(); } });
+document.getElementById('btnNextStep').addEventListener('click', function(){ if (stepIdx < STEPS.length - 1){ stepIdx++; renderStep(); } });
+renderStep();
+</script>
+
+<script>
+"use strict";
+/* ============ Parte 4: isotipos ============ */
+var ISOS = {
+  IgM: { name: "IgM — la primera en llegar",
+    text: "Pentámero enorme (con cadena J) que se secreta al inicio de toda respuesta primaria. Su avidez compensa su baja afinidad inicial: 10 sitios de unión aglutinan y, sobre todo, <b>un solo pentámero basta para activar el complemento</b>. No cruza la placenta: encontrar IgM anti-patógeno en un recién nacido sugiere infección congénita.",
+    key: "<b>Clave Janeway:</b> IgM = velocidad y complemento. Su tamaño la confina casi al espacio intravascular.",
+    rows: [["Forma", "Pentámero (monómero en el BCR)"], ["Vida media", "~5 días"], ["Concentración sérica", "0.5–2 mg/mL"], ["Complemento (vía clásica)", "++++ (la más potente)"], ["Cruza placenta", "No"], ["Territorio", "Sangre; primera respuesta"]] },
+  IgG: { name: "IgG — la todoterreno de la respuesta secundaria",
+    text: "El isotipo dominante en sangre y líquido extracelular, y el de la respuesta secundaria. Opsoniza (FcγR), activa complemento, media ADCC y —única entre todos— <b>cruza la placenta</b> gracias a <b>FcRn</b>, el mismo receptor que la rescata de la degradación y le da su vida media de ~3 semanas. Subclases: IgG1 e IgG3 opsonizan y fijan complemento mejor; IgG4 es «antiinflamatoria».",
+    key: "<b>Clave Janeway:</b> FcRn explica dos cosas a la vez: la inmunidad pasiva del recién nacido y por qué la IgG dura ~21 días frente a ~5 de la IgM.",
+    rows: [["Forma", "Monómero"], ["Vida media", "~21 días (IgG3: ~7)"], ["Concentración sérica", "8–16 mg/mL (la mayor)"], ["Complemento (vía clásica)", "++ (IgG3 > IgG1)"], ["Cruza placenta", "Sí (FcRn)"], ["Territorio", "Sangre y tejidos; respuesta secundaria"]] },
+  IgA: { name: "IgA — la guardiana de las mucosas",
+    text: "En su forma dimérica (con cadena J) se produce en la lámina propia y el receptor <b>pIgR</b> la transporta a través del epitelio: nace la <b>IgA secretora</b>, resistente a proteasas por su componente secretor. Es el anticuerpo más producido del cuerpo (varios gramos al día al intestino) y trabaja por exclusión inmune: impide adhesión sin inflamar.",
+    key: "<b>Clave Janeway:</b> la deficiencia selectiva de IgA es la inmunodeficiencia primaria más frecuente — y a menudo asintomática, porque IgM secretora compensa parcialmente.",
+    rows: [["Forma", "Dímero secretor (monómero en suero)"], ["Vida media", "~6 días"], ["Concentración sérica", "1.5–3.5 mg/mL"], ["Complemento (vía clásica)", "No activa"], ["Cruza placenta", "No (llega al bebé por la leche materna)"], ["Territorio", "Mucosas: intestino, vía aérea, saliva, leche"]] },
+  IgE: { name: "IgE — poca cantidad, efectos enormes",
+    text: "El isotipo menos abundante en suero pero el más «armado»: se une con altísima afinidad a <b>FcεRI</b> de mastocitos y basófilos y espera allí, precargada. Cuando el antígeno la entrecruza, la degranulación es inmediata. Evolutivamente defiende contra <b>helmintos</b>; clínicamente protagoniza la alergia y la anafilaxia (Cap. 12).",
+    key: "<b>Clave Janeway:</b> la IgE libre dura ~2 días, pero unida a FcεRI persiste semanas en la superficie del mastocito: el suero no refleja su poder.",
+    rows: [["Forma", "Monómero"], ["Vida media", "~2 días (libre)"], ["Concentración sérica", "Muy baja (<0.001 mg/mL)"], ["Complemento (vía clásica)", "No activa"], ["Cruza placenta", "No"], ["Territorio", "Piel y mucosas, unida a mastocitos"]] },
+  IgD: { name: "IgD — el segundo receptor de la célula B ingenua",
+    text: "Coexpresada con IgM en la superficie de la célula B ingenua madura (por splicing alternativo del mismo transcrito). Su papel como anticuerpo secretado es menor; su función principal es ser parte del <b>BCR</b> que define el estado «ingenuo listo para responder».",
+    key: "<b>Clave Janeway:</b> ver IgM+IgD+ en superficie = célula B ingenua madura; perder IgD y cambiar de clase = célula que ya pasó por activación y ayuda T.",
+    rows: [["Forma", "Monómero (sobre todo de membrana)"], ["Vida media", "~3 días"], ["Concentración sérica", "Muy baja (~0.03 mg/mL)"], ["Complemento (vía clásica)", "No activa"], ["Cruza placenta", "No"], ["Territorio", "Superficie de la célula B ingenua"]] }
+};
+var isoChips = document.getElementById('isoChips');
+Object.keys(ISOS).forEach(function(k, i){
+  var b = document.createElement('button'); b.textContent = k; if (i === 0) b.className = 'on';
+  b.addEventListener('click', function(){ showIso(k); });
+  b.setAttribute('data-iso', k); isoChips.appendChild(b);
+});
+function showIso(k){
+  var v = ISOS[k];
+  document.getElementById('isoName').textContent = v.name;
+  document.getElementById('isoText').innerHTML = v.text;
+  document.getElementById('isoKey').innerHTML = v.key;
+  var tb = document.getElementById('isoTable'); tb.innerHTML = '';
+  v.rows.forEach(function(r){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<th style="width:42%">' + r[0] + '</th><td>' + r[1] + '</td>';
+    tb.appendChild(tr);
+  });
+  var btns = isoChips.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-iso') === k);
+}
+showIso('IgM');
+
+/* Casos de isotipos */
+var CASES = [
+  { q: "Un recién nacido necesita protección contra patógenos mientras su sistema madura; la madre le transfiere inmunidad por vía transplacentaria. ¿Qué isotipo cruza?", opts: ["IgM", "IgG", "IgA"], good: 1, fb: "IgG, transportada por FcRn. Por eso el calendario de vacunación considera los anticuerpos maternos, que también pueden interferir con vacunas de virus vivos." },
+  { q: "Lactante con infecciones sinopulmonares recurrentes y ausencia de IgA sérica, con IgG e IgM normales.", opts: ["Deficiencia selectiva de IgA", "Hiper-IgM ligado al X", "Agammaglobulinemia de Bruton"], good: 0, fb: "Deficiencia selectiva de IgA: la inmunodeficiencia primaria más común. En Bruton faltan TODOS los isotipos (no hay células B); en hiper-IgM faltan IgG/IgA/IgE pero la IgM está alta." },
+  { q: "Para neutralizar una toxina bacteriana circulante de inmediato con una antitoxina, el mecanismo clave es…", opts: ["ADCC por NK", "Neutralización por IgG", "Degranulación de mastocitos"], good: 1, fb: "Neutralización: el anticuerpo bloquea el sitio de unión de la toxina a su receptor. Ni células efectoras ni complemento son imprescindibles." },
+  { q: "Helmintiasis intestinal: el isotipo efector que arma mastocitos y eosinófilos contra el parásito es…", opts: ["IgE", "IgD", "IgM"], good: 0, fb: "IgE (con ayuda de IgG): recubre al helminto y coordina la respuesta de mastocitos y eosinófilos. La misma maquinaria, mal dirigida, produce alergia." }
+];
+var caseBox = document.getElementById('isoCases'), caseDone = 0, caseRight = 0;
+CASES.forEach(function(c){
+  var d = document.createElement('div'); d.className = 'q';
+  var p = document.createElement('p'); p.textContent = c.q; d.appendChild(p);
+  var box = document.createElement('div'); box.className = 'opts'; var answered = false;
+  c.opts.forEach(function(op, oi){
+    var b = document.createElement('button'); b.textContent = op;
+    b.addEventListener('click', function(){
+      if (answered) return; answered = true; caseDone++;
+      if (oi === c.good){ b.classList.add('good'); caseRight++; }
+      else { b.classList.add('bad'); box.querySelectorAll('button')[c.good].classList.add('good'); }
+      fb.style.display = 'block'; fb.textContent = c.fb;
+      document.getElementById('isoScore').textContent = 'Casos: ' + caseRight + ' / ' + caseDone + ' correctos';
+    });
+    box.appendChild(b);
+  });
+  d.appendChild(box);
+  var fb = document.createElement('div'); fb.className = 'fb'; d.appendChild(fb);
+  caseBox.appendChild(d);
+});
+
+/* ============ Quiz final ============ */
+var QUIZ = [
+  { q: "1. ¿Cuáles son los tres mecanismos efectores clásicos de los anticuerpos según el Capítulo 10?",
+    opts: ["Neutralización, opsonización y activación del complemento", "Fagocitosis directa, apoptosis y citotoxicidad T", "Inflamación, fiebre y coagulación"], good: 0,
+    fb: "Neutralización, opsonización y activación del complemento por la vía clásica. Todo lo demás (ADCC incluida) se construye sobre la lógica Fab reconoce / Fc ejecuta." },
+  { q: "2. En la respuesta secundaria frente a la primaria, lo característico es…",
+    opts: ["Más IgM, latencia más larga y menor afinidad", "Latencia corta, IgG dominante, título mayor y afinidad más alta", "No hay diferencia: la memoria es solo celular T"], good: 1,
+    fb: "La memoria humoral cambia las cuatro variables: velocidad, magnitud, isotipo (IgG) y calidad (afinidad), gracias a células B de memoria y plasmáticas de vida larga." },
+  { q: "3. El reconocimiento ligado exige que…",
+    opts: ["La célula B y la T reconozcan epítopos del mismo antígeno", "La célula T reconozca el epítopo conformacional intacto", "El antígeno sea un polisacárido repetitivo"], good: 0,
+    fb: "La B une el epítopo nativo con su BCR y presenta péptidos derivados del MISMO antígeno en MHC-II a la T. Es el fundamento de las vacunas conjugadas." },
+  { q: "4. ¿Por qué la IgG tiene una vida media (~21 días) mucho mayor que otros isotipos?",
+    opts: ["Porque es un pentámero muy estable", "Porque FcRn la rescata de la degradación lisosomal y la recicla", "Porque no sale de los vasos sanguíneos"], good: 1,
+    fb: "FcRn une IgG en el endosoma ácido y la devuelve a la circulación en vez de dejar que se degrade. El mismo receptor la transporta a través de la placenta." },
+  { q: "5. Un paciente sin CD40L funcional presenta infecciones recurrentes, IgM elevada e IgG/IgA/IgE muy bajas. La explicación es…",
+    opts: ["No produce células B en la médula ósea", "Sin señal CD40 no hay centro germinal ni cambio de clase; solo queda la respuesta de IgM", "Su complemento no se activa por la vía alterna"], good: 1,
+    fb: "Es el síndrome de hiper-IgM ligado al X: las células B existen y hacen IgM, pero sin CD40L la colaboración T–B fracasa: ni CSR, ni maduración de afinidad, ni memoria eficaz." }
+];
+var quizBox = document.getElementById('quizBox'), qDone = 0, qRight = 0;
+QUIZ.forEach(function(item){
+  var d = document.createElement('div'); d.className = 'q';
+  var p = document.createElement('p'); p.textContent = item.q; d.appendChild(p);
+  var box = document.createElement('div'); box.className = 'opts'; var answered = false;
+  item.opts.forEach(function(op, oi){
+    var b = document.createElement('button'); b.textContent = op;
+    b.addEventListener('click', function(){
+      if (answered) return; answered = true; qDone++;
+      if (oi === item.good){ b.classList.add('good'); qRight++; }
+      else { b.classList.add('bad'); box.querySelectorAll('button')[item.good].classList.add('good'); }
+      fb.style.display = 'block'; fb.textContent = item.fb;
+      var s = document.getElementById('quizScore');
+      s.textContent = qDone === QUIZ.length
+        ? 'Resultado final: ' + qRight + ' / ' + QUIZ.length + (qRight === QUIZ.length ? ' — ¡Dominio completo del capítulo! 🎉' : qRight >= 3 ? ' — Buen dominio; repasa los mecanismos que fallaron.' : ' — Vuelve a las Partes 1 y 3 y reinténtalo.')
+        : 'Progreso: ' + qRight + ' / ' + qDone + ' correctas';
+    });
+    box.appendChild(b);
+  });
+  d.appendChild(box);
+  var fb = document.createElement('div'); fb.className = 'fb'; d.appendChild(fb);
+  quizBox.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<title>Construye tu anticuerpo — Janeway Cap. 4 y 5</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c;
+  --line:#dde3e9; --navy:#101c2c; --accent:#101c2c; --on-accent:#ffffff; --yellow:#ffd166;
+  --c1:#e14b3a; --c1soft:#fdecea;
+  --c2:#c77400; --c2fill:#e08a00; --c2soft:#fef3e2;
+  --c3:#6d4bd8; --c3soft:#efeafd;
+  --c4:#078475; --c4soft:#e0f4f1;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark; --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff; --on-accent:#101c2c;
+  --c1soft:#3a1e1a; --c2soft:#382a12; --c3soft:#261e4a; --c4soft:#10332f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;margin:0}
+h2{font-weight:800;letter-spacing:-.01em}
+h3{font-weight:700}
+a{color:var(--c3)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+.series-band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:20px}
+.series-mark{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:var(--navy);display:grid;place-items:center}
+.series-band .series-kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:0}
+.series-band .series-name{font-family:"Archivo",system-ui,sans-serif;font-size:1.45rem;font-weight:800;line-height:1.1;margin:.1rem 0 0}
+.series-band .series-sub{font-size:.88rem;color:var(--muted);margin:.15rem 0 0}
+.series-band .series-ref{margin-left:auto;text-align:right;font-size:.85rem;font-weight:700;line-height:1.35}
+.series-band .series-ref span{display:block;font-weight:600;color:var(--muted)}
+@media(max-width:560px){.series-band .series-ref{margin-left:60px;text-align:left}}
+.hero{background:var(--navy);color:#ffffff;width:100vw;margin-left:calc(50% - 50vw);margin-top:22px;padding:42px max(18px,calc(50vw - 542px)) 34px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);font-weight:800}
+.hero h1{font-size:clamp(1.9rem,8vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin:.4rem 0 .7rem;max-width:14ch}
+.hero h1 em{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0;color:var(--yellow)}
+.lede{font-size:1.08rem;color:#d6e2ef;max-width:68ch;margin:0}
+.lede strong{color:#ffffff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{background:#182a40;border:1px solid #35506e;color:#d6e2ef;border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600}
+.chip b{color:var(--yellow)}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+nav.toc a{background:#182a40;border:1px solid #35506e;color:#ffffff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:.9rem;min-height:40px;display:inline-flex;align-items:center}
+section{margin-top:34px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.num{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--navy);color:#ffffff;display:grid;place-items:center;font-weight:800;font-family:"Archivo",system-ui,sans-serif}
+section:nth-of-type(1) .num{background:var(--c1)}
+section:nth-of-type(2) .num{background:var(--c2fill)}
+section:nth-of-type(3) .num{background:var(--c3)}
+section:nth-of-type(4) .num{background:var(--c4)}
+section:nth-of-type(5) .num{background:var(--c1)}
+section:nth-of-type(6) .num{background:var(--c4)}
+.sec-head h2{font-size:clamp(1.5rem,3.5vw,2.1rem)}
+.sec-head p{margin:.25rem 0 0;color:var(--muted);max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+#laboratorio .card{border-top:6px solid var(--c1);border-radius:24px}
+#anatomia .card{border-top:6px solid var(--c2fill)}
+#vdj .card{border-top:6px solid var(--c3);border-radius:24px}
+#isotipos .card{border-top:6px solid var(--c4)}
+#retos .card{border-top:6px solid var(--c1);border-radius:24px}
+section:last-of-type .card{border-top:6px solid var(--c4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+/* Builder */
+.builder{display:grid;grid-template-columns:380px 1fr;gap:20px}
+@media(max-width:900px){.builder{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 14px;background:var(--surface)}
+legend{font-weight:800;font-size:.9rem;padding:0 6px}
+legend span{color:var(--muted);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700;min-height:44px;color:var(--ink)}
+.opt small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt[aria-pressed="true"] small{color:inherit;opacity:.75}
+.stage{background:var(--surface2);border:1px solid var(--line);border-radius:24px;padding:16px;text-align:center}
+.stage svg{max-width:100%;height:auto}
+.ab-name{font-family:"Archivo",system-ui,sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.01em}
+.ab-sub{color:var(--muted);margin:.2rem 0 0}
+.meters{display:grid;gap:10px;margin-top:14px;text-align:left}
+.meter{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:.88rem}
+.meter .bar{height:10px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter .fill{height:100%;background:var(--c4);border-radius:99px;transition:width .4s}
+.meter b{text-align:right}
+@media(max-width:520px){.meter{grid-template-columns:110px 1fr 36px}}
+.factbox{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left;font-size:.95rem}
+.factbox h3{font-size:1.05rem;margin-bottom:.3rem}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:.78rem;font-weight:700;background:var(--surface);border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+/* Anatomy */
+.anatomy{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.anatomy{grid-template-columns:1fr}}
+.part-btn{display:block;width:100%;text-align:left;margin-bottom:8px}
+.hotspot{cursor:pointer}
+.hotspot circle{fill:var(--c1);stroke:#fff;stroke-width:2}
+.anatomy svg path[stroke="#0d6e6e"]{stroke:var(--c4)}
+.anatomy svg path[stroke="#6b5ca5"]{stroke:var(--c3)}
+.anatomy svg path[stroke="#e05d3a"]{stroke:var(--c1)}
+.anatomy svg circle[fill="#c9971c"]{fill:var(--c2fill)}
+#abVisual svg path[stroke="#e05d3a"]{stroke:var(--c1)}
+#abVisual svg path[stroke="#2e7d4f"]{stroke:var(--c4)}
+#abVisual svg circle[fill="#c9971c"]{fill:var(--c2fill)}
+#abVisual svg text[fill="#5a6e6a"]{fill:var(--muted)}
+.hotspot text{fill:#fff;font-weight:800;font-size:12px;text-anchor:middle;pointer-events:none}
+/* VDJ */
+.gene-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.gene{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:800;font-size:.85rem;background:var(--surface2);min-height:38px;cursor:pointer;font:inherit;color:var(--ink)}
+.gene.sel-v{border-color:var(--c1);background:var(--c1);color:#fff}
+.gene.sel-d{border-color:var(--c2fill);background:var(--c2fill);color:#fff}
+.gene.sel-j{border-color:var(--c3);background:var(--c3);color:#fff}
+.bigbtn{background:var(--c1);color:#fff;border:none;border-radius:999px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;font-size:1rem}
+.bigbtn.secondary{background:var(--accent);color:var(--on-accent)}
+.bigbtn:active{transform:scale(.98)}
+.receptor-code{font-family:ui-monospace,Menlo,monospace;background:var(--navy);color:#eef2f6;border-radius:20px;padding:14px;word-break:break-all;font-size:.92rem;margin-top:12px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:640px){.stat-row{grid-template-columns:1fr}}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;font-family:"Archivo",system-ui,sans-serif;font-weight:800;color:var(--c3)}
+/* Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+tr.sel-row td{background:color-mix(in srgb,var(--c3) 10%,var(--surface));font-weight:600}
+@media(max-width:700px){
+  .table-wrap{overflow-x:visible}
+  table{min-width:0}
+  thead{display:none}
+  tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px;background:var(--surface)}
+  td{border-bottom:none;padding:7px 10px}
+  td::before{content:attr(data-label);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+}
+/* Quiz */
+.case{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.case h3{font-size:1.05rem;margin-bottom:.4rem}
+.case .opts{margin-top:10px}
+.feedback{margin-top:10px;border-radius:10px;padding:11px 13px;font-size:.93rem;display:none}
+.feedback.ok{display:block;background:var(--c4soft);color:#0a4a41}
+.feedback.no{display:block;background:var(--c1soft);color:#7c2115}
+@media(prefers-color-scheme:dark){.feedback.ok{color:#a9e6da}.feedback.no{color:#ffbfae}}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{flex:1;min-width:180px;height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--c4);transition:width .4s}
+ul.clean{margin:.4rem 0;padding-left:1.2rem}
+ul.clean li{margin:.3rem 0}
+.kbd-note{font-size:.88rem;color:var(--muted)}
+footer{background:var(--navy);color:#cbd8e6;font-size:.9rem;width:100vw;margin-left:calc(50% - 50vw);margin-top:44px;margin-bottom:-56px;padding:26px max(18px,calc(50vw - 542px)) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer em{color:#ffffff}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="series-band" role="banner" aria-label="Serie Inmuno Interactiva">
+    <div class="series-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 13 L5 3 M13 13 L21 3 M13 13 L13 24" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="5" cy="3" r="2.2" fill="#fff"/><circle cx="21" cy="3" r="2.2" fill="#fff"/></svg>
+    </div>
+    <div>
+      <p class="series-kicker">Serie · Área de inmunología</p>
+      <p class="series-name">Inmuno Interactiva</p>
+      <p class="series-sub">Apps para aprender inmunología participando: construir, simular y decidir.</p>
+    </div>
+    <div class="series-ref">Esta app<span>Janeway's Immunobiology, 10.ª ed.</span><span>Capítulos 4 y 5</span></div>
+  </div>
+  <header class="hero">
+    <div class="eyebrow">Janeway's Immunobiology, 10.ª ed. — Capítulos 4 y 5</div>
+    <h1>Construye tu <em>anticuerpo</em></h1>
+    <p class="lede">Arma una inmunoglobulina pieza por pieza — cadenas pesadas y ligeras, región variable y región constante — cambia de isotipo y observa cómo cambian su forma, su valencia y el lugar del cuerpo donde actúa. Es la síntesis práctica de dos capítulos de Janeway: cómo el linfocito B <strong>reconoce</strong> al antígeno (Cap. 4) y cómo <strong>genera</strong> un receptor casi único entre millones (Cap. 5).</p>
+    <div class="chips">
+      <span class="chip"><b>Cap. 4</b> · Reconocimiento por receptores de linfocitos B y T</span>
+      <span class="chip"><b>Cap. 5</b> · Generación de los receptores de antígeno</span>
+      <span class="chip">5 isotipos · V(D)J · Funciones efectoras</span>
+    </div>
+    <nav class="toc" aria-label="Secciones">
+      <a href="#laboratorio">1 · El laboratorio</a>
+      <a href="#anatomia">2 · Anatomía</a>
+      <a href="#vdj">3 · Lotería V(D)J</a>
+      <a href="#isotipos">4 · Tabla de isotipos</a>
+      <a href="#retos">5 · Retos clínicos</a>
+    </nav>
+  </header>
+
+  <!-- 1 BUILDER -->
+  <section id="laboratorio">
+    <div class="sec-head"><div class="num">1</div><div><h2>El laboratorio: arma tu anticuerpo</h2><p>En Janeway, el isotipo lo define la <strong>región constante de la cadena pesada (C<sub>H</sub>)</strong>. La región variable (V) decide <em>a qué</em> se une; la constante decide <em>qué pasa después</em> de unirse. Elige y compruébalo.</p></div></div>
+    <div class="card">
+      <div class="builder">
+        <div>
+          <fieldset><legend>Cadena pesada <span>— define el isotipo</span></legend>
+            <div class="opts" id="heavyOpts" role="group" aria-label="Cadena pesada"></div>
+          </fieldset>
+          <fieldset><legend>Cadena ligera <span>— κ o λ, nunca mezcladas en la misma molécula</span></legend>
+            <div class="opts" id="lightOpts" role="group" aria-label="Cadena ligera"></div>
+          </fieldset>
+          <fieldset><legend>¿Contra qué va dirigido? <span>— la región variable / paratopo</span></legend>
+            <div class="opts" id="targetOpts" role="group" aria-label="Antígeno diana"></div>
+          </fieldset>
+          <p class="kbd-note">💡 En el linfocito B, la misma región variable puede expresarse primero como IgM e IgD (por <em>splicing</em> alternativo) y, tras activarse, cambiar de isotipo por <strong>recombinación de cambio de clase (CSR)</strong> — sin cambiar su especificidad. Lo que cambia es solo el “mango” Fc.</p>
+        </div>
+        <div>
+          <div class="stage">
+            <div id="abVisual" aria-live="polite"></div>
+            <div class="ab-name" id="abName">IgG1 κ</div>
+            <p class="ab-sub" id="abSub"></p>
+            <div class="meters" id="meters"></div>
+            <div class="factbox"><h3 id="factTitle"></h3><div id="factBody"></div><div class="tagrow" id="tagRow"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ANATOMY -->
+  <section id="anatomia">
+    <div class="sec-head"><div class="num">2</div><div><h2>Anatomía de una inmunoglobulina</h2><p>La estructura que describió el Cap. 4: dos cadenas pesadas idénticas y dos ligeras idénticas, unidas por puentes disulfuro. La papaína la corta en <strong>Fab</strong> y <strong>Fc</strong> — y esa división es también funcional. Toca cada número.</p></div></div>
+    <div class="card anatomy">
+      <div class="stage">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Esquema de un anticuerpo IgG con puntos numerados">
+          <!-- Y shape -->
+          <path d="M150 150 L95 55" stroke="#0d6e6e" stroke-width="20" stroke-linecap="round"/>
+          <path d="M150 150 L205 55" stroke="#0d6e6e" stroke-width="20" stroke-linecap="round"/>
+          <path d="M150 150 L150 265" stroke="#6b5ca5" stroke-width="22" stroke-linecap="round"/>
+          <path d="M95 55 L78 30" stroke="#e05d3a" stroke-width="12" stroke-linecap="round"/>
+          <path d="M205 55 L222 30" stroke="#e05d3a" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="150" cy="150" r="10" fill="#c9971c"/>
+          <g class="hotspot" data-part="cdr" tabindex="0" role="button" aria-label="CDR y paratopo"><circle cx="72" cy="24" r="13"/><text x="72" y="28">1</text></g>
+          <g class="hotspot" data-part="fab" tabindex="0" role="button" aria-label="Fragmento Fab"><circle cx="112" cy="92" r="13"/><text x="112" y="96">2</text></g>
+          <g class="hotspot" data-part="hinge" tabindex="0" role="button" aria-label="Región bisagra"><circle cx="150" cy="150" r="13"/><text x="150" y="154">3</text></g>
+          <g class="hotspot" data-part="fc" tabindex="0" role="button" aria-label="Fragmento Fc"><circle cx="150" cy="225" r="13"/><text x="150" y="229">4</text></g>
+          <g class="hotspot" data-part="chains" tabindex="0" role="button" aria-label="Cadenas pesadas y ligeras"><circle cx="196" cy="96" r="13"/><text x="196" y="100">5</text></g>
+        </svg>
+        <p class="kbd-note">1 CDR · 2 Fab · 3 Bisagra · 4 Fc · 5 Cadenas H y L</p>
+      </div>
+      <div>
+        <div id="partBtns"></div>
+        <div class="factbox" style="margin-top:6px"><h3 id="partTitle"></h3><div id="partBody"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 VDJ -->
+  <section id="vdj">
+    <div class="sec-head"><div class="num">3</div><div><h2>La lotería V(D)J: de dónde sale tu región variable</h2><p>Cap. 5 de Janeway: ningún gen codifica tu anticuerpo completo. En el linfocito B en desarrollo, la recombinasa <strong>RAG1/RAG2</strong> une al azar un segmento V, uno D y uno J (cadena pesada) y un V con un J (cadena ligera). Suma la diversidad de unión — nucleótidos P y N añadidos por TdT — y el repertorio supera los 10<sup>11</sup> receptores posibles. Juega tu combinación.</p></div></div>
+    <div class="card">
+      <h3 style="margin-bottom:4px">Cadena pesada — elige V, D y J</h3>
+      <div class="gene-row" id="vRow" aria-label="Segmentos V"></div>
+      <div class="gene-row" id="dRow" aria-label="Segmentos D"></div>
+      <div class="gene-row" id="jRow" aria-label="Segmentos J"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <button class="bigbtn" id="recombineBtn" type="button">↻ Recombinar al azar (como hace RAG)</button>
+        <button class="bigbtn secondary" id="tdtBtn" type="button">+ Añadir nucleótidos N (TdT)</button>
+      </div>
+      <div class="receptor-code" id="receptorCode"></div>
+      <div class="stat-row">
+        <div class="stat"><b id="statCombos">—</b>combinaciones V×D×J solo en esta mini-lotería</div>
+        <div class="stat"><b>&gt;10¹¹</b>especificidades potenciales del repertorio humano (Janeway, Cap. 5)</div>
+        <div class="stat"><b id="statUniques">0</b>receptores únicos que has generado en esta sesión</div>
+      </div>
+      <p class="kbd-note" style="margin-top:12px">En el humano real hay ~40 segmentos V<sub>H</sub> funcionales, 23 D y 6 J<sub>H</sub>; la cadena ligera κ aporta ~35 V y 5 J (sin D). La mayor diversidad se concentra en la <strong>CDR3</strong>, justo donde se produce la unión V-D-J: por eso dos personas casi nunca comparten el mismo anticuerpo contra el mismo epítopo.</p>
+    </div>
+  </section>
+
+  <!-- 4 TABLE -->
+  <section id="isotipos">
+    <div class="sec-head"><div class="num">4</div><div><h2>Los cinco isotipos, de un vistazo</h2><p>Resumen fiel a las tablas de funciones efectoras del Janeway. Toca una fila para cargarla en el laboratorio de arriba.</p></div></div>
+    <div class="card table-wrap">
+      <table aria-label="Comparación de isotipos">
+        <thead><tr><th>Isotipo</th><th>Forma</th><th>Valencia</th><th>Dónde predomina</th><th>Complemento (vía clásica)</th><th>Cruza placenta</th><th>Vida media</th><th>Función insignia</th></tr></thead>
+        <tbody id="isoTable"></tbody>
+      </table>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="card"><h3>IgG tiene apellidos</h3><p>IgG1 e IgG3 opsonizan y activan complemento muy bien; IgG2 responde sobre todo a polisacáridos capsulares; IgG4 apenas activa complemento y aparece tras exposición crónica al antígeno. El orden de eficacia para complemento es <strong>IgG3 &gt; IgG1 &gt; IgG2 &gt; IgG4</strong>.</p></div>
+      <div class="card"><h3>IgA vive en dos mundos</h3><p>En suero es sobre todo monomérica (IgA1). En mucosas se secreta como <strong>dímero</strong> unido por la cadena J, transportado por el receptor poli-Ig y protegido por el <strong>componente secretor</strong>: es la inmunoglobulina más producida al día en el cuerpo.</p></div>
+      <div class="card"><h3>El Fc manda</h3><p>Neutralizar puede hacerlo cualquier Fab. Todo lo demás — opsonizar (FcγR), matar por ADCC (NK, FcγRIII), activar complemento (C1q), cruzar placenta o mucosas (FcRn / poli-IgR), armar mastocitos (FcεRI) — lo decide el Fc y, por tanto, el isotipo.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 QUIZ -->
+  <section id="retos">
+    <div class="sec-head"><div class="num">5</div><div><h2>Retos clínicos: elige el isotipo correcto</h2><p>Cinco situaciones reales. En cada una, un solo isotipo hace el trabajo que se necesita.</p></div></div>
+    <div class="card">
+      <div class="scorebar"><strong id="scoreText">Aciertos: 0 / 5</strong><div class="progress" aria-hidden="true"><i id="scoreBar"></i></div><button class="bigbtn secondary" id="resetQuiz" type="button">Reiniciar retos</button></div>
+      <div id="cases" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="num">✓</div><div><h2>Lo que debes llevarte (Cap. 4 y 5)</h2></div></div>
+    <div class="card"><ul class="clean">
+      <li><strong>La V manda en la especificidad; la C manda en la función.</strong> Cambiar de clase conserva el paratopo y cambia el destino del antígeno.</li>
+      <li><strong>IgM primero, IgG después y mejor.</strong> La respuesta primaria es IgM; con ayuda T, centro germinal, hipermutación somática y cambio de clase llega IgG (o IgA/IgE) de mayor afinidad.</li>
+      <li><strong>Cada isotipo es una dirección de entrega:</strong> IgG → tejidos y placenta; sIgA → luz de mucosas y leche; IgE → mastocitos y eosinófilos; IgM → sangre, aglutinando y encendiendo el complemento.</li>
+      <li><strong>La diversidad se fabrica, no se hereda:</strong> recombinación V(D)J + diversidad de unión + apareamiento H/L generan el repertorio antes de ver ningún antígeno.</li>
+      <li><strong>IgD es el misterio elegante:</strong> coexpresada con IgM en el linfocito B virgen por <em>splicing</em> alternativo, funciona como receptor de antígeno; su función efectora secretada sigue siendo menor.</li>
+    </ul></div>
+  </section>
+
+  <footer>Recurso de estudio basado en <em>Janeway's Immunobiology</em>, 10.ª edición (Murphy &amp; Weaver), Capítulos 4 y 5. Valores aproximados con fines docentes; verifica siempre cifras exactas en el texto y en las guías vigentes. · Inmuno Interactiva — para estudiantes de Daniel Sanchez Andrade (USEP).</footer>
+</div>
+
+<script>
+var ISOTYPES = {
+  IgM:{heavy:"μ (mu)", form:"Pentámero (+ cadena J) · monómero como BCR", valencia:10, weight:"≈970 kDa", half:"5 días", place:"Sangre (intravascular)", comp:100, placenta:0, opson:30, mucosa:10, dist:"80% intravascular", color:"#0d6e6e",
+    desc:"El primero en llegar. Todo linfocito B virgen lo expresa como receptor (junto a IgD) y es el primer anticuerpo secretado en la respuesta primaria. Su forma pentamérica le da 10 sitios de unión: avidez enorme, aglutina de maravilla y un solo IgM basta para activar C1q y la vía clásica del complemento.",
+    tags:["Respuesta primaria","Aglutinación +++","Complemento ++++","No cruza placenta","Receptor del B virgen"]},
+  IgD:{heavy:"δ (delta)", form:"Monómero", valencia:2, weight:"≈180 kDa", half:"3 días", place:"Superficie del linfocito B virgen", comp:0, placenta:0, opson:5, mucosa:5, dist:"Casi todo unido a membrana", color:"#8a7a3a",
+    desc:"El compañero silencioso de IgM en la superficie del linfocito B maduro virgen, producido por splicing alternativo del mismo transcrito primario. Como anticuerpo secretado es escaso y su función efectora sigue siendo poco clara en Janeway: su papel protagonista es ser receptor de antígeno.",
+    tags:["BCR del B virgen","Splicing alternativo con IgM","Sin activación de complemento","Función secretada menor"]},
+  IgG:{heavy:"γ (gamma) · subclases 1–4", form:"Monómero", valencia:2, weight:"≈150 kDa", half:"21 días (IgG3: 7)", place:"Sangre y tejidos (extravascular)", comp:65, placenta:100, opson:100, mucosa:25, dist:"Distribución intra/extra vascular equilibrada", color:"#6b5ca5",
+    desc:"El isotipo dominante de la respuesta secundaria y el más abundante en suero. Opsoniza vía FcγR en fagocitos, activa complemento (IgG3 > IgG1 > IgG2), media ADCC por células NK y — único entre todos — cruza la placenta gracias al receptor FcRn, protegiendo al recién nacido durante sus primeros meses.",
+    tags:["Respuesta secundaria","Opsonización +++","Cruza placenta (FcRn) ✓","ADCC (NK)","Vida media más larga"]},
+  IgA:{heavy:"α (alfa) · subclases 1–2", form:"Dímero secretor (+ cadena J + componente secretor)", valencia:4, weight:"≈385 kDa (sIgA)", half:"6 días", place:"Mucosas, saliva, lágrimas, leche materna", comp:8, placenta:0, opson:20, mucosa:100, dist:"Secreciones mucosas", color:"#2e7d4f",
+    desc:"El guardián de las mucosas. Producida en la lámina propia, la IgA dimérica se une al receptor poli-Ig, atraviesa el epitelio y sale a la luz intestinal o respiratoria protegida por el componente secretor. Neutraliza sin inflamar — exclusión inmune — y es el anticuerpo que el bebé recibe con la leche materna.",
+    tags:["Inmunidad de mucosas","Exclusión inmune","Leche materna","No activa vía clásica","La más producida al día"]},
+  IgE:{heavy:"ε (épsilon)", form:"Monómero", valencia:2, weight:"≈190 kDa", half:"2 días en suero · semanas en mastocitos", place:"Unida a mastocitos y basófilos (piel y mucosas)", comp:0, placenta:0, opson:10, mucosa:45, dist:"Casi toda unida a FcεRI", color:"#e05d3a",
+    desc:"El isotipo de la alarma inmediata. Circula en cantidades mínimas porque se fija con altísima afinidad al FcεRI de mastocitos y basófilos, donde espera semanas. Si el antígeno la entrecruza, dispara la degranulación: defensa contra helmintos… y base de la alergia y la anafilaxia (hipersensibilidad tipo I).",
+    tags:["Alergia / Tipo I","Antihelmíntica","FcεRI en mastocitos","Sin complemento","Concentración sérica mínima"]}
+};
+var LIGHTS = { kappa:{label:"κ (kappa)", note:"≈60% de los anticuerpos humanos"}, lambda:{label:"λ (lambda)", note:"≈40% de los anticuerpos humanos"} };
+var TARGETS = {
+  virus:{label:"Virus respiratorio", note:"Neutralización: bloquear la entrada a la célula"},
+  bacteria:{label:"Bacteria encapsulada", note:"Opsonización: marcarla para el fagocito"},
+  alergeno:{label:"Polen (alérgeno)", note:"Si el Fc es ε… el mastocito lo pagará"},
+  helminto:{label:"Helminto", note:"Territorio IgE + eosinófilos"},
+  toxina:{label:"Toxina bacteriana", note:"Neutralización clásica por el Fab"}
+};
+var state = { heavy:"IgG", light:"kappa", target:"virus" };
+var orderHeavy = ["IgM","IgD","IgG","IgA","IgE"];
+
+function btnGroup(elId, items, key, renderLabel){
+  var el=document.getElementById(elId); el.innerHTML="";
+  Object.keys(items).forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.className="opt";
+    b.setAttribute("aria-pressed", state[key]===k ? "true":"false");
+    b.innerHTML=renderLabel(k, items[k]);
+    b.addEventListener("click", function(){ state[key]=k; refresh(); });
+    el.appendChild(b);
+  });
+}
+function svgFor(iso){
+  var c = ISOTYPES[iso].color;
+  function yShape(x,y,s){
+    return '<g transform="translate('+x+','+y+') scale('+s+')">'
+      +'<path d="M0 60 L-38 0" stroke="'+c+'" stroke-width="13" stroke-linecap="round"/>'
+      +'<path d="M0 60 L38 0" stroke="'+c+'" stroke-width="13" stroke-linecap="round"/>'
+      +'<path d="M0 60 L0 128" stroke="'+c+'" stroke-width="14" stroke-linecap="round"/>'
+      +'<path d="M-38 0 L-48 -16" stroke="#e05d3a" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M38 0 L48 -16" stroke="#e05d3a" stroke-width="8" stroke-linecap="round"/></g>';
+  }
+  if(iso==="IgM"){
+    var parts=""; var cx=160, cy=130;
+    for(var i=0;i<5;i++){ var a=(i/5)*Math.PI*2 - Math.PI/2; var x=cx+Math.cos(a)*62, y=cy+Math.sin(a)*62;
+      parts+='<g transform="translate('+x+','+y+') rotate('+(a*180/Math.PI+90)+')"><path d="M0 0 L-16 -44" stroke="'+c+'" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L16 -44" stroke="'+c+'" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L0 26" stroke="'+c+'" stroke-width="11" stroke-linecap="round"/></g>'; }
+    return '<svg viewBox="0 0 320 260" role="img" aria-label="IgM pentamérica">'+parts+'<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#c9971c"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">J</text></svg><p class="kbd-note">Pentámero: 5 unidades en estrella unidas por la cadena J · 10 paratopos</p>';
+  }
+  if(iso==="IgA"){
+    return '<svg viewBox="0 0 320 210" role="img" aria-label="IgA dimérica">'+yShape(105,30,1)+yShape(215,30,1)+'<circle cx="160" cy="168" r="11" fill="#c9971c"/><text x="160" y="172" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">J</text><path d="M60 190 Q160 205 260 190" stroke="#2e7d4f" stroke-width="5" fill="none" stroke-dasharray="6 5"/><text x="160" y="206" text-anchor="middle" font-size="11" fill="#5a6e6a">componente secretor (en sIgA)</text></svg><p class="kbd-note">Dímero extremo con extremo por la cadena J · 4 paratopos</p>';
+  }
+  return '<svg viewBox="0 0 320 210" role="img" aria-label="Anticuerpo monomérico en Y">'+yShape(160,28,1.15)+'</svg><p class="kbd-note">Monómero en Y · 2 paratopos idénticos</p>';
+}
+function meter(label, val){
+  return '<div class="meter"><span>'+label+'</span><span class="bar"><span class="fill" style="width:'+val+'%"></span></span><b>'+val+'%</b></div>';
+}
+function refresh(){
+  btnGroup("heavyOpts", ISOTYPES, "heavy", function(k,v){ return k+" <small>"+v.heavy+"</small>"; });
+  btnGroup("lightOpts", LIGHTS, "light", function(k,v){ return v.label+" <small>"+v.note+"</small>"; });
+  btnGroup("targetOpts", TARGETS, "target", function(k,v){ return v.label; });
+  var iso = ISOTYPES[state.heavy];
+  document.getElementById("abVisual").innerHTML = svgFor(state.heavy);
+  var subName = state.heavy==="IgG" ? "IgG1" : state.heavy;
+  document.getElementById("abName").textContent = subName+" "+(state.light==="kappa"?"κ":"λ");
+  document.getElementById("abSub").textContent = iso.form+" · "+iso.weight+" · Vida media "+iso.half+" · Diana: "+TARGETS[state.target].label;
+  document.getElementById("meters").innerHTML =
+    meter("Activar complemento", iso.comp) + meter("Cruzar placenta", iso.placenta) +
+    meter("Opsonizar (FcγR)", iso.opson) + meter("Defender mucosas", iso.mucosa);
+  document.getElementById("factTitle").textContent = "¿Qué hace tu "+subName+"?";
+  var extra = "";
+  if(state.heavy==="IgE" && state.target==="alergeno") extra = "<p><strong>Combinación explosiva:</strong> IgE anti-polen + mastocito = degranulación, histamina y síntomas de alergia en minutos.</p>";
+  else if(state.heavy==="IgG" && state.target==="bacteria") extra = "<p><strong>Combinación ideal:</strong> el Fab se une a la cápsula y el Fcγ es reconocido por neutrófilos y macrófagos: fagocitosis eficiente.</p>";
+  else if(state.heavy==="IgA" && (state.target==="virus"||state.target==="toxina")) extra = "<p><strong>En su elemento:</strong> en la mucosa, la sIgA neutraliza virus y toxinas antes de que toquen el epitelio, sin encender inflamación.</p>";
+  else if(state.heavy==="IgM" && state.target==="bacteria") extra = "<p><strong>Potencia bruta:</strong> 10 paratopos aglutinan la bacteria y su Fc enciende C1q: complemento a máxima potencia desde el primer encuentro.</p>";
+  document.getElementById("factBody").innerHTML = "<p>"+iso.desc+"</p><p><strong>Distribución:</strong> "+iso.dist+". <strong>Valencia:</strong> "+iso.valencia+" sitios de unión. <strong>Frente a tu diana:</strong> "+TARGETS[state.target].note+".</p>"+extra;
+  document.getElementById("tagRow").innerHTML = iso.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  // table highlight
+  var rows=document.querySelectorAll("#isoTable tr");
+  rows.forEach(function(r){ r.classList.toggle("sel-row", r.getAttribute("data-iso")===state.heavy); });
+}
+/* Table */
+(function(){
+  var tb=document.getElementById("isoTable");
+  orderHeavy.forEach(function(k){ var v=ISOTYPES[k];
+    var tr=document.createElement("tr"); tr.setAttribute("data-iso",k); tr.style.cursor="pointer";
+    tr.innerHTML="<td data-label='Isotipo'><strong>"+k+"</strong></td><td data-label='Forma'>"+v.form.split("·")[0]+"</td><td data-label='Valencia'>"+v.valencia+"</td><td data-label='Dónde predomina'>"+v.place+"</td><td data-label='Complemento'>"+(v.comp>=90?"++++":v.comp>=50?"++ / +++":v.comp>0?"débil / alt.":"—")+"</td><td data-label='Cruza placenta'>"+(v.placenta?"Sí (FcRn)":"No")+"</td><td data-label='Vida media'>"+v.half+"</td><td data-label='Función insignia'>"+v.tags[0]+"</td>";
+    tr.addEventListener("click", function(){ state.heavy=k; refresh(); document.getElementById("laboratorio").scrollIntoView({behavior:"smooth"}); });
+    tb.appendChild(tr);
+  });
+})();
+/* Anatomy */
+var PARTS = {
+  cdr:{t:"1 · CDR y paratopo — el “ojo” del anticuerpo", b:"<p>En la punta de cada brazo, los dominios V<sub>H</sub> y V<sub>L</sub> forman el sitio de unión al antígeno. Tres lazos hipervariables por dominio — las <strong>regiones determinantes de complementariedad (CDR1–3)</strong> — forman el <strong>paratopo</strong>, que encaja con el <strong>epítopo</strong> del antígeno por fuerzas no covalentes. La CDR3, nacida en la unión V(D)J, es la más diversa.</p>"},
+  fab:{t:"2 · Fab — reconocer y neutralizar", b:"<p>Fragmento de unión al antígeno (<em>antigen-binding</em>): V<sub>H</sub>–C<sub>H</sub>1 + cadena ligera completa. Con él basta para <strong>neutralizar</strong> toxinas y virus (impedir que se unan a su receptor) y para aglutinar. No necesita al Fc para eso — por eso existen fármacos que son solo fragmentos.</p>"},
+  hinge:{t:"3 · Bisagra — flexibilidad con propósito", b:"<p>Región rica en prolinas entre C<sub>H</sub>1 y C<sub>H</sub>2 que permite a los dos Fab moverse como brazos articulados y alcanzar epítopos separados a distancias variables — clave cuando un IgG debe entrecruzar dos antígenos o cuando IgM cambia a su conformación “grapa” al unirse a una superficie.</p>"},
+  fc:{t:"4 · Fc — el que da las órdenes", b:"<p>Fragmento cristalizable: solo dominios constantes de la cadena pesada. No toca al antígeno; habla con el resto del sistema inmune. Según el isotipo, el Fc se une a <strong>C1q</strong> (complemento), a <strong>FcγR</strong> de fagocitos y NK (opsonización y ADCC), a <strong>FcRn</strong> (reciclaje, vida media larga y paso placentario de IgG) o a <strong>FcεRI</strong> (mastocitos, para IgE).</p>"},
+  chains:{t:"5 · Cadenas H y L — dos + dos, siempre idénticas", b:"<p>Cada molécula lleva <strong>2 cadenas pesadas idénticas y 2 ligeras idénticas</strong>, unidas por puentes disulfuro. La ligera es κ o λ (nunca una de cada en la misma molécula). La exclusión alélica y la edición del receptor garantizan — con sus excepciones — que cada linfocito B exprese una sola especificidad: la base celular de la selección clonal.</p>"}
+};
+(function(){
+  var wrap=document.getElementById("partBtns");
+  Object.keys(PARTS).forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.className="opt part-btn"; b.textContent=PARTS[k].t;
+    b.addEventListener("click", function(){ showPart(k); }); wrap.appendChild(b);
+  });
+  document.querySelectorAll(".hotspot").forEach(function(h){
+    function go(){ showPart(h.getAttribute("data-part")); }
+    h.addEventListener("click", go);
+    h.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+  function showPart(k){ document.getElementById("partTitle").textContent=PARTS[k].t; document.getElementById("partBody").innerHTML=PARTS[k].b; }
+  showPart("cdr");
+})();
+/* VDJ */
+var V=["V1","V4","V9","V17","V23","V31","V38"], D=["D2","D7","D12","D19","D23"], J=["J1","J3","J4","J6"];
+var sel={v:"V17",d:"D12",j:"J4"}, nAdd=0, uniques={};
+function renderGenes(){
+  function row(id, arr, key, cls){ var el=document.getElementById(id); el.innerHTML='<strong style="min-width:52px">'+key.toUpperCase()+':</strong>';
+    arr.forEach(function(g){ var b=document.createElement("button"); b.type="button"; b.className="gene"+(sel[key]===g?" sel-"+key:""); b.textContent=g;
+      b.addEventListener("click", function(){ sel[key]=g; renderGenes(); renderCode(); }); el.appendChild(b); }); }
+  row("vRow",V,"v"); row("dRow",D,"d"); row("jRow",J,"j");
+  document.getElementById("statCombos").textContent = (V.length*D.length*J.length)+" ×";
+}
+function renderCode(){
+  var code = "5'—"+sel.v+" · "+sel.d+" · "+sel.j+" · CDR3: Cys-Ala-Arg-"+(nAdd>0?("X".repeat(Math.min(nAdd,8))+"-"):"")+"Trp-Gly-Gln—3'";
+  document.getElementById("receptorCode").textContent = "Cadena pesada recombinada → "+code+(nAdd>0?"  (+ "+nAdd+" nucleótidos N por TdT)":"");
+  uniques[code]=true; document.getElementById("statUniques").textContent = Object.keys(uniques).length;
+}
+document.getElementById("recombineBtn").addEventListener("click", function(){
+  sel.v=V[Math.floor(Math.random()*V.length)]; sel.d=D[Math.floor(Math.random()*D.length)]; sel.j=J[Math.floor(Math.random()*J.length)]; nAdd=Math.floor(Math.random()*5);
+  renderGenes(); renderCode();
+});
+document.getElementById("tdtBtn").addEventListener("click", function(){ nAdd+=2; renderCode(); });
+renderGenes(); renderCode();
+/* Quiz */
+var CASES=[
+ {q:"Un recién nacido de 2 meses enfrenta su primer invierno. ¿Qué anticuerpo, fabricado por su madre, lo protege ya desde antes de nacer?", opts:["IgM","IgG","IgE"], ans:"IgG", why:"Correcto: la IgG es el único isotipo que cruza la placenta vía FcRn. La IgM no cruza — por eso una IgM elevada en el recién nacido sugiere infección congénita producida por él mismo."},
+ {q:"Un lactante amamantado recibe protección directa sobre su mucosa intestinal contra virus y toxinas del ambiente. ¿El protagonista?", opts:["IgA secretora","IgD","IgM"], ans:"IgA secretora", why:"Exacto: la sIgA de la leche materna sobrevive en la luz intestinal gracias al componente secretor y hace exclusión inmune sin inflamar."},
+ {q:"Día 5 de una infección bacteriana que el paciente nunca había tenido. El laboratorio reporta el anticuerpo dominante de esta respuesta primaria, gran aglutinador y campeón del complemento.", opts:["IgG","IgE","IgM"], ans:"IgM", why:"Sí: IgM es el primer isotipo secretado. Pentamérica, 10 sitios de unión y la más eficaz activando la vía clásica del complemento."},
+ {q:"Paciente con urticaria y broncoespasmo minutos después de comer cacahuate. Mastocitos degranulándose por entrecruzamiento de su receptor de alta afinidad. ¿Qué isotipo los armó?", opts:["IgA","IgE","IgD"], ans:"IgE", why:"Correcto: IgE unida a FcεRI en mastocitos. Al entrecruzarse con el alérgeno dispara la hipersensibilidad tipo I."},
+ {q:"Segunda exposición al mismo virus, meses después: respuesta rápida, títulos altos y anticuerpos de afinidad madurada que opsonizan para los fagocitos. ¿Isotipo dominante?", opts:["IgG","IgM","IgD"], ans:"IgG", why:"Exacto: tras el cambio de clase y la hipermutación somática en el centro germinal, domina IgG de alta afinidad — memoria inmunológica en acción."}
+];
+var answered={};
+function renderCases(){
+  var wrap=document.getElementById("cases"); wrap.innerHTML="";
+  CASES.forEach(function(c, i){
+    var div=document.createElement("div"); div.className="case";
+    div.innerHTML="<h3>Caso "+(i+1)+"</h3><p>"+c.q+"</p>";
+    var opts=document.createElement("div"); opts.className="opts";
+    c.opts.forEach(function(o){ var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=o;
+      b.addEventListener("click", function(){
+        var fb=div.querySelector(".feedback");
+        if(o===c.ans){ answered[i]=true; fb.className="feedback ok"; fb.textContent="✓ "+c.why; }
+        else { answered[i]=false; fb.className="feedback no"; fb.textContent="✗ No es ese. Piensa en la función efectora y en dónde debe actuar… y vuelve a intentarlo."; }
+        updateScore();
+      }); opts.appendChild(b); });
+    div.appendChild(opts);
+    var fb=document.createElement("div"); fb.className="feedback"; div.appendChild(fb);
+    wrap.appendChild(div);
+  });
+}
+function updateScore(){
+  var n=Object.keys(answered).filter(function(k){return answered[k];}).length;
+  document.getElementById("scoreText").textContent="Aciertos: "+n+" / "+CASES.length;
+  document.getElementById("scoreBar").style.width=(n/CASES.length*100)+"%";
+}
+document.getElementById("resetQuiz").addEventListener("click", function(){ answered={}; renderCases(); updateScore(); });
+renderCases(); updateScore();
+refresh();
+</script>
+</body>
+</html>

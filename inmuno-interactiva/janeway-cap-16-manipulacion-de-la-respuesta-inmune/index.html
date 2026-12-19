@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Manipulación de la respuesta inmune — Janeway Cap. 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c; --yellow:#ffd166;
+  --c1:#e14b3a; --c1s:#fdecea;
+  --c2:#c77400; --c2f:#e08a00; --c2s:#fef3e2;
+  --c3:#6d4bd8; --c3s:#efeafd;
+  --c4:#078475; --c4s:#e0f4f1;
+  --violet:var(--accent); --violet-dark:#0a1420; --violet-light:var(--c3s);
+  --teal:var(--c4); --teal-light:var(--c4s);
+  --amber:var(--c2); --red:var(--c1); --red-light:var(--c1s);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark; --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e; --accent:#ffffff; --c1s:#3a1e1a; --c2s:#382a12; --c3s:#261e4a; --c4s:#10332f; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--violet)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+.hero{background:var(--navy);color:#ffffff;padding:42px 0 34px}
+.hero-in{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #35506e;background:#182a40;color:#d6e2ef}
+.pill.violet{background:var(--yellow);color:#101c2c;border-color:var(--yellow)}
+h1{font-family:Archivo,sans-serif;font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;font-weight:900}
+h1 .l2{font-family:Lora,serif;font-style:italic;font-weight:600;color:var(--yellow);letter-spacing:0}
+h1 em{font-family:Lora,serif;font-style:italic;font-weight:600;color:#ffffff}
+h1 span{color:#ffffff}
+.lead{font-size:18px;color:#d6e2ef;max-width:720px;margin:0}
+.lead strong{color:#ffffff}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.meta div{background:#182a40;border:1px solid #35506e;border-radius:12px;padding:10px 14px;font-size:13px;color:#d6e2ef}
+.meta b{display:block;font-size:15px;color:#ffffff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:30px;line-height:1.1;margin:42px 0 6px;letter-spacing:-.01em}
+h2::before{content:attr(data-kicker);display:block;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h3,h4{font-family:Archivo,Manrope,sans-serif}
+.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--surface);padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.step:nth-child(1){border-top:6px solid var(--c1)}.step:nth-child(2){border-top:6px solid var(--c2f)}.step:nth-child(3){border-top:6px solid var(--c3)}.step:nth-child(4){border-top:6px solid var(--c4)}
+.step b{font-size:22px;display:block;color:var(--accent)}
+.step:nth-child(1) b{color:var(--c1)}.step:nth-child(2) b{color:var(--c2)}.step:nth-child(3) b{color:var(--c3)}.step:nth-child(4) b{color:var(--c4)}
+.step strong{font-size:14px}.step p{font-size:13px;color:var(--muted);margin:4px 0 0}
+/* CONSOLA */
+.console-box{background:var(--navy);color:#eef2f6;border-radius:24px;padding:22px;overflow:hidden}
+@media(prefers-color-scheme: dark){.console-box{border:1px solid var(--line)}}
+.console-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.console-top h3{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:24px;color:#fff}
+.console-top p{color:#c9d6e4;margin:4px 0 0;font-size:14px;max-width:560px}
+.verdict{font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;padding:8px 12px;border-radius:999px;background:#fff;color:#111;white-space:nowrap}
+.scen-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.scen{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eef2f6;border-radius:999px;padding:9px 13px;font-weight:600;cursor:pointer;font-size:13.5px}
+.scen.active{background:var(--yellow);border-color:var(--yellow);color:#101c2c}
+.scen-desc{margin:14px 0 0;font-size:14.5px;color:#e6eef7}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:720px){.gauges{grid-template-columns:1fr}}
+.gauge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.gauge small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#c9d6e4}
+.gauge strong{font-size:34px;line-height:1.1;display:block}
+.gauge .bar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:8px}
+.gauge .bar i{display:block;height:100%;transition:width .4s}
+#effFill{background:var(--c4)}
+#riskFill{background:linear-gradient(90deg,var(--c2f),var(--c1))}
+.window-note{font-size:12.5px;color:#c9d6e4;margin-top:8px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:820px){.controls{grid-template-columns:1fr}}
+.ctrl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;gap:10px}
+.ctrl label output{font-family:JetBrains Mono,monospace;background:var(--surface2);padding:2px 8px;border-radius:999px;font-size:13px}
+.ctrl p{font-size:13px;color:var(--muted);margin:6px 0 10px}
+input[type=range]{width:100%;accent-color:var(--violet)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preset{flex:1;min-width:200px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;text-align:left;cursor:pointer}
+.preset b{display:block;font-size:14px}.preset span{font-size:12.5px;color:var(--muted)}
+.feedback{margin-top:14px;border-radius:18px;padding:16px;background:var(--violet-light);border:1px solid var(--line)}
+.feedback.warn{background:var(--c2s)}
+.feedback.danger{background:var(--red-light)}
+.feedback.ok{background:var(--teal-light)}
+.feedback h4{margin:0 0 4px}.feedback p{margin:0;font-size:14.5px}
+/* explorer cards */
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.pick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pick-grid{grid-template-columns:1fr}}
+.pick{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.pick-grid .pick:nth-child(4n+1){border-top:6px solid var(--c1)}
+.pick-grid .pick:nth-child(4n+2){border-top:6px solid var(--c2f)}
+.pick-grid .pick:nth-child(4n+3){border-top:6px solid var(--c3)}
+.pick-grid .pick:nth-child(4n+4){border-top:6px solid var(--c4)}
+.pick.active{outline:2px solid var(--accent);outline-offset:1px}
+.pick .tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c3)}
+.pick h4{margin:6px 0 4px;font-size:16px}.pick p{margin:0;font-size:13.5px;color:var(--muted)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.detail h4{margin:0 0 6px}.detail p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.detail p:last-child{margin-bottom:0}
+.detail strong{color:var(--ink)}
+/* chain */
+.chain{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin:6px 0 4px}
+.node{flex:1;min-width:104px;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted)}
+.node.hot{background:var(--red);border-color:var(--red);color:#fff}
+.arrow{align-self:center;color:var(--muted);font-weight:700}
+/* mab builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.builder{grid-template-columns:1fr}}
+.seg-group h4{margin:0 0 8px;font-size:14px}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.seg{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13.5px;font-weight:600;text-align:left}
+.seg small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.seg.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.active small{color:#c9d6e4}
+.mab-out{background:var(--navy);color:#fff;border-radius:24px;padding:20px;text-align:center}
+@media(prefers-color-scheme: dark){.mab-out{border:1px solid var(--line)}}
+.mab-name{font-family:JetBrains Mono,monospace;font-size:clamp(22px,4.5vw,34px);font-weight:700;letter-spacing:.01em;word-break:break-all}
+.mab-name .hl{color:var(--yellow)}
+.mab-out p{color:#c9d6e4;font-size:14px;margin:10px 0 0}
+/* quiz */
+.q{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;margin-bottom:12px}
+.q h4{margin:0 0 10px;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:14px;width:100%;color:var(--ink)}
+.opt.correct{border-color:var(--teal);background:var(--teal-light)}
+.opt.wrong{border-color:var(--red);background:var(--red-light)}
+.score{font-weight:700;text-align:center;padding:14px;background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+footer{background:var(--navy);color:#cbd8e6;font-size:13px;padding:30px 0 34px}
+.foot-in{max-width:1080px;margin:0 auto;padding:0 20px}
+footer strong{color:#ffffff}
+.kbd{font-family:JetBrains Mono,monospace;font-size:12px;background:#182a40;color:#e6eef7;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow"><span class="pill violet">Área · Inmuno Interactiva</span><span class="pill">Janeway 10ª ed.</span><span class="pill">Cap. 16 · Manipulación de la respuesta inmune</span></div>
+    <h1>Manipulación de la<br><span class="l2">respuesta inmune:</span><br><em>el panel</em> <span>de control</span></h1>
+    <p class="lead">Todo lo aprendido en los capítulos anteriores converge aquí: si entiendes cómo se activa, se regula y falla el sistema inmune, puedes <strong>dirigirlo</strong>. Vacunar, inmunosuprimir, bloquear un checkpoint, desensibilizar o reemplazar un gen defectuoso son la misma operación con distinto signo: mover la respuesta inmune hacia donde la clínica lo necesita. Toma los controles.</p>
+    <div class="meta">
+      <div><b>⏱️ 20–30 min</b>Recorrido completo</div>
+      <div><b>🎯 Para quién</b>Estudiantes de medicina e inmunología</div>
+      <div><b>📖 Base</b>Janeway's Immunobiology, 10ª ed., Cap. 16</div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+  <h2 data-kicker="El panorama">El capítulo en 4 ideas</h2>
+  <p class="sub">Si solo te quedas con esto, ya tienes el <em>overall grasp</em> del Capítulo 16. Todo lo demás en esta página es profundizar jugando.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><strong>Dos direcciones, un principio</strong><p>Potenciar la respuesta (vacunas, inmunoterapia antitumoral) o frenarla (inmunosupresión en trasplante y autoinmunidad). La herramienta cambia; la lógica —antígeno, coestimulación, citocinas, memoria— es la de los Caps. 1–15.</p></div>
+    <div class="step"><b>02</b><strong>La vacuna es inmunología aplicada</strong><p>Presentar el antígeno con las señales de peligro adecuadas (adyuvantes) para generar anticuerpos, células T y, sobre todo, <em>memoria</em> sin pagar el precio de la enfermedad.</p></div>
+    <div class="step"><b>03</b><strong>Especificidad = seguridad</strong><p>La historia del capítulo es un refinamiento: de sueros y fármacos amplios a anticuerpos monoclonales y terapias celulares dirigidas. Cuanto más específica la intervención, menor el daño colateral.</p></div>
+    <div class="step"><b>04</b><strong>Toda manipulación tiene ventana</strong><p>Demasiado poco: no funciona. Demasiado: infección, autoinmunidad o toxicidad. El arte clínico es quedarse dentro de la <em>ventana terapéutica</em>.</p></div>
+  </div>
+
+  <h2 data-kicker="Direcciones terapéuticas">1 · Las cuatro direcciones de la manipulación</h2>
+  <p class="sub">Janeway organiza el capítulo por intención terapéutica. Toca cada dirección y compara qué se busca, con qué herramientas y a qué precio.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="potenciar">🚀 Potenciar</button>
+    <button class="tab" data-tab="suprimir">🛑 Suprimir</button>
+    <button class="tab" data-tab="sustituir">🔁 Sustituir / reparar</button>
+    <button class="tab" data-tab="reeducar">🎓 Reeducar</button>
+  </div>
+  <div class="card" id="tabPanel"></div>
+
+  <h2 data-kicker="Simulador principal">2 · La consola del manipulador — simulador principal</h2>
+  <p class="sub">Elige un escenario clínico real del capítulo y ajusta los tres diales de cualquier intervención inmunológica: <strong>potencia</strong>, <strong>especificidad</strong> y <strong>duración</strong>. Tu meta: eficacia ≥ 70 con el riesgo principal ≤ 50. Eso es la ventana terapéutica.</p>
+
+  <section class="console-box" aria-label="Simulador de manipulación de la respuesta inmune">
+    <div class="console-top">
+      <div><h3>¿Entras en la ventana terapéutica?</h3><p>Cada escenario pondera los diales de forma distinta, como en la clínica real: lo que salva un injerto puede despertar un tumor, y lo que cura una alergia puede provocar anafilaxia si se acelera.</p></div>
+      <div class="verdict" id="verdict">EN VENTANA TERAPÉUTICA</div>
+    </div>
+    <div class="scen-row" id="scenRow"></div>
+    <p class="scen-desc" id="scenDesc"></p>
+    <div class="gauges">
+      <div class="gauge"><small id="effLabel">Eficacia</small><strong id="effScore">0</strong><div class="bar"><i id="effFill" style="width:0%"></i></div><div class="window-note">Objetivo: ≥ 70</div></div>
+      <div class="gauge"><small id="riskLabel">Riesgo principal</small><strong id="riskScore">0</strong><div class="bar"><i id="riskFill" style="width:0%"></i></div><div class="window-note">Tolerable: ≤ 50</div></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="ctrl"><label>Potencia <output id="oPot">60%</output></label><p>Intensidad bruta de la intervención: dosis, inmunogenicidad del antígeno, grado de bloqueo o de activación.</p><input type="range" id="rPot" min="0" max="100" value="60"></div>
+    <div class="ctrl"><label>Especificidad <output id="oSpec">60%</output></label><p>De amplio espectro (corticoides, suero policlonal) a quirúrgico (anticuerpo monoclonal, antígeno único, célula editada). Más especificidad = menos daño colateral.</p><input type="range" id="rSpec" min="0" max="100" value="60"></div>
+    <div class="ctrl"><label>Duración <output id="oDur">60%</output></label><p>De efecto fugaz (inmunización pasiva: semanas) a memoria o corrección permanente (vacuna viva, terapia génica). Lo duradero protege… y también cuesta más revertir.</p><input type="range" id="rDur" min="0" max="100" value="60"></div>
+  </div>
+
+  <div class="presets">
+    <button class="preset" id="presetBtn"><b>📖 Aplicar la receta del capítulo</b><span id="presetTxt">Ajusta los diales a la estrategia que Janeway describe para este escenario</span></button>
+    <button class="preset" id="chaosBtn"><b>🎲 Intervención al azar</b><span>Mueve los diales a ciegas y observa qué pasa fuera de la ventana</span></button>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <h2 data-kicker="Laboratorio">3 · Laboratorio de vacunas: seis plataformas, un mismo truco</h2>
+  <p class="sub">Todas las vacunas hacen lo mismo —enseñar el antígeno con contexto de peligro para crear memoria— pero cada plataforma negocia distinto entre potencia, seguridad y logística. Toca cada una.</p>
+  <div class="pick-grid" id="vaxGrid"></div>
+  <div class="detail" id="vaxDetail"></div>
+  <div class="card" style="margin-top:14px"><h3>🧪 El ingrediente invisible: el adyuvante</h3><p>Un antígeno purificado solo suele inducir tolerancia o respuestas débiles. El adyuvante aporta las “señales de peligro” (activación de receptores innatos como los TLR, depósito del antígeno, inflamación local) que la inmunidad innata usaría ante una infección real. Las sales de aluminio son el clásico; los adyuvantes modernos agonizan vías innatas concretas. Sin señal 2 y sin contexto innato, no hay buena memoria: es el Cap. 3 trabajando para el Cap. 16.</p></div>
+
+  <h2 data-kicker="Mapa de fármacos">4 · Mapa de inmunosupresores: ¿dónde corta cada fármaco?</h2>
+  <p class="sub">La activación del linfocito T es una cadena. Cada clase de inmunosupresor corta un eslabón distinto — y eso predice su eficacia y su toxicidad. Selecciona una clase y observa dónde actúa.</p>
+  <div class="chain" id="chain"></div>
+  <div class="pick-grid" id="drugGrid"></div>
+  <div class="detail" id="drugDetail"></div>
+
+  <h2 data-kicker="Nomenclatura">5 · Decodifica el anticuerpo: el constructor de nombres -mab</h2>
+  <p class="sub">Los anticuerpos monoclonales llevan su ficha técnica en el nombre: un infijo dice la <strong>diana</strong> y otro el <strong>origen</strong> de la molécula. Combina los segmentos, construye el nombre y compáralo con fármacos reales.</p>
+  <div class="builder">
+    <div class="card">
+      <div class="seg-group"><h4>🎯 Infixo de diana</h4><div class="segs" id="targetSegs"></div></div>
+      <div class="seg-group" style="margin-top:16px"><h4>🐭 Infixo de origen</h4><div class="segs" id="originSegs"></div></div>
+    </div>
+    <div class="mab-out">
+      <div class="mab-name" id="mabName"></div>
+      <p id="mabExplain"></p>
+      <p id="mabReal" style="font-weight:600;color:#fff"></p>
+    </div>
+  </div>
+  <div class="pick-grid" id="mabGrid" style="margin-top:16px"></div>
+  <div class="detail" id="mabDetail"></div>
+
+  <h2 data-kicker="Autoevaluación">6 · Pon a prueba tu criterio</h2>
+  <p class="sub">5 preguntas estilo examen, alineadas al Capítulo 16. Cada respuesta te explica el porqué.</p>
+  <div id="quiz"></div>
+  <div class="score" id="scoreBox">Responde para ver tu resultado · 0 / 5</div>
+
+</div>
+<footer>
+  <div class="foot-in">
+    <p><strong>Referencia:</strong> Murphy K, Weaver C. <em>Janeway's Immunobiology</em>, 10ª edición — Capítulo 16: <em>Manipulation of the Immune Response</em>. Contenido didáctico simplificado con fines educativos; no sustituye la lectura del libro ni el criterio clínico.</p>
+    <p>Área <strong>Inmuno Interactiva</strong> · Serie Janeway por capítulos · App: Manipulación de la respuesta inmune — el panel de control · Conceptos clave: <span class="kbd">vacunas</span> <span class="kbd">adyuvantes</span> <span class="kbd">inmunización pasiva</span> <span class="kbd">calcineurina / NFAT</span> <span class="kbd">anticuerpos monoclonales</span> <span class="kbd">checkpoint</span> <span class="kbd">CAR-T</span> <span class="kbd">desensibilización</span> <span class="kbd">terapia génica</span></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- 1 · PESTAÑAS DE DIRECCIONES ---------- */
+const tabData={
+ potenciar:{t:"🚀 Potenciar — decirle al sistema «ataca esto»",b:"<p><strong>Objetivo:</strong> crear o reforzar una respuesta contra algo que el sistema ignora o tolera mal.</p><p><strong>Herramientas:</strong> vacunas preventivas (antígeno + adyuvante → memoria), inmunoterapia antitumoral (inhibidores de checkpoint anti-CTLA-4 / anti-PD-1, células CAR-T, citocinas), e inmunización pasiva cuando no hay tiempo de esperar (anticuerpos preformados: inmunoglobulina, monoclonales profilácticos).</p><p><strong>El precio:</strong> reactogenicidad, y al quitar frenos, autoinmunidad — los efectos adversos inmunomediados (irAE) de los checkpoint son el Cap. 15 apareciendo como efecto secundario del Cap. 16.</p>"},
+ suprimir:{t:"🛑 Suprimir — decirle al sistema «esto no se toca»",b:"<p><strong>Objetivo:</strong> evitar el rechazo de un trasplante o apagar una enfermedad autoinmune/inflamatoria sin apagar toda la defensa.</p><p><strong>Herramientas:</strong> glucocorticoides (amplios), inhibidores de calcineurina (ciclosporina, tacrolimús), antimetabolitos (azatioprina, micofenolato, metotrexato), inhibidores de mTOR (sirolimús) y biológicos dirigidos (rituximab anti-CD20, anti-TNF, anti-IL-6R, bloqueo de coestimulación).</p><p><strong>El precio:</strong> infección oportunista y neoplasias: la inmunosupresión es, en la práctica, una inmunodeficiencia adquirida y dosificada.</p>"},
+ sustituir:{t:"🔁 Sustituir / reparar — dar lo que falta o corregir el defecto",b:"<p><strong>Objetivo:</strong> tratar inmunodeficiencias primarias aportando el componente ausente o reparando su causa.</p><p><strong>Herramientas:</strong> inmunoglobulina sustitutiva (IVIG/SCIG) en defectos de anticuerpos; trasplante de progenitores hematopoyéticos (reemplaza todo el sistema); terapia génica (corregir el gen en las propias células del paciente, p. ej. en SCID por deficiencia de ADA o SCID-X1); y reemplazo enzimático (ADA pegilada) como puente.</p><p><strong>El precio:</strong> el trasplante trae enfermedad injerto contra huésped y la terapia génica exige vigilar la inserción del vector: reparar el sistema es la manipulación más profunda de todas.</p>"},
+ reeducar:{t:"🎓 Reeducar — enseñar tolerancia donde se perdió",b:"<p><strong>Objetivo:</strong> no suprimir todo el sistema, sino cambiar la respuesta frente a <em>un</em> antígeno concreto.</p><p><strong>Herramientas:</strong> inmunoterapia con alérgenos (desensibilización subcutánea o sublingual: dosis crecientes que desvían la respuesta de IgE hacia IgG4 «bloqueante» e inducen Treg específicas), y en investigación, protocolos de inducción de tolerancia en trasplante y autoinmunidad (células reguladoras, antígeno en contextos tolerogénicos).</p><p><strong>El precio:</strong> es lento (meses–años) y la propia administración del alérgeno puede desencadenar anafilaxia: reeducar exige subir la dosis caminando junto al precipicio.</p>"}
+};
+const tabPanel=document.getElementById('tabPanel');
+function renderTab(k){const d=tabData[k];tabPanel.innerHTML="<h3 style='margin:0 0 8px'>"+d.t+"</h3>"+d.b;}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderTab(btn.dataset.tab);
+}));
+renderTab('potenciar');
+
+/* ---------- 2 · CONSOLA DEL MANIPULADOR ---------- */
+const scenarios={
+ vacuna:{name:"💉 Vacuna frente a un virus nuevo",eff:"Protección de la población",risk:"Reactogenicidad / eventos adversos",
+  desc:"Pandemia incipiente: debes diseñar la estrategia vacunal. Potencia = inmunogenicidad; especificidad = antígenos bien elegidos y plataforma segura; duración = memoria y necesidad de refuerzos.",
+  w:{e:[.45,.25,.40],r:[.60,.15]},preset:[70,80,75],
+  fb:{sub:"Protección insuficiente: con estos ajustes la respuesta no alcanza el umbral de inmunidad de rebaño. Janeway insiste: una vacuna que no genera memoria ni cobertura es un gasto, no una intervención.",
+      ok:"En ventana: protección alta con reactogenicidad aceptable. Es el equilibrio de las vacunas reales eficaces: antígeno bien presentado, adyuvante adecuado y memoria duradera.",
+      over:"Demasiada potencia con poca especificidad: suben los eventos adversos y cae la confianza pública — y sin confianza no hay cobertura. La reactogenicidad también es un parámetro inmunológico."}},
+ trasplante:{name:"🫀 Trasplante renal: evitar el rechazo",eff:"Supervivencia del injerto",risk:"Infección oportunista",
+  desc:"Receptor de riñón con inmunosupresión de mantenimiento. Potencia = intensidad de la supresión; especificidad = de corticoides amplios a biológicos dirigidos; duración = tratamiento crónico.",
+  w:{e:[.55,.30,.25],r:[.80,.20]},preset:[75,55,80],
+  fb:{sub:"Subinmunosupresión: el injerto queda expuesto al rechazo agudo mediado por células T. En trasplante, quedarse corto se paga con el órgano.",
+      ok:"En ventana: el esquema tipo «triple terapia» (inhibidor de calcineurina + antimetabolito ± corticoide) mantiene el injerto con un riesgo infeccioso asumible y monitorizable.",
+      over:"Sobreinmunosupresión: estás fabricando una inmunodeficiencia. CMV, hongos y neoplasias (piel, linfoma postrasplante) son el precio clásico de pasarse de potencia sin especificidad."}},
+ cancer:{name:"🎗️ Melanoma metastásico: inmunoterapia",eff:"Control tumoral",risk:"Autoinmunidad inducida (irAE)",
+  desc:"El tumor se esconde frenando a los linfocitos T. Potencia = cuánto quitas el freno; especificidad = checkpoint concreto vs. activación general; duración = persistencia de la respuesta y de la memoria antitumoral.",
+  w:{e:[.50,.35,.20],r:[.90,.15]},preset:[65,85,60],
+  fb:{sub:"El tumor sigue frenando a los T: sin suficiente liberación de checkpoints ni activación, la respuesta antitumoral no despega.",
+      ok:"En ventana: bloquear PD-1/CTLA-4 con la intensidad adecuada produce respuestas duraderas — la memoria antitumoral es la gran ventaja de manipular el sistema en vez de solo envenenar el tumor.",
+      over:"Has quitado todos los frenos: colitis, neumonitis, endocrinopatías… Los irAE son autoinmunidad iatrogénica, y su manejo irónicamente exige la dirección contraria: inmunosuprimir."}},
+ alergia:{name:"🥜 Alergia al cacahuate: desensibilizar",eff:"Tolerancia al alérgeno",risk:"Anafilaxia durante el protocolo",
+  desc:"Inmunoterapia oral con dosis crecientes. Potencia = velocidad e intensidad de la escalada; especificidad = alérgeno exacto y vía controlada; duración = mantenimiento prolongado para consolidar IgG4 y Treg.",
+  w:{e:[.30,.45,.45],r:[.90,.20]},preset:[45,85,90],
+  fb:{sub:"Tolerancia no consolidada: dosis demasiado tímidas o mantenimiento corto y la respuesta IgE vuelve. Reeducar es un maratón, no un sprint.",
+      ok:"En ventana: escalada lenta y específica con mantenimiento largo — el patrón real de la inmunoterapia con alérgenos: más IgG4 bloqueante, menos IgE funcional, Treg específicas de alérgeno.",
+      over:"Escalada demasiado agresiva: has convertido el tratamiento en una provocación. La anafilaxia es el riesgo estructural de darle el alérgeno a quien es alérgico."}},
+ autoinmune:{name:"🦴 Artritis reumatoide activa",eff:"Control de la actividad",risk:"Infección por inmunosupresión",
+  desc:"Autoinmunidad poligénica en brote. Potencia = profundidad de la supresión; especificidad = de corticoides a anti-TNF / anti-IL-6R / rituximab; duración = control sostenido sin quemar al paciente.",
+  w:{e:[.50,.35,.25],r:[.85,.15]},preset:[60,80,70],
+  fb:{sub:"Actividad no controlada: la inflamación sinovial sigue destruyendo la articulación. En autoinmunidad, el subtratamiento también deja secuelas irreversibles.",
+      ok:"En ventana: un biológico dirigido (anti-TNF, anti-IL-6R, anti-CD20) controla la enfermedad con menos coste que la supresión amplia crónica: la especificidad comprando seguridad.",
+      over:"Supresión amplia y prolongada: infecciones graves y reactivación de tuberculosis latente — por eso antes de un anti-TNF se criba TB: manipular sin mirar el mapa infeccioso sale caro."}}
+};
+let curScen='vacuna';
+const scenRow=document.getElementById('scenRow');
+Object.keys(scenarios).forEach(k=>{
+ const b=document.createElement('button');b.className='scen'+(k===curScen?' active':'');b.textContent=scenarios[k].name;
+ b.addEventListener('click',()=>{curScen=k;scenRow.querySelectorAll('.scen').forEach(x=>x.classList.remove('active'));b.classList.add('active');updateConsole();});
+ scenRow.appendChild(b);
+});
+const rPot=document.getElementById('rPot'),rSpec=document.getElementById('rSpec'),rDur=document.getElementById('rDur');
+function clamp(v){return Math.max(0,Math.min(100,Math.round(v)));}
+function updateConsole(){
+ const s=scenarios[curScen],P=+rPot.value,S=+rSpec.value,D=+rDur.value;
+ document.getElementById('oPot').textContent=P+'%';document.getElementById('oSpec').textContent=S+'%';document.getElementById('oDur').textContent=D+'%';
+ document.getElementById('scenDesc').textContent=s.desc;
+ document.getElementById('effLabel').textContent='Eficacia · '+s.eff;
+ document.getElementById('riskLabel').textContent='Riesgo · '+s.risk;
+ const eff=clamp(s.w.e[0]*P+s.w.e[1]*S+s.w.e[2]*D);
+ const risk=clamp(s.w.r[0]*P*(100-S)/100 + s.w.r[1]*D + (s===scenarios.cancer? P*.15:0));
+ document.getElementById('effScore').textContent=eff;
+ document.getElementById('riskScore').textContent=risk;
+ document.getElementById('effFill').style.width=eff+'%';
+ document.getElementById('riskFill').style.width=risk+'%';
+ const v=document.getElementById('verdict'),fb=document.getElementById('feedback');
+ let band,cls;
+ if(eff>=70&&risk<=50){band='ok';v.textContent='✅ EN VENTANA TERAPÉUTICA';cls='feedback ok';}
+ else if(risk>65){band='over';v.textContent='⚠️ SOBRETRATAMIENTO / TOXICIDAD';cls='feedback danger';}
+ else if(eff<50){band='sub';v.textContent='⚠️ SUBTRATAMIENTO';cls='feedback warn';}
+ else {band=(eff>=70)?'over':'sub';v.textContent=eff>=70?'⚠️ EFICAZ PERO ARRIESGADO':'⚠️ CERCA, PERO INSUFICIENTE';cls='feedback warn';}
+ fb.className=cls;
+ fb.innerHTML='<h4>'+(band==='ok'?'🎯 Ventana terapéutica alcanzada':band==='sub'?'📉 Por debajo de la ventana':'🔥 Por encima de la ventana')+' — '+s.name+'</h4><p>'+s.fb[band]+'</p>';
+}
+[rPot,rSpec,rDur].forEach(r=>r.addEventListener('input',updateConsole));
+document.getElementById('presetBtn').addEventListener('click',()=>{
+ const p=scenarios[curScen].preset;rPot.value=p[0];rSpec.value=p[1];rDur.value=p[2];updateConsole();
+});
+document.getElementById('chaosBtn').addEventListener('click',()=>{
+ rPot.value=Math.floor(Math.random()*101);rSpec.value=Math.floor(Math.random()*101);rDur.value=Math.floor(Math.random()*101);updateConsole();
+});
+updateConsole();
+</script>
+<script>
+/* ---------- 3 · LABORATORIO DE VACUNAS ---------- */
+const vaxData=[
+ {tag:"Plataforma clásica",name:"🦠 Viva atenuada",short:"Microbio debilitado que se replica de forma limitada: MMR, fiebre amarilla, BCG, rotavirus oral.",
+  detail:"<p><strong>Cómo manipula:</strong> es lo más parecido a la infección natural sin enfermedad: el microbio atenuado se replica, presenta antígenos en contexto innato completo y genera anticuerpos + células T + memoria robusta, a menudo con 1–2 dosis.</p><p><strong>Ventaja:</strong> la inmunidad más completa y duradera del laboratorio.</p><p><strong>Límite:</strong> prohibida en inmunodepresión importante y embarazo — un microbio que se replica puede recuperar virulencia o descontrolarse en un huésped sin defensas. Es la potencia máxima… con el riesgo máximo del grupo.</p>"},
+ {tag:"Plataforma clásica",name:"🧫 Inactivada",short:"Microbio completo muerto por calor o químicos: polio inyectable (IPV), hepatitis A, rabia.",
+  detail:"<p><strong>Cómo manipula:</strong> el patógeno no puede replicarse, así que presenta sobre todo antígenos extracelulares: respuesta dominada por anticuerpos, con menos componente T citotóxico que la atenuada.</p><p><strong>Ventaja:</strong> segura incluso en inmunodeprimidos; estable y bien caracterizada.</p><p><strong>Límite:</strong> inmunogenicidad menor por dosis — suele necesitar adyuvante y refuerzos para mantener la memoria.</p>"},
+ {tag:"Plataforma moderna",name:"🧩 Subunidad / recombinante",short:"Solo la pieza antigénica clave, producida por ingeniería: hepatitis B, VPH, tos ferina acelular.",
+  detail:"<p><strong>Cómo manipula:</strong> entregas únicamente el antígeno que quieres que se recuerde (p. ej. HBsAg, proteínas L1 del VPH que se autoensamblan en partículas tipo virus). Máxima precisión de diana.</p><p><strong>Ventaja:</strong> perfil de seguridad excelente; imposible que cause la enfermedad.</p><p><strong>Límite:</strong> la pieza sola es poco inmunógena: sin adyuvante y sin esquema de varias dosis, la memoria flaquea. Es la especificidad comprando seguridad a cambio de potencia.</p>"},
+ {tag:"Truco inmunológico",name:"🍬 Conjugada",short:"Polisacárido capsular unido a una proteína portadora: Hib, neumococo, meningococo.",
+  detail:"<p><strong>Cómo manipula:</strong> los polisacáridos solos son antígenos T-independientes: el lactante responde mal y no genera memoria. Al <em>conjugar</em> el polisacárido a una proteína (p. ej. toxoide tetánico), el linfocito B anti-polisacárido presenta péptidos del portador y recibe ayuda T: hay cambio de clase, afinidad y memoria incluso en menores de 2 años.</p><p><strong>Ventaja:</strong> convierte una respuesta pobre en una respuesta completa — pura aplicación del Cap. 9 (ayuda T) a un problema clínico.</p><p><strong>Límite:</strong> cubre solo los serotipos incluidos; la presión vacunal puede favorecer serotipos de reemplazo.</p>"},
+ {tag:"Plataforma clásica",name:"💉 Toxoide",short:"Toxina inactivada que conserva su antigenicidad: tétanos y difteria.",
+  detail:"<p><strong>Cómo manipula:</strong> en estas enfermedades el daño lo hace la toxina, no la invasión. El toxoide induce anticuerpos neutralizantes anti-toxina: el huésped puede colonizarse, pero la toxina queda interceptada.</p><p><strong>Ventaja:</strong> protección clínica muy eficaz con un antígeno único y bien definido.</p><p><strong>Límite:</strong> los anticuerpos decaen: hacen falta refuerzos periódicos (el clásico refuerzo antitetánico cada 10 años). Y no impide la infección, solo la enfermedad.</p>"},
+ {tag:"Plataforma moderna",name:"🧬 ARNm / vector viral",short:"Instrucciones genéticas para que tus células fabriquen el antígeno: vacunas COVID-19 de ARNm y de adenovirus.",
+  detail:"<p><strong>Cómo manipula:</strong> no entregas el antígeno: entregas el <em>plano</em>. La célula del huésped lo produce y lo presenta también por MHC-I, sumando respuesta T citotóxica a los anticuerpos. El propio ARN actúa además como señal innata (adyuvante incorporado).</p><p><strong>Ventaja:</strong> velocidad de diseño y producción inigualable ante un patógeno nuevo; plataforma intercambiable.</p><p><strong>Límite:</strong> memoria que puede requerir refuerzos, logística de frío (ARNm) e inmunidad antivector que limita la reutilización del mismo adenovirus.</p>"}
+];
+const vaxGrid=document.getElementById('vaxGrid'),vaxDetail=document.getElementById('vaxDetail');
+vaxData.forEach((v,i)=>{
+ const b=document.createElement('button');b.className='pick'+(i===0?' active':'');
+ b.innerHTML="<span class='tag'>"+v.tag+"</span><h4>"+v.name+"</h4><p>"+v.short+"</p>";
+ b.addEventListener('click',()=>{vaxGrid.querySelectorAll('.pick').forEach(x=>x.classList.remove('active'));b.classList.add('active');vaxDetail.innerHTML="<h4>"+v.name+"</h4>"+v.detail;});
+ vaxGrid.appendChild(b);
+});
+vaxDetail.innerHTML="<h4>"+vaxData[0].name+"</h4>"+vaxData[0].detail;
+
+/* ---------- 4 · MAPA DE INMUNOSUPRESORES ---------- */
+const chainNodes=["Antígeno + APC","Señal 1 · TCR","Señal 2 · CD28","Calcineurina → NFAT","IL-2 y su receptor","Síntesis de purinas","Proliferación clonal"];
+const drugData=[
+ {name:"🌡️ Glucocorticoides",node:-1,short:"Prednisona, metilprednisolona: el freno amplio y antiguo.",
+  detail:"<p><strong>Dónde cortan:</strong> en todas partes. Su receptor nuclear reprime factores como NF-κB y AP-1, baja la producción de muchas citocinas, altera el tráfico leucocitario y a dosis altas induce apoptosis linfoide. No hay un eslabón único: es apagar la luz general.</p><p><strong>Uso típico:</strong> inducción rápida en brotes autoinmunes y rechazo agudo.</p><p><strong>Precio:</strong> el catálogo completo de efectos metabólicos e infecciosos del capítulo: hiperglucemia, osteoporosis, infección. Potencia alta, especificidad mínima.</p>"},
+ {name:"🧮 Inhibidores de calcineurina",node:3,short:"Ciclosporina y tacrolimús: el corazón del trasplante moderno.",
+  detail:"<p><strong>Dónde cortan:</strong> bloquean la fosfatasa calcineurina en el linfocito T. Sin calcineurina, NFAT no entra al núcleo y no se transcribe IL-2: la señal 1 llega, pero la orden de proliferar nunca se escribe.</p><p><strong>Uso típico:</strong> prevención del rechazo en trasplante de órgano sólido.</p><p><strong>Precio:</strong> nefrotoxicidad (vigilancia de niveles obligada) e infecciones por la supresión T sostenida.</p>"},
+ {name:"🧱 Antimetabolitos",node:5,short:"Azatioprina, micofenolato, metotrexato: sin ladrillos no hay clon.",
+  detail:"<p><strong>Dónde cortan:</strong> en la síntesis de purinas. El linfocito activado depende de fabricar purinas <em>de novo</em> para dividirse; azatioprina y micofenolato cierran esa fábrica (el micofenolato, vía IMPDH, es relativamente selectivo de linfocitos). El metotrexato añade efecto antiinflamatorio vía adenosina.</p><p><strong>Uso típico:</strong> mantenimiento en trasplante y enfermedades autoinmunes (el metotrexato es ancla en artritis reumatoide).</p><p><strong>Precio:</strong> mielosupresión y hepatotoxicidad: cualquier célula que se divida rápido nota el corte.</p>"},
+ {name:"🌀 Inhibidores de mTOR",node:4,short:"Sirolimús (rapamicina): bloquear la respuesta a IL-2.",
+  detail:"<p><strong>Dónde cortan:</strong> no impiden producir IL-2, impiden <em>obedecerla</em>: bloquean mTOR, la vía con la que el receptor de IL-2 ordena crecer y proliferar. Dato elegante del capítulo: las Treg dependen menos de esta vía, así que sirolimús puede favorecer relativamente la regulación.</p><p><strong>Uso típico:</strong> trasplante (también en stents y algunas enfermedades), a veces como alternativa a calcineurina.</p><p><strong>Precio:</strong> hiperlipidemia, mala cicatrización y citopenias.</p>"},
+ {name:"✋ Bloqueo de coestimulación",node:2,short:"Abatacept / belatacept: CTLA-4-Ig que roba la señal 2.",
+  detail:"<p><strong>Dónde cortan:</strong> son la propia molécula freno convertida en fármaco: una proteína de fusión CTLA-4-Ig que se une a CD80/CD86 de la APC con más afinidad que CD28. El TCR ve el antígeno (señal 1) pero no recibe coestimulación (señal 2) → anergia en vez de activación.</p><p><strong>Uso típico:</strong> belatacept en trasplante renal; abatacept en artritis reumatoide.</p><p><strong>Precio:</strong> infecciones; y belatacept exige donante/receptor con inmunidad previa a EBV por riesgo de linfoproliferación postrasplante.</p>"},
+ {name:"🎯 Biológicos dirigidos",node:6,short:"Rituximab, anti-TNF, tocilizumab: manipular con nombre y apellido.",
+  detail:"<p><strong>Dónde cortan:</strong> en el efector final, con precisión de monoclonal: rituximab depleta linfocitos B (anti-CD20), los anti-TNF neutralizan la citocina que sostiene la inflamación, tocilizumab bloquea el receptor de IL-6.</p><p><strong>Uso típico:</strong> autoinmunidad refractaria y enfermedad inflamatoria (artritis reumatoide, vasculitis, EII).</p><p><strong>Precio:</strong> el de cada diana: infecciones (cribar tuberculosis antes de anti-TNF), hipogammaglobulinemia con depleción B repetida. La sección 5 entera va de estas moléculas.</p>"}
+];
+const chainEl=document.getElementById('chain');
+function renderChain(hot){
+ chainEl.innerHTML='';
+ chainNodes.forEach((n,i)=>{
+  const d=document.createElement('div');d.className='node'+(i===hot?' hot':'');d.textContent=n;chainEl.appendChild(d);
+  if(i<chainNodes.length-1){const a=document.createElement('span');a.className='arrow';a.textContent='→';chainEl.appendChild(a);}
+ });
+}
+const drugGrid=document.getElementById('drugGrid'),drugDetail=document.getElementById('drugDetail');
+drugData.forEach((v,i)=>{
+ const b=document.createElement('button');b.className='pick'+(i===1?' active':'');
+ b.innerHTML="<h4>"+v.name+"</h4><p>"+v.short+"</p>";
+ b.addEventListener('click',()=>{drugGrid.querySelectorAll('.pick').forEach(x=>x.classList.remove('active'));b.classList.add('active');drugDetail.innerHTML="<h4>"+v.name+"</h4>"+v.detail;renderChain(v.node);});
+ drugGrid.appendChild(b);
+});
+drugDetail.innerHTML="<h4>"+drugData[1].name+"</h4>"+drugData[1].detail;renderChain(drugData[1].node);
+
+/* ---------- 5 · CONSTRUCTOR DE NOMBRES -mab ---------- */
+const targets=[
+ {seg:"-tu-",label:"-tu- · tumor",desc:"diana en oncología (de «tumor»)"},
+ {seg:"-li-",label:"-li- · sistema inmune",desc:"diana inmunomoduladora (de «lim»/inmunológico)"},
+ {seg:"-ci-",label:"-ci- · cardiovascular",desc:"diana cardiovascular / circulatoria"},
+ {seg:"-ne-",label:"-ne- · sistema nervioso",desc:"diana en el sistema nervioso"}
+];
+const origins=[
+ {seg:"-o-",label:"-o- · murino",desc:"100% ratón: el más inmunógeno, el primero de la historia"},
+ {seg:"-xi-",label:"-xi- · quimérico",desc:"regiones constantes humanas, variables de ratón"},
+ {seg:"-zu-",label:"-zu- · humanizado",desc:"solo las CDR (bucles de unión) de ratón en esqueleto humano"},
+ {seg:"-u-",label:"-u- · humano",desc:"100% humano: el menos inmunógeno"}
+];
+let curT=1,curO=2;
+const realMatch={
+ "1-1":"≈ <strong>infliximab</strong>: -li- + -xi- + mab → anti-TNF quimérico para Crohn y artritis reumatoide.",
+ "0-1":"≈ <strong>rituximab</strong>: -tu- + -xi- + mab → anti-CD20 quimérico, depleta B en linfomas y autoinmunidad.",
+ "0-2":"≈ <strong>trastuzumab</strong>: -tu- + -zu- + mab → anti-HER2 humanizado en cáncer de mama HER2+.",
+ "1-3":"≈ <strong>adalimumab</strong>: -li- + -u- + mab → anti-TNF totalmente humano.",
+ "1-2":"≈ <strong>omalizumab</strong> (con infijo -li-/-zu- histórico): anti-IgE humanizado para asma alérgica grave."
+};
+function buildSegs(elId,arr,cur,cb){
+ const el=document.getElementById(elId);
+ arr.forEach((s,i)=>{const b=document.createElement('button');b.className='seg'+(i===cur?' active':'');b.innerHTML=s.label+"<small>"+s.desc+"</small>";b.addEventListener('click',()=>cb(i));el.appendChild(b);});
+}
+function renderMab(){
+ document.getElementById('targetSegs').innerHTML='';document.getElementById('originSegs').innerHTML='';
+ buildSegs('targetSegs',targets,curT,i=>{curT=i;renderMab();});
+ buildSegs('originSegs',origins,curO,i=>{curO=i;renderMab();});
+ const stem='···'+targets[curT].seg.replace(/-/g,'')+origins[curO].seg.replace(/-/g,'')+'mab';
+ document.getElementById('mabName').innerHTML='···<span class="hl">'+targets[curT].seg.replace(/-/g,'')+'</span><span class="hl">'+origins[curO].seg.replace(/-/g,'')+'</span>mab';
+ document.getElementById('mabExplain').textContent='Se lee: anticuerpo monoclonal dirigido a '+targets[curT].desc+', de origen '+origins[curO].desc+'. Cuanto más humano el origen, menos anticuerpos anti-fármaco genera el paciente.';
+ const key=curT+'-'+curO;
+ document.getElementById('mabReal').innerHTML=realMatch[key]||'Sin fármaco clásico con esta combinación exacta: el patrón, eso sí, ya sabes leerlo en cualquier nombre nuevo.';
+}
+renderMab();
+const mabData=[
+ {name:"Rituximab",short:"Anti-CD20 · quimérico (-xi-)",detail:"<p><strong>Diana:</strong> CD20 en linfocitos B. Al unirse, marca la célula para destrucción (ADCC, complemento, apoptosis).</p><p><strong>Manipulación:</strong> depleción B en linfomas no Hodgkin, leucemia linfocítica crónica y autoinmunidad (artritis reumatoide, vasculitis ANCA).</p><p><strong>Precio:</strong> infecciones e hipogammaglobulinemia con ciclos repetidos; cribar hepatitis B (riesgo de reactivación).</p>"},
+ {name:"Trastuzumab",short:"Anti-HER2 · humanizado (-zu-)",detail:"<p><strong>Diana:</strong> el receptor HER2 sobreexpresado en un subgrupo de cáncer de mama y gástrico.</p><p><strong>Manipulación:</strong> bloquea la señal de crecimiento del tumor y lo marca para ADCC: el anticuerpo como misil y como bandera a la vez.</p><p><strong>Precio:</strong> cardiotoxicidad (HER2 también importa en el miocardio): vigilar fracción de eyección.</p>"},
+ {name:"Adalimumab",short:"Anti-TNF · totalmente humano (-u-)",detail:"<p><strong>Diana:</strong> TNF soluble y de membrana, la citocina que sostiene la inflamación crónica.</p><p><strong>Manipulación:</strong> neutralizar una sola citocina basta para cambiar el curso de artritis reumatoide, Crohn o psoriasis.</p><p><strong>Precio:</strong> infecciones graves y reactivación de tuberculosis latente: cribado previo obligatorio. Ser «totalmente humano» reduce, no elimina, la inmunogenicidad.</p>"},
+ {name:"Pembrolizumab",short:"Anti-PD-1 · humanizado (-zu-)",detail:"<p><strong>Diana:</strong> PD-1 en el linfocito T exhausto dentro del tumor.</p><p><strong>Manipulación:</strong> no ataca el tumor: quita el freno que el tumor puso al linfocito. Es el ejemplo emblema de manipular la <em>regulación</em>, no el efector.</p><p><strong>Precio:</strong> irAE — el sistema liberado puede atacar intestino, pulmón, tiroides o hipófisis.</p>"},
+ {name:"Omalizumab",short:"Anti-IgE · humanizado (-zu-)",detail:"<p><strong>Diana:</strong> la IgE libre, antes de que se fije a mastocitos y basófilos.</p><p><strong>Manipulación:</strong> secuestrar el anticuerpo de la alergia baja la expresión de FcεRI y desactiva la vía del Cap. 14 sin tocar el alérgeno.</p><p><strong>Precio:</strong> inyecciones periódicas y coste; no cura la alergia, la mantiene desarmada mientras dura el tratamiento.</p>"},
+ {name:"Células CAR-T",short:"No es un -mab: es un linfocito editado",detail:"<p><strong>Qué es:</strong> linfocitos T del propio paciente, modificados ex vivo para expresar un receptor quimérico (CAR) —el dominio de unión de un anticuerpo fusionado a dominios de señalización T— contra, p. ej., CD19.</p><p><strong>Manipulación:</strong> la más radical del capítulo: no das una molécula, das una célula viva que se expande, caza y recuerda.</p><p><strong>Precio:</strong> síndrome de liberación de citocinas y neurotoxicidad; fabricación individual y coste altísimo.</p>"}
+];
+const mabGrid=document.getElementById('mabGrid'),mabDetail=document.getElementById('mabDetail');
+mabData.forEach((v,i)=>{
+ const b=document.createElement('button');b.className='pick'+(i===0?' active':'');
+ b.innerHTML="<h4>"+v.name+"</h4><p>"+v.short+"</p>";
+ b.addEventListener('click',()=>{mabGrid.querySelectorAll('.pick').forEach(x=>x.classList.remove('active'));b.classList.add('active');mabDetail.innerHTML="<h4>"+v.name+"</h4>"+v.detail;});
+ mabGrid.appendChild(b);
+});
+mabDetail.innerHTML="<h4>"+mabData[0].name+"</h4>"+mabData[0].detail;
+
+/* ---------- 6 · QUIZ ---------- */
+const quizData=[
+ {q:"1. ¿Por qué está contraindicada una vacuna viva atenuada en un paciente con inmunodeficiencia grave?",opts:["Porque es demasiado cara","Porque el microbio atenuado puede replicarse sin control y causar la enfermedad que debía prevenir","Porque no genera anticuerpos","Porque pierde la cadena de frío"],a:1,exp:"La atenuación presupone un huésped capaz de contener la replicación limitada. Sin esa contención, la vacuna se comporta como infección (Cap. 16)."},
+ {q:"2. La ciclosporina previene el rechazo de un trasplante porque…",opts:["Destruye los linfocitos B del donante","Inhibe la calcineurina, impide que NFAT entre al núcleo y bloquea la transcripción de IL-2","Bloquea el receptor de IL-6","Activa a las Treg de forma específica"],a:1,exp:"Calcineurina → NFAT → IL-2 es el eje de la activación T. Cortarlo deja al linfocito T con señal 1 pero sin orden de proliferar."},
+ {q:"3. Un anticuerpo llamado «···zumab» es…",opts:["Totalmente murino","Quimérico","Humanizado: solo las regiones determinantes de complementariedad proceden del animal","Un fragmento Fab sin Fc"],a:2,exp:"-o- murino, -xi- quimérico, -zu- humanizado, -u- humano. El sufijo -mab solo dice «anticuerpo monoclonal»."},
+ {q:"4. Un recién nacido necesita protección inmediata frente a un virus y no hay tiempo de vacunar. La manipulación correcta es…",opts:["Vacuna viva atenuada","Inmunización pasiva: anticuerpos preformados (inmunoglobulina o monoclonal)","Inhibidor de calcineurina","Desensibilización"],a:1,exp:"La inmunización pasiva protege desde el minuto cero porque el anticuerpo ya está fabricado — pero no genera memoria y desaparece en semanas. Es el complemento, no el sustituto, de la vacuna."},
+ {q:"5. Los inhibidores de checkpoint (anti-PD-1) tratan el cáncer…",opts:["Atacando directamente el ADN tumoral","Bloqueando el freno que el tumor usa para agotar a los linfocitos T, liberando la respuesta antitumoral","Suprimiendo la médula ósea","Induciendo tolerancia al tumor"],a:1,exp:"Manipulan la regulación, no al tumor: por eso sus respuestas pueden ser duraderas (memoria) y sus efectos adversos son autoinmunes (irAE)."}
+];
+let answered=0,correct=0;
+const quizEl=document.getElementById('quiz');
+quizData.forEach((item,qi)=>{
+ const div=document.createElement('div');div.className='q';div.innerHTML="<h4>"+item.q+"</h4>";
+ const opts=document.createElement('div');opts.className='opts';
+ item.opts.forEach((o,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>{
+  if(b.dataset.done)return;opts.querySelectorAll('.opt').forEach(x=>x.dataset.done='1');
+  const ok=oi===item.a;b.classList.add(ok?'correct':'wrong');if(!ok)opts.children[item.a].classList.add('correct');
+  answered++;if(ok)correct++;
+  const p=document.createElement('p');p.style.cssText='margin:10px 0 0;font-size:13.5px;color:var(--muted)';p.innerHTML=(ok?'✅ <strong>Correcto.</strong> ':'❌ <strong>No exactamente.</strong> ')+item.exp;div.appendChild(p);
+  document.getElementById('scoreBox').textContent="Resultado: "+correct+" / "+quizData.length+" correctas · "+answered+" / "+quizData.length+" respondidas"+(answered===quizData.length?(correct>=4?' · ¡Dominas el panel de control! 🏆':correct>=3?' · Buen manejo — repasa vacunas y monoclonales.':' · Vuelve a la consola y al laboratorio de vacunas.'):'');
+ });opts.appendChild(b);});
+ div.appendChild(opts);quizEl.appendChild(div);
+});
+</script>
+</body>
+</html>

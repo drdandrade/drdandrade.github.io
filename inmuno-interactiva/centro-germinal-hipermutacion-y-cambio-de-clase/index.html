@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Centro germinal: hipermutación y cambio de clase — Janeway Cap. 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#131a22; --muted:#5b6b7c; --line:#dde3e9;
+  --navy:#101c2c; --accent:#101c2c;
+  --c1:#e14b3a; --c1soft:#fdecea;
+  --c2:#c77400; --c2fill:#e08a00; --c2soft:#fef3e2;
+  --c3:#6d4bd8; --c3soft:#efeafd;
+  --c4:#078475; --c4soft:#e0f4f1;
+  --gold:#ffd166;
+  --panel:#ffffff; --panel2:#eef1f4;
+  --accent2:#e08a00; --teal:#078475; --red:#e14b3a; --blue:#101c2c;
+  --good-ink:#0b4f45; --bad-ink:#7a1d15;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d141d; --surface:#16202e; --surface2:#1c2a3c; --ink:#eef2f6; --muted:#9fb0c3; --line:#2a3a4e;
+    --accent:#ffffff;
+    --panel:#16202e; --panel2:#1c2a3c;
+    --c1soft:#3a1e1a; --c2soft:#382a12; --c3soft:#261e4a; --c4soft:#10332f;
+    --c2:#f0a832;
+    --good-ink:#a7f3d0; --bad-ink:#fecaca;
+  }
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.sans{font-family:'Manrope',system-ui,sans-serif}
+h1,h2,h3{font-family:'Archivo',system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+/* Hero */
+.hero{background:var(--navy);color:#ffffff;padding:30px 0 40px}
+.hero .wrap{padding-bottom:0}
+.series{display:flex;align-items:center;gap:12px;background:#182a40;color:#fff;border:1px solid #35506e;border-radius:18px;padding:12px 16px;margin-bottom:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.series .badge{font-size:1.5rem;line-height:1;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}
+.series .sname{font-weight:800;font-size:1.12rem;line-height:1.15}
+.series .ssub{font-size:.8rem;color:#d6e2ef}
+.series .stag{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){.series .stag{display:none}}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.hero .kicker{color:#9fb0c3}
+h1{font-size:clamp(1.9rem,8vw,5.2rem);line-height:.95;letter-spacing:-.02em;margin:.3em 0 .35em;font-weight:900;color:#fff}
+h1 em{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold)}
+.lede{font-size:1.08rem;color:#d6e2ef;max-width:44em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:.82rem}
+.meta span{background:#182a40;border:1px solid #35506e;color:#fff;border-radius:999px;padding:6px 12px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.toc a{color:#fff;text-decoration:none;background:#182a40;border:1px solid #35506e;padding:9px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
+nav.toc a:hover{border-color:var(--gold);color:var(--gold)}
+section{margin-top:34px}
+h2{font-size:1.55rem;margin:0 0 6px;line-height:1.2;font-weight:800}
+h2 .num{color:var(--muted);font-size:.78rem;font-weight:800;display:block;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.sub{color:var(--muted);max-width:46em;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:hidden}
+#sim-afinidad .card,#sim-clase .card,#destino .card{border-radius:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2>*,.grid3>*,.gcstage>*{min-width:0}
+table{display:block;overflow-x:auto;max-width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.concept{border-top:6px solid var(--c3)}
+.concept:nth-child(2){border-top-color:var(--c4)}
+.concept:nth-child(3){border-top-color:var(--c2fill)}
+.concept h3{margin:0 0 6px;font-size:1.05rem}
+.concept p{margin:0;color:var(--muted);font-size:.95rem}
+/* GC diagram */
+.gcstage{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:820px){.gcstage{grid-template-columns:1fr}}
+.zonebtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.zonebtns button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.88rem;font-family:inherit}
+.zonebtns button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+svg text{font-family:'Manrope',system-ui,sans-serif}
+.legend{font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+/* Controls */
+.controls{display:grid;gap:14px}
+.controls label{font-weight:700;font-size:.9rem;display:block}
+.controls output{font-weight:800;color:var(--c2)}
+input[type=range]{width:100%;accent-color:var(--c2fill);min-height:2rem}
+.btn{border:1px solid transparent;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.stat b{display:block;font-size:1.45rem;line-height:1.1;font-family:'Archivo',system-ui,sans-serif}
+.stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;height:auto;display:block;background:var(--surface2);border-radius:12px}
+.note{font-size:.9rem;background:var(--c2soft);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.note b{color:var(--c2)}
+/* CSR */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.9rem;font-family:inherit}
+.chips button.on{background:var(--c4);color:#fff;border-color:var(--c4)}
+.dna{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;padding:14px;background:var(--navy);color:#e9e2ff;border-radius:12px;line-height:2}
+.dna .seg{display:inline-block;padding:6px 10px;border-radius:8px;margin:2px;background:#22344d;color:#d6e2ef}
+.dna .seg.active{background:var(--gold);color:var(--navy);font-weight:800}
+.dna .seg.cut{opacity:.35;text-decoration:line-through}
+.dna .vdj{background:var(--c4);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr.hl td{background:var(--c4soft);font-weight:600}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.q p{margin:0 0 10px;font-weight:700}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:11px 16px;cursor:pointer;font-size:.92rem;font-family:inherit}
+.q .opts button.good{background:var(--c4soft);border-color:var(--c4);color:var(--good-ink)}
+.q .opts button.bad{background:var(--c1soft);border-color:var(--c1);color:var(--bad-ink)}
+.q .fb{font-size:.88rem;margin-top:10px;display:none}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl b{color:var(--c2)}
+footer.foot{background:var(--navy);color:#cbd8e6;margin-top:48px;padding:28px 0 36px;font-size:.9rem}
+footer.foot .wrap{padding-bottom:0}
+footer.foot b{color:#fff}
+footer.foot .pill{background:#182a40;border-color:#35506e;color:#fff}
+.small{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--surface2);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+  <div class="series" role="banner" aria-label="Serie Inmuno Interactiva">
+    <span class="badge" aria-hidden="true">🦠</span>
+    <span><span class="sname">Inmuno Interactiva</span><br/><span class="ssub">Serie de aplicaciones interactivas de inmunología · Omicademy</span></span>
+    <span class="stag">Serie · App del Capítulo 9</span>
+  </div>
+  <div class="kicker">Inmuno Interactiva · Janeway's Immunobiology, 10ª ed. · Capítulo 9</div>
+  <h1>Centro germinal:<br/><em>hipermutación y cambio de clase</em></h1>
+  <p class="lede">Dynamics of Adaptive Immunity — En 2–3 semanas, un ganglio linfático convierte un anticuerpo mediocre en uno exquisito. Aquí no solo lo lees: <strong>tú diriges el centro germinal</strong>. Mutas regiones variables, compites por antígeno, pides ayuda a las Tfh y decides qué isotipo saldrá de la reacción.</p>
+  <div class="meta">
+    <span>📖 Capítulo 9 · Janeway 10ª ed.</span><span>🧬 AID · SHM · CSR</span><span>🎯 Nivel: medicina / ciencias de la salud</span><span>⏱️ 20–25 min interactivos</span>
+  </div>
+  <nav class="toc">
+    <a href="#mapa">Mapa del capítulo</a><a href="#anatomia">1 · Anatomía del centro germinal</a><a href="#sim-afinidad">2 · Simula: maduración de afinidad</a><a href="#sim-clase">3 · Simula: cambio de clase</a><a href="#destino">4 · Destino de la célula B</a><a href="#quiz">Quiz</a>
+  </nav>
+</div>
+</header>
+<div class="wrap">
+
+<section id="mapa">
+  <h2><span class="num">Overview</span>El capítulo en una mirada</h2>
+  <p class="sub">La idea central del Capítulo 9: la respuesta adaptativa no es estática — <b>evoluciona dentro del propio individuo</b>. Tras el encuentro inicial en la zona T–B, algunas células B fundan un centro germinal donde la selección darwiniana, a escala celular, afina el anticuerpo y adapta su función efectora al tipo de patógeno.</p>
+  <div class="grid3">
+    <div class="card concept"><h3>1 · Diversificar otra vez</h3><p>La enzima <b>AID</b> introduce mutaciones puntuales en los genes V ya reordenados (<b>hipermutación somática, SHM</b>): ~1 mutación por 10³ pb por división, un millón de veces la tasa normal.</p></div>
+    <div class="card concept"><h3>2 · Seleccionar sin piedad</h3><p>En la zona clara, los centrocitos compiten por captar antígeno de las <b>células dendríticas foliculares (FDC)</b> y por la ayuda escasa de las <b>Tfh</b>. Sin ayuda: apoptosis. Es la <b>maduración de afinidad</b>.</p></div>
+    <div class="card concept"><h3>3 · Cambiar la herramienta</h3><p>La misma AID, guiada por citocinas de la Tfh, recombina la región constante (<b>cambio de clase, CSR</b>): la especificidad no cambia, cambia el trabajo — IgM → IgG, IgA o IgE.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="timeline">
+      <div class="tl"><b>Días 0–4</b><div><b>Foco extrafolicular.</b> Células B activadas proliferan fuera del folículo y secretan la primera IgM de baja afinidad. Respuesta rápida, todavía burda.</div></div>
+      <div class="tl"><b>Días 4–7</b><div><b>Fundación del centro germinal.</b> Algunos plasmablastos regresan al folículo; los centroblastos llenan la zona oscura y se dividen cada ~6–12 h.</div></div>
+      <div class="tl"><b>Días 7–21</b><div><b>Reacción en pleno.</b> Ciclos repetidos zona oscura ⇄ zona clara: mutar → competir → recibir ayuda Tfh → volver a mutar o salir.</div></div>
+      <div class="tl"><b>Semanas +</b><div><b>Productos duraderos.</b> Células plasmáticas de vida larga migran a médula ósea y células B de memoria quedan listas: la respuesta secundaria será más rápida, mayor y de afinidad más alta.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="anatomia">
+  <h2><span class="num">Parte 1</span>Anatomía de una máquina de evolución</h2>
+  <p class="sub">Toca cada zona y cada actor. El centro germinal está polarizado: un polo mira a la zona de células T (zona clara) y el otro se aleja (zona oscura).</p>
+  <div class="card">
+    <div class="zonebtns" id="zoneBtns">
+      <button data-z="oscura" class="on">🌑 Zona oscura</button>
+      <button data-z="clara">☀️ Zona clara</button>
+      <button data-z="fdc">FDC</button>
+      <button data-z="tfh">Célula Tfh</button>
+      <button data-z="salida">Productos de salida</button>
+    </div>
+    <div class="gcstage">
+      <svg viewBox="0 0 420 340" role="img" aria-label="Esquema del centro germinal" style="width:100%;height:auto">
+        <ellipse cx="210" cy="170" rx="185" ry="150" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M30 170 A180 148 0 0 1 390 170 Z" fill="#6d4bd8" opacity="0.18"/>
+        <path d="M30 170 A180 148 0 0 0 390 170 Z" fill="#ffd166" opacity="0.28"/>
+        <text x="210" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">ZONA OSCURA · centroblastos</text>
+        <text x="210" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">ZONA CLARA · centrocitos</text>
+        <g fill="#6d4bd8"><circle cx="120" cy="95" r="9"/><circle cx="165" cy="78" r="9"/><circle cx="215" cy="92" r="9"/><circle cx="265" cy="76" r="9"/><circle cx="305" cy="100" r="9"/><circle cx="185" cy="118" r="9"/><circle cx="245" cy="120" r="9"/></g>
+        <g fill="#e08a00"><circle cx="130" cy="235" r="8"/><circle cx="180" cy="252" r="8"/><circle cx="235" cy="238" r="8"/><circle cx="285" cy="255" r="8"/><circle cx="205" cy="215" r="8"/></g>
+        <g stroke="#078475" stroke-width="2.5" fill="none"><path d="M150 200 q30 -22 55 0 q28 24 58 2 q22 -16 40 4"/><path d="M170 190 q6 18 -4 30 M250 196 q-4 18 6 28"/></g>
+        <circle cx="322" cy="212" r="13" fill="#101c2c" stroke="#ffd166" stroke-width="2"/><text x="322" y="216" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">Tfh</text>
+        <text x="60" y="176" font-size="11" fill="var(--muted)">← zona T</text>
+        <g fill="#e14b3a"><circle cx="368" cy="140" r="6"/><circle cx="52" cy="140" r="6"/></g>
+        <text x="210" y="168" text-anchor="middle" font-size="11" fill="var(--muted)">macrófagos de cuerpos tingibles</text>
+      </svg>
+      <div>
+        <h3 id="zoneTitle" style="margin-top:0">🌑 Zona oscura — proliferar y mutar</h3>
+        <p id="zoneText">Los <b>centroblastos</b> se dividen a gran velocidad y expresan <b>AID</b>: cada división introduce mutaciones puntuales en las regiones V (sobre todo en los CDR). No expresan casi inmunoglobulina de superficie: primero se fabrica variación, la prueba viene después. La quimiocina <b>CXCL12</b> (vía CXCR4) retiene aquí a las células.</p>
+        <p class="legend" id="zoneKey"><b>Clave Janeway:</b> SHM ≈ 10⁻³ mutaciones/pb/generación. La mayoría de mutaciones empeoran o no cambian nada — por eso hace falta selección.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sim-afinidad">
+  <h2><span class="num">Parte 2 · Simulación</span>Maduración de afinidad: dirige la evolución</h2>
+  <p class="sub">Tienes una población de <b>24 clones B</b> que entran al centro germinal con afinidad modesta. Ajusta la actividad de AID y la dureza de la selección, y corre ciclos de mutación → selección. Observa: sin selección no hay maduración, y mutar demasiado destruye lo que funciona.</p>
+  <div class="grid2">
+    <div class="card controls">
+      <div><label>Actividad de AID (tasa de mutación) — <output id="oAid">media</output></label>
+      <input type="range" id="rAid" min="0" max="100" value="45"/>
+      <div class="small">0 = sin AID (como en la deficiencia de AID: síndrome de hiper-IgM tipo 2) · 100 = mutación extrema</div></div>
+      <div><label>Presión de selección en zona clara — <output id="oSel">70%</output></label>
+      <input type="range" id="rSel" min="10" max="95" value="70"/>
+      <div class="small">% de clones con menor afinidad que mueren por apoptosis en cada ciclo por falta de ayuda Tfh.</div></div>
+      <div><label>Ciclos de centro germinal — <output id="oCyc">8</output></label>
+      <input type="range" id="rCyc" min="1" max="14" value="8"/></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="btnRun">▶ Correr la reacción germinal</button>
+        <button class="btn ghost" id="btnReset">Reiniciar clones</button>
+      </div>
+      <div class="statrow">
+        <div class="stat"><b id="stCycle">0</b><span>ciclo</span></div>
+        <div class="stat"><b id="stMean">—</b><span>afinidad media</span></div>
+        <div class="stat"><b id="stBest">—</b><span>mejor clon</span></div>
+      </div>
+      <p class="note" id="simMsg"><b>Predice antes de correr:</b> ¿qué pasará si pones AID al máximo y selección mínima? Anota tu predicción y compruébala.</p>
+    </div>
+    <div class="card">
+      <p class="sans" style="margin:0 0 8px;font-weight:700;font-size:.9rem">Afinidad de cada clon (0–100) · cada barra = un clon</p>
+      <canvas id="cvAffinity" width="520" height="300"></canvas>
+      <p class="small">Las barras en color son clones vivos; las grises, eliminados por apoptosis en la zona clara. La línea dorada marca la afinidad del anticuerpo IgM inicial (~20).</p>
+      <p class="sans" style="margin:14px 0 8px;font-weight:700;font-size:.9rem">Afinidad media por ciclo</p>
+      <canvas id="cvCurve" width="520" height="150"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="sim-clase">
+  <h2><span class="num">Parte 3 · Simulación</span>Cambio de clase: las citocinas mandan</h2>
+  <p class="sub">La región variable no se toca: la especificidad contra el antígeno es la misma. Lo que cambia es la región constante, y quien decide es la <b>Tfh</b> con sus citocinas: abren la transcripción germinal de un segmento C concreto y AID corta en sus regiones <i>switch</i> (S). Elige el ambiente de citocinas y mira qué isotipo sale — y si encaja con el patógeno del caso.</p>
+  <div class="card" style="margin-bottom:14px">
+    <p class="sans" style="margin:0 0 6px"><span class="pill">CASO CLÍNICO</span></p>
+    <p id="caseText" style="margin:0;font-size:1.05rem"></p>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap" class="sans">
+      <button class="btn ghost" id="btnCase">🎲 Nuevo caso</button>
+      <span class="small" id="caseHint" style="align-self:center"></span>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <p class="sans" style="margin-top:0;font-weight:800">Ambiente de citocinas de la Tfh (elige 1–2):</p>
+      <div class="chips" id="cytoChips">
+        <button data-c="il4">IL-4</button>
+        <button data-c="ifng">IFN-γ</button>
+        <button data-c="tgfb">TGF-β (+ BAFF/APRIL)</button>
+        <button data-c="il21">IL-21</button>
+        <button data-c="il10">IL-10</button>
+      </div>
+      <p class="sans" style="font-weight:800;margin:18px 0 8px">Locus de cadena pesada (humano) — así queda tras el CSR:</p>
+      <div class="dna" id="dnaView"></div>
+      <p class="small">VDJ ya reordenado permanece intacto. AID desamina las regiones S, se escinde el ADN entre Sμ y la región S destino, y el segmento intermedio se pierde como círculo episomal.</p>
+      <button class="btn primary" id="btnSwitch" style="margin-top:6px">✂️ Ejecutar cambio de clase</button>
+      <p class="note" id="switchMsg" style="margin-top:12px"><b>Elige citocinas</b> y ejecuta el cambio. Después comprueba si el isotipo resultante es el que el caso necesita.</p>
+    </div>
+    <div class="card">
+      <p class="sans" style="margin-top:0;font-weight:800">Isotipos humanos: mismo V, distinto trabajo</p>
+      <table id="isoTable">
+        <tr><th>Isotipo</th><th>Dónde / qué hace</th><th>Vida media</th></tr>
+        <tr data-iso="IgM"><td><b>IgM</b></td><td>Pentámero; primer anticuerpo, activa complemento con gran potencia; no cruza placenta.</td><td>~5 días</td></tr>
+        <tr data-iso="IgG1"><td><b>IgG1</b></td><td>El más abundante en suero; opsoniza, activa complemento, cruza placenta.</td><td>~21 días</td></tr>
+        <tr data-iso="IgG3"><td><b>IgG3</b></td><td>Proinflamatorio potente, bisagra larga; bueno contra virus.</td><td>~7 días</td></tr>
+        <tr data-iso="IgG4"><td><b>IgG4</b></td><td>Antiinflamatorio; aparece con exposición crónica a antígeno/alérgeno.</td><td>~21 días</td></tr>
+        <tr data-iso="IgA"><td><b>IgA</b></td><td>Dímero en mucosas (con pieza secretora): neutraliza sin inflamar en intestino y vía aérea.</td><td>~6 días (suero)</td></tr>
+        <tr data-iso="IgE"><td><b>IgE</b></td><td>Unido a mastocitos vía FcεRI; defensa antihelmintos y… alergia.</td><td>~2 días (suero)</td></tr>
+      </table>
+      <p class="small">Nota de Janeway: el patrón citocina→isotipo difiere entre ratón y humano (p. ej., IL-4 → IgG1 en ratón, pero IgE e IgG4 en humano). Esta app usa el patrón <b>humano</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="destino">
+  <h2><span class="num">Parte 4 · Simulación breve</span>¿Quién sale del centro germinal?</h2>
+  <p class="sub">En la zona clara, la cantidad de ayuda Tfh que un centrocito consigue (CD40L + IL-21, según cuánto antígeno presentó en su MHC-II) decide su destino. Mueve el control y observa el reparto de productos.</p>
+  <div class="card controls">
+    <div><label>Ayuda Tfh disponible (competencia entre clones) — <output id="oHelp">50%</output></label>
+    <input type="range" id="rHelp" min="0" max="100" value="50"/></div>
+    <div class="statrow">
+      <div class="stat"><b id="dApo">—</b><span>apoptosis</span></div>
+      <div class="stat"><b id="dRec">—</b><span>reciclan a zona oscura</span></div>
+      <div class="stat"><b id="dOut">—</b><span>salen: plasma + memoria</span></div>
+    </div>
+    <p class="note" id="helpMsg"></p>
+    <p class="small">Regla del capítulo: la ayuda más intensa (señal alta de CD40 + IL-21 vía IRF4/BLIMP-1) favorece la salida como <b>célula plasmática</b> de alta afinidad; una ayuda intermedia devuelve al clon a la zona oscura para otra ronda de mutación; los clones con más afinidad relativa también generan <b>células B de memoria</b>, que tienden a salir antes y con menos mutaciones que las plasmáticas.</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">Autoevaluación</span>Quiz del Capítulo 9</h2>
+  <p class="sub">Cinco preguntas estilo examen. Responde y lee la explicación: todo sale de los mecanismos que acabas de simular.</p>
+  <div id="quizBox"></div>
+  <p class="sans" style="font-weight:800" id="quizScore"></p>
+</section>
+
+<section>
+  <h2><span class="num">Cierre</span>Lo que debes llevarte</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:20px">
+      <li><b>AID es el motor de todo:</b> sin AID no hay SHM ni CSR — el paciente acumula IgM y no madura afinidad (hiper-IgM tipo 2). Con AID descontrolada, hay riesgo de translocaciones (p. ej., c-myc/IgH en linfoma de Burkitt).</li>
+      <li><b>Mutar sin seleccionar no sirve:</b> la maduración de afinidad es variación (zona oscura) + selección (zona clara, FDC + Tfh) repetidas en ciclos.</li>
+      <li><b>El isotipo es una decisión funcional:</b> la Tfh lee el contexto del patógeno y, con sus citocinas, ordena IgG opsonizante, IgA de mucosas o IgE antihelmintos.</li>
+      <li><b>Los productos explican la clínica vacunal:</b> plasmáticas de médula ósea = anticuerpo duradero; memoria = respuesta secundaria rápida y de alta afinidad. Por eso existen las dosis de refuerzo.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<footer class="foot">
+<div class="wrap">
+  <p><span class="pill">🦠 Inmuno Interactiva</span></p>
+  <p>Recurso de estudio de la serie <b>Inmuno Interactiva</b> de <b>Omicademy</b>, alineado con <i>Janeway's Immunobiology</i>, 10ª edición, Capítulo 9: <i>Dynamics of Adaptive Immunity</i>. Contenido educativo; los valores de las simulaciones son modelos simplificados con fines didácticos.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Parte 1: zonas ---------- */
+var ZONES={
+ oscura:{t:"🌑 Zona oscura — proliferar y mutar",x:"Los <b>centroblastos</b> se dividen a gran velocidad y expresan <b>AID</b>: cada división introduce mutaciones puntuales en las regiones V (sobre todo en los CDR). No expresan casi inmunoglobulina de superficie: primero se fabrica variación, la prueba viene después. La quimiocina <b>CXCL12</b> (vía CXCR4) retiene aquí a las células.",k:"<b>Clave Janeway:</b> SHM ≈ 10⁻³ mutaciones/pb/generación. La mayoría de mutaciones empeoran o no cambian nada — por eso hace falta selección."},
+ clara:{t:"☀️ Zona clara — competir o morir",x:"Los <b>centrocitos</b> (ya no se dividen) prueban su nuevo BCR contra el antígeno retenido en las FDC. Quien capta más antígeno lo presenta en MHC-II y consigue ayuda de la <b>Tfh</b> (CD40L + IL-21). Quien no lo logra, muere por <b>apoptosis</b> y es retirado por macrófagos de cuerpos tingibles. <b>CXCL13</b> (vía CXCR5) organiza esta zona.",k:"<b>Clave Janeway:</b> la selección es por competencia: no basta unirse al antígeno, hay que unirse <i>mejor que los demás clones</i> porque la ayuda Tfh es limitada."},
+ fdc:{t:"🌿 Célula dendrítica folicular (FDC)",x:"No es una célula dendrítica clásica ni presenta antígeno a células T. La FDC <b>retiene antígeno intacto durante semanas</b> en forma de inmunocomplejos (vía receptores de complemento CD21/CD35 y Fc), como un escaparate donde los centrocitos prueban su BCR una y otra vez.",k:"<b>Clave Janeway:</b> sin depósito de antígeno en FDC no hay selección sostenida ni maduración de afinidad completa."},
+ tfh:{t:"🤝 Célula T folicular helper (Tfh)",x:"La Tfh (CXCR5⁺, PD-1⁺, productora de <b>IL-21</b> e IL-4, factor de transcripción <b>Bcl-6</b>) es la jueza del centro germinal: entrega CD40L e IL-21 en proporción al antígeno que el centrocito le presenta. También dicta el cambio de clase con sus citocinas.",k:"<b>Clave Janeway:</b> el defecto de CD40L (hiper-IgM tipo 1, ligado a X) impide formar centros germinales funcionales: sin diálogo T–B no hay ni SHM eficaz ni CSR."},
+ salida:{t:"🚪 Productos de salida",x:"Dos productos con trabajos distintos: <b>células plasmáticas de vida larga</b> (migran a médula ósea; secretan el anticuerpo de alta afinidad durante meses-años) y <b>células B de memoria</b> (quiescentes, listas para una respuesta secundaria más rápida, intensa y de mayor afinidad).",k:"<b>Clave Janeway:</b> las células de memoria suelen salir antes y acumulan menos mutaciones que las plasmáticas: quedan como reserva flexible ante variantes del patógeno."}
+};
+var zb=document.getElementById('zoneBtns');
+zb.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b)return;
+ zb.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on'); var z=ZONES[b.dataset.z];
+ document.getElementById('zoneTitle').textContent=z.t;
+ document.getElementById('zoneText').innerHTML=z.x;
+ document.getElementById('zoneKey').innerHTML=z.k;
+});
+
+/* ---------- Parte 2: maduración de afinidad ---------- */
+var N=24, clones=[], history=[], running=false;
+var cvA=document.getElementById('cvAffinity'), ctxA=cvA.getContext('2d');
+var cvC=document.getElementById('cvCurve'), ctxC=cvC.getContext('2d');
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function resetClones(){
+ clones=[]; history=[];
+ for(var i=0;i<N;i++){ clones.push({a:Math.max(4,Math.min(45, 20+(Math.random()*22-11))), alive:true}); }
+ history.push(meanAff()); drawAll(); updStats(0);
+ document.getElementById('simMsg').innerHTML="<b>Población inicial lista:</b> afinidad media ~20, como la IgM de la respuesta primaria. Ajusta los controles y corre la reacción.";
+}
+function meanAff(){var s=0,c=0;clones.forEach(function(k){if(k.alive){s+=k.a;c++}});return c?s/c:0}
+function bestAff(){var b=0;clones.forEach(function(k){if(k.alive&&k.a>b)b=k.a});return b}
+function drawAll(){
+ var W=cvA.width,H=cvA.height; ctxA.clearRect(0,0,W,H);
+ var bw=W/N;
+ clones.forEach(function(k,i){
+   var h=(H-46)*k.a/100;
+   ctxA.fillStyle=k.alive?css('--accent'):'#9a958a';
+   ctxA.globalAlpha=k.alive?0.92:0.4;
+   ctxA.fillRect(i*bw+3,H-30-h,bw-6,h);
+ });
+ ctxA.globalAlpha=1;
+ var y=(H-30)-(H-46)*20/100;
+ ctxA.strokeStyle=css('--accent2'); ctxA.lineWidth=2; ctxA.setLineDash([6,4]);
+ ctxA.beginPath(); ctxA.moveTo(0,y); ctxA.lineTo(W,y); ctxA.stroke(); ctxA.setLineDash([]);
+ ctxA.fillStyle=css('--muted'); ctxA.font='11px system-ui';
+ ctxA.fillText('0',4,H-12); ctxA.fillText('afinidad 100',W-78,16);
+ // curve
+ var W2=cvC.width,H2=cvC.height; ctxC.clearRect(0,0,W2,H2);
+ if(history.length>1){
+   ctxC.strokeStyle=css('--teal'); ctxC.lineWidth=2.5; ctxC.beginPath();
+   history.forEach(function(v,i){
+     var x=14+i*(W2-28)/Math.max(1,(parseInt(document.getElementById('rCyc').value,10)));
+     var yy=H2-16-(H2-32)*v/100;
+     if(i===0)ctxC.moveTo(x,yy); else ctxC.lineTo(x,yy);
+   });
+   ctxC.stroke();
+   ctxC.fillStyle=css('--teal');
+   history.forEach(function(v,i){
+     var x=14+i*(W2-28)/Math.max(1,(parseInt(document.getElementById('rCyc').value,10)));
+     var yy=H2-16-(H2-32)*v/100;
+     ctxC.beginPath(); ctxC.arc(x,yy,3.5,0,7); ctxC.fill();
+   });
+ }
+ ctxC.fillStyle=css('--muted'); ctxC.font='11px system-ui'; ctxC.fillText('ciclo →',W2-52,H2-4);
+}
+function updStats(c){
+ document.getElementById('stCycle').textContent=c;
+ document.getElementById('stMean').textContent=clones.some(function(k){return k.alive})?Math.round(meanAff()):'—';
+ document.getElementById('stBest').textContent=clones.some(function(k){return k.alive})?Math.round(bestAff()):'—';
+}
+function aidLabel(v){return v===0?'nula (sin AID)':v<30?'baja':v<65?'media':v<88?'alta':'extrema ⚠️'}
+var rAid=document.getElementById('rAid'),rSel=document.getElementById('rSel'),rCyc=document.getElementById('rCyc');
+function syncLabels(){
+ document.getElementById('oAid').textContent=aidLabel(+rAid.value);
+ document.getElementById('oSel').textContent=rSel.value+'%';
+ document.getElementById('oCyc').textContent=rCyc.value;
+}
+[rAid,rSel,rCyc].forEach(function(r){r.addEventListener('input',syncLabels)}); syncLabels();
+document.getElementById('btnReset').addEventListener('click',function(){if(!running)resetClones()});
+document.getElementById('btnRun').addEventListener('click',function(){
+ if(running)return; running=true;
+ resetSilent(); var aid=+rAid.value/100, sel=+rSel.value/100, total=+rCyc.value, cycle=0;
+ var msg=document.getElementById('simMsg');
+ function resetSilent(){ clones=[];history=[];for(var i=0;i<N;i++){clones.push({a:Math.max(4,Math.min(45,20+(Math.random()*22-11))),alive:true})} history.push(meanAff()); }
+ var timer=setInterval(function(){
+   cycle++;
+   // mutación (zona oscura): cada clon vivo se divide y muta
+   var offspring=[];
+   clones.forEach(function(k){
+     if(!k.alive){offspring.push(k);return}
+     var delta=(Math.random()*2-1)*aid*38 + (Math.random()<aid*0.35? (Math.random()*16-4):0);
+     var na=Math.max(1,Math.min(100,k.a+delta));
+     offspring.push({a:na,alive:true});
+   });
+   clones=offspring;
+   // selección (zona clara): mueren los de menor afinidad según presión
+   var alive=clones.filter(function(k){return k.alive});
+   alive.sort(function(a,b){return a.a-b.a});
+   var kill=Math.floor(alive.length*sel*0.55);
+   for(var i=0;i<kill;i++){ alive[i].alive=false; }
+   // los sobrevivientes se expanden (rellenan huecos con copias de los mejores)
+   var surv=clones.filter(function(k){return k.alive});
+   if(surv.length===0){ clearInterval(timer); running=false; updStats(cycle);
+     msg.innerHTML="<b>Colapso del centro germinal:</b> la selección fue tan dura (o la mutación tan destructiva) que ningún clon sobrevivió. En biología real, la ayuda Tfh y la expansión clonal evitan este extremo — baja la presión o la mutación.";
+     drawAll(); return; }
+   var deadIdx=[]; clones.forEach(function(k,i){if(!k.alive)deadIdx.push(i)});
+   // reactivación parcial: algunos huecos los ocupan descendientes de supervivientes (expansión clonal)
+   deadIdx.forEach(function(di,j){ if(j%2===0){ var src=surv[Math.floor(Math.random()*surv.length)]; clones[di]={a:Math.max(1,src.a+(Math.random()*8-4)),alive:true}; }});
+   history.push(meanAff()); drawAll(); updStats(cycle);
+   if(cycle>=total){ clearInterval(timer); running=false;
+     var m=Math.round(meanAff()), b=Math.round(bestAff());
+     if(+rAid.value===0) msg.innerHTML="<b>Sin AID no hay evolución:</b> la afinidad apenas se mueve ("+m+"). Es el fenotipo del síndrome de hiper-IgM tipo 2: solo IgM de afinidad primaria, sin maduración.";
+     else if(m>=62) msg.innerHTML="<b>¡Maduración de afinidad lograda!</b> Afinidad media "+m+" y mejor clon "+b+": de la IgM burda inicial a un anticuerpo de alta afinidad, como describe Janeway para la 2ª–3ª semana de respuesta.";
+     else if(+rAid.value>85) msg.innerHTML="<b>Mutar demasiado sale caro:</b> afinidad media "+m+". Con AID extrema, la mayoría de mutaciones destruyen el sitio de unión más rápido de lo que la selección puede rescatarlo.";
+     else if(+rSel.value<30) msg.innerHTML="<b>Selección demasiado blanda:</b> afinidad media "+m+". Si casi todos sobreviven, los clones malos no se purgan y la afinidad no sube: la ayuda Tfh debe ser un recurso escaso y competido.";
+     else msg.innerHTML="<b>Reacción completa:</b> afinidad media "+m+", mejor clon "+b+". Prueba más ciclos o un poco más de presión de selección y compara la curva.";
+   }
+ },650);
+});
+
+/* ---------- Parte 3: cambio de clase ---------- */
+var CASES=[
+ {txt:"Bacteria extracelular encapsulada en sangre (p. ej., Streptococcus pneumoniae). Se necesita opsonización intensa y activación de complemento en suero.",need:["IgG1"],hint:"Piensa: fagocitos + complemento en sangre → el isotipo opsonizante por excelencia."},
+ {txt:"Helminto intestinal (gusano parásito). La defensa eficaz recluta eosinófilos y mastocitos en la mucosa.",need:["IgE"],hint:"Antihelmintos = el eje IL-4 → IgE, con su precio: la alergia usa el mismo circuito."},
+ {txt:"Virus respiratorio en la mucosa nasal e intestinal: hay que neutralizar en la superficie mucosa sin provocar inflamación destructiva.",need:["IgA"],hint:"Mucosas = dímeros con pieza secretora, neutralización silenciosa."},
+ {txt:"Toxina bacteriana circulante que hay que neutralizar en suero durante semanas, con buena difusión a tejidos y paso placentario en una gestante.",need:["IgG1"],hint:"Vida media larga (~21 días), cruza placenta: familia IgG."},
+ {txt:"Exposición crónica y repetida a un alérgeno en inmunoterapia prolongada: conviene un isotipo bloqueante y antiinflamatorio.",need:["IgG4"],hint:"IL-4 + IL-10 en contexto crónico → el isotipo 'tolerante'."}
+];
+var caseIdx=0, chosen={};
+var MAP={ il4:{iso:"IgE",also:"IgG4",seg:"Sε",why:"IL-4 (con IL-13) abre la transcripción germinal de Cε (y Cγ4): AID corta en Sε → <b>IgE</b> (y en parte IgG4)."}, ifng:{iso:"IgG1",also:"IgG3",seg:"Sγ1",why:"IFN-γ favorece Cγ1/Cγ3: AID corta en Sγ → <b>IgG1/IgG3</b>, opsonizantes y activadores de complemento, ideales contra bacterias y virus."}, tgfb:{iso:"IgA",also:"IgA",seg:"Sα",why:"TGF-β (con BAFF/APRIL y, en intestino, ácido retinoico) abre Cα: AID corta en Sα → <b>IgA</b>, el isotipo de mucosas."}, il21:{iso:"IgG1",also:"IgG1",seg:"Sγ1",why:"IL-21, la citocina firma de la Tfh, potencia la reacción germinal y la diferenciación a plasmáticas, favoreciendo sobre todo <b>IgG</b>."}, il10:{iso:"IgG4",also:"IgG1",seg:"Sγ4",why:"IL-10 en exposición crónica (con IL-4) favorece Cγ4 → <b>IgG4</b>, bloqueante y antiinflamatorio; solo también apoya IgG1."} };
+var SEGS=[["VDJ","vdj"],["Sμ · Cμ","mu"],["Sγ3 · Cγ3","g3"],["Sγ1 · Cγ1","g1"],["Sα1 · Cα1","a1"],["Sγ2 · Cγ2","g2"],["Sγ4 · Cγ4","g4"],["Sε · Cε","e"],["Sα2 · Cα2","a2"]];
+var ORDER=["mu","g3","g1","a1","g2","g4","e","a2"];
+var TARGETSEG={ "IgM":"mu","IgG3":"g3","IgG1":"g1","IgA":"a1","IgG4":"g4","IgE":"e" };
+function drawDNA(activeIso){
+ var html='<span class="seg vdj">VDJ (no cambia)</span> → ';
+ SEGS.slice(1).forEach(function(s){
+   var cls='seg';
+   if(activeIso){
+     var ai=ORDER.indexOf(TARGETSEG[activeIso]), ci=ORDER.indexOf(s[1]);
+     if(s[1]===TARGETSEG[activeIso]) cls+=' active';
+     else if(ci<ai && s[1]!=="mu") cls+=' cut';
+     else if(s[1]==="mu") cls+=' cut';
+   }
+   html+='<span class="'+cls+'">'+s[0]+'</span>';
+ });
+ document.getElementById('dnaView').innerHTML=html;
+}
+drawDNA(null);
+function setCase(i){
+ caseIdx=i; document.getElementById('caseText').textContent=CASES[i].txt;
+ document.getElementById('caseHint').textContent=CASES[i].hint;
+}
+setCase(0);
+document.getElementById('btnCase').addEventListener('click',function(){ setCase(Math.floor(Math.random()*CASES.length)); });
+var chips=document.getElementById('cytoChips');
+chips.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b)return; var c=b.dataset.c;
+ if(chosen[c]){delete chosen[c]; b.classList.remove('on');}
+ else{ if(Object.keys(chosen).length>=2){ document.getElementById('switchMsg').innerHTML="<b>Máximo 2 citocinas</b> a la vez en este modelo: deselecciona una."; return;} chosen[c]=true; b.classList.add('on'); }
+});
+document.getElementById('btnSwitch').addEventListener('click',function(){
+ var keys=Object.keys(chosen); var msg=document.getElementById('switchMsg');
+ if(keys.length===0){ msg.innerHTML="<b>Sin citocinas no hay instrucción:</b> la célula B se queda en <b>IgM</b> (e IgD). La transcripción germinal de ningún segmento C se abre, AID no tiene diana y no hay CSR — aunque la SHM sí puede continuar."; drawDNA("IgM"); highlightIso("IgM"); return; }
+ var main=keys[0];
+ // IL-4 + IL-10 => IgG4; IL-10 alone with il4 handled; priority logic
+ var iso;
+ if(chosen.il4 && chosen.il10) iso="IgG4";
+ else iso=MAP[main].iso;
+ drawDNA(iso); highlightIso(iso);
+ var need=CASES[caseIdx].need;
+ var ok=need.indexOf(iso)>=0;
+ msg.innerHTML=MAP[main].why+"<br><br>"+(ok?"✅ <b>¡Es el isotipo que el caso necesita!</b> Pide un nuevo caso y repite con otro patógeno.":"❌ <b>No es el isotipo óptimo para este caso</b> (se necesitaba "+need.join(" o ")+"). El anticuerpo funcionará, pero no con la herramienta adecuada: revisa el ambiente de citocinas.");
+});
+function highlightIso(iso){
+ document.querySelectorAll('#isoTable tr').forEach(function(tr){ tr.classList.toggle('hl', tr.dataset.iso===iso); });
+}
+
+/* ---------- Parte 4: destino ---------- */
+var rHelp=document.getElementById('rHelp');
+function updHelp(){
+ var h=+rHelp.value; document.getElementById('oHelp').textContent=h+'%';
+ var apo=Math.max(5,Math.round(78-h*0.72));
+ var out=Math.max(4,Math.round((h-18)*0.62));
+ if(h<18)out=4;
+ var rec=Math.max(2,100-apo-out);
+ document.getElementById('dApo').textContent=apo+'%';
+ document.getElementById('dRec').textContent=rec+'%';
+ document.getElementById('dOut').textContent=out+'%';
+ var m=document.getElementById('helpMsg');
+ if(h<30)m.innerHTML="<b>Ayuda escasa:</b> la mayoría de centrocitos no consigue CD40L/IL-21 suficiente y muere. El centro germinal se encoge: selección durísima, pocos productos.";
+ else if(h<68)m.innerHTML="<b>Equilibrio fisiológico:</b> mueren los peores, recicla una fracción útil para seguir mutando y sale una cosecha razonable de plasmáticas y memoria. Así se ve un centro germinal sano en la 2ª semana.";
+ else m.innerHTML="<b>Ayuda abundante:</b> casi todos reciben señal y salen como plasmáticas. Riesgo: baja la exigencia selectiva y pueden escapar clones de afinidad mediocre o autorreactivos — un mecanismo sospechado en autoinmunidad.";
+}
+rHelp.addEventListener('input',updHelp); updHelp();
+
+/* ---------- Quiz ---------- */
+var QUIZ=[
+ {q:"Un paciente no produce IgG ni IgA, acumula IgM y no forma centros germinales. Su CD40L es defectuoso. ¿Por qué falla también la hipermutación eficaz?",o:["Porque AID no se transcribe nunca","Porque sin diálogo con la Tfh no hay reacción germinal donde la SHM sea seleccionada","Porque la IgM bloquea a AID","Porque el defecto es solo de la cadena pesada"],c:1,f:"Es el hiper-IgM tipo 1: sin CD40–CD40L no se forma el centro germinal funcional; la SHM necesita ese microambiente y, sobre todo, la selección que lo acompaña. El defecto de AID (tipo 2) es distinto: ahí sí hay centros germinales, pero gigantes y sin SHM/CSR."},
+ {q:"Durante la reacción germinal, la afinidad media sube ~10–100 veces. ¿Qué combinación lo explica?",o:["Mutación dirigida al antígeno + mitosis rápida","SHM aleatoria en zona oscura + selección competitiva en zona clara, en ciclos repetidos","Cambio de clase repetido","Reordenamiento V(D)J secundario en médula ósea"],c:1,f:"La SHM es aleatoria (AID no 'sabe' qué mutación conviene); la ganancia viene de iterar mutación → competencia por antígeno de FDC y ayuda Tfh → reciclaje de los ganadores."},
+ {q:"Una Tfh secreta sobre todo IL-4 en un humano. El cambio de clase favorecido será principalmente a:",o:["IgA","IgG3","IgE (e IgG4)","IgM"],c:2,f:"En humano, IL-4 abre Cε y Cγ4: IgE (antihelmintos/alergia) e IgG4. Cuidado con el dato de ratón: ahí IL-4 favorece IgG1 — Janeway subraya la diferencia de especie."},
+ {q:"¿Qué estructura permite que la selección dure semanas?",o:["La médula ósea","La FDC, que retiene antígeno intacto como inmunocomplejos","El timo","Los macrófagos esplénicos"],c:1,f:"Las FDC retienen antígeno en inmunocomplejos vía CD21/CD35 durante semanas: son el 'escaparate' permanente contra el que los centrocitos prueban su BCR."},
+ {q:"Tras un refuerzo (booster) vacunal, la respuesta es más rápida y de mayor afinidad porque predominan:",o:["IgM de focos extrafoliculares","Células B de memoria y plasmáticas de vida larga generadas en la reacción germinal","Células B vírgenes nuevas","Anticuerpos maternos"],c:1,f:"Exactamente: los productos del centro germinal — memoria + plasmáticas de médula ósea — son la base celular de la respuesta secundaria y de la estrategia de refuerzos."}
+];
+var score=0, answered=0, box=document.getElementById('quizBox');
+QUIZ.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var html='<p>'+(qi+1)+'. '+item.q+'</p><div class="opts">';
+ item.o.forEach(function(o,oi){ html+='<button data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>'; });
+ html+='</div><div class="fb"></div>'; d.innerHTML=html; box.appendChild(d);
+});
+box.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b||b.disabled)return;
+ var qi=+b.dataset.q, oi=+b.dataset.o, item=QUIZ[qi];
+ var qdiv=b.closest('.q'); var fb=qdiv.querySelector('.fb');
+ qdiv.querySelectorAll('button').forEach(function(x){ x.disabled=true; if(+x.dataset.o===item.c)x.classList.add('good'); });
+ if(oi===item.c){ score++; b.classList.add('good'); }
+ else b.classList.add('bad');
+ fb.style.display='block'; fb.innerHTML=(oi===item.c?'✅ <b>Correcto.</b> ':'❌ <b>No.</b> ')+item.f;
+ answered++;
+ if(answered===QUIZ.length) document.getElementById('quizScore').textContent='Resultado: '+score+' / '+QUIZ.length+(score===QUIZ.length?' — Dominas la reacción germinal. 🏆':score>=3?' — Muy bien: repasa las explicaciones de las que fallaste.':' — Vuelve a las simulaciones de arriba y reintenta.');
+});
+
+resetClones();
+})();
+</script>
+</body>
+</html>
