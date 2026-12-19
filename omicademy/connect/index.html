@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Omicademy Connect — Clases de inglés</title>
+<meta name="description" content="Omicademy Connect: cursos de inglés médico, legal y general en vivo por Google Meet. Niveles A1 a C2 del MCER, grupos de hasta 5 personas o clases individuales."/>
+<style>
+:root{
+  --bg:#f6f2fc; --surface:#ffffff; --surface2:#efe8fb; --ink:#221536; --muted:#5f5480; --line:#ddd0f5;
+  --violet:#7C3AED; --violet-dark:#5b21b6; --violet-soft:#ede9fe; --violet-ink:#4c1d95;
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#150e26; --surface:#1f1535; --surface2:#291c47; --ink:#f1ebfd; --muted:#b3a6d9; --line:#3d2b63;
+    --violet:#a78bfa; --violet-dark:#c4b5fd; --violet-soft:#2c1e52; --violet-ink:#ddd0fe; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--violet)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,#7C3AED 0%,#5b21b6 55%,#4c1d95 100%);color:#fff;padding:64px 0 56px}
+header.hero .brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;opacity:.85}
+header.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:.35em 0 .3em;font-weight:800}
+header.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:640px;margin:0 0 28px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#5b21b6;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:1.02rem;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);margin-left:10px}
+.btn.violet{background:var(--violet);color:#fff}
+section{padding:52px 0 8px}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin:0 0 8px}
+.sub{color:var(--muted);max-width:680px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 6px;font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:.75rem;font-weight:700;background:var(--violet-soft);color:var(--violet-ink);border-radius:999px;padding:3px 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;font-size:.92rem}
+.fbtn.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.price{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:26px}
+.price.featured{border-color:var(--violet)}
+.price .amount{font-size:2rem;font-weight:800;color:var(--violet-dark)}
+.price ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--surface2);border-radius:var(--radius);padding:20px}
+.step .n{font-size:1.6rem;font-weight:800;color:var(--violet)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+details summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+.note{background:var(--violet-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+footer{padding:44px 0 60px;color:var(--muted);font-size:.9rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Omicademy Connect · Idiomas</div>
+    <h1>Aprende el inglés que tu profesión necesita</h1>
+    <p class="lead">Cursos de inglés médico, legal y general, en vivo por Google Meet, en tu nivel — del A1 al C2 — y con grupos pequeños para que sí practiques en cada clase.</p>
+    <a class="btn" href="https://calendar.app.google/kRQDVjPpUGBjqSEB8" target="_blank" rel="noopener">Reserva tu horario</a>
+    <a class="btn alt" href="#catalogo">Ver los cursos</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="niveles">
+    <h2>Tu nivel, tu ritmo</h2>
+    <p class="sub">Todos los cursos se imparten en los seis niveles del Marco Común Europeo (MCER). Elige el tuyo:</p>
+    <div class="grid">
+      <div class="card"><h3>Básico · A1–A2</h3><p>Construye tus bases: vocabulario esencial, frases de todos los días y la confianza para tus primeras conversaciones y textos en inglés.</p><div class="chips"><span class="chip">A1</span><span class="chip">A2</span></div></div>
+      <div class="card"><h3>Intermedio · B1–B2</h3><p>Gana fluidez real: discute casos, presenta ideas y comunícate con colegas y pacientes o clientes en contextos profesionales.</p><div class="chips"><span class="chip">B1</span><span class="chip">B2</span></div></div>
+      <div class="card"><h3>Avanzado · C1–C2</h3><p>Domina el registro profesional: argumenta, redacta y presenta en inglés con la precisión que tu carrera exige.</p><div class="chips"><span class="chip">C1</span><span class="chip">C2</span></div></div>
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <h2>Elige tu curso</h2>
+    <p class="sub">17 cursos para profesionales de la salud y del derecho, y para quien quiere dominar el inglés general. Cada curso dura un mes: 3 clases por semana, 12 sesiones en total.</p>
+    <div class="filters" role="group" aria-label="Filtrar por área">
+      <button class="fbtn on" data-area="all">Todos</button>
+      <button class="fbtn" data-area="medical">Medical English</button>
+      <button class="fbtn" data-area="legal">Legal English</button>
+      <button class="fbtn" data-area="general">General English</button>
+    </div>
+    <div class="grid" id="courses">
+      <div class="card" data-area="medical"><h3>Clinical Medicine</h3><p>El inglés de la práctica clínica: casos, evolución de pacientes y discusión médica.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Medical Terminology</h3><p>Domina los términos médicos en inglés: raíces, prefijos, sufijos y su uso correcto.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Physical Examination</h3><p>Describe y documenta la exploración física en inglés, sistema por sistema.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>English for Scientists in Biology</h3><p>Lee, escribe y presenta ciencia en inglés: artículos, métodos y resultados.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Symptoms and Diagnosis</h3><p>Interroga síntomas y razona diagnósticos en inglés, como en la práctica real.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Medical Interview and Consecutive Interpretation</h3><p>Conduce la entrevista médica en inglés e interpreta de forma consecutiva con precisión.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Basic Science Methods for Clinical Researchers</h3><p>El inglés de la investigación clínica: métodos, protocolos y comunicación científica.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>English for Urgent Care and Emergency Medicine</h3><p>Comunícate bajo presión: urgencias, triage y medicina de emergencias en inglés.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Pharmacology and Good Prescription</h3><p>Farmacología y buena prescripción en inglés: indicaciones, dosis y seguridad.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="medical"><h3>Labs and Procedures</h3><p>Interpreta estudios de laboratorio y describe procedimientos en inglés.</p><div class="chips"><span class="chip">Medical English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="legal"><h3>Health Law</h3><p>El inglés del derecho sanitario: regulación, responsabilidad y práctica médica legal.</p><div class="chips"><span class="chip">Legal English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="legal"><h3>Crimes and Criminal Law</h3><p>Vocabulario y argumentación del derecho penal en inglés.</p><div class="chips"><span class="chip">Legal English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="legal"><h3>Intellectual Property</h3><p>Propiedad intelectual en inglés: marcas, patentes y derechos de autor.</p><div class="chips"><span class="chip">Legal English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="legal"><h3>Common Law and Civil Law</h3><p>Compara los grandes sistemas jurídicos en inglés y aprende su terminología clave.</p><div class="chips"><span class="chip">Legal English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="legal"><h3>Introduction to Trials</h3><p>Tu primera inmersión en los juicios en inglés: etapas, roles y lenguaje de la sala.</p><div class="chips"><span class="chip">Legal English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="general"><h3>Inglés Intensivo</h3><p>Avance acelerado en inglés general: conversación, gramática y vocabulario en un solo curso.</p><div class="chips"><span class="chip">General English</span><span class="chip">A1–C2</span></div></div>
+      <div class="card" data-area="general"><h3>Material de Duolingo</h3><p>Refuerza tu ruta de Duolingo con clases en vivo: practica hablando lo que estudias en la app.</p><div class="chips"><span class="chip">General English</span><span class="chip">A1–C2</span></div></div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <h2>Precios claros, sin sorpresas</h2>
+    <p class="sub">Cada curso es mensual: 12 sesiones. Tú eliges cómo tomarlo y cómo pagarlo.</p>
+    <div class="price-grid">
+      <div class="price featured">
+        <h3>Grupal · hasta 5 personas</h3>
+        <div class="amount">$840 <small style="font-size:1rem">MXN por persona / mes</small></div>
+        <ul>
+          <li>$70 MXN por persona por clase de 1 hora</li>
+          <li>12 sesiones al mes, 3 por semana, por Google Meet</li>
+          <li>Pago único: $840 por persona</li>
+          <li>O en 2 pagos quincenales de $504 (total $1,008)</li>
+          <li>Arma tu grupo: tú registras los correos de todos y pagas el total; cada quien recibe su acceso</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Individual · solo para ti</h3>
+        <div class="amount">$1,200 <small style="font-size:1rem">MXN / mes</small></div>
+        <ul>
+          <li>$100 MXN por sesión individual de 45 minutos</li>
+          <li>12 sesiones al mes, 3 por semana, por Google Meet</li>
+          <li>Pago único: $1,200</li>
+          <li>O en 2 pagos quincenales de $720 (total $1,440)</li>
+          <li>Atención 100% personalizada a tu nivel y tus metas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <h2>Así de fácil empiezas</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Elige curso y nivel</h3><p>Escoge tu curso del catálogo y tu nivel del MCER, de A1 a C2.</p></div>
+      <div class="step"><div class="n">2</div><h3>Reserva tu horario</h3><p>Agenda tus sesiones en nuestra agenda de Google Calendar, en el horario que te quede mejor.</p></div>
+      <div class="step"><div class="n">3</div><h3>Recibe tu confirmación</h3><p>Te confirmamos tu reserva por correo y te compartimos tu acceso de Google Meet. ¡Y a aprender!</p></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn violet" href="https://calendar.app.google/kRQDVjPpUGBjqSEB8" target="_blank" rel="noopener">Ir a la agenda y reservar</a></p>
+    <div class="note">
+      <strong>¿Cómo se confirma tu reserva?</strong>
+      <p style="margin:8px 0 0">Al reservar en la agenda, tu lugar se confirma por correo electrónico desde <strong>danielsanchezandrade@ieee.org</strong>: en esa confirmación coordinamos contigo el pago de tu curso y te enviamos tu acceso a las sesiones de Google Meet. Si es curso grupal, en la confirmación te pedimos los correos de todas las personas de tu grupo para que cada quien reciba su acceso.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Qué niveles hay?</summary><p>Los seis niveles del Marco Común Europeo: A1 y A2 (Básico), B1 y B2 (Intermedio) y C1 y C2 (Avanzado). Todos los cursos del catálogo se imparten en todos los niveles.</p></details>
+    <details><summary>¿Cuánto dura un curso?</summary><p>Un mes: 3 clases por semana, 12 sesiones en total. Las clases grupales duran 1 hora y las sesiones individuales, 45 minutos.</p></details>
+    <details><summary>¿Dónde son las clases?</summary><p>En vivo, por Google Meet. Al confirmarse tu reserva recibes tu acceso por correo.</p></details>
+    <details><summary>¿Cómo reservo mi horario?</summary><p>Desde la agenda de Google Calendar de Omicademy Connect: eliges el horario que prefieras y tu reserva se confirma por correo desde danielsanchezandrade@ieee.org, donde también coordinamos tu pago.</p></details>
+    <details><summary>¿Cómo funciona el curso grupal?</summary><p>El grupo es de máximo 5 personas. Quien organiza el grupo registra los correos de todas las personas para que cada una reciba su acceso de Google Meet, y paga el total del grupo. El precio es por persona: $840 MXN al mes en pago único.</p></details>
+    <details><summary>¿Puedo pagar en dos partes?</summary><p>Sí. Puedes pagar en 2 pagos quincenales con un 20% adicional: grupal, 2 pagos de $504 MXN por persona (total $1,008); individual, 2 pagos de $720 MXN (total $1,440). Con el pago único te ahorras ese 20%.</p></details>
+    <details><summary>¿Solo hay clases de inglés?</summary><p>Sí. Omicademy Connect se especializa en inglés: médico, legal y general. Para otros cursos de la academia, visita la página principal de Omicademy.</p></details>
+    <details><summary>¿Necesito crear una cuenta?</summary><p>No. Todo se gestiona con tu correo: reservas en la agenda, recibes tu confirmación y tu acceso de Google Meet por correo electrónico.</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Omicademy Connect</strong> · La división de idiomas de Omicademy. <a href="/omicademy/inicio/">Conoce toda la academia →</a></p>
+    <p>Reservas: <a href="https://calendar.app.google/kRQDVjPpUGBjqSEB8" target="_blank" rel="noopener">agenda de Google Calendar</a> · Confirmaciones: danielsanchezandrade@ieee.org</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.fbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var a=b.getAttribute('data-area');
+    document.querySelectorAll('#courses .card').forEach(function(c){
+      c.classList.toggle('hidden', a!=='all' && c.getAttribute('data-area')!==a);
+    });
+  });
+});
+</script>
+</body>
+</html>

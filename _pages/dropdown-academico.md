@@ -15,4 +15,8 @@ children:
     permalink: /cv/
   - title: temáticas de posgrado (Omicademy)
     permalink: /omicademy/tematicas-posgrado/
+  - title: Omicademy
+    permalink: /omicademy/inicio/
+  - title: Omicademy Connect — clases de inglés
+    permalink: /omicademy/connect/
 ---

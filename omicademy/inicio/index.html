@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Omicademy — Página principal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --violet-950: #1b1035;
+        --violet-900: #241447;
+        --violet-800: #2e1a5e;
+        --violet-700: #4c1d95;
+        --violet-600: #6d28d9;
+        --violet-500: #7c3aed;
+        --violet-400: #a78bfa;
+        --violet-300: #c4b5fd;
+        --violet-200: #ddd6fe;
+        --violet-100: #ede9fe;
+        --violet-50:  #f5f3ff;
+        --ink: #1e1b2e;
+        --ink-soft: #4a4560;
+        --paper: #fbfaff;
+        --card: #ffffff;
+        --line: #e4def5;
+        --accent: #f59e0b;
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f1eefc;
+          --ink-soft: #b9b2d9;
+          --paper: #14092b;
+          --card: #201243;
+          --line: #3a2a6b;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Sora", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      a { color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem 1rem 4.5rem;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% -10%, rgba(167,139,250,.35), transparent 60%),
+          linear-gradient(180deg, var(--violet-950) 0%, var(--violet-900) 55%, var(--violet-800) 100%);
+        color: #fff;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(196,181,253,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(196,181,253,.07) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);
+        pointer-events: none;
+      }
+      .hero-inner { position: relative; z-index: 1; will-change: transform, opacity; }
+      .hero-eyebrow {
+        margin: 0 0 1.1rem;
+        font-size: clamp(.78rem, 2.4vw, .95rem);
+        font-weight: 600;
+        letter-spacing: .32em;
+        text-transform: uppercase;
+        color: var(--violet-300);
+      }
+      .wordmark {
+        margin: 0;
+        font-family: "Bricolage Grotesque", "Sora", sans-serif;
+        font-weight: 800;
+        font-size: clamp(3rem, 13.5vw, 12.5rem);
+        line-height: .95;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+        color: #fff;
+      }
+      .wordmark .ch {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(.55em) rotate(4deg);
+        filter: blur(10px);
+        animation: chIn .9s cubic-bezier(.2,.75,.25,1) forwards;
+        animation-delay: calc(var(--i) * 70ms + 120ms);
+      }
+      .wordmark .ch.dot { color: var(--accent); }
+      @keyframes chIn {
+        to { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+      }
+      .hero-tag {
+        margin: 1.6rem auto 0;
+        max-width: 38rem;
+        font-size: clamp(1rem, 2.6vw, 1.3rem);
+        line-height: 1.55;
+        color: var(--violet-200);
+        opacity: 0;
+        animation: fadeUp .8s ease .95s forwards;
+      }
+      .hero-tag strong { color: #fff; }
+      .hero-cta {
+        margin-top: 2.2rem;
+        display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center;
+        opacity: 0;
+        animation: fadeUp .8s ease 1.15s forwards;
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .btn {
+        display: inline-flex; align-items: center; gap: .5rem;
+        min-height: 48px;
+        padding: .8rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600; font-size: 1rem;
+        text-decoration: none;
+        transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-solid { background: #fff; color: var(--violet-800); }
+      .btn-solid:hover { background: var(--violet-100); }
+      .btn-ghost { border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
+      .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+      .scroll-cue {
+        position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+        z-index: 1;
+        display: flex; flex-direction: column; align-items: center; gap: .45rem;
+        color: var(--violet-300);
+        font-size: .72rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+        text-decoration: none; min-height: 44px; justify-content: flex-end;
+      }
+      .scroll-cue .arrow {
+        width: 22px; height: 22px;
+        border-right: 2.5px solid var(--violet-300);
+        border-bottom: 2.5px solid var(--violet-300);
+        transform: rotate(45deg);
+        animation: cueBounce 1.8s ease-in-out infinite;
+      }
+      @keyframes cueBounce {
+        0%, 100% { transform: rotate(45deg) translate(0,0); opacity: .55; }
+        50% { transform: rotate(45deg) translate(5px,5px); opacity: 1; }
+      }
+
+      /* ---------- MARQUEE ---------- */
+      .marquee {
+        background: var(--violet-950);
+        color: var(--violet-200);
+        overflow: hidden;
+        padding: .85rem 0;
+        border-top: 1px solid rgba(196,181,253,.18);
+      }
+      @media (prefers-color-scheme: dark) { .marquee { background: #0d0620; } }
+      .marquee-track {
+        display: flex; gap: 0; width: max-content;
+        animation: marquee 30s linear infinite;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 700; font-size: .95rem; letter-spacing: .18em; text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .marquee-track span { padding: 0 1.4rem; }
+      .marquee-track .star { color: var(--accent); padding: 0; }
+      @keyframes marquee { to { transform: translateX(-50%); } }
+
+      /* ---------- LAYOUT ---------- */
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+      section.block { padding: 4.5rem 0 1rem; }
+      .block-head { max-width: 44rem; }
+      .block-head h2 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.9rem, 5vw, 2.9rem);
+        line-height: 1.08;
+        margin: 0 0 .8rem;
+        letter-spacing: -0.01em;
+      }
+      .block-head p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+
+      .reveal { transform: translateY(34px); transition: transform .7s cubic-bezier(.2,.7,.25,1); }
+      .reveal.in { transform: none; }
+      .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; }
+      .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+
+      /* ---------- FEATURED CONNECT ---------- */
+      .connect-card {
+        margin-top: 2.4rem;
+        border-radius: 28px;
+        padding: clamp(1.8rem, 5vw, 3.2rem);
+        background: linear-gradient(135deg, var(--violet-700), var(--violet-600) 55%, #8b5cf6);
+        color: #fff;
+        display: grid; gap: 1.4rem;
+        position: relative; overflow: hidden;
+      }
+      .connect-card::before {
+        content: "Aa";
+        position: absolute; right: -.1em; top: -.32em;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(9rem, 26vw, 17rem);
+        color: rgba(255,255,255,.10);
+        line-height: 1; pointer-events: none;
+      }
+      .connect-card .tag {
+        align-self: start;
+        background: rgba(255,255,255,.16);
+        border: 1px solid rgba(255,255,255,.35);
+        padding: .35rem .85rem; border-radius: 999px;
+        font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      }
+      .connect-card h3 {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(1.8rem, 5.4vw, 3rem); line-height: 1.05; margin: 0;
+        max-width: 16ch; position: relative;
+      }
+      .connect-card p { margin: 0; max-width: 34rem; line-height: 1.65; color: var(--violet-100); position: relative; }
+      .connect-card .btn { position: relative; justify-self: start; background: #fff; color: var(--violet-800); }
+      .connect-card .btn:hover { background: var(--violet-100); }
+      .levels { display: flex; flex-wrap: wrap; gap: .5rem; position: relative; }
+      .levels span {
+        border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+        padding: .35rem .8rem; font-size: .85rem; font-weight: 500;
+      }
+
+      /* ---------- DIVISION GRID ---------- */
+      .level-group { margin-top: 3rem; }
+      .level-title {
+        display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+        margin: 0 0 1.1rem;
+      }
+      .level-title h3 {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.35rem; margin: 0;
+      }
+      .level-title .rule { flex: 1; height: 1px; background: var(--line); min-width: 40px; }
+      .level-title small { color: var(--ink-soft); font-size: .9rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.6rem 1.5rem 1.4rem;
+        text-decoration: none;
+        display: flex; flex-direction: column; gap: .6rem;
+        min-height: 44px;
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      }
+      .card:hover { transform: translateY(-5px); border-color: var(--violet-400); box-shadow: 0 18px 34px -20px rgba(76,29,149,.45); }
+      .card .glyph {
+        width: 52px; height: 52px; border-radius: 15px;
+        display: grid; place-items: center;
+        background: var(--violet-100); color: var(--violet-700);
+      }
+      @media (prefers-color-scheme: dark) { .card .glyph { background: #322061; color: var(--violet-300); } }
+      .card .glyph svg { width: 27px; height: 27px; }
+      .card h4 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.28rem; margin: .35rem 0 0; }
+      .card p { margin: 0; color: var(--ink-soft); line-height: 1.55; font-size: .95rem; flex: 1; }
+      .card .go { font-weight: 700; color: var(--violet-600); font-size: .95rem; }
+      @media (prefers-color-scheme: dark) { .card .go { color: var(--violet-300); } }
+      .card .go::after { content: " →"; }
+
+      /* ---------- DETAIL SECTIONS ---------- */
+      .detail {
+        margin-top: 3.2rem;
+        border-top: 1px solid var(--line);
+        padding-top: 3rem;
+        display: grid; gap: 1.2rem;
+      }
+      .detail:first-of-type { border-top: none; }
+      .detail .kicker {
+        font-size: .78rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+        color: var(--violet-600); margin: 0;
+      }
+      @media (prefers-color-scheme: dark) { .detail .kicker { color: var(--violet-300); } }
+      .detail h3 {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(1.6rem, 4.4vw, 2.3rem); margin: 0; line-height: 1.12;
+      }
+      .detail p.lead { margin: 0; color: var(--ink-soft); line-height: 1.7; max-width: 42rem; font-size: 1.02rem; }
+      .detail ul { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .55rem; max-width: 42rem; }
+      .detail li { display: flex; gap: .65rem; align-items: flex-start; line-height: 1.5; }
+      .detail li svg { flex: none; width: 20px; height: 20px; margin-top: .15rem; color: var(--violet-600); }
+      @media (prefers-color-scheme: dark) { .detail li svg { color: var(--violet-300); } }
+      .detail .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; }
+      .btn-violet { background: var(--violet-600); color: #fff; }
+      .btn-violet:hover { background: var(--violet-500); }
+      .btn-outline { border: 1.5px solid var(--violet-400); color: var(--violet-700); }
+      @media (prefers-color-scheme: dark) { .btn-outline { color: var(--violet-200); } }
+      .btn-outline:hover { background: var(--violet-100); }
+      @media (prefers-color-scheme: dark) { .btn-outline:hover { background: #2b1a56; } }
+
+      /* ---------- FINAL CTA / FOOTER ---------- */
+      .final {
+        margin: 5rem 0 0;
+        background: var(--violet-950);
+        color: #fff;
+        text-align: center;
+        padding: 4.5rem 1.25rem 5rem;
+      }
+      .final h2 {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(1.9rem, 6vw, 3.2rem); margin: 0 auto 1rem; max-width: 20ch; line-height: 1.1;
+      }
+      .final p { color: var(--violet-200); margin: 0 auto 2rem; max-width: 32rem; line-height: 1.6; }
+      footer {
+        background: var(--violet-950); color: var(--violet-300);
+        border-top: 1px solid rgba(196,181,253,.16);
+        padding: 1.6rem 1.25rem 2.2rem;
+        text-align: center; font-size: .88rem; line-height: 1.7;
+      }
+      footer a { color: var(--violet-200); text-underline-offset: 3px; display: inline-block; padding: .3rem .2rem; min-height: 36px; }
+      footer .fbrand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: #fff; letter-spacing: .04em; }
+
+      @media (max-width: 560px) {
+        .wordmark { font-size: 15.5vw; }
+        section.block { padding-top: 3.4rem; }
+        .hero-cta .btn { width: 100%; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .wordmark .ch { animation: none; opacity: 1; transform: none; filter: none; }
+        .hero-tag, .hero-cta { animation: none; opacity: 1; }
+        .scroll-cue .arrow { animation: none; }
+        .marquee-track { animation: none; }
+        .reveal { transform: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="hero">
+      <div class="hero-inner" id="heroInner">
+        <p class="hero-eyebrow">Tu academia, en un solo lugar</p>
+        <h1 class="wordmark" aria-label="Omicademy"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">m</span><span class="ch" style="--i:2">i</span><span class="ch" style="--i:3">c</span><span class="ch" style="--i:4">a</span><span class="ch" style="--i:5">d</span><span class="ch" style="--i:6">e</span><span class="ch" style="--i:7">m</span><span class="ch" style="--i:8">y</span><span class="ch dot" style="--i:9">.</span></h1>
+        <p class="hero-tag">Aprende idiomas, prepárate para la universidad, investiga, crece como profesional y forma a otros. <strong>Elige tu camino y empieza hoy.</strong></p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#divisiones">Explora las divisiones</a>
+          <a class="btn btn-ghost" href="/omicademy/connect/">Ir a Omicademy Connect</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#divisiones"><span>Desliza</span><span class="arrow" aria-hidden="true"></span></a>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Idiomas</span><span class="star">✦</span><span>Investigación</span><span class="star">✦</span><span>Ingreso a la universidad</span><span class="star">✦</span><span>Ciencia y tecnología</span><span class="star">✦</span><span>Niños y jóvenes</span><span class="star">✦</span><span>Formación docente</span><span class="star">✦</span>
+      </div>
+    </div>
+
+    <!-- ============ DIVISIONES ============ -->
+    <main>
+      <section class="block wrap" id="divisiones">
+        <div class="block-head reveal">
+          <h2>¿Qué quieres lograr?</h2>
+          <p>Toca la división que va contigo y descubre todo lo que puedes aprender. Hay un lugar para ti en cada etapa: desde la primaria hasta tu vida profesional.</p>
+        </div>
+
+        <!-- Connect destacado -->
+        <article class="connect-card reveal">
+          <span class="tag">División de idiomas</span>
+          <h3>Omicademy Connect</h3>
+          <p>Clases de inglés <strong>en vivo</strong>, en grupos reducidos o individuales, pensadas para tu profesión y tu ritmo: inglés médico, jurídico y general, con sesiones por Google Meet y un plan hecho a tu medida.</p>
+          <div class="levels" aria-label="Niveles disponibles">
+            <span>Básico · A1–A2</span><span>Intermedio · B1–B2</span><span>Avanzado · C1–C2</span>
+          </div>
+          <a class="btn" href="/omicademy/connect/">Quiero mis clases de inglés →</a>
+        </article>
+
+        <!-- Nivel superior -->
+        <div class="level-group">
+          <div class="level-title reveal">
+            <h3>Nivel superior</h3><span class="rule"></span><small>Universidad y vida profesional</small>
+          </div>
+          <div class="grid">
+            <a class="card reveal d1" href="#research">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></span>
+              <h4>Omicademy Research</h4>
+              <p>Investiga, publica y presenta tu trabajo con acompañamiento paso a paso, desde la idea hasta el congreso.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+            <a class="card reveal d2" href="#edu">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2"/><path d="M21.5 8.5V14"/></svg></span>
+              <h4>Omicademy Edu</h4>
+              <p>Cursos de posgrado y actualización profesional para que sigas creciendo en tu área, sin pausar tu vida.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+            <a class="card reveal d3" href="#omicademip">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 7.5 3.5c0 5.4-7.5 10-7.5 10Z"/><path d="M4 12h4l1.5-3 3 6 1.5-3H18"/></svg></span>
+              <h4>OmicadeMIP</h4>
+              <p>Tu preparación integral para el internado médico y las etapas clínicas que definen tu carrera en salud.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nivel medio superior -->
+        <div class="level-group">
+          <div class="level-title reveal">
+            <h3>Nivel medio superior</h3><span class="rule"></span><small>Preparatoria e ingreso a la universidad</small>
+          </div>
+          <div class="grid">
+            <a class="card reveal d1" href="#stem">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4" /><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(65 12 12)"/></svg></span>
+              <h4>Omicademy STEM</h4>
+              <p>Ciencia, tecnología, ingeniería y matemáticas con proyectos reales que te preparan para las carreras del futuro.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+            <a class="card reveal d2" href="#sociolex">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8.5 7.5h7"/></svg></span>
+              <h4>Omicademy SocioLex</h4>
+              <p>Prepárate para tu examen de ingreso (EXANI-II) y domina las ciencias sociales y el área jurídica desde la prepa.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nivel básico + transversales -->
+        <div class="level-group">
+          <div class="level-title reveal">
+            <h3>Nivel básico y formación para todos</h3><span class="rule"></span><small>Primaria, secundaria y docentes</small>
+          </div>
+          <div class="grid">
+            <a class="card reveal d1" href="#kids">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6c-4 0-7 2-7 2l7 4 7-4s-3-2-7-2Z"/><path d="M5 8v5c0 2 3.1 4 7 4s7-2 7-4V8"/><path d="M12 12v4"/></svg></span>
+              <h4>Omicademy Kids&amp;Teens</h4>
+              <p>Aprendizaje divertido y sólido para niños y adolescentes: bases fuertes hoy, confianza para mañana.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+            <a class="card reveal d2" href="#campus">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 4.5 2.5L10 13V8Z"/></svg></span>
+              <h4>Campus Omicademy</h4>
+              <p>Entrenamiento docente para que enseñes mejor: herramientas, estrategias y comunidad para tu aula.</p>
+              <span class="go">Descúbrelo</span>
+            </a>
+            <a class="card reveal d3" href="/omicademy/connect/">
+              <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M3.5 9h17M3.5 15h17"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></span>
+              <h4>Omicademy Connect</h4>
+              <p>La división de idiomas: inglés en vivo para profesionales de la salud, el derecho y para ti, en cualquier nivel.</p>
+              <span class="go">Ir a Connect</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DETALLES ============ -->
+      <section class="block wrap" id="detalles">
+
+        <article class="detail reveal" id="research">
+          <p class="kicker">Nivel superior</p>
+          <h3>Omicademy Research</h3>
+          <p class="lead">Tu idea puede convertirse en una publicación. Aquí recibes acompañamiento real para diseñar tu proyecto, analizar tus datos y comunicar tus resultados como lo hacen los profesionales.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mentoría para plantear tu pregunta y tu metodología</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Apoyo en redacción científica y preparación de carteles y ponencias</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ruta clara hacia congresos, revistas y convocatorias</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de Research</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="edu">
+          <p class="kicker">Nivel superior</p>
+          <h3>Omicademy Edu</h3>
+          <p class="lead">Seguir aprendiendo no debería esperar. Elige entre cientos de temas de posgrado y actualización en salud, derecho y más áreas, y avanza a tu ritmo con clases en vivo.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Temas de posgrado y actualización profesional</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Formato en vivo, pensado para agendas ocupadas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Aplica lo aprendido desde la primera sesión</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de Edu</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="omicademip">
+          <p class="kicker">Nivel superior · Salud</p>
+          <h3>OmicadeMIP</h3>
+          <p class="lead">El internado y la práctica clínica son el salto más importante de tu carrera. Prepárate con estructura, casos y acompañamiento para llegar seguro a cada rotación.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Preparación integral para el internado médico</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Repaso clínico orientado a la práctica real</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Recursos de estudio creados para médicos en formación</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de OmicadeMIP</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="stem">
+          <p class="kicker">Nivel medio superior</p>
+          <h3>Omicademy STEM</h3>
+          <p class="lead">La ciencia se aprende haciéndola. Experimenta, programa y resuelve problemas reales mientras construyes el perfil que las universidades y las carreras STEM buscan.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Matemáticas, física, química y biología sin miedo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Proyectos y retos que hacen tangible lo abstracto</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Base sólida para tu examen de ingreso y tu carrera</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de STEM</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="sociolex">
+          <p class="kicker">Nivel medio superior</p>
+          <h3>Omicademy SocioLex</h3>
+          <p class="lead">Tu lugar en la universidad se gana con preparación. Entrena con estrategia para el EXANI-II y fortalece las áreas sociales y jurídicas que te abrirán las puertas.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Curso de preparación para ingreso a la universidad (EXANI-II)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Simulacros y estrategias para el día del examen</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ciencias sociales y fundamentos de derecho, explicados con claridad</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de SocioLex</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="kids">
+          <p class="kicker">Nivel básico</p>
+          <h3>Omicademy Kids&amp;Teens</h3>
+          <p class="lead">Para tus hijos, aprender puede ser lo mejor del día. Clases dinámicas para primaria y secundaria que construyen bases académicas fuertes y amor por aprender.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Refuerzo escolar adaptado a su edad y su ritmo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hábitos de estudio que duran toda la vida</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Confianza para participar, preguntar y crear</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de Kids&amp;Teens</a>
+          </div>
+        </article>
+
+        <article class="detail reveal" id="campus">
+          <p class="kicker">Entrenamiento docente</p>
+          <h3>Campus Omicademy</h3>
+          <p class="lead">Enseñar también se entrena. Si eres docente, aquí encuentras formación práctica para diseñar mejores clases, evaluar con sentido y conectar con tus alumnos.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Estrategias didácticas aplicables desde tu próxima clase</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Herramientas digitales para el aula de hoy</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Comunidad de docentes que comparten lo que funciona</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Conoce más de Campus</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ FINAL ============ -->
+      <div class="final">
+        <h2>Tu próximo nivel empieza con un clic</h2>
+        <p>Sea cual sea tu meta — un idioma, un examen, una publicación o una mejor clase — en Omicademy encuentras el camino y la compañía para lograrla.</p>
+        <a class="btn btn-solid" href="/omicademy/connect/">Empezar con Omicademy Connect</a>
+      </div>
+    </main>
+
+    <footer>
+      <span class="fbrand">OMICADEMY</span><br />
+      Academia de idiomas, preparación universitaria, investigación y formación docente.<br />
+      <a href="https://danielsanchezandrade.me/projects/omicademy/" target="_blank" rel="noopener">Omicademy en danielsanchezandrade.me</a>
+    </footer>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Duplica la pista del marquee para el loop continuo
+        var track = document.getElementById("marqueeTrack");
+        if (track) track.innerHTML += track.innerHTML;
+
+        // Revelado al hacer scroll
+        var revealEls = document.querySelectorAll(".reveal");
+        if (reduce || !("IntersectionObserver" in window)) {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          revealEls.forEach(function (el) { io.observe(el); });
+        }
+
+        // Parallax del héroe: la palabra se encoge, se abre y se desvanece al bajar
+        var hero = document.getElementById("hero");
+        var inner = document.getElementById("heroInner");
+        if (!reduce && hero && inner) {
+          var ticking = false;
+          function update() {
+            ticking = false;
+            var h = hero.offsetHeight || window.innerHeight;
+            var p = Math.min(Math.max(window.scrollY / h, 0), 1);
+            var scale = 1 - p * 0.22;
+            inner.style.transform = "translateY(" + (p * -46) + "px) scale(" + scale + ")";
+            inner.style.opacity = String(1 - p * 0.75);
+            inner.style.letterSpacing = (p * 0.06) + "em";
+          }
+          window.addEventListener("scroll", function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+          }, { passive: true });
+          update();
+        }
+      })();
+    </script>
+  </body>
+</html>
