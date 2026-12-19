@@ -15,4 +15,6 @@ children:
     permalink: /cv/
   - title: temáticas de posgrado (Omicademy)
     permalink: /omicademy/tematicas-posgrado/
+  - title: Investigaciones Connectomics
+    permalink: /recomendaciones/investigaciones-connectomics/
 ---

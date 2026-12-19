@@ -37,3 +37,7 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 ## Radiómica — recursos gratuitos para mi tesis
 
 **[Tablero de Radiómica Gratis](/recomendaciones/radiomica-gratis/)**: tablero estilo Pinterest con 27 recursos gratuitos y verificados para hacer radiómica sin pagar: extracción de características, plataformas sin código, segmentación e inteligencia artificial, datasets públicos, cursos gratuitos y validación metodológica IBSI, cada recurso con la captura real de su sitio, su nivel y su uso para mi tesis.
+
+## Investigación en conectómica
+
+**[Investigaciones Connectomics](/recomendaciones/investigaciones-connectomics/)**: punto de partida de mi investigación para la Connectomics Research Competition 2026–2027 (ruta Synapse-Level Connectomics, en moscas): cinco fichas sobre *Drosophila* — déficit de atención, hiperactividad, sordera, trastornos refractivos de la visión y vías eferentes visuales — con su tabla comparativa, guía de datasets (FlyWire, Hemibrain, conectoma del lóbulo óptico y Male CNS), tres opciones de proyecto y una selección de 10 artículos de Aperture Neuro, la revista de OHBM, con orden de lectura sugerido.
