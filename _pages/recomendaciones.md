@@ -33,3 +33,7 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 ## Escalera Terapéutica
 
 **[Escalera Terapéutica](/recomendaciones/escalera-terapeutica/)**: referencia en español del orden de tratamientos por diagnóstico: para cada condición, qué va en 1ª línea, 2ª línea y 3ª línea, cuándo escalar, qué no hacer y cuáles son los criterios de referencia. Está basada en las Guías de Práctica Clínica de México, contrastadas con las guías internacionales vigentes. Ya incluye las primeras 10 fichas del Bloque B (crónicas): hipertensión arterial, diabetes mellitus tipo 1 y tipo 2, dislipidemia, hipotiroidismo, hipertiroidismo / enfermedad de Graves, sobrepeso y obesidad, insuficiencia cardiaca, fibrilación auricular y osteoporosis. *Estado: borrador en revisión.*
+
+## Radiómica — recursos gratuitos para mi tesis
+
+**[Tablero de Radiómica Gratis](/recomendaciones/radiomica-gratis/)**: tablero estilo Pinterest con 27 recursos gratuitos y verificados para hacer radiómica sin pagar: extracción de características, plataformas sin código, segmentación e inteligencia artificial, datasets públicos, cursos gratuitos y validación metodológica IBSI, cada recurso con la captura real de su sitio, su nivel y su uso para mi tesis.
