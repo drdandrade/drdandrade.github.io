@@ -21,18 +21,4 @@ children:
     permalink: /cursos/
   - title: recomendaciones
     permalink: /recomendaciones/
-  - title: material de estudio de medicina
-    permalink: /recomendaciones/material-medicina/
-  - title: material de estudio de derecho
-    permalink: /recomendaciones/material-derecho/
-  - title: aprende OCT — ruta
-    permalink: /recomendaciones/oct-ruta-duolingo/
-  - title: OCT clínico — atlas y casos
-    permalink: /recomendaciones/oct-atlas-casos/
-  - title: derecho sanitario y médico
-    permalink: /recomendaciones/derecho-sanitario-y-medico/
-  - title: juego CellGemma y CAR-T
-    permalink: /recomendaciones/cellgemma-car-t/
-  - title: escalera terapéutica
-    permalink: /recomendaciones/escalera-terapeutica/
 ---
