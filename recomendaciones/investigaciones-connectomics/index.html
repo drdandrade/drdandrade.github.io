@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Investigaciones Connectomics — Punto de partida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  :root{
+    --bg:#fbfcfe; --bg2:#eef2f7; --card:#ffffff; --ink:#14202e; --muted:#54687c; --line:#d7e0ea;
+    --teal:#0e6b6e; --teal-soft:#e2f1f0; --coral:#c94f2e; --coral-soft:#fbe9e2;
+    --amber:#9a6b12; --amber-soft:#f7ecd2; --violet:#5b4b9e; --violet-soft:#eae7f7;
+    --green:#2e6b34; --green-soft:#e4f0e2; --shadow:0 10px 28px rgba(20,32,46,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --bg2:#121d2a; --card:#152231; --ink:#e8eef5; --muted:#9db0c2; --line:#2a3b4f;
+      --teal:#4fc4c0; --teal-soft:#123231; --coral:#f08a68; --coral-soft:#3a2018;
+      --amber:#e0b45c; --amber-soft:#33290f; --violet:#b3a6ec; --violet-soft:#262048;
+      --green:#8fce97; --green-soft:#1c2f1e; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+  h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:600;letter-spacing:-.01em}
+  h2{font-size:clamp(1.55rem,4vw,2.15rem);font-weight:600}
+  h3{font-size:1.22rem;font-weight:600}
+  p{margin:.55em 0}
+  a{color:var(--teal);text-underline-offset:3px}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.82em}
+  em.gene{font-style:italic}
+
+  /* Hero */
+  .hero{padding:38px 0 8px}
+  .hero .lede{font-size:1.13rem;color:var(--muted);max-width:44em;margin-top:14px}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:22px;align-items:start;margin-top:8px}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+  .factbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .factbox h3{font-family:"Archivo",sans-serif;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .factbox ul{margin:0;padding-left:18px}
+  .factbox li{margin:5px 0;font-size:.95rem}
+
+  /* Toolbar */
+  .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);
+    padding:14px 0 10px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap}
+  .searchrow input[type="search"]{flex:1 1 260px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;
+    font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:2.25rem}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .noresult{display:none;background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}
+
+  /* Summary table */
+  section{margin-top:44px}
+  .sec-head{max-width:46em}
+  .sec-head p{color:var(--muted)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);margin-top:16px}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td strong{white-space:nowrap}
+
+  /* Fichas */
+  .ficha{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:26px 26px 20px;margin-top:22px;scroll-margin-top:130px}
+  @media (max-width:560px){.ficha{padding:20px 16px 14px}}
+  .ficha-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .num{font-family:"IBM Plex Mono",monospace;font-weight:500;background:var(--teal-soft);color:var(--teal);
+    border-radius:10px;padding:8px 11px;font-size:.95rem;line-height:1}
+  .ficha[data-tema="hiper"] .num{background:var(--coral-soft);color:var(--coral)}
+  .ficha[data-tema="sordera"] .num{background:var(--violet-soft);color:var(--violet)}
+  .ficha[data-tema="refract"] .num{background:var(--amber-soft);color:var(--amber)}
+  .ficha[data-tema="eferente"] .num{background:var(--green-soft);color:var(--green)}
+  .ficha h2{flex:1 1 260px}
+  .verdict{width:100%;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:.98rem}
+  .verdict b{color:var(--teal)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:10px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .cols h3,.full h3{font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+  .cols ul,.full ul,.full ol{margin:.3em 0;padding-left:20px}
+  .cols li,.full li{margin:5px 0}
+  .start{background:var(--bg2);border-radius:12px;padding:6px 16px 12px;margin-top:14px}
+  .start h3{font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+  .start ol{margin:.3em 0;padding-left:20px}
+  .start li{margin:6px 0}
+  .limit{font-size:.93rem;color:var(--muted);border-left:3px solid var(--amber);padding:2px 0 2px 12px;margin-top:14px}
+  .sources{margin-top:14px;font-size:.88rem;color:var(--muted)}
+  .sources summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0;min-height:2.25rem}
+  .sources ul{margin:.2em 0;padding-left:18px}
+  .sources li{margin:4px 0;overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--bg2);color:var(--muted)}
+  .genetable{min-width:0;font-size:.9rem}
+  .genetable td:first-child{white-space:normal}
+  /* Phone: wide tables become stacked rows instead of sideways scrollers */
+  @media (max-width:640px){
+    .tablewrap{overflow-x:visible}
+    .tablewrap table{min-width:0}
+    .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+    .tablewrap thead{display:none}
+    .tablewrap tr{padding:10px 4px;border-bottom:1px solid var(--line)}
+    .tablewrap tr:last-child{border-bottom:none}
+    .tablewrap td{border-bottom:none;padding:3px 14px}
+    .tablewrap td:first-child{padding-top:6px;font-size:1rem}
+  }
+
+  /* Diagram */
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-top:16px}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  .svg-box{fill:var(--bg2);stroke:var(--line)}
+  .svg-t{fill:var(--ink);font-family:"Archivo",sans-serif;font-weight:700}
+  .svg-s{fill:var(--muted);font-family:"Archivo",sans-serif}
+  .svg-arrow{stroke:var(--teal);stroke-width:2.4;fill:none;marker-end:url(#ah)}
+  .svg-arrow-fb{stroke:var(--coral);stroke-width:2.4;fill:none;stroke-dasharray:6 4;marker-end:url(#ah2)}
+
+  .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .idea h3{margin-bottom:4px}
+  .idea p{font-size:.94rem;color:var(--muted)}
+  .idea .rank{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--coral);font-weight:500}
+
+  /* Aperture Neuro */
+  .reading-order{background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+  .reading-order h3{font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+  .reading-order p{margin:.3em 0;font-size:.97rem}
+  .reading-order ol{margin:.4em 0 .2em;padding-left:20px}
+  .reading-order li{margin:4px 0}
+  .aperture-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:760px){.aperture-grid{grid-template-columns:1fr}}
+  .art{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .art-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .art-num{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:500;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .art-cat{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);text-align:right;line-height:1.3}
+  .art h3{font-size:1.08rem;line-height:1.25;margin-top:10px}
+  .art h3 a{color:var(--ink);text-decoration:none}
+  .art h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+  .art-meta{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+  .art p{font-size:.94rem;color:var(--ink);margin:.6em 0 0}
+  .art .why{font-size:.92rem;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+  .art .why b{color:var(--ink)}
+  .art-link{margin-top:auto;padding-top:12px;font-size:.9rem;font-weight:700}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Dónde partir: cinco temas en la mosca para pensar en conectómica</h1>
+        <p class="lede">Panorama de profundidad intermedia — no una revisión exhaustiva — sobre lo que ya se sabe en
+        <em>Drosophila melanogaster</em> de los temas que elegiste: déficit de atención, hiperactividad, sordera,
+        trastornos refractivos de la visión y las vías eferentes (de retroalimentación) de la visión. Cada ficha cierra con
+        preguntas concretas que sí se pueden atacar con un conectoma, que es justo el terreno de la ruta de moscas de la
+        2026–2027 Connectomics Research Competition.</p>
+        <p class="lede">Idea central que se repite en los cinco temas: la mosca no reproduce el diagnóstico humano, pero sí
+        reproduce <strong>piezas</strong> del problema — un gen, un canal, un tipo celular, un circuito — y esas piezas hoy se pueden
+        localizar célula por célula en FlyWire y en el conectoma del lóbulo óptico.</p>
+      </div>
+      <aside class="factbox" aria-label="Cómo usar esta página">
+        <h3>Cómo usarla</h3>
+        <ul>
+          <li><strong>Busca</strong> por gen, estructura o palabra clave (ej. «dopamina», «Johnston», «C2»).</li>
+          <li><strong>Filtra</strong> por tema con los botones de abajo.</li>
+          <li>Cada ficha trae: lo humano en breve, lo que hay en la mosca, genes clave, dónde mirar en el conectoma y 3 preguntas de partida.</li>
+          <li><strong>Nuevo:</strong> al final, <a href="#aperture">10 artículos de <em>Aperture Neuro</em></a> cruzados con tus áreas, con orden de lectura sugerido.</li>
+          <li>Esta página se irá actualizando conforme traigas nuevas preguntas.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="Buscar en las fichas… (gen, circuito, estructura)" aria-label="Buscar en las fichas">
+    </div>
+    <div class="chips" role="group" aria-label="Filtrar por tema">
+      <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="chip" data-filter="atencion" aria-pressed="false">Atención</button>
+      <button class="chip" data-filter="hiper" aria-pressed="false">Hiperactividad</button>
+      <button class="chip" data-filter="sordera" aria-pressed="false">Sordera</button>
+      <button class="chip" data-filter="refract" aria-pressed="false">Refractivos</button>
+      <button class="chip" data-filter="eferente" aria-pressed="false">Vías eferentes visuales</button>
+    </div>
+  </div>
+  <div class="noresult" id="noresult">Nada coincide con esa búsqueda en las fichas actuales. Prueba con un gen («DAT», «nanchung»), una estructura («lámina», «AMMC») o borra el filtro.</div>
+
+  <section id="mapa" data-searchable>
+    <div class="sec-head">
+      <h2>El mapa en una tabla</h2>
+      <p>Si solo tienes diez minutos, esta tabla es el panorama. La columna clave es la última: qué tan directamente se puede convertir cada tema en una pregunta de conectoma.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tema</th><th>Análogo en la mosca</th><th>Genes / piezas emblemáticas</th><th>¿Pregunta de conectoma?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Déficit de atención</strong></td><td>Atención visual selectiva medible: supresión de distractores, respuesta a novedad, oscilaciones de 20–30 Hz</td><td><em class="gene">dunce</em>, <em class="gene">rutabaga</em>, <em class="gene">radish</em>, dopamina en cuerpos fungiformes</td><td><strong>Sí, indirecta:</strong> circuitos de los cuerpos fungiformes y su modulación dopaminérgica</td></tr>
+          <tr><td><strong>2 · Hiperactividad</strong></td><td>Endofenotipo locomotor + pérdida de sueño, compartido por varios genes de TDAH y rescatable con metilfenidato</td><td><em class="gene">DAT</em> (<em class="gene">fumin</em>), <em class="gene">Cirl</em>/latrofilina, <em class="gene">Nf1</em></td><td><strong>Sí:</strong> ¿sobre qué circuitos actúa la dopamina extra? Mapeables en hemibrain / FlyWire</td></tr>
+          <tr><td><strong>3 · Sordera</strong></td><td>Órgano de Johnston (antena) → centro AMMC: el circuito auditivo más trazable de la mosca</td><td><em class="gene">nanchung</em>, <em class="gene">inactive</em>, <em class="gene">nompC</em>, <em class="gene">crinkled</em> (miosina VIIA / Usher 1B), <em class="gene">atonal</em></td><td><strong>Sí, la más directa:</strong> vía sensorial corta, subtipos A–E y proyecciones zonales ya descritas</td></tr>
+          <tr><td><strong>4 · Trastornos refractivos</strong></td><td>No hay equivalente real: el ojo compuesto no enfoca como el humano. Sí hay genética del crecimiento y patrón del ojo</td><td><em class="gene">eyeless</em>/Pax6, <em class="gene">Nipped-B</em>, pantalla de ojo rugoso (GMR)</td><td><strong>Débil como «refracción»;</strong> viable si se reformula como desarrollo y cableado retinotópico</td></tr>
+          <tr><td><strong>5 · Vías eferentes de la visión</strong></td><td>Retroalimentación centrífuga médula → lámina (C2, C3, Lawf1/2) + salida lóbulo óptico → cerebro central</td><td>Neuronas C2/C3 (GABAérgicas), Lawf1/Lawf2, neuronas de proyección visual</td><td><strong>Sí, muy fértil:</strong> el conectoma del lóbulo óptico (2025) permite cuantificar el feedback por columna</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 190" role="img" aria-label="Esquema del sistema visual de la mosca: ojo, lámina, médula, lóbulo y cerebro central, con retroalimentación de la médula a la lámina">
+        <defs>
+          <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0e6b6e"/></marker>
+          <marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#c94f2e"/></marker>
+        </defs>
+        <g font-size="15">
+          <rect class="svg-box" x="10" y="55" width="130" height="70" rx="10"/><text class="svg-t" x="75" y="86" text-anchor="middle">OJO</text><text class="svg-s" x="75" y="106" text-anchor="middle" font-size="12">~800 omatidios · R1–R8</text>
+          <rect class="svg-box" x="185" y="55" width="130" height="70" rx="10"/><text class="svg-t" x="250" y="86" text-anchor="middle">LÁMINA</text><text class="svg-s" x="250" y="106" text-anchor="middle" font-size="12">L1–L5 · cartuchos</text>
+          <rect class="svg-box" x="360" y="55" width="130" height="70" rx="10"/><text class="svg-t" x="425" y="86" text-anchor="middle">MÉDULA</text><text class="svg-s" x="425" y="106" text-anchor="middle" font-size="12">10 estratos · M1–M10</text>
+          <rect class="svg-box" x="535" y="55" width="150" height="70" rx="10"/><text class="svg-t" x="610" y="86" text-anchor="middle">LÓBULO + PLACA</text><text class="svg-s" x="610" y="106" text-anchor="middle" font-size="12">movimiento · forma · color</text>
+          <rect class="svg-box" x="730" y="55" width="160" height="70" rx="10"/><text class="svg-t" x="810" y="86" text-anchor="middle">CEREBRO CENTRAL</text><text class="svg-s" x="810" y="106" text-anchor="middle" font-size="12">cuerpos fungiformes…</text>
+          <path class="svg-arrow" d="M140,90 L183,90"/><path class="svg-arrow" d="M315,90 L358,90"/>
+          <path class="svg-arrow" d="M490,90 L533,90"/><path class="svg-arrow" d="M685,90 L728,90"/>
+          <path class="svg-arrow-fb" d="M425,130 C400,168 290,168 252,128"/>
+          <text class="svg-s" x="338" y="182" text-anchor="middle" font-size="12.5" fill="#c94f2e">retroalimentación centrífuga: C2 · C3 · Lawf1/2 (ficha 5)</text>
+        </g>
+      </svg>
+      <figcaption>Flujo visual de la mosca, de izquierda a derecha. La flecha punteada es la vía «hacia atrás» — el tema de la ficha 5 — que modula la primera estación de relevo antes de que la señal avance.</figcaption>
+    </figure>
+  </section>
+
+  <!-- FICHA 1 -->
+  <article class="ficha" id="ficha-atencion" data-tema="atencion" data-searchable>
+    <div class="ficha-top">
+      <span class="num">Ficha 01</span>
+      <h2>Déficit de atención: la mosca sí tiene «atención», pero se mide distinto</h2>
+      <p class="verdict"><b>En una línea:</b> no existe un «TDAH de mosca», pero sí procesos tipo-atención — elegir un estímulo y suprimir los demás — con genética (vía del AMPc) y un correlato oscilatorio, y eso basta para formular preguntas serias.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Lo humano, en breve</h3>
+        <p>En el TDAH fallan la atención sostenida y selectiva y el control inhibitorio. La hipótesis dominante involucra señalización dopaminérgica y noradrenérgica, y redes fronto-estriatales. Nada de eso tiene traducción anatómica directa en una mosca: la traducción útil es <strong>funcional</strong> (¿puede el animal sostener un foco y filtrar distractores?) y <strong>molecular</strong> (¿qué hacen los ortólogos de los genes asociados?).</p>
+        <h3>Cómo se mide la atención en una mosca</h3>
+        <ul>
+          <li><strong>Atención visual selectiva en vuelo estacionario:</strong> se presentan dos franjas simétricas y se registra a cuál «responde» la mosca con su torque de giro; un estímulo previo (cue) puede atraer o repeler ese foco de atención.</li>
+          <li><strong>Laberinto optomotor:</strong> moscas caminantes eligen giros ante rejillas en movimiento; puntajes anormalmente altos predicen defectos de supresión de estímulos competidores.</li>
+          <li><strong>Respuesta a la novedad visual y distracción</strong> ante estímulos competidores, en conducta y en registros de campo local.</li>
+          <li><strong>Fijación selectiva por saliencia</strong> en simulador de vuelo: elegir el objeto más saliente entre varios y sostener la fijación con ruido de fondo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hallazgos que importan</h3>
+        <ul>
+          <li>Los mutantes clásicos de memoria <em class="gene">dunce</em> (fosfodiesterasa de AMPc) y <em class="gene">rutabaga</em> (adenilil ciclasa) también fallan en atención visual: responden menos a la novedad y se distraen menos de lo normal — un defecto de <em>supresión</em>, no de visión.</li>
+          <li>El mutante <em class="gene">radish</em> muestra el patrón contrario en el tiempo: alternancias perceptuales más frecuentes y conducta más aleatoria, interpretado como un <strong>lapso de atención acortado</strong>; el metilfenidato normaliza parte del fenotipo.</li>
+          <li>Atención y memoria comparten sustrato: manipular la función sináptica en células de los <strong>cuerpos fungiformes</strong> modula una oscilación de campo local de <strong>20–30 Hz</strong> asociada a los efectos tipo-atención.</li>
+          <li>La <strong>dopamina en los lóbulos αβ de los cuerpos fungiformes</strong> (células Kenyon αβ posteriores) es necesaria y suficiente para mantener el efecto de un cue atencional después de que el cue desaparece.</li>
+          <li>Los cuerpos fungiformes aportan <strong>control de ganancia e inhibición</strong>: sin ellos, la fijación cae cuando baja el contraste o aparece un distractor (incluso olfativo).</li>
+        </ul>
+        <h3>Dónde mirar en el conectoma</h3>
+        <ul>
+          <li>Cuerpos fungiformes en <strong>hemibrain</strong> y <strong>FlyWire</strong>: células Kenyon αβ, sus neuronas dopaminérgicas de entrada (compartimentos PAM/PPL1) y neuronas de salida (MBON).</li>
+          <li>La pregunta conectómica natural no es «dónde está la atención», sino: <em>¿qué tan concentrada o distribuida está la modulación dopaminérgica sobre el circuito que sostiene un foco?</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="start">
+      <h3>Preguntas de partida para la competencia</h3>
+      <ol>
+        <li>En FlyWire/hemibrain, ¿las neuronas dopaminérgicas que inervan el lóbulo αβ contactan preferentemente a las células Kenyon αβ posteriores implicadas en el cueing? Cuantifica sinapsis por compartimento.</li>
+        <li>¿El circuito MBON de salida del compartimento αβ conecta con neuronas descendentes o premotoras que podrían ejecutar el «giro hacia lo atendido»? Traza la ruta de 2–3 sinapsis.</li>
+        <li>Compara la conectividad del circuito de atención visual con el de memoria olfativa dentro del mismo cuerpo fungiforme: ¿comparten neuronas de salida o solo la modulación?</li>
+      </ol>
+    </div>
+    <p class="limit"><strong>Límite honesto:</strong> «atención» en mosca es un análogo operativo (attention-like), no el síntoma clínico. Un proyecto fuerte lo declara así y defiende el análogo con el ensayo conductual que lo define.</p>
+    <details class="sources"><summary>Fuentes de esta ficha</summary><ul>
+      <li>van Swinderen et al. (2009), <i>Shared Visual Attention and Memory Systems in the Drosophila Brain</i>, PLoS ONE — <a href="https://Journals.Plos.org/plosone/article?id=10.1371/journal.pone.0005989">journals.plos.org/plosone/article?id=10.1371/journal.pone.0005989</a></li>
+      <li>Koenig, Wolf &amp; Heisenberg (2016), <i>Visual Attention in Flies — Dopamine in the Mushroom Bodies Mediates the After-Effect of Cueing</i>, PLoS ONE — <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0161412">journals.plos.org/plosone/article?id=10.1371/journal.pone.0161412</a></li>
+      <li>van Swinderen &amp; Brembs (2010), <i>Attention-Like Deficit and Hyperactivity in a Drosophila Memory Mutant</i> (<em class="gene">radish</em>), J Neurosci — <a href="https://www.jneurosci.org/content/30/3/1003.full.txt">jneurosci.org/content/30/3/1003</a></li>
+      <li>Wang et al. (2008), <i>Mushroom bodies modulate salience-based selective fixation behavior in Drosophila</i>, Eur J Neurosci — <a href="https://pubmed.ncbi.nlm.nih.gov/18364023/">pubmed.ncbi.nlm.nih.gov/18364023</a></li>
+    </ul></details>
+  </article>
+
+  <!-- FICHA 2 -->
+  <article class="ficha" id="ficha-hiper" data-tema="hiper" data-searchable>
+    <div class="ficha-top">
+      <span class="num">Ficha 02</span>
+      <h2>Hiperactividad: el endofenotipo mejor validado de la mosca</h2>
+      <p class="verdict"><b>En una línea:</b> si la ficha 1 era funcional, esta es genética y farmacológica: varios genes asociados a TDAH producen en la mosca la misma «firma» — hiperactividad sobre todo nocturna + sueño reducido — y el metilfenidato la atenúa.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>La pieza fundadora: <em class="gene">fumin</em></h3>
+        <p>El mutante <em class="gene">fumin</em> («insomne», en japonés) se encontró por su patrón de actividad casi continua. La lesión está en el gen del <strong>transportador de dopamina (DAT)</strong>, el ortólogo del humano <em class="gene">SLC6A3/DAT1</em> — y la diana de los psicoestimulantes. Sin recaptura, la dopamina persiste más en la sinapsis: la mosca está hiperactiva, duerme una fracción de lo normal, tiene el umbral de despertar bajísimo y, curiosamente, casi no muestra rebote de sueño tras privación.</p>
+        <h3>La firma compartida (2016)</h3>
+        <ul>
+          <li>Al bajar (knockdown pan-neuronal) tres genes distintos — <em class="gene">DAT</em>, <em class="gene">Cirl</em> (ortólogo de la latrofilina <em class="gene">LPHN3/ADGRL3</em>) y <em class="gene">Nf1</em> (neurofibromina; su pérdida causa neurofibromatosis tipo 1, con TDAH frecuente) — aparece la <strong>misma firma locomotora</strong>: hiperactividad y pérdida de sueño predominantes en la noche / oscuridad.</li>
+          <li>La firma <strong>no</strong> aparece en modelos control y se <strong>atenúa con metilfenidato</strong>: validación farmacológica cruzada con la clínica.</li>
+          <li>La dependencia de la luz encaja con que la luz suprime el efecto promotor de vigilia de la dopamina en la mosca.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Por qué esto es oro para conectómica</h3>
+        <ul>
+          <li>El fenotipo es de <strong>circuito</strong>, no de una neurona: dopamina elevada actuando sobre redes de vigilia y locomoción. El conectoma permite preguntar <em>dónde</em> converge esa señal.</li>
+          <li>En la mosca hay ~células dopaminérgicas identificables por grupo (PAM, PPL1, PAL, PPM…) con blancos conocidos en cuerpos fungiformes, complejo central y lóbulo óptico — todos anotados en FlyWire con predicción de neurotransmisor.</li>
+          <li><em class="gene">Nf1</em> añade un segundo mecanismo (vía Ras/AMPc) y un fenotipo extra descrito: acicalamiento excesivo al perder su función — útil para no reducir todo a «dopamina».</li>
+        </ul>
+        <h3>Genes clave</h3>
+        <table class="genetable"><tbody>
+          <tr><td><em class="gene">DAT</em></td><td>Transportador de dopamina · humano <em class="gene">SLC6A3</em> · mutante <em class="gene">fumin</em></td></tr>
+          <tr><td><em class="gene">Cirl</em></td><td>Receptor de adhesión · humano <em class="gene">ADGRL3 (LPHN3)</em></td></tr>
+          <tr><td><em class="gene">Nf1</em></td><td>Neurofibromina · humano <em class="gene">NF1</em></td></tr>
+          <tr><td><em class="gene">radish, dunce, rutabaga</em></td><td>Puente con la ficha 1: memoria/atención vía AMPc</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="start">
+      <h3>Preguntas de partida para la competencia</h3>
+      <ol>
+        <li>Mapa de convergencia: en hemibrain, ¿qué tipos neuronales reciben entrada simultánea de dos o más grupos dopaminérgicos distintos? Esos nodos son candidatos a «integradores de vigilia».</li>
+        <li>¿Las neuronas dopaminérgicas que modulan el complejo central (control locomotor) comparten blancos con las que modulan los cuerpos fungiformes (atención, ficha 1)? Un solo diagrama comparativo ya es un resultado presentable.</li>
+        <li>Usa la predicción de neurotransmisor de FlyWire para separar blancos excitatorios/inhibitorios de la dopamina y propón qué nodo explicaría mejor la hiperactividad <em>nocturna</em>.</li>
+      </ol>
+    </div>
+    <p class="limit"><strong>Límite honesto:</strong> hiperactividad + insomnio es un endofenotipo, no el TDAH completo (no modela impulsividad ni el componente atencional por sí solo; para eso está la ficha 1). Y el conectoma disponible es de moscas sanas: lo que se mapea es el circuito sobre el que actuaría la lesión, no un cerebro «con TDAH».</p>
+    <details class="sources"><summary>Fuentes de esta ficha</summary><ul>
+      <li>van der Voet, Harich, Franke &amp; Schenck (2016), <i>ADHD-associated dopamine transporter, latrophilin and neurofibromin share a dopamine-related locomotor signature in Drosophila</i>, Molecular Psychiatry — <a href="http://nature.com/articles/mp201555?code=5a2c5315-05e2-4583-b57e-537e95bd2319&error=cookies_not_supported">nature.com/articles/mp201555</a></li>
+      <li>Kume et al. (2005), <i>Dopamine Is a Regulator of Arousal in the Fruit Fly</i> (mutante <em class="gene">fumin</em>), J Neurosci — <a href="https://pubmed.ncbi.nlm.nih.gov/16093388/">pubmed.ncbi.nlm.nih.gov/16093388</a></li>
+      <li>Comentario (2020), <i>Small Flies Meet Big Data: Genetic Convergence of Neurodevelopmental Disorders Modeled in Drosophila</i>, Am J Psychiatry — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7537407/">pmc.ncbi.nlm.nih.gov/articles/PMC7537407</a></li>
+    </ul></details>
+  </article>
+
+  <!-- FICHA 3 -->
+  <article class="ficha" id="ficha-sordera" data-tema="sordera" data-searchable>
+    <div class="ficha-top">
+      <span class="num">Ficha 03</span>
+      <h2>Sordera: la antena es el oído, y su circuito es el más trazable de los cinco temas</h2>
+      <p class="verdict"><b>En una línea:</b> la mosca oye con la antena (órgano de Johnston), comparte con el oído interno de vertebrados factores de especificación y canales de mecanotransducción, e incluso reproduce una sordera sindrómica humana concreta: la del síndrome de Usher tipo 1B.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>La anatomía que hay que saber</h3>
+        <ul>
+          <li>El receptor es la <strong>arista</strong> antenal; su vibración rota el segmento a3 contra a2, donde vive el <strong>órgano de Johnston</strong>: ~200 unidades (escolopidios), cada una con neuronas ciliadas que convierten estiramiento en señal eléctrica.</li>
+          <li>Las neuronas del órgano se dividen en <strong>5 subgrupos (A–E)</strong> con trabajos distintos: A y B detectan <strong>vibración/sonido</strong> (incluido el canto de cortejo); C y E, <strong>deflexión estática</strong> (gravedad y viento); D responde a ambos.</li>
+          <li>Cada subgrupo proyecta a su <strong>zona homónima del AMMC</strong> (centro mecanosensorial y motor antenal), y de ahí neuronas de proyección (AMMC-B1, AMMC-A1/A2, la fibra gigante…) llevan la señal al protocerebro ventrolateral (ruta AMMC → IVLP → VLP), con una vía comisural que conecta ambos hemisferios.</li>
+        </ul>
+        <h3>Cómo se comprueba que una mosca está sorda</h3>
+        <p>Potenciales evocados por sonido registrados del nervio antenal: si el órgano no transduce, la respuesta desaparece aunque la antena se mueva. Es el ensayo que define a casi todos los mutantes de esta ficha.</p>
+      </div>
+      <div>
+        <h3>Genes de sordera, uno por mecanismo</h3>
+        <table class="genetable"><tbody>
+          <tr><td><em class="gene">atonal (ato)</em></td><td>Sin él no se forma el órgano de Johnston: sordera por <strong>ausencia del órgano</strong>. Su familia (Atoh1 en vertebrados) también especifica las células ciliadas del oído interno.</td></tr>
+          <tr><td><em class="gene">nanchung (nan)</em> + <em class="gene">inactive (iav)</em></td><td>Las dos subunidades del canal <strong>TRPV</strong> de las cilias: se necesitan mutuamente para localizarse; sin cualquiera, no hay potencial evocado. Sordera por <strong>fallo de transducción</strong>.</td></tr>
+          <tr><td><em class="gene">nompC</em></td><td>Canal TRPN mecanosensible; parte del mismo programa genético que sirve al tacto (bristles) y al oído.</td></tr>
+          <tr><td><em class="gene">beethoven (btv)</em>, <em class="gene">tilB</em></td><td>Defectos del <strong>axonema ciliar</strong> (dilatación ciliar): el cilio está, pero mal construido.</td></tr>
+          <tr><td><em class="gene">crinkled (ck)</em></td><td>Ortólogo de la <strong>miosina VIIA</strong> humana. Su pérdida desorganiza los escolopidios y produce <strong>sordera completa</strong>: es el modelo de mosca del <strong>síndrome de Usher 1B</strong> (sordera + disfunción vestibular + retinosis pigmentaria).</td></tr>
+          <tr><td><em class="gene">cut (ct)</em></td><td>Factor de transcripción: sin él, las unidades del órgano se diferencian mal y <strong>degeneran</strong>; la mosca adulta queda sorda.</td></tr>
+        </tbody></table>
+        <h3>Dónde mirar en el conectoma</h3>
+        <ul>
+          <li>El AMMC y las neuronas de Johnston están incluidos en <strong>FlyWire</strong> (cerebro completo) y en el <strong>male CNS</strong> de Janelia vía neuPrint: se puede seguir la ruta completa sonido → AMMC → protocerebro.</li>
+          <li>Es una vía <strong>corta y con estaciones contables</strong>: ideal como primer proyecto de trazado sináptico.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="start">
+      <h3>Preguntas de partida para la competencia</h3>
+      <ol>
+        <li>En FlyWire, reconstruye la ruta de las neuronas de Johnston de los subgrupos A/B hasta el protocerebro ventrolateral: ¿cuántas sinapsis hay hasta la primera neurona comisural (que cruza al otro hemisferio)?</li>
+        <li>Compara la conectividad descendente de la zona D del AMMC (neuronas AMMC D1, que bajan al tórax) con la de las zonas A/B: ¿el oído «de gravedad/viento» tiene una salida motora más directa que el oído «de sonido»?</li>
+        <li>Propón el experimento de validación: si <em class="gene">crinkled</em> desorganiza el escolopidio pero el conectoma (de una mosca sana) muestra el circuito intacto, ¿qué predicción conectómica harías sobre qué estación falla primero en la mosca sorda?</li>
+      </ol>
+    </div>
+    <p class="limit"><strong>Límite honesto:</strong> la mosca detecta sonido de campo cercano (vibración de partículas de aire) a corta distancia, no presión sonora a distancia como un mamífero. La homología fuerte está en la mecanotransducción y la genética, no en la acústica.</p>
+    <details class="sources"><summary>Fuentes de esta ficha</summary><ul>
+      <li>Eberl, Hardy &amp; Kernan (2000), <i>Genetically Similar Transduction Mechanisms for Touch and Hearing in Drosophila</i>, J Neurosci — <a href="https://www.jneurosci.org/content/20/16/5981?ijkey=8dec73806cdffe3565fbd6df6b2b6a07811b7536&keytype2=tf_ipsecsha">jneurosci.org/content/20/16/5981</a></li>
+      <li>Todi, Winterhoff &amp; Eberl (2005), <i>Myosin VIIA Defects, which Underlie the Usher 1B Syndrome in Humans, Lead to Deafness in Drosophila</i>, Curr Biol — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1808204/">pmc.ncbi.nlm.nih.gov/articles/PMC1808204</a></li>
+      <li>Gong et al. (2004), <i>Two Interdependent TRPV Channel Subunits, Inactive and Nanchung, Mediate Hearing in Drosophila</i>, J Neurosci — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6730075/">pmc.ncbi.nlm.nih.gov/articles/PMC6730075</a></li>
+      <li>Matsuo et al. (2014), <i>Identification of novel vibration- and deflection-sensitive neuronal subgroups in Johnston's organ</i>, Front Physiol — <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2014.00179/full">frontiersin.org/articles/10.3389/fphys.2014.00179</a></li>
+      <li>Lai et al. (2012), <i>Auditory circuit in the Drosophila brain</i>, PNAS — <a href="https://www.pnas.org/doi/full/10.1073/pnas.1117307109">pnas.org/doi/10.1073/pnas.1117307109</a></li>
+      <li>Ebacher et al. (2007), <i>cut Mutant Drosophila Auditory Organs Differentiate Abnormally and Degenerate</i>, Fly — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4309998/">pmc.ncbi.nlm.nih.gov/articles/PMC4309998</a></li>
+    </ul></details>
+  </article>
+
+  <!-- FICHA 4 -->
+  <article class="ficha" id="ficha-refract" data-tema="refract" data-searchable>
+    <div class="ficha-top">
+      <span class="num">Ficha 04</span>
+      <h2>Trastornos refractivos: el tema donde la mosca NO es el modelo — y cómo rescatarlo</h2>
+      <p class="verdict"><b>En una línea:</b> miopía, hipermetropía y astigmatismo nacen de la óptica de un ojo con córnea y cristalino que enfoca sobre una retina; el ojo compuesto de la mosca no enfoca así, no acomoda y no «crece de más» en el eje axial. No hay mutantes de miopía en <em>Drosophila</em>, y fingir lo contrario sería el error más fácil de cometer en la competencia.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Por qué no hay equivalente</h3>
+        <ul>
+          <li>Cada omatidio tiene su propia lente fija y muestrea ~un punto del campo visual (~800 «píxeles» en total): no existe una imagen enfocada única que pueda quedar «delante» o «detrás» de la retina.</li>
+          <li>El error refractivo humano depende de longitud axial, curvatura corneal y poder del cristalino — tres variables que la mosca no tiene.</li>
+          <li>La genética humana de la miopía (decenas de loci) apunta mucho a retina y crecimiento ocular; algunos genes tienen historia en la mosca, pero por su función en <em>desarrollo</em>, no en refracción: <em class="gene">PAX6</em> es el ortólogo de <em class="gene">eyeless</em>, el gen maestro que enciende todo el programa del ojo, y <em class="gene">NIPBL</em> es el ortólogo de <em class="gene">Nipped-B</em>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la mosca sí aporta (y es mucho)</h3>
+        <ul>
+          <li><strong>El ojo como pantalla genética:</strong> expresar genes humanos en el ojo de la mosca (sistema GMR-GAL4) y buscar ojos rugosos, pequeños o desorganizados es una técnica estándar; una pantalla de 802 genes humanos encontró 64 que alteran el desarrollo del ojo al sobreexpresarse.</li>
+          <li><strong>El cableado retinotópico:</strong> el problema «de fondo» que la refracción degrada en humanos — que cada punto del espacio visual llegue a su neurona correcta — en la mosca se estudia con precisión de una célula: los axones de R1–R6 terminan en la lámina y los de R7/R8 en la médula, preservando el mapa punto a punto.</li>
+          <li><strong>Degeneración retiniana:</strong> varios genes de enfermedad retiniana humana (incluida la retinosis pigmentaria del Usher de la ficha 3) sí tienen modelos de mosca con fenotipo medible (electrorretinograma, supervivencia de fotorreceptores).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="start">
+      <h3>Cómo reformularlo para la competencia (elige una)</h3>
+      <ol>
+        <li><strong>Versión desarrollo:</strong> «¿Qué tan exacto es el mapa retinotópico en el conectoma del lóbulo óptico?» — mide si cada columna de la médula recibe exactamente los R7/R8 que le corresponden y cuantifica los «errores de cableado». Es la pregunta análoga honesta a «qué pasa cuando la imagen no cae donde debe».</li>
+        <li><strong>Versión genética:</strong> toma 3–5 genes humanos de miopía alta con ortólogo en mosca y revisa en FlyBase dónde y cuándo se expresan en el ojo en desarrollo; propón cuál podría probarse con la pantalla de ojo rugoso.</li>
+        <li><strong>Versión puente:</strong> conecta con la ficha 3 vía Usher: un mismo síndrome humano da sordera <em>y</em> ceguera progresiva; la mosca modela ambas mitades (<em class="gene">crinkled</em> en oído; fotorreceptores en ojo).</li>
+      </ol>
+    </div>
+    <p class="limit"><strong>Límite honesto:</strong> si el proyecto necesita un modelo animal de refracción como tal, los modelos son vertebrados (pollo, cobayo, pez cebra, ratón con privación de forma). La mosca entra por genética del desarrollo y por cableado, no por óptica.</p>
+    <details class="sources"><summary>Fuentes de esta ficha</summary><ul>
+      <li>Li, Wang &amp; Yu (2011), <i>Epidemiology, genetics and treatments for myopia</i> (PAX6/eyeless y NIPBL/Nipped-B entre los genes discutidos), Int J Ophthalmol — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3340784/">pmc.ncbi.nlm.nih.gov/articles/PMC3340784</a></li>
+      <li>Pant et al. (2024), <i>A large-scale in vivo screen to investigate the roles of human genes in Drosophila melanogaster</i> (pantalla de ojo con 802 genes humanos), G3 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11457089/">pmc.ncbi.nlm.nih.gov/articles/PMC11457089</a></li>
+      <li>Apte &amp; Desplan (2016), <i>From The Eye To The Brain: Development Of The Drosophila Visual System</i>, Curr Top Dev Biol — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5174189/">pmc.ncbi.nlm.nih.gov/articles/PMC5174189</a></li>
+    </ul></details>
+  </article>
+
+  <!-- FICHA 5 -->
+  <article class="ficha" id="ficha-eferente" data-tema="eferente" data-searchable>
+    <div class="ficha-top">
+      <span class="num">Ficha 05</span>
+      <h2>Vías eferentes de la visión: la señal que viaja «hacia atrás» y la que sale hacia el resto del cerebro</h2>
+      <p class="verdict"><b>En una línea:</b> «eferente» en visión se puede leer de dos maneras, y en la mosca ambas existen y están bien descritas: (1) la retroalimentación centrífuga que baja de la médula a la lámina y modula la señal antes de que avance, y (2) la salida del lóbulo óptico hacia el cerebro central y las neuronas descendentes que convierten visión en conducta.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Lectura 1 · Retroalimentación centrífuga (médula → lámina)</h3>
+        <ul>
+          <li>La lámina tiene 12 clases neuronales; cuatro son de <strong>feedback</strong>: las centrífugas <strong>C2 y C3</strong> y las de campo amplio <strong>Lawf1 y Lawf2</strong>, todas con origen en la médula y terminales de vuelta en los cartuchos de la lámina.</li>
+          <li>C2 y C3 son en su mayoría <strong>presinápticas en la lámina</strong> y <strong>GABAérgicas</strong>: el feedback es, en buena parte, inhibitorio y de señal gradual (sin potenciales de acción rápidos).</li>
+          <li>También actúan dentro de la médula: L1 y L2 (las dos vías de movimiento) no se conectan directamente entre sí, pero <strong>ambas reciben entrada de C2 y C3</strong>.</li>
+          <li>Función demostrada: al silenciar o activar estas clases se altera la <strong>detección de movimiento direccional</strong>. Las hipótesis de trabajo son control de ganancia, adaptación e integración de columnas vecinas — es decir, el feedback decide cuánto caso hacerle a cada columna según el contexto.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lectura 2 · Salida del lóbulo óptico (eferente hacia el cerebro)</h3>
+        <ul>
+          <li>Del lóbulo óptico salen <strong>neuronas de proyección visual</strong> hacia el cerebro central (protocerebro posterior, cuerno lateral, complejo central y cuerpos fungiformes, entre otros): es la vía que lleva «lo ya computado» — movimiento, color, forma, luz polarizada — a los circuitos de decisión.</li>
+          <li>La cadena completa termina en <strong>neuronas descendentes</strong> que bajan al cordón nervioso ventral y ejecutan la conducta (giro, vuelo, escape — la fibra gigante es el ejemplo clásico de atajo sensorio-motor).</li>
+          <li>En FlyWire esta cadena es trazable de punta a punta: el artículo del conectoma completo demuestra precisamente cómo seguir el flujo desde entradas sensoriales hasta salidas motoras y descendentes, cruzando entre lóbulo óptico y cerebro central.</li>
+        </ul>
+        <h3>¿Cómo se «modifican» estas vías en los trastornos de las otras fichas?</h3>
+        <ul>
+          <li><strong>Atención (ficha 1):</strong> la atención <em>es</em>, en gran parte, modulación de arriba hacia abajo: la dopamina en cuerpos fungiformes y el control de ganancia son la versión de la mosca de «el cerebro le dice al sistema visual qué importa».</li>
+          <li><strong>Sordera (ficha 3):</strong> el análogo auditivo existe — el AMMC tiene neuronas locales y salidas descendentes directas al tórax (AMMC D1) — y sirve de espejo para comparar feedback entre sentidos.</li>
+          <li><strong>Refractivos (ficha 4):</strong> sin equivalente óptico; la conexión honesta es que una entrada degradada cambia qué tan útil es el feedback, pregunta formulable pero aún sin literatura directa en mosca.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="start">
+      <h3>Preguntas de partida para la competencia</h3>
+      <ol>
+        <li>Con el conectoma del lóbulo óptico (Janelia, 2025) o FlyWire: por columna de lámina, ¿cuántas sinapsis de feedback (C2, C3, Lawf) hay por cada sinapsis de avance (R1–R6 → L1–L5)? Ese cociente, mapeado por región del ojo, ya es una figura publicable a nivel de la competencia.</li>
+        <li>¿C2 y C3 contactan a los mismos blancos en lámina y en médula, o son dos feedbacks distintos con la misma célula? Compara sus listas de blancos en ambos neuropilos.</li>
+        <li>Traza una ruta completa visión → conducta: elige una neurona de proyección visual y síguela hasta una neurona descendente identificada; reporta número de estaciones y dónde se cruza con entrada dopaminérgica.</li>
+      </ol>
+    </div>
+    <p class="limit"><strong>Límite honesto:</strong> en mamíferos «eferente visual» suele referirse además a copias de eferencia y a la vía retina-recibe-del-cerebro (muy prominente en aves); en la mosca la retroalimentación bien caracterizada es intra-lóbulo óptico (médula→lámina), no cerebro→retina. Declara qué lectura estás usando.</p>
+    <details class="sources"><summary>Fuentes de esta ficha</summary><ul>
+      <li>Tuthill et al. (2013), <i>Contributions of the 12 neuron classes in the fly lamina to motion vision</i>, Neuron — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3806040/">pmc.ncbi.nlm.nih.gov/articles/PMC3806040</a></li>
+      <li>Takemura et al. (2008), <i>Synaptic circuits of the Drosophila optic lobe: the input terminals to the medulla</i>, J Comp Neurol — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2481516/">pmc.ncbi.nlm.nih.gov/articles/PMC2481516</a></li>
+      <li>Rivera-Alba et al. (2011), <i>Wiring economy and volume exclusion determine neuronal placement in the Drosophila brain</i> (cartucho de lámina y C2/C3 presinápticas), Curr Biol — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3244492/">pmc.ncbi.nlm.nih.gov/articles/PMC3244492</a></li>
+      <li>Kolodziejczyk et al. (2008), <i>Glutamate, GABA and Acetylcholine Signaling Components in the Lamina</i>, PLoS ONE — <a href="https://journals.plos.org/plosone/article/figures?id=10.1371/journal.pone.0002110">journals.plos.org/plosone/article?id=10.1371/journal.pone.0002110</a></li>
+      <li>Dorkenwald et al. (2024), <i>Neuronal wiring diagram of an adult brain</i> (FlyWire), Nature — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10327113/">ncbi.nlm.nih.gov/pmc/articles/PMC10327113</a></li>
+    </ul></details>
+  </article>
+
+  <section id="datos" data-searchable>
+    <div class="sec-head">
+      <h2>La caja de herramientas: qué conectoma usar para cada ficha</h2>
+      <p>Todos son datos abiertos. Para la ruta de moscas de la competencia, estos cuatro cubren las cinco fichas.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Dataset</th><th>Qué es</th><th>Sirve para</th></tr></thead>
+        <tbody>
+          <tr><td><strong>FlyWire (FAFB v783)</strong></td><td>Cerebro adulto completo de hembra: ~139,000 neuronas y millones de conexiones revisadas, con anotaciones de tipo celular y predicción de neurotransmisor. Se explora en Codex.</td><td>Fichas 1, 2, 3 y 5 — el único que trae lóbulo óptico <em>y</em> cerebro central en el mismo animal.</td></tr>
+          <tr><td><strong>Hemibrain (v1.2.1)</strong></td><td>Cerebro central parcial de hembra, ~25,000 neuronas trazadas; se consulta en neuPrint.</td><td>Fichas 1 y 2 — cuerpos fungiformes y complejo central con tipos celulares muy curados.</td></tr>
+          <tr><td><strong>Conectoma del lóbulo óptico (Janelia, 2025)</strong></td><td>Lóbulo óptico derecho de macho: ~50,000 neuronas (médula, lóbulo, placa lobular, parte de la lámina); en neuPrint.</td><td>Fichas 4 y 5 — la resolución fina del feedback C2/C3 y del mapa retinotópico.</td></tr>
+          <tr><td><strong>Male CNS (Janelia)</strong></td><td>Sistema nervioso central completo de macho, cerebro + cordón ventral.</td><td>Ficha 3 y lectura 2 de la ficha 5 — seguir la señal hasta neuronas descendentes y tórax.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:10px">Índice de descargas y versiones: Virtual Fly Brain, <a href="https://www.virtualflybrain.org/docs/data/download-connectomes/">virtualflybrain.org/docs/data/download-connectomes</a> — cita siempre la versión exacta del dataset que uses.</p>
+  </section>
+
+  <section id="ideas" data-searchable>
+    <div class="sec-head">
+      <h2>Si hubiera que elegir un solo proyecto…</h2>
+      <p>Ordenadas por relación esfuerzo/resultado para un primer proyecto de conectómica, según lo que muestran las fichas.</p>
+    </div>
+    <div class="ideas">
+      <div class="idea"><span class="rank">OPCIÓN A · LA MÁS SÓLIDA</span><h3>El cociente feedback/avance del ojo</h3><p>Ficha 5, pregunta 1: cuantificar en el conectoma del lóbulo óptico cuánta retroalimentación (C2/C3/Lawf) recibe cada columna frente a su entrada. Datos abiertos, pregunta cerrada, figura clara.</p></div>
+      <div class="idea"><span class="rank">OPCIÓN B · LA MÁS CLÍNICA</span><h3>Convergencia dopaminérgica de la hiperactividad</h3><p>Fichas 1+2: mapear en hemibrain dónde convergen las entradas dopaminérgicas sobre los circuitos de vigilia y atención, el sustrato anatómico de la firma de <em class="gene">DAT/Cirl/Nf1</em>.</p></div>
+      <div class="idea"><span class="rank">OPCIÓN C · LA MÁS ELEGANTE</span><h3>La ruta completa del oído</h3><p>Ficha 3: trazar sonido → Johnston (A/B) → AMMC → protocerebro → descendente, y compararla con la ruta de gravedad/viento (C/E). Corta, completa y con genética de sordera humana detrás (Usher 1B).</p></div>
+    </div>
+  </section>
+
+  <section id="aperture" data-searchable>
+    <div class="sec-head">
+      <h2>Aperture Neuro — 10 artículos para tus áreas de interés</h2>
+      <p>Selección de la revista <em>Aperture Neuro</em> cruzada con tus líneas registradas: conectómica y redes complejas, tus temas de <em>Drosophila</em> — atención/TDAH, audición y vías visuales —, neuropsiquiatría, neuroVIH e inmunología, bioinformática / deep learning, neuroética y derecho, y educación interactiva. Ordenados por relevancia para ti, no por fecha.</p>
+    </div>
+
+    <div class="reading-order">
+      <h3>Orden de lectura sugerido</h3>
+      <p>Si vas a empezar hoy, no los leas en el orden de la lista. Empieza por el lenguaje que usarás en la competencia y luego pasa a las herramientas:</p>
+      <ol>
+        <li><strong>1 · Conectoma funcional con teoría de grafos</strong> — el marco conceptual.</li>
+        <li><strong>3 · El lente entre especies</strong> — cómo justificar el salto mosca → humano.</li>
+        <li><strong>2 · BridgeBP</strong> — la herramienta práctica para matrices de conectividad comparables.</li>
+        <li>Después, elige por ficha: audición (4) si sigues la ficha 3, visión (5 y 6) si sigues las fichas 4–5, y cierra con neuroética (9) y educación (10) para tu perfil médico-legal y docente.</li>
+      </ol>
+    </div>
+
+    <div class="aperture-grid">
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">01</span><span class="art-cat">Conectómica pura<br>Tu tema central</span></div>
+        <h3><a href="https://apertureneuro.org/article/124565-development-of-the-whole-brain-functional-connectome-explored-via-graph-theory-analysis">Development of the whole-brain functional connectome explored via graph theory analysis</a></h3>
+        <p>Aplica teoría de grafos — nodos, aristas, modularidad, clustering, <em>small-world</em> — al conectoma funcional humano, y muestra cómo los hubs pasan de regiones sensoriales primarias a regiones de cognición superior durante el desarrollo.</p>
+        <p class="why"><b>Por qué te importa:</b> es justo el lenguaje de redes complejas que trabajas con el laboratorio de la Dra. Maribel. Léelo como vocabulario y método para tus fichas 1, 2 y 5.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/124565-development-of-the-whole-brain-functional-connectome-explored-via-graph-theory-analysis">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">02</span><span class="art-cat">Herramienta<br>Conectoma estructural</span></div>
+        <h3><a href="https://apertureneuro.org/article/165373-bridgebp-a-toolbox-for-bridging-brain-parcellations-and-standardizing-structural-connectivity-matrices">BridgeBP: A toolbox for bridging brain parcellations and standardizing structural connectivity matrices</a></h3>
+        <p class="art-meta">Zhang et al. · 2026;6 · DOI 10.52294/001c.165373</p>
+        <p>Convierte matrices de conectividad estructural de un atlas a más de 40 parcelaciones alternativas, para que los estudios de redes sean comparables y reproducibles.</p>
+        <p class="why"><b>Por qué te importa:</b> muy útil si vas a trabajar matrices de conectoma, en mosca o en humano — el problema de fondo es el mismo: sin parcelación común, no hay comparación válida.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/165373-bridgebp-a-toolbox-for-bridging-brain-parcellations-and-standardizing-structural-connectivity-matrices">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">03</span><span class="art-cat">Puente traslacional<br>Entre especies</span></div>
+        <h3><a href="https://apertureneuro.org/article/154764-expanding-the-cross-species-lens-rodents-in-focus">Expanding the cross-species lens: Rodents in focus</a></h3>
+        <p class="art-meta">Gini &amp; Gozzi · 2026;6 (SI 3) · DOI 10.52294/001c.154764</p>
+        <p>La neuroimagen funcional entre especies está pasando de nicho a tema emergente, y los roedores aportan un ecosistema que conecta nivel molecular, de circuito y de conducta.</p>
+        <p class="why"><b>Por qué te importa:</b> no es <em>Drosophila</em>, pero es el artículo de la revista que mejor justifica tu salto de la mosca al humano — úsalo para defender la lógica traslacional de tu proyecto.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/154764-expanding-the-cross-species-lens-rodents-in-focus">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">04</span><span class="art-cat">Audición y sordera<br>Ficha 03</span></div>
+        <h3><a href="https://apertureneuro.org/article/140461-the-nexpo-study-a-protocol-of-behavioural-physiological-and-neuroimaging-measures-to-assess-the-effects-of-noise-exposure-on-the-auditory-pathway">The NExpo Study: A protocol to assess the effects of noise exposure on the auditory pathway</a></h3>
+        <p>La exposición al ruido es la principal causa prevenible de pérdida auditiva en el mundo, con efectos en calidad de vida, aislamiento y riesgo de demencia. El protocolo estudia en 200 personas las consecuencias estructurales y funcionales en todo el sistema auditivo, periférico y central.</p>
+        <p class="why"><b>Por qué te importa:</b> es el espejo humano de tu ficha de sordera: misma vía — periferia → cerebro —, otra escala. Te sirve para conectar el órgano de Johnston con la clínica auditiva.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/140461-the-nexpo-study-a-protocol-of-behavioural-physiological-and-neuroimaging-measures-to-assess-the-effects-of-noise-exposure-on-the-auditory-pathway">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">05</span><span class="art-cat">Visión + deep learning<br>Dos áreas en una</span></div>
+        <h3><a href="https://apertureneuro.org/article/87545-img2fmri-a-python-package-for-predicting-group-level-fmri-responses-to-visual-stimuli-using-deep-neural-networks">img2fmri: a python package for predicting group-level fMRI responses to visual stimuli using deep neural networks</a></h3>
+        <p>Usa una red neuronal profunda para predecir respuestas de la corteza visual a imágenes, trabajando con regiones como EarlyVis, el complejo occipital lateral y las áreas de escenas OPA, RSC y PPA.</p>
+        <p class="why"><b>Por qué te importa:</b> te junta dos de tus áreas: deep learning y sistema visual. Es además un paquete de Python reutilizable, no solo un resultado.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/87545-img2fmri-a-python-package-for-predicting-group-level-fmri-responses-to-visual-stimuli-using-deep-neural-networks">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">06</span><span class="art-cat">Vías visuales<br>Fichas 04–05</span></div>
+        <h3><a href="https://apertureneuro.org/article/123922.pdf">Bilateral differences in structural connectivity of the afferent visual pathways of children with perinatal stroke</a></h3>
+        <p class="art-meta">Maiani et al. · 2024;4 · DOI 10.52294/001c.123922</p>
+        <p>Reconstruye con tractografía los tractos visuales aferentes, del quiasma óptico a la corteza visual primaria, y encuentra microestructura alterada en ambos hemisferios tras ictus perinatal.</p>
+        <p class="why"><b>Ojo honesto:</b> es vía <b>aferente</b>; tu tema en la mosca era la <b>eferente</b> (ficha 5). Es el vecino más cercano que tiene la revista, no el mismo tema — y esa distinción vale declararla.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/123922.pdf">Leer en Aperture Neuro (PDF) →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">07</span><span class="art-cat">Atención · TDAH<br>Neurodesarrollo</span></div>
+        <h3><a href="https://apertureneuro.org/article/151820-an-open-fully-processed-data-resource-for-studying-mood-and-sleep-variability-in-the-developing-brain">An open, fully-processed data resource for studying mood and sleep variability in the developing brain</a></h3>
+        <p>La inestabilidad afectiva aparece en TDAH, trastorno depresivo mayor, TEPT y trastorno límite, y sus bases del neurodesarrollo están poco estudiadas. Recurso de datos abiertos que combina neuroimagen, evaluación ecológica momentánea y actigrafía de sueño.</p>
+        <p class="why"><b>Por qué te importa:</b> conecta con tu tema de atención/hiperactividad (fichas 1–2) y con tu trabajo previo sobre depresión — y es un dataset abierto que podrías explorar directamente.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/151820-an-open-fully-processed-data-resource-for-studying-mood-and-sleep-variability-in-the-developing-brain">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">08</span><span class="art-cat">NeuroVIH<br>Inmunología + redes</span></div>
+        <h3><a href="https://apertureneuro.org/article/171294-triple-network-brain-dynamics-in-chronic-hiv-disease-associated-with-cognitive-deficits">Triple network brain dynamics in chronic HIV disease associated with cognitive deficits</a></h3>
+        <p class="art-meta">Jordan et al. · 2026;6 · DOI 10.52294/001c.171294</p>
+        <p>Las personas con VIH, aun con supresión viral, pasan menos tiempo en un estado de red integrado de control ejecutivo, y eso se propone como marcador sensible de vulnerabilidad cognitiva.</p>
+        <p class="why"><b>Por qué te importa:</b> es el cruce exacto de tres de tus áreas — inmunología, redes cerebrales y cognición — leído con dinámica de redes, no solo con lesiones.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/171294-triple-network-brain-dynamics-in-chronic-hiv-disease-associated-with-cognitive-deficits">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">09</span><span class="art-cat">Neuroética y derecho<br>Perfil médico-legal</span></div>
+        <h3><a href="https://apertureneuro.org/article/154315-open-sharing-of-data-at-a-canadian-neuroscience-institute">Open sharing of data at a Canadian neuroscience institute</a></h3>
+        <p class="art-meta">Addis et al. · 2026;6 (SI 1) · DOI 10.52294/001c.154315</p>
+        <p>Discute la ética de la neurociencia abierta: compartir datos es crucial, pero hay que equilibrarlo con privacidad, confidencialidad y consentimiento de los participantes. Dato fuerte: más del 98% de los participantes aceptó que sus datos se compartieran para usos futuros no especificados.</p>
+        <p class="why"><b>Por qué te importa:</b> es el artículo para tu doble perfil medicina–derecho: qué significa, en la práctica, que un conectoma humano sea un dato abierto.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/154315-open-sharing-of-data-at-a-canadian-neuroscience-institute">Leer en Aperture Neuro →</a></p>
+      </article>
+
+      <article class="art">
+        <div class="art-head"><span class="art-num">10</span><span class="art-cat">Educación interactiva<br>Lo que tú construyes</span></div>
+        <h3><a href="https://apertureneuro.org/article/160858-developing-an-interactive-neuroimaging-education-resource-with-neurodesk">Developing an interactive neuroimaging education resource with Neurodesk</a></h3>
+        <p class="art-meta">Dörig et al. · 2026;6 (SI 2)</p>
+        <p>NeurodeskEDU integra en notebooks interactivos de Jupyter el código, las visualizaciones, la narrativa y el acceso a datos abiertos, sin instalación local y de forma reproducible.</p>
+        <p class="why"><b>Por qué te importa:</b> es, en papel revisado por pares, la misma idea de tus apps interactivas de enseñanza — una referencia citable para lo que ya estás construyendo.</p>
+        <p class="art-link"><a href="https://apertureneuro.org/article/160858-developing-an-interactive-neuroimaging-education-resource-with-neurodesk">Leer en Aperture Neuro →</a></p>
+      </article>
+
+    </div>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:14px">Fuente de la selección: revista <em>Aperture Neuro</em> (apertureneuro.org). Los enlaces llevan al texto completo de cada artículo; los DOI se muestran cuando la revista los publica en la ficha del artículo.</p>
+  </section>
+
+  <footer>
+    <p><strong>Estado:</strong> 5 fichas (atención, hiperactividad, sordera, refractivos, vías eferentes visuales), compiladas el 17 de diciembre de 2026, más la sección de <em>Aperture Neuro</em> con 10 artículos seleccionados por tus áreas de interés, agregada el 18 de diciembre de 2026. Las siguientes preguntas que traigas se agregan como fichas nuevas y esta tabla se actualiza.</p>
+    <p>Contexto: ruta Synapse-Level Connectomics (Flies) de la 2026–2027 Connectomics Research Competition (Clematis Research Empowerment Hub); entrega final 1 de diciembre de 2027, 5:00 p. m. EST.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-searchable]'));
+  var fichas = Array.prototype.slice.call(document.querySelectorAll('.ficha'));
+  var noresult = document.getElementById('noresult');
+  var activeFilter = 'all';
+
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+  function apply(){
+    var term = norm(q.value.trim());
+    var anyVisible = false;
+    blocks.forEach(function(b){
+      var isFicha = b.classList.contains('ficha');
+      var matchFilter = !isFicha || activeFilter==='all' || b.getAttribute('data-tema')===activeFilter;
+      var matchText = !term || norm(b.textContent).indexOf(term) !== -1;
+      var show = matchFilter && matchText;
+      // When filtering by tema, keep non-ficha sections visible only if they match the text search
+      if(isFicha){ b.classList.toggle('hidden', !show); if(show) anyVisible = true; }
+      else { b.classList.toggle('hidden', term ? !matchText : false); }
+    });
+    var anyFicha = fichas.some(function(f){ return !f.classList.contains('hidden'); });
+    noresult.style.display = (term || activeFilter!=='all') && !anyFicha ? 'block' : 'none';
+  }
+
+  q.addEventListener('input', apply);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeFilter = c.getAttribute('data-filter');
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
