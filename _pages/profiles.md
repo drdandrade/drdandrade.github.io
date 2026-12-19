@@ -28,30 +28,24 @@ profiles:
       <p>Benemérita Universidad Autónoma de Puebla</p>
       <p>Cofundadora del capítulo IEEE EMBS BUAP</p>
   - align: left
-    content: about_tineo.md
-    more_info: >
-      <p>Licenciatura en Biomedicina</p>
-      <p>Benemérita Universidad Autónoma de Puebla</p>
-      <p>Cofundador del capítulo IEEE EMBS BUAP</p>
-  - align: right
-    content: about_enia.md
+    content: about_enya.md
     more_info: >
       <p>Licenciatura en Biomedicina</p>
       <p>Benemérita Universidad Autónoma de Puebla</p>
       <p>Cofundadora del capítulo IEEE EMBS BUAP</p>
-  - align: left
+  - align: right
     content: about_francisco.md
     more_info: >
       <p>Licenciatura en Biomedicina</p>
       <p>Benemérita Universidad Autónoma de Puebla</p>
       <p>Cofundador del capítulo IEEE EMBS BUAP</p>
-  - align: right
+  - align: left
     content: about_tonantzin.md
     more_info: >
       <p>Licenciatura en Biomedicina</p>
       <p>Benemérita Universidad Autónoma de Puebla</p>
       <p>Cofundadora del capítulo IEEE EMBS BUAP</p>
-  - align: left
+  - align: right
     content: about_julio.md
     more_info: >
       <p>Licenciatura en Biomedicina</p>
