@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Guía básica de bioinformática — Guías EUBL 2027 — Daniel Sanchez Andrade</title>
+<meta name="description" content="Guía básica de bioinformática en español del equipo USEP Medicine para la Ronda 1 de la European Bioinformatics League (EUBL) 2027: ADN y ARN, código genético, mutaciones, FASTA/FASTQ y Phred, alineamiento y BLAST, estadística y Python básicos, con chuleta final."/>
+<style>
+
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+/* ===== Guia basica de bioinformatica ===== */
+.guide h2{margin-top:2rem}
+.guide table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.95rem;display:block;overflow-x:auto}
+.guide th,.guide td{border:1px solid var(--sn-divider,rgba(128,128,128,.35));padding:.45rem .6rem;text-align:left;vertical-align:top}
+.guide pre{background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.3);padding:.7rem .9rem;overflow-x:auto;font-size:.88rem;line-height:1.5}
+.guide .flow{background:rgba(128,128,128,.12);text-align:center;font-weight:700;padding:.6rem}
+.guide .ej{background:rgba(221,132,51,.13);border-left:4px solid #dd8433;padding:.6rem .9rem;margin:.7rem 0}
+.guide .nota{background:rgba(77,125,140,.13);border-left:4px solid #4d7d8c;padding:.6rem .9rem;margin:.7rem 0}
+</style>
+
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f4;--ink:#14212b;--muted:#5a6b76;--line:#d8e0e5;--accent:#0b6fa4;--accent2:#7b2d8b;--warn-bg:#fff4d6;--warn-ink:#6b5310;--ok:#177245}
+@media (prefers-color-scheme: dark){:root{--bg:#10161b;--surface:#18222a;--surface2:#1f2c36;--ink:#e8eef2;--muted:#9db0bc;--line:#2c3d49;--accent:#4db2e8;--accent2:#c98ae0;--warn-bg:#3a2f10;--warn-ink:#f2d98c;--ok:#5ec98d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:930px;margin:0 auto;padding:0 15px 40px}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:2rem;line-height:1.2;margin:0 0 8px;font-weight:900}
+.hero .sub{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 16px;font-size:.95rem;margin:14px 0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+section h2{margin:0 0 10px;font-size:1.3rem}
+section h3{margin:18px 0 6px;font-size:1.05rem}
+p{margin:8px 0}
+ul{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-right:6px}
+.round{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}
+.round.r2{border-left-color:var(--accent2)}
+.round.r3{border-left-color:var(--ok)}
+.src{font-size:.85rem;color:var(--muted)}
+a{color:var(--accent)}
+.checklist{columns:2;column-gap:28px}
+@media (max-width:640px){.checklist{columns:1}}
+.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item sitenav-current" href="/guias-eubl/">guías EUBL 2027</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">Guías EUBL 2027 · Material de estudio del equipo USEP Medicine</p>
+    <h1>Guía básica de bioinformática</h1>
+    <p class="lead">Lo esencial para la Ronda 1 de la European Bioinformatics League (EUBL) 2027, en español y orientado a examen: moléculas, código genético, mutaciones, formatos de secuencia, alineamiento, BLAST, estadística mínima y Python mínimo, con ejemplos resueltos y una chuleta final de dos partes. Es material propio del equipo USEP Medicine (Daniel Sanchez Andrade y Lisseth Calva-Alonso), no material oficial de la liga. La misma guía existe como PDF imprimible A4 de 9 páginas.</p>
+    <p><a href="/guias-eubl/">&larr; Volver a las guías de la EUBL 2027</a></p>
+  </div>
+  <div class="guide">
+<section>
+<h2>1. ADN, ARN y el dogma central</h2>
+<p>Todo lo demas en bioinformatica son operaciones sobre estas moleculas, asi que esta es la base que mas preguntas sostiene.</p>
+<h3>Las piezas</h3>
+<ul>
+<li><strong>ADN:</strong> doble hebra antiparalela (una corre 5'&rarr;3' y la otra 3'&rarr;5'), azucar desoxirribosa, bases <strong>A, T, G, C</strong>. Pares: A=T (2 puentes de hidrogeno), G&equiv;C (3 puentes: por eso un ADN rico en GC es mas estable y funde a mayor temperatura).</li>
+<li><strong>ARN:</strong> una sola hebra, azucar ribosa, bases <strong>A, U, G, C</strong> (uracilo en lugar de timina). Tipos clave: ARNm (lleva el mensaje), ARNt (trae el aminoacido), ARNr (forma el ribosoma).</li>
+<li><strong>Nucleotido</strong> = base + azucar + fosfato. <strong>Nucleosido</strong> = base + azucar (sin fosfato). La hebra crece agregando nucleotidos al extremo 3'-OH: toda sintesis nueva es 5'&rarr;3'.</li>
+</ul>
+<h3>El dogma central</h3>
+<p class="flow">ADN &rarr; (transcripcion) &rarr; ARNm &rarr; (traduccion) &rarr; proteina</p>
+<ul>
+<li><strong>Replicacion:</strong> ADN &rarr; ADN. La ADN polimerasa necesita un cebador (primer) y solo avanza 5'&rarr;3'; la hebra retrasada se copia en fragmentos de Okazaki.</li>
+<li><strong>Transcripcion:</strong> se copia <em>una</em> hebra (la hebra molde o antisense, 3'&rarr;5') y el ARNm resultante es identico a la otra hebra (la codificante o sense), cambiando T por U. En eucariotas el pre-ARNm sufre <em>splicing</em> (fuera intrones, quedan exones), cap 5' y cola poli-A.</li>
+<li><strong>Traduccion:</strong> el ribosoma lee el ARNm en codones (tripletes) de 5' a 3', desde el codon de inicio hasta uno de paro.</li>
+<li>Excepcion clasica de examen: la <strong>transcriptasa inversa</strong> de los retrovirus copia ARN &rarr; ADN.</li>
+</ul>
+<div class="ej"><strong>Ejemplo rapido.</strong> Hebra codificante de ADN: 5'-ATG GCT TAA-3'. El ARNm es el mismo cambiando T por U: 5'-AUG GCU UAA-3'. La hebra molde es la complementaria: 3'-TAC CGA ATT-5'.</div>
+</section>
+<section>
+<h2>2. El codigo genetico y la tabla de codones</h2>
+<p>Un <strong>codon</strong> son 3 nucleotidos del ARNm que especifican un aminoacido (o el paro). Hay 4<sup>3</sup> = 64 codones para 20 aminoacidos: el codigo es <strong>degenerado</strong> (varios codones pueden dar el mismo aminoacido, casi siempre difieren en la tercera base, la posicion de <em>balanceo</em> o wobble).</p>
+<h3>Como se lee la tabla</h3>
+<ol>
+<li>Primera base del codon: el bloque (U, C, A o G).</li>
+<li>Segunda base: la columna dentro del bloque.</li>
+<li>Tercera base: la fila exacta.</li>
+</ol>
+<table class="codones">
+<tr><th>1.&ordf; \ 2.&ordf;</th><th>U</th><th>C</th><th>A</th><th>G</th></tr>
+<tr><th>U</th><td>UUU/UUC Phe (F)<br>UUA/UUG Leu (L)</td><td>UCx Ser (S)</td><td>UAU/UAC Tyr (Y)<br>UAA/UAG <strong>Stop</strong></td><td>UGU/UGC Cys (C)<br>UGA <strong>Stop</strong> &middot; UGG Trp (W)</td></tr>
+<tr><th>C</th><td>CUx Leu (L)</td><td>CCx Pro (P)</td><td>CAU/CAC His (H)<br>CAA/CAG Gln (Q)</td><td>CGx Arg (R)</td></tr>
+<tr><th>A</th><td>AUU/AUC/AUA Ile (I)<br><strong>AUG Met (M) = inicio</strong></td><td>ACx Thr (T)</td><td>AAU/AAC Asn (N)<br>AAA/AAG Lys (K)</td><td>AGU/AGC Ser (S)<br>AGA/AGG Arg (R)</td></tr>
+<tr><th>G</th><td>GUx Val (V)</td><td>GCx Ala (A)</td><td>GAU/GAC Asp (D)<br>GAA/GAG Glu (E)</td><td>GGx Gly (G)</td></tr>
+</table>
+<p class="nota">«x» = cualquier base en tercera posicion. Datos que resuelven preguntas por si solos: <strong>inicio = AUG</strong> (Met); <strong>paros = UAA, UAG, UGA</strong>; Met y Trp tienen un solo codon (AUG y UGG); Leu, Ser y Arg tienen 6 codones.</p>
+<div class="ej"><strong>Ejemplo.</strong> ARNm: 5'-AUG GCU UAC UAA-3' &rarr; Met - Ala - Tyr - Stop. La proteina tiene 3 aminoacidos: el codon de paro no aporta ninguno.</div>
+</section>
+<section>
+<h2>3. Mutaciones</h2>
+<p>Una mutacion es un cambio en la secuencia de ADN. En examen importa clasificarla por su <em>efecto en la proteina</em>.</p>
+<table>
+<tr><th>Tipo</th><th>Que cambia</th><th>Efecto tipico</th></tr>
+<tr><td><strong>Silenciosa</strong></td><td>Un nucleotido; el codon sigue dando el mismo aminoacido</td><td>Sin cambio en la proteina (posible por la degeneracion del codigo)</td></tr>
+<tr><td><strong>De sentido err&oacute;neo</strong> (missense)</td><td>Un nucleotido; cambia un aminoacido por otro</td><td>Variable: leve o grave segun el sitio (ej. anemia falciforme: GAG&rarr;GTG, Glu&rarr;Val)</td></tr>
+<tr><td><strong>Sin sentido</strong> (nonsense)</td><td>Un nucleotido crea un codon de paro prematuro</td><td>Proteina truncada, casi siempre no funcional</td></tr>
+<tr><td><strong>Insercion / delecion</strong> (indel)</td><td>Se agregan o quitan bases</td><td>Si el numero de bases <em>no</em> es multiplo de 3: <strong>corrimiento del marco de lectura</strong> (frameshift)</td></tr>
+<tr><td><strong>Frameshift</strong></td><td>Indel no multiplo de 3</td><td>Cambian <em>todos</em> los codones rio abajo y suele aparecer un paro prematuro: efecto grave</td></tr>
+</table>
+<div class="ej"><strong>Ejemplo con una sola secuencia.</strong> ADN codificante: ...AAA... (ARNm AAA = Lys).<br>
+AAA &rarr; AAG: ARNm AAG = Lys &rarr; <em>silenciosa</em>.<br>
+AAA &rarr; AAC: ARNm AAC = Asn &rarr; <em>missense</em>.<br>
+AAA &rarr; TAA: ARNm UAA = Stop &rarr; <em>nonsense</em>.<br>
+Borrar la primera A de ...AAA GGG CCC... mueve el marco: quedan ...AAG GGC CC..., y ya ningun codon es el original.</div>
+<p class="nota">Truco de opcion multiple: si el indel es de 3 bases (o multiplo de 3), se gana o se pierde un aminoacido completo pero el marco se conserva: no es frameshift.</p>
+</section>
+<section>
+<h2>4. Secuencias: formatos, calidad y operaciones basicas</h2>
+<h3>FASTA</h3>
+<pre>&gt;nombre_de_la_secuencia descripcion opcional
+ATGCGCATTTGCA
+ACGTACGTAC</pre>
+<p>La linea de encabezado empieza con <strong>&gt;</strong>. La secuencia puede ocupar varias lineas: al procesarla se concatenan. Es el formato de una secuencia ya limpia, sin calidades.</p>
+<h3>FASTQ</h3>
+<pre>@lectura_1
+ATGCGCAT
++
+IIIIIHII</pre>
+<p>Cuatro lineas por lectura: <strong>@</strong>identificador, secuencia, <strong>+</strong>, y la linea de <strong>calidades</strong> (un caracter por base, en ASCII). Es el formato crudo que entrega el secuenciador.</p>
+<h3>Calidad Phred</h3>
+<p class="flow">Q = -10 &middot; log<sub>10</sub>(P) &nbsp;&nbsp;&harr;&nbsp;&nbsp; P = 10<sup>-Q/10</sup></p>
+<p>P es la probabilidad de que esa base este mal leida. Valores para memorizar: <strong>Q10</strong> &rarr; P = 0.1 (90% de precision), <strong>Q20</strong> &rarr; P = 0.01 (99%), <strong>Q30</strong> &rarr; P = 0.001 (99.9%). Cada 10 puntos de Q, el error baja 10 veces. En la linea de calidades, caracteres ASCII mas altos = mayor Q.</p>
+<h3>Operaciones que salen en examen</h3>
+<ul>
+<li><strong>Contenido GC:</strong> (G + C) / longitud &times; 100. Ejemplo: ATGCGCAT tiene 4 GC de 8 bases &rarr; <strong>50%</strong>.</li>
+<li><strong>Complementaria:</strong> A&harr;T (A&harr;U en ARN), G&harr;C, manteniendo el orden.</li>
+<li><strong>Complementaria inversa</strong> (reverse complement): complementar <em>y</em> invertir el orden. Es la otra hebra leida 5'&rarr;3'. Ejemplo: 5'-ATGCCC-3' &rarr; complementaria TACGGG &rarr; invertida: <strong>5'-GGGCAT-3'</strong>.</li>
+<li><strong>Transcripcion:</strong> copiar la hebra codificante cambiando T por U (o complementar la molde, da lo mismo).</li>
+<li><strong>Longitud y conteo:</strong> contar caracteres de secuencia, no del encabezado; cuidado con saltos de linea y espacios.</li>
+</ul>
+</section>
+<section>
+<h2>5. Alineamiento de secuencias y BLAST</h2>
+<h3>Ideas base</h3>
+<ul>
+<li><strong>Identidad:</strong> porcentaje de posiciones con la misma base/aminoacido. <strong>Similitud</strong> (en proteinas): incluye sustituciones «parecidas» (ej. Leu por Ile), asi que similitud &ge; identidad siempre.</li>
+<li><strong>Homologia</strong> no es un porcentaje: dos secuencias son homologas o no lo son (comparten ancestro). Decir «80% de homologia» es un error clasico de examen.</li>
+<li>Ejemplo: 8 coincidencias en un alineamiento de 10 posiciones = <strong>80% de identidad</strong>.</li>
+</ul>
+<h3>Global contra local</h3>
+<table>
+<tr><th></th><th>Global - Needleman-Wunsch</th><th>Local - Smith-Waterman</th></tr>
+<tr><td><strong>Alinea</strong></td><td>Las dos secuencias completas, de extremo a extremo</td><td>Solo el tramo mas parecido de cada una</td></tr>
+<tr><td><strong>Sirve para</strong></td><td>Secuencias de longitud parecida y relacionadas en todo su largo (ej. la misma proteina en dos especies)</td><td>Buscar un dominio o motivo dentro de una secuencia larga</td></tr>
+<tr><td><strong>Puntaje</strong></td><td>Puede ser negativo; se reporta el mejor alineamiento completo</td><td>Nunca negativo: el mejor tramo local parte de cero</td></tr>
+</table>
+<p>Ambos usan <strong>programacion dinamica</strong>: una matriz donde cada celda guarda el mejor puntaje parcial, sumando premios por coincidencia y castigos por diferencia (<em>mismatch</em>) y por abrir/extender huecos (<em>gaps</em>). Un gap en el alineamiento representa un indel evolutivo.</p>
+<h3>Matrices de sustitucion (idea)</h3>
+<p>No todas las sustituciones «cuestan» igual. Las matrices <strong>PAM</strong> y <strong>BLOSUM</strong> dan un puntaje a cada cambio de aminoacido segun lo observado en proteinas reales: cambios frecuentes/conservativos (Leu&rarr;Ile) castigan poco; cambios raros (Trp&rarr;Ala) castigan mucho. PAM se construyo con proteinas muy parecidas (numeros altos = mas distancia evolutiva); BLOSUM con bloques conservados (BLOSUM62, la de uso general, viene de secuencias con &le;62% de identidad).</p>
+<h3>BLAST en una pagina</h3>
+<ol>
+<li><strong>Que hace:</strong> compara tu secuencia contra una base de datos enorme y devuelve los parecidos mas significativos, rapidisimo. No alinea todo contra todo: busca primero «palabras» cortas coincidentes (semillas), extiende solo donde hay semilla, y reporta los mejores alineamientos locales.</li>
+<li><strong>Variantes:</strong> BLASTN (ADN contra ADN), BLASTP (proteina contra proteina), BLASTX (ADN traducido contra proteinas), TBLASTN (proteina contra ADN traducido).</li>
+<li><strong>E-value:</strong> numero de resultados <em>igual de buenos que esperarias por puro azar</em> en una busqueda de ese tamano. <strong>Menor E-value = mas significativo.</strong> E = 1e-50 es evidencia fuertisima; E = 0.5 puede ser azar. Ojo: el E-value depende del tamano de la base de datos; el <em>bit score</em> no.</li>
+<li><strong>Lectura de un resultado:</strong> identidad alta + cobertura alta + E-value casi cero = homologo casi seguro. Identidad baja con E-value grande = ruido.</li>
+</ol>
+</section>
+<section>
+<h2>6. Estadistica minima para biologos</h2>
+<ul>
+<li><strong>Media:</strong> suma / n. Sensible a valores extremos. <strong>Mediana:</strong> el valor central ordenado; resistente a extremos. Ejemplo: [2, 4, 4, 10] &rarr; media = 5, mediana = 4. Si un dato raro dispara la media, la mediana describe mejor el centro.</li>
+<li><strong>Probabilidad basica:</strong> entre 0 y 1. Eventos independientes se multiplican (que dos bases seguidas sean G: 0.25 &times; 0.25 si cada base es equiprobable); eventos mutuamente excluyentes se suman.</li>
+<li><strong>Valor p:</strong> probabilidad de observar datos <em>tan extremos o mas</em> que los tuyos <strong>si la hipotesis nula fuera cierta</strong>. NO es la probabilidad de que la hipotesis nula sea verdadera, ni de que tu resultado sea «real». p &lt; 0.05 es el umbral convencional de «significativo», no una ley de la naturaleza.</li>
+<li><strong>Error tipo I:</strong> decir que hay efecto cuando no lo hay (falso positivo; su probabilidad es &alpha;). <strong>Error tipo II:</strong> no detectar un efecto que si existe (falso negativo).</li>
+<li><strong>Correlacion &ne; causalidad</strong>, y con miles de pruebas (ej. miles de genes) algunos p &lt; 0.05 salen por azar: por eso existen correcciones por comparaciones multiples.</li>
+</ul>
+</section>
+<section>
+<h2>7. Computacion basica para biologos (y Python)</h2>
+<h3>Conceptos</h3>
+<ul>
+<li><strong>Bit</strong> = 0 o 1. <strong>Byte</strong> = 8 bits. Un caracter de texto = 1 byte: una secuencia FASTA de 3,000 millones de bases (el genoma humano) ocupa ~3 GB en texto plano.</li>
+<li>Una <strong>cadena</strong> (string) es una secuencia de caracteres: una secuencia de ADN en codigo es literalmente un string, y se opera como tal.</li>
+<li>En Python los indices empiezan en <strong>0</strong>: <code>s[0]</code> es la primera base y <code>s[-1]</code> la ultima. Los cortes <code>s[1:4]</code> incluyen el indice 1 y excluyen el 4.</li>
+</ul>
+<h3>Recetas cortas</h3>
+<pre>seq = "ATGCGCAT"
+len(seq)                 # 8
+seq.count("G")           # 2
+
+# Contenido GC en porcentaje
+gc = (seq.count("G") + seq.count("C")) / len(seq) * 100   # 50.0
+
+# Complementaria inversa
+comp = {"A": "T", "T": "A", "G": "C", "C": "G"}
+revcomp = "".join(comp[b] for b in reversed(seq))
+
+# Transcripcion ADN -&gt; ARN
+rna = seq.replace("T", "U")</pre>
+<h3>Errores tipicos (salen en examen y en la practica)</h3>
+<ul>
+<li>Mezclar <strong>T y U</strong>: el ADN no lleva U y el ARN no lleva T.</li>
+<li>Olvidar que el encabezado FASTA (<code>&gt;...</code>) no es secuencia al contar bases.</li>
+<li>Dar la complementaria <em>sin invertir</em> cuando piden la complementaria inversa.</li>
+<li>Espacios y saltos de linea dentro de la secuencia al copiarla de un archivo.</li>
+<li>Mayusculas contra minusculas: algunos programas distinguen <code>acgt</code> (a veces = regiones enmascaradas) de <code>ACGT</code>.</li>
+<li>Confundir el marco de lectura: traducir empezando en la base equivocada cambia toda la proteina.</li>
+</ul>
+</section>
+<section>
+<h2>Chuleta final (1 de 2): formulas y numeros</h2>
+<table>
+<tr><th>Que</th><th>Formula / dato</th></tr>
+<tr><td>Contenido GC</td><td>(G + C) / longitud &times; 100</td></tr>
+<tr><td>Calidad Phred</td><td>Q = -10 log<sub>10</sub>(P) &middot; Q10 = 10% error &middot; Q20 = 1% &middot; Q30 = 0.1%</td></tr>
+<tr><td>Identidad</td><td>coincidencias / posiciones alineadas &times; 100</td></tr>
+<tr><td>Codones posibles</td><td>4<sup>3</sup> = 64 para 20 aminoacidos (codigo degenerado)</td></tr>
+<tr><td>Media / mediana</td><td>media = suma/n (sensible a extremos) &middot; mediana = valor central (resistente)</td></tr>
+<tr><td>Probabilidades</td><td>independientes: se multiplican &middot; excluyentes: se suman</td></tr>
+<tr><td>E-value de BLAST</td><td>esperados por azar; menor = mas significativo; depende del tamano de la base de datos</td></tr>
+<tr><td>Byte</td><td>8 bits; 1 caracter = 1 byte</td></tr>
+</table>
+<h3>Codones que no se negocian</h3>
+<ul>
+<li><strong>Inicio:</strong> AUG (Met). <strong>Paros:</strong> UAA, UAG, UGA.</li>
+<li><strong>Un solo codon:</strong> Met (AUG) y Trp (UGG). <strong>Seis codones:</strong> Leu, Ser, Arg.</li>
+<li>La tercera base es la que mas puede cambiar sin cambiar el aminoacido (wobble).</li>
+</ul>
+<h3>Pares y complementos</h3>
+<ul>
+<li>A=T con 2 puentes de H; G&equiv;C con 3 (mas GC = mas estable).</li>
+<li>Complementaria inversa: complementar A&harr;T, G&harr;C <em>y dar la vuelta</em> a la secuencia.</li>
+<li>Transcribir = hebra codificante con U en vez de T.</li>
+</ul>
+</section>
+<section>
+<h2>Chuleta final (2 de 2): trampas de examen</h2>
+<ul>
+<li><strong>«80% de homologia» no existe:</strong> homologia es si o no; lo que se mide en % es identidad o similitud.</li>
+<li><strong>Similitud &ge; identidad</strong> siempre (en proteinas).</li>
+<li><strong>Indel multiplo de 3 no es frameshift:</strong> se pierde/gana un aminoacido, el marco se conserva.</li>
+<li><strong>El codon de paro no cuenta</strong> como aminoacido de la proteina.</li>
+<li><strong>Valor p:</strong> es P(datos | hipotesis nula), no P(hipotesis nula | datos).</li>
+<li><strong>Global = Needleman-Wunsch; local = Smith-Waterman.</strong> BLAST es local y heuristico (semillas + extension).</li>
+<li><strong>E-value grande (ej. 0.5) = puede ser azar;</strong> E-value casi cero = significativo.</li>
+<li><strong>FASTA no trae calidades; FASTQ si</strong> (4 lineas por lectura).</li>
+<li><strong>La polimerasa solo sintetiza 5'&rarr;3'</strong> y necesita cebador.</li>
+<li><strong>Python indexa desde 0</strong> y el corte [a:b] excluye b.</li>
+</ul>
+<h3>Mini-autoexamen (respuestas al pie)</h3>
+<ol>
+<li>Traduce: ARNm 5'-AUG UUU GGC UAG-3'.</li>
+<li>Contenido GC de GATTACA.</li>
+<li>Complementaria inversa de 5'-AAATTT-3'.</li>
+<li>Una base con Q40, ¿que probabilidad de error tiene?</li>
+<li>Borrar 6 bases dentro de un exon, ¿es frameshift?</li>
+</ol>
+<p class="nota">Respuestas: 1) Met-Phe-Gly (UAG es paro). 2) 2 GC de 7 = 28.6%. 3) 5'-AAATTT-3' (es palindromica en este sentido: su complementaria inversa es ella misma). 4) P = 10<sup>-4</sup> = 0.01%. 5) No: 6 es multiplo de 3, se pierden 2 aminoacidos y el marco se conserva.</p>
+<p class="nota">Material de estudio propio del equipo USEP Medicine, elaborado para preparar la Ronda 1 de la EUBL 2027. No es material oficial de la liga.</p>
+</section>
+  </div>
+</main>
+
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
