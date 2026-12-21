@@ -23,4 +23,6 @@ children:
     permalink: /recomendaciones/
   - title: los 14 sellos del cáncer
     permalink: /recomendaciones/hallmarks-del-cancer/
+  - title: guías EUBL 2027
+    permalink: /guias-eubl/
 ---

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Guías de la European Bioinformatics League (EUBL) 2027 — Daniel Sanchez Andrade</title>
+<meta name="description" content="Guías en español de la European Bioinformatics League (EUBL) 2027: calendario, cómo funciona cada ronda, reglas de elegibilidad y conducta, premios y material de preparación del equipo USEP Medicine."/>
+<style>
+
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+</style>
+
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f4;--ink:#14212b;--muted:#5a6b76;--line:#d8e0e5;--accent:#0b6fa4;--accent2:#7b2d8b;--warn-bg:#fff4d6;--warn-ink:#6b5310;--ok:#177245}
+@media (prefers-color-scheme: dark){:root{--bg:#10161b;--surface:#18222a;--surface2:#1f2c36;--ink:#e8eef2;--muted:#9db0bc;--line:#2c3d49;--accent:#4db2e8;--accent2:#c98ae0;--warn-bg:#3a2f10;--warn-ink:#f2d98c;--ok:#5ec98d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:930px;margin:0 auto;padding:0 15px 40px}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:2rem;line-height:1.2;margin:0 0 8px;font-weight:900}
+.hero .sub{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 16px;font-size:.95rem;margin:14px 0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+section h2{margin:0 0 10px;font-size:1.3rem}
+section h3{margin:18px 0 6px;font-size:1.05rem}
+p{margin:8px 0}
+ul{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-right:6px}
+.round{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}
+.round.r2{border-left-color:var(--accent2)}
+.round.r3{border-left-color:var(--ok)}
+.src{font-size:.85rem;color:var(--muted)}
+a{color:var(--accent)}
+.checklist{columns:2;column-gap:28px}
+@media (max-width:640px){.checklist{columns:1}}
+.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item sitenav-current" href="/guias-eubl/">guías EUBL 2027</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Guías de la European Bioinformatics League (EUBL) 2027</h1>
+    <p class="sub">Todo lo oficial de la liga en un solo lugar y en español: qué es, calendario, cómo funciona cada ronda, reglas de elegibilidad y conducta, premios y el material de preparación del equipo USEP Medicine.</p>
+    <div class="note"><strong>Nota sobre el nombre:</strong> esta sección corresponde a la <strong>European Bioinformatics League</strong> (Liga Europea de Bioinformática), que es la competencia en la que están inscritos Daniel Sanchez Andrade y Lisseth Calva-Alonso como equipo <strong>USEP Medicine</strong>. No existe una liga llamada «European Biopharmaceutics League»; si te referías a otra competencia, avísame y la corrijo.</div>
+  </div>
+
+  <section id="que-es">
+    <h2>¿Qué es la EUBL?</h2>
+    <p>La European Bioinformatics League (EUBL) es una competencia por equipos que pone a prueba los conocimientos y habilidades en <strong>bioinformática y biología computacional</strong> de estudiantes de educación superior. Nace de la Liga Portuguesa de Bioinformática (que se celebra desde 2022) y esta, a su vez, se inspiró en la Liga Brasileira de Bioinformática.</p>
+    <h3>Objetivos oficiales</h3>
+    <ul>
+      <li>Fomentar el aprendizaje de la bioinformática a través de la competencia.</li>
+      <li>Reunir a la comunidad europea de bioinformática y biología computacional, y fomentar la colaboración entre participantes.</li>
+      <li>Impulsar la organización de más competencias de bioinformática, a nivel nacional e internacional.</li>
+    </ul>
+    <p class="src">Fuente: <a href="https://eubl.org/rules/" target="_blank" rel="noopener">Reglas oficiales de la EUBL, apartados 1 y 2</a>.</p>
+  </section>
+
+  <section id="calendario">
+    <h2>Calendario de la edición 2027</h2>
+    <table>
+      <tr><th>Etapa</th><th>Fecha oficial</th><th>En hora de Puebla</th><th>Qué es</th></tr>
+      <tr><td>Registro</td><td>16 de noviembre – 17 de diciembre de 2026 (cerrado)</td><td>—</td><td>Registro en línea de equipos de dos personas.</td></tr>
+      <tr><td>Ronda 1 · Questions</td><td>21 de diciembre de 2026, 00:00–23:59 UTC</td><td>Domingo 20 de diciembre, 18:00 → lunes 21, 17:59</td><td>Cuestionario en línea de biología, ciencias de la computación y bioinformática. Los equipos que alcanzan el umbral avanzan.</td></tr>
+      <tr><td>Ronda 2 · Capture the flag</td><td>15–17 de febrero de 2027</td><td>En línea</td><td>Retos prácticos de biología computacional; cada reto esconde una «flag» que hay que encontrar y enviar. Los mejores equipos avanzan.</td></tr>
+      <tr><td>Ronda 3 · Hackathon (final)</td><td>21 de abril de 2027</td><td>Presencial en Braga, Portugal</td><td>Los finalistas desarrollan un proyecto definido por los organizadores y lo presentan en persona en los Bioinformatics Open Days 2027, en la Universidad de Minho, Braga.</td></tr>
+    </table>
+    <h3>Publicación de resultados</h3>
+    <ul>
+      <li>Ronda 1: resultados a más tardar el <strong>8 de enero de 2027</strong>.</li>
+      <li>Ronda 2: resultados a más tardar el <strong>26 de febrero de 2027</strong>.</li>
+      <li>Ronda 3: resultados después de que termine la ronda.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://eubl.org/" target="_blank" rel="noopener">eubl.org</a> y <a href="https://eubl.org/editions/2027/" target="_blank" rel="noopener">Edición 2027</a>.</p>
+  </section>
+
+  <section id="rondas">
+    <h2>Guía ronda por ronda: cómo funciona cada una</h2>
+
+    <div class="round">
+      <h3>Ronda 1 · Questions (preguntas)</h3>
+      <ul>
+        <li>Se realiza <strong>en línea</strong>, en fecha y hora fijas, y es <strong>eliminatoria</strong>.</li>
+        <li>Consiste en preguntas de <strong>opción múltiple</strong> sobre biología, ciencias de la computación y bioinformática. El número de preguntas y la duración están <em>por confirmar</em> en las reglas oficiales.</li>
+        <li>Cada respuesta correcta vale <strong>1 punto</strong>.</li>
+        <li>El criterio de clasificación (un umbral por área o un número fijo de equipos) está <em>por confirmar</em>. En caso de empate, decide la <strong>hora de envío</strong>.</li>
+        <li>Los puntajes se publican dentro de los <strong>7 días</strong> siguientes al cierre de la ronda.</li>
+      </ul>
+    </div>
+
+    <div class="round r2">
+      <h3>Ronda 2 · Capture the flag (captura la bandera)</h3>
+      <ul>
+        <li>Se realiza <strong>en línea</strong>, en la plataforma de la competencia, durante un periodo fijo, y es <strong>eliminatoria</strong>.</li>
+        <li>Consiste en retos de <strong>biología computacional</strong>: cada reto produce una «flag» que el equipo envía en la plataforma.</li>
+        <li>El puntaje de cada reto viene indicado en sus instrucciones; el esquema de puntuación (fijo o decreciente según el número de equipos que lo resuelven) está <em>por confirmar</em>.</li>
+        <li>En caso de empate, decide la hora de la <strong>última entrega válida</strong>.</li>
+        <li>Los puntajes se publican dentro de los 7 días siguientes. Los equipos europeos elegibles mejor clasificados pasan a la final (el número exacto está <em>por confirmar</em>).</li>
+        <li><strong>Todo equipo que complete esta ronda y obtenga un lugar en el ranking recibe un certificado oficial de la EUBL</strong> con su logro y su posición.</li>
+      </ul>
+    </div>
+
+    <div class="round r3">
+      <h3>Ronda 3 · Hackathon (final presencial)</h3>
+      <ul>
+        <li>Los finalistas desarrollan un <strong>proyecto definido por el comité organizador</strong>.</li>
+        <li>Los equipos presentan su proyecto <strong>en persona</strong> en los Bioinformatics Open Days 2027, en el campus de la Universidad de Minho en Braga. El formato y la duración de las presentaciones, así como los criterios de evaluación, están <em>por confirmar</em>.</li>
+        <li>Por razones logísticas y de financiamiento, esta final presencial está <strong>restringida a equipos europeos</strong> (ver elegibilidad).</li>
+      </ul>
+    </div>
+    <p class="src">Fuente: <a href="https://eubl.org/rules/" target="_blank" rel="noopener">Reglas oficiales, apartado 5</a>.</p>
+  </section>
+
+  <section id="elegibilidad">
+    <h2>Elegibilidad y registro</h2>
+    <p>Un equipo es admitido si cumple <strong>todos</strong> estos requisitos:</p>
+    <ul>
+      <li>El equipo tiene <strong>exactamente dos integrantes</strong>, que pueden ser de cualquier disciplina (biología, computación, matemáticas, medicina u otra).</li>
+      <li>Ambos tienen <strong>más de 18 años</strong> al momento del registro.</li>
+      <li>Ambos están <strong>inscritos en una institución de educación superior</strong>, en cualquier nivel (desde primer año de licenciatura hasta doctorado).</li>
+      <li>Como máximo un integrante por equipo tiene doctorado, y ese grado se obtuvo <strong>no más de dos años</strong> antes del registro.</li>
+    </ul>
+    <p>Un equipo <strong>no</strong> es admitido si algún integrante, al registrarse:</p>
+    <ul>
+      <li>tiene un doctorado obtenido hace más de dos años, o</li>
+      <li>tiene más de cuatro años de experiencia profesional en bioinformática o un campo relacionado, en una institución pública o privada.</li>
+    </ul>
+    <p>El registro se hace en línea, con el formulario enlazado desde el sitio oficial, dentro del periodo indicado en el calendario.</p>
+    <h3>Equipos de fuera de Europa (el caso de USEP Medicine)</h3>
+    <ul>
+      <li>La EUBL acepta equipos de todo el mundo: los equipos no europeos pueden participar en las <strong>dos primeras rondas</strong>, ambas en línea.</li>
+      <li>Todos los equipos que completen la segunda ronda y obtengan un lugar en el ranking reciben un <strong>certificado oficial</strong> de la EUBL.</li>
+      <li>La final presencial está restringida a equipos europeos: un equipo es «europeo» si ambos integrantes están inscritos en instituciones ubicadas en la Europa geográfica. En caso de duda, decide el comité organizador.</li>
+    </ul>
+    <p class="src">Fuente: <a href="https://eubl.org/rules/" target="_blank" rel="noopener">Reglas oficiales, apartados 3, 3.1 y 4</a>.</p>
+  </section>
+
+  <section id="conducta-premios">
+    <h2>Conducta y premios</h2>
+    <h3>Conducta</h3>
+    <ul>
+      <li>El trabajo de cada equipo debe ser <strong>propio</strong>.</li>
+      <li>Compartir respuestas o «flags» entre equipos, o atacar la infraestructura de la competencia, causa <strong>descalificación</strong>.</li>
+      <li>El uso de asistentes de IA y otras herramientas en cada ronda se regirá por reglas que están <em>por confirmar</em>: hay que revisar el sitio oficial antes de cada ronda.</li>
+    </ul>
+    <h3>Premios</h3>
+    <ul>
+      <li>Los premios se entregan en los Bioinformatics Open Days 2027 y los resultados finales, incluidos los ganadores, se publican en el sitio oficial.</li>
+      <li>BioData.pt (patrocinador de la liga) anunció en LinkedIn un total de <strong>€1,000 en premios</strong> para los tres primeros equipos: <strong>1.º lugar €500 · 2.º lugar €300 · 3.º lugar €200</strong>.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://eubl.org/rules/" target="_blank" rel="noopener">Reglas oficiales, apartados 6 y 7</a>; montos según la publicación de BioData.pt en LinkedIn.</p>
+  </section>
+
+  <section id="usep-medicine">
+    <h2>USEP Medicine: alcance y material de preparación</h2>
+    <p><span class="tag">Equipo: USEP Medicine</span><span class="tag">Daniel Sanchez Andrade</span><span class="tag">Lisseth Calva-Alonso</span></p>
+    <p>Como equipo inscrito desde México, USEP Medicine compite en las <strong>Rondas 1 y 2 en línea</strong>. Completar la Ronda 2 con un lugar en el ranking otorga el certificado oficial de la EUBL. La final de Braga es solo para equipos de instituciones europeas.</p>
+    <h3>Checklist de sesión — Ronda 1 (material propio del equipo)</h3>
+    <p>Resumen de la lista de sesión que el equipo preparó para la ventana de competencia (domingo 20 de diciembre, 18:00, a lunes 21, 17:59, hora de Puebla):</p>
+    <ul class="checklist">
+      <li>Computadoras cargadas y conectadas a la corriente.</li>
+      <li>Internet probado (velocidad y estabilidad).</li>
+      <li>Cuentas y acceso a la plataforma de la EUBL verificados.</li>
+      <li>Agua y snacks a la mano; celulares en silencio.</li>
+      <li>Acordar quién lee en voz alta y quién anota.</li>
+      <li>Al abrir: leer todas las preguntas primero y marcar las fáciles.</li>
+      <li>Responder primero lo seguro; no atascarse en una pregunta: marcarla y seguir.</li>
+      <li>Guardar respuestas parciales y revisar lo marcado con el tiempo restante.</li>
+      <li>Al cierre: enviar con margen y confirmar en pantalla que el envío quedó registrado.</li>
+    </ul>
+    <h3>Practice Pack (simulacro propio del equipo)</h3>
+    <p>El equipo cuenta con un simulacro cronometrado en español, sin internet, que imita el formato de la Ronda 1: <strong>3 sets · 30 preguntas · 85 minutos</strong> — Set 1: biología molecular y genética aplicada (25 min); Set 2: análisis de secuencias (30 min); Set 3: datos y computación para biólogos (30 min) — con tabla de codones de referencia y clave de respuestas explicada al final. Regla de oro del equipo: una persona lee y calcula, la otra verifica; alternen los roles en cada set.</p>
+    <p class="small">Nota: hasta el 19 de diciembre no había llegado ningún correo oficial de la EUBL con instrucciones para equipos (el registro fue por formulario web). Los horarios y reglas de esta página salen del sitio oficial; si la EUBL publica instrucciones distintas, mandan las oficiales.</p>
+  </section>
+
+  <section id="fuentes">
+    <h2>Fuentes oficiales</h2>
+    <ul>
+      <li><a href="https://eubl.org/" target="_blank" rel="noopener">eubl.org — sitio oficial de la EUBL</a></li>
+      <li><a href="https://eubl.org/rules/" target="_blank" rel="noopener">eubl.org/rules — reglas oficiales completas</a></li>
+      <li><a href="https://eubl.org/editions/2027/" target="_blank" rel="noopener">eubl.org/editions/2027 — edición 2027: calendario, resultados y comités</a></li>
+    </ul>
+    <p class="small">Página elaborada el 20 de diciembre de 2026 a partir de las fuentes oficiales enlazadas. La EUBL advierte que cualquier cambio a las reglas o al calendario se anuncia en su sitio oficial, y varios detalles de la edición 2027 figuran todavía como «por confirmar» en las reglas (número de preguntas y duración de la Ronda 1, criterio de clasificación, esquema de puntuación de la Ronda 2 y reglas sobre asistentes de IA).</p>
+  </section>
+</main>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
