@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Practice Pack EUBL — el juego · Guías EUBL 2027 — Daniel Sanchez Andrade</title>
+<meta name="description" content="Juego interactivo estilo Duolingo con las 30 preguntas del Practice Pack de la EUBL 2027 del equipo USEP Medicine: 3 sets, pistas, explicaciones y XP."/>
+<style>
+
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+</style>
+
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f4;--ink:#14212b;--muted:#5a6b76;--line:#d8e0e5;--accent:#0b6fa4;--green:#58cc02;--green-d:#46a302;--red:#ff4b4b;--red-d:#d33131;--gold:#ffc800;--blue:#1cb0f6;--purple:#7b2d8b}
+@media (prefers-color-scheme: dark){:root{--bg:#10161b;--surface:#18222a;--surface2:#1f2c36;--ink:#e8eef2;--muted:#9db0bc;--line:#2c3d49;--accent:#4db2e8;--purple:#c98ae0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:930px;margin:0 auto;padding:0 15px 40px}
+.hero{padding:30px 0 6px;text-align:center}
+.hero h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px;font-weight:900}
+.hero .sub{color:var(--muted);margin:0 auto 10px;max-width:640px}
+a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);text-decoration:none;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1899d6}
+.btn.blue:active{box-shadow:0 1px 0 #1899d6}
+.btn.ghost{background:var(--surface2);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{padding:8px 16px;font-size:.92rem}
+/* ruta */
+.path{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0 4px}
+.node{width:100%;max-width:560px;display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:10px 0}
+.node .bubble{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--green-d)}
+.node.s2 .bubble{background:var(--blue);box-shadow:0 5px 0 #1899d6}
+.node.s3 .bubble{background:#ce82ff;box-shadow:0 5px 0 #a560e8}
+.node h3{margin:2px 0 4px;font-size:1.08rem}
+.node p{margin:2px 0;color:var(--muted);font-size:.93rem}
+.node .meta{font-size:.85rem;color:var(--muted)}
+.node .done-badge{font-weight:700;color:var(--green-d)}
+@media (prefers-color-scheme: dark){.node .done-badge{color:var(--green)}}
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+details.ref summary{cursor:pointer;font-weight:700}
+details.ref p{font-size:.92rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em;word-break:break-word}
+/* juego */
+.topbar{display:flex;align-items:center;gap:14px;margin:22px 0 6px}
+.topbar .x{font-size:1.5rem;font-weight:900;color:var(--muted);background:none;border:0;cursor:pointer;line-height:1;padding:4px}
+.progress{flex:1;height:16px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress>div{height:100%;background:var(--green);border-radius:999px;transition:width .4s}
+.xp{font-weight:900;color:#e0a800;white-space:nowrap}
+@media (prefers-color-scheme: dark){.xp{color:var(--gold)}}
+.qmeta{color:var(--muted);font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.qtext{font-size:1.15rem;font-weight:700;margin:8px 0 16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:rgba(28,176,246,.10)}
+.opt.right{border-color:var(--green);background:rgba(88,204,2,.13);font-weight:700}
+.opt.wrong{border-color:var(--red);background:rgba(255,75,75,.10)}
+.opt:disabled{cursor:default;opacity:.92}
+textarea.answer{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:74px;resize:vertical}
+textarea.answer.right{border-color:var(--green)}
+textarea.answer.wrong{border-color:var(--red)}
+.hintrow{margin:14px 0}
+.hintbtn{background:none;border:0;color:#e0a800;font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
+@media (prefers-color-scheme: dark){.hintbtn{color:var(--gold)}}
+.hintbox{display:none;background:#fffbe6;border:1px solid #f0df9a;color:#6b5310;border-radius:12px;padding:12px 16px;margin-top:8px}
+@media (prefers-color-scheme: dark){.hintbox{background:#3a2f10;color:#f2d98c;border-color:#6b5310}}
+.feedback{display:none;border-radius:14px;padding:16px 18px;margin:16px 0}
+.feedback.ok{display:block;background:rgba(88,204,2,.13);border:2px solid var(--green)}
+.feedback.bad{display:block;background:rgba(255,75,75,.09);border:2px solid var(--red)}
+.feedback h3{margin:0 0 6px}
+.feedback .correct-answer{font-weight:700}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+/* resultados y repaso */
+.score{text-align:center}
+.score .big{font-size:2.6rem;font-weight:900}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--surface)}
+.review-item h4{margin:0 0 6px;font-size:1rem}
+.review-item p{margin:4px 0}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:700;color:#fff}
+.pill.ok{background:var(--green-d)}.pill.bad{background:var(--red-d)}.pill.na{background:#8a9ba5}
+.hidden{display:none!important}
+.center{text-align:center}
+.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item sitenav-current" href="/guias-eubl/">guías EUBL 2027</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>🎮 Practice Pack EUBL — el juego</h1>
+    <p class="sub">Las 30 preguntas del simulacro cronometrado del equipo <strong>USEP Medicine</strong>, en formato de juego estilo Duolingo: ruta de 3 niveles, pistas antes de responder, explicación después de cada respuesta y XP por acierto. Las respuestas <strong>nunca</strong> se muestran antes de responder.</p>
+    <p class="small">Material propio de preparación para la Ronda 1 de la <a href="/guias-eubl/">European Bioinformatics League (EUBL) 2027</a> · Daniel Sanchez Andrade y Lisseth Calva-Alonso.</p>
+  </div>
+
+  <!-- ============ RUTA ============ -->
+  <div id="screen-path">
+    <div class="path" id="path-nodes"></div>
+    <div class="center" style="margin:14px 0">
+      <button class="btn blue" id="btn-full">▶ Ruta completa: las 30 preguntas seguidas</button>
+    </div>
+    <details class="ref">
+      <summary>🧬 Tabla de codones (referencia del Practice Pack — puedes consultarla durante los tres sets)</summary>
+      <p id="codon-table"></p>
+    </details>
+    <details class="ref">
+      <summary>📖 Repaso completo: las 30 preguntas con su respuesta y explicación</summary>
+      <p class="small">Modo estudio: aquí sí se ven las respuestas, para repasar después de jugar. Si quieres entrenar en serio, juega primero la ruta.</p>
+      <div id="review-all"></div>
+    </details>
+    <div class="card">
+      <h3 style="margin-top:0">Cómo se juega</h3>
+      <ul>
+        <li>Elige un set en la ruta o juega las 30 preguntas seguidas.</li>
+        <li>En cada pregunta puedes pedir una <strong>pista</strong> antes de responder (la pista baja el XP de esa pregunta de 10 a 5).</li>
+        <li>Responde y pulsa <strong>Comprobar</strong>: hasta ese momento verás si acertaste, la respuesta correcta y la explicación completa del Practice Pack.</li>
+        <li>Al final verás tu puntaje total, el desglose por set y podrás repasar cada explicación.</li>
+        <li>Tiempos del simulacro original: Set 1, 25 min · Set 2, 30 min · Set 3, 30 min (85 min en total). Regla de oro del equipo: una persona lee y calcula, la otra verifica; alternen los roles en cada set.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ JUEGO ============ -->
+  <div id="screen-game" class="hidden">
+    <div class="topbar">
+      <button class="x" id="btn-quit" aria-label="Salir a la ruta">×</button>
+      <div class="progress"><div id="progress-fill" style="width:0%"></div></div>
+      <div class="xp">⭐ <span id="xp-count">0</span> XP</div>
+    </div>
+    <div class="card">
+      <div class="qmeta" id="q-meta"></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <textarea class="answer hidden" id="q-input" placeholder="Escribe tu respuesta corta aquí…"></textarea>
+      <div class="hintrow">
+        <button class="hintbtn" id="btn-hint">💡 Necesito una pista</button>
+        <div class="hintbox" id="hint-box"></div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn" id="btn-check">Comprobar</button>
+        <button class="btn blue hidden" id="btn-next">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESULTADOS ============ -->
+  <div id="screen-results" class="hidden">
+    <div class="card score">
+      <div style="font-size:2.6rem">🏆</div>
+      <div class="big" id="final-score"></div>
+      <p id="final-xp"></p>
+      <p class="small" id="final-msg"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Desglose por set</h3>
+      <table><thead><tr><th>Set</th><th>Aciertos</th><th>XP</th></tr></thead><tbody id="breakdown"></tbody></table>
+      <div class="actions">
+        <button class="btn" id="btn-review">📖 Repasar explicaciones</button>
+        <button class="btn ghost" id="btn-back-path">← Volver a la ruta</button>
+        <button class="btn blue" id="btn-replay">↻ Jugar de nuevo esta ruta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ REPASO ============ -->
+  <div id="screen-review" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0">Repaso de esta partida</h2>
+      <p class="small">Tus respuestas, la respuesta correcta y la explicación de cada pregunta jugada.</p>
+      <div id="review-list"></div>
+      <div class="actions"><button class="btn ghost" id="btn-review-back">← Volver a la ruta</button></div>
+    </div>
+  </div>
+</main>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+</script>
+
+<script>
+var SETS = [{"name": "Set 1 · Biología molecular y genética aplicada", "short": "Set 1", "mins": 25, "desc": "ADN, ARN, codones, mutaciones, PCR y secuenciación básica."}, {"name": "Set 2 · Análisis de secuencias", "short": "Set 2", "mins": 30, "desc": "Alineamientos, lógica de BLAST, puntuación, formatos FASTA/FASTQ, k-meros y contenido GC."}, {"name": "Set 3 · Datos y computación para biólogos", "short": "Set 3", "mins": 30, "desc": "Estadística básica para ómicas, formatos de archivo, razonamiento algorítmico y bases de datos."}];
+var QUESTIONS = [{"s": 0, "type": "mc", "q": "Una hebra codificante de ADN (5′ a 3′) es <code>ATG GCT TAT TAA</code>. ¿Cuál es la secuencia del ARNm correspondiente?", "options": ["AUG GCU UAU UAA", "UAC CGA AUA AUU", "ATG GCT TAT TAA, igual que el ADN", "AUG GCU UAU UGA"], "correct": 0, "hint": "La hebra codificante y el ARNm van en la misma dirección y casi se copian: solo cambia una letra.", "answer": "a) AUG GCU UAU UAA", "expl": "La hebra codificante tiene la misma secuencia que el ARNm (5′ a 3′), con U en lugar de T. Por eso basta copiarla cambiando T por U. La opción b) sería la hebra molde, no el mensaje."}, {"s": 0, "type": "short", "q": "[Cálculo a mano] Traduce este ARNm completo y di cuántos aminoácidos tiene el péptido resultante: <code>5′- AUG GCU UAU GGU UAA -3′</code>. Escribe la secuencia de aminoácidos y el número total (puedes usar la tabla de codones de la ruta).", "check": [["met", "metionina"], ["ala", "alanina"], ["tyr", "tirosina"], ["gly", "glicina", "gli"], ["4", "cuatro"]], "hint": "Usa la tabla de codones y recuerda: el codón de paro termina la traducción y no cuenta como aminoácido del péptido.", "answer": "Met-Ala-Tyr-Gly; 4 aminoácidos", "expl": "AUG = Met, GCU = Ala, UAU = Tyr, GGU = Gly y UAA = Stop. El codón de paro termina la traducción y no cuenta como aminoácido del péptido: en total, 4 aminoácidos."}, {"s": 0, "type": "mc", "q": "En la secuencia original el codón GAA (Glu) cambia a GAG (Glu). ¿Cómo se clasifica esta mutación?", "options": ["Sin sentido (nonsense)", "De cambio de sentido (missense)", "Silenciosa (sinónima)", "De cambio de marco de lectura (frameshift)"], "correct": 2, "hint": "Compara el aminoácido antes y después del cambio: ¿cambia la proteína o queda igual?", "answer": "c) Silenciosa (sinónima)", "expl": "GAA y GAG codifican el mismo aminoácido, Glu, por la redundancia del código genético. Cambia el ADN y el ARNm, pero no cambia la proteína."}, {"s": 0, "type": "mc", "q": "Un codón UAC (Tyr) cambia a UAA. ¿Qué efecto tiene sobre la proteína?", "options": ["Ninguno, es silenciosa", "Se introduce un codón de paro prematuro y la proteína se acorta", "La proteína se alarga", "Cambia un aminoácido por otro muy parecido"], "correct": 1, "hint": "Busca UAA en la tabla de codones: ¿qué significa ese codón?", "answer": "b) Se introduce un codón de paro prematuro y la proteína se acorta", "expl": "UAA es un codón de paro: la traducción se detiene ahí y se libera una proteína truncada. Es una mutación sin sentido (nonsense), distinta de la silenciosa de la pregunta anterior."}, {"s": 0, "type": "short", "q": "[Cálculo a mano] Se inserta una sola base: original <code>ATG GCT TAT GGT</code> y se inserta una A después de la primera base (<code>AATG…</code>). Sin traducir todo, explica en una frase por qué este tipo de mutación suele ser más grave que una sustitución puntual.", "check": [["marco", "frameshift"], ["codon", "codones"]], "hint": "Piensa en cómo se leen los codones: en grupos de tres, en orden. ¿Qué les pasa a todos los grupos después de meter una base extra?", "answer": "Es un cambio de marco de lectura (frameshift): todos los codones posteriores se recorren y cambian.", "expl": "Al insertar 1 base, todos los codones posteriores se recorren y se leen agrupados de otra manera, por lo que cambian muchos aminoácidos a la vez y suele aparecer un paro prematuro. Una sustitución puntual, en cambio, afecta a un solo codón."}, {"s": 0, "type": "mc", "q": "[Cálculo a mano] Una PCR parte de 1 sola molécula de ADN molde. Suponiendo eficiencia perfecta, ¿cuántas moléculas habrá después de 10 ciclos? ¿Y después de 20 ciclos (orden de magnitud)?", "options": ["20 y 40", "100 y 400", "1,024 y aprox. 1,000,000", "1,000 y 20,000"], "correct": 2, "hint": "Cada ciclo duplica el número de moléculas: piensa en potencias de 2.", "answer": "c) 1,024 y aprox. 1,000,000", "expl": "Cada ciclo duplica: tras n ciclos hay 2^n moléculas. 2^10 = 1,024 y 2^20 = 1,048,576. Por eso la PCR detecta cantidades minúsculas de ADN inicial."}, {"s": 0, "type": "mc", "q": "¿Qué ingrediente de la PCR permite que la reacción soporte 94-95 °C en cada ciclo sin destruirse?", "options": ["Los primers de ARN", "Una ADN polimerasa termoestable (tipo Taq)", "El exceso de dNTP", "El tubo de paredes gruesas"], "correct": 1, "hint": "¿Qué componente de la reacción tiene que sobrevivir a 94-95 °C ciclo tras ciclo para seguir trabajando?", "answer": "b) Una ADN polimerasa termoestable (tipo Taq)", "expl": "La desnaturalización a 94-95 °C destruiría una polimerasa común. La tipo Taq, de bacterias termófilas, sobrevive ciclo tras ciclo y hace posible automatizar la PCR."}, {"s": 0, "type": "short", "q": "[Cálculo a mano] Usa la regla de Wallace para primers cortos: Tm = 2 °C × (A+T) + 4 °C × (G+C). Calcula la Tm de este primer: <code>5′- ATGCGTACGTAG -3′</code> (12 bases). Escribe el número de A+T, el de G+C y la Tm final.", "check": [["6"], ["36"]], "hint": "Cuenta primero cuántas bases son A o T y cuántas son G o C; luego aplica la fórmula tal cual.", "answer": "A+T = 6, G+C = 6, Tm = 36 °C", "expl": "La secuencia ATGCGTACGTAG tiene A=3, T=3, G=4, C=2. A+T = 6 y G+C = 6. Tm = 2 × 6 + 4 × 6 = 12 + 24 = 36 °C. Las bases GC aportan más porque forman tres puentes de hidrógeno."}, {"s": 0, "type": "mc", "q": "¿Cuál afirmación sobre secuenciación Sanger y secuenciación masiva (NGS) es correcta?", "options": ["Sanger lee millones de fragmentos en paralelo; NGS lee uno por uno", "Sanger es ideal para una región corta y da lecturas largas y muy precisas; NGS lee millones de fragmentos cortos en paralelo", "Ambas producen lecturas de igual longitud y costo por base", "NGS no necesita fragmentar el ADN"], "correct": 1, "hint": "Una técnica lee de una en una, con lecturas largas; la otra lee millones de fragmentos cortos a la vez. ¿Cuál es cuál?", "answer": "b) Sanger: región corta, lecturas largas y precisas; NGS: millones de fragmentos cortos en paralelo", "expl": "Sanger secuencia un fragmento por reacción, con lecturas largas y muy precisas: ideal para confirmar una región. NGS secuencia millones de fragmentos cortos en paralelo: ideal para genomas y paneles completos."}, {"s": 0, "type": "mc", "q": "Una hebra molde de ADN (3′ a 5′) es <code>TAC CGT ATA</code>. ¿Cuál es el ARNm transcrito (5′ a 3′)?", "options": ["ATG GCT TAT", "AUG GCA UAU", "AUG GCU UAU", "UAC CGU AUA"], "correct": 1, "hint": "Transcribe por complementariedad desde la hebra molde (en el ARN, A se aparea con U), codón por codón.", "answer": "b) AUG GCA UAU", "expl": "La hebra molde 3′-TAC CGT ATA-5′ se transcribe por complementariedad, codón por codón: TAC produce AUG, CGT produce GCA y ATA produce UAU. Ojo: la opción c) saldría de copiar la codificante, no de transcribir la molde."}, {"s": 1, "type": "mc", "q": "Necesitan comparar una proteína completa contra su homóloga completa en otra especie, de principio a fin. ¿Qué tipo de alineamiento corresponde?", "options": ["Local", "Global", "Ninguno: se usa solo BLAST de nucleótidos", "De k-meros sin alineamiento"], "correct": 1, "hint": "¿Quieres comparar las dos proteínas enteras, de extremo a extremo, o solo una región?", "answer": "b) Global", "expl": "El alineamiento global fuerza la comparación de ambas secuencias completas, de extremo a extremo (idea de Needleman-Wunsch). Es el adecuado cuando las dos proteínas son homólogas en toda su longitud."}, {"s": 1, "type": "mc", "q": "Buscan si un fragmento corto de su secuencia aparece dentro de un genoma enorme, sin importar el resto. ¿Qué tipo de alineamiento corresponde?", "options": ["Global", "Local", "Múltiple obligatoriamente", "De traducción en 6 marcos"], "correct": 1, "hint": "Solo te importa una región pequeña dentro de algo enorme: no quieres forzar el alineamiento de todo lo demás.", "answer": "b) Local", "expl": "El alineamiento local busca la región de mayor similitud sin obligar a alinear el resto (idea de Smith-Waterman). Es el adecuado para buscar un fragmento dentro de una secuencia mucho mayor."}, {"s": 1, "type": "short", "q": "[Cálculo a mano] Con este sistema de puntuación: coincidencia = +2, discrepancia = −1, hueco (gap) = −2. Calcula la puntuación de este alineamiento sin huecos:<br><code>ACGTACGT</code><br><code>ACGTTCGA</code><br>Escribe el total.", "check": [["10"]], "hint": "Compara posición por posición: marca cuáles coinciden y cuáles no, y multiplica por los puntos de cada caso. No hay huecos.", "answer": "Puntuación = +10 (6 coincidencias y 2 discrepancias)", "expl": "Comparando posición por posición: 6 coincidencias (posiciones 1, 2, 3, 4, 6 y 7) y 2 discrepancias (posiciones 5 y 8). Total: 6 × (+2) + 2 × (−1) = 12 − 2 = +10."}, {"s": 1, "type": "short", "q": "[Cálculo a mano] Calcula el contenido GC (%) de esta secuencia de 20 bases: <code>ATGCGCATTTAACCGGTTAA</code>. Escribe el número de G+C y el porcentaje.", "check": [["8", "ocho"], ["40"]], "hint": "Cuenta solo las G y las C, divide entre el total (20) y multiplica por 100. Contar por bloques de 5 ayuda a no saltarse bases.", "answer": "GC = 8 de 20 bases = 40%", "expl": "Contando la secuencia ATGCGCATTTAACCGGTTAA: hay 4 G y 4 C, en total 8 bases GC. 8 / 20 = 0.4, es decir, 40%."}, {"s": 1, "type": "mc", "q": "Este es un registro FASTQ completo. ¿Qué información da la cuarta línea?<br><code>@LECTURA_001<br>ACGTACGTAC<br>+<br>IIIIIIIHHH</code>", "options": ["El nombre del gen", "La calidad de lectura de cada base", "La secuencia complementaria", "El cromosoma de origen"], "correct": 1, "hint": "FASTQ tiene 4 líneas por lectura: identificador, secuencia, «+» y… ¿qué falta para saber si la lectura es confiable?", "answer": "b) La calidad de lectura de cada base", "expl": "FASTQ tiene 4 líneas por lectura: identificador (@), secuencia, separador (+) y calidades, una por base y en el mismo orden. Esos caracteres codifican la probabilidad de error de cada base leída."}, {"s": 1, "type": "mc", "q": "¿Qué distingue a un archivo FASTA de uno FASTQ?", "options": ["FASTA guarda calidades y FASTQ no", "FASTQ guarda, además de la secuencia, una calidad por base; FASTA solo identificador y secuencia", "Son idénticos, cambia solo la extensión", "FASTA es binario y FASTQ es texto"], "correct": 1, "hint": "Uno de los dos formatos guarda algo extra además de la secuencia: la información de calidad.", "answer": "b) FASTQ guarda además una calidad por base; FASTA solo identificador y secuencia", "expl": "FASTA guarda solo identificador (línea que empieza con &gt;) y secuencia. FASTQ guarda lo mismo más la línea de calidades. Si un archivo tiene calidades, no es FASTA puro."}, {"s": 1, "type": "short", "q": "[Cálculo a mano] Para la secuencia <code>ACGTAC</code>, lista todos los k-meros con k = 3, en orden, sin omitir ninguno. ¿Cuántos son en total? Escribe los k-meros y el total.", "check": [["acg"], ["cgt"], ["gta"], ["tac"], ["4", "cuatro"]], "hint": "Desliza una ventana de 3 bases avanzando de una en una. La fórmula general es longitud − k + 1.", "answer": "ACG, CGT, GTA, TAC; 4 k-meros en total", "expl": "Se desliza una ventana de 3 sobre 6 bases, avanzando de una en una: ACG, CGT, GTA, TAC. El número general es longitud − k + 1 = 6 − 3 + 1 = 4. No hay que contar solo los bloques sin solapar."}, {"s": 1, "type": "mc", "q": "En un resultado de BLAST, un hit tiene E-value = 1e-40 y otro E-value = 0.8. ¿Cuál interpretación es correcta?", "options": ["El de 0.8 es más significativo", "El de 1e-40 es mucho más significativo: se esperarían casi cero hits así por azar", "Ambos son iguales de confiables", "El E-value no tiene relación con el azar"], "correct": 1, "hint": "El E-value dice cuántos hits así esperarías por puro azar: entre más chico, menos probable que sea azar.", "answer": "b) El de 1e-40 es mucho más significativo", "expl": "El E-value es el número de hits con esa puntuación o mejor que se esperarían por puro azar en esa búsqueda. 1e-40 es prácticamente cero: hit muy significativo. 0.8 significa que un hit así por azar es perfectamente esperable."}, {"s": 1, "type": "short", "q": "[Trabajo con secuencia] Da la complementaria reversa de esta secuencia: <code>5′- ATGCGT -3′</code>. Escribe la secuencia resultante en dirección 5′ a 3′.", "check": [["acgcat"]], "hint": "Haz las dos operaciones, en orden: primero complementa cada base (A↔T, G↔C) y luego invierte la secuencia. Hacer solo una es el error más común del set.", "answer": "ACGCAT", "expl": "Secuencia: ATGCGT. Complementaria: TACGCA. Al invertirla para escribirla 5′ a 3′ queda ACGCAT. En este caso particular el resultado es palindrómico en apariencia, pero el procedimiento es siempre el mismo: complementar e invertir."}, {"s": 1, "type": "mc", "q": "¿Por qué BLAST no alinea su secuencia contra cada secuencia de la base de datos con programación dinámica completa?", "options": ["Porque la programación dinámica no funciona con proteínas", "Porque sería demasiado lento: BLAST usa primero semillas (palabras cortas coincidentes) y solo extiende el alineamiento donde hay una semilla prometedora", "Porque las bases de datos son demasiado pequeñas", "Porque BLAST no produce alineamientos"], "correct": 1, "hint": "Piensa en velocidad: alinear contra millones de secuencias con el método completo tardaría demasiado; BLAST usa un atajo con «semillas».", "answer": "b) Sería demasiado lento: BLAST usa semillas y solo extiende donde hay una prometedora", "expl": "La programación dinámica completa contra millones de secuencias tardaría demasiado. BLAST primero busca palabras cortas coincidentes (semillas), y solo donde aparece una semilla extiende y puntúa el alineamiento. Gana velocidad a cambio de una pequeña pérdida teórica de sensibilidad."}, {"s": 2, "type": "mc", "q": "En un estudio de expresión génica, un gen tiene p = 0.03. ¿Qué significa correctamente?", "options": ["Hay 97% de probabilidad de que el gen esté realmente alterado", "Si no hubiera efecto real, ver datos tan extremos como estos (o más) ocurriría aprox. 3% de las veces por azar", "El efecto es grande e importante clínicamente", "El resultado se replicará con 97% de probabilidad"], "correct": 1, "hint": "El valor p habla de los datos suponiendo que NO hay efecto; no es la probabilidad de que el efecto sea real.", "answer": "b) Si no hubiera efecto real, datos así de extremos ocurrirían aprox. 3% de las veces por azar", "expl": "El valor p es una probabilidad sobre los datos suponiendo que no hay efecto, no la probabilidad de que la hipótesis sea verdadera. Tampoco mide el tamaño del efecto: un p pequeño puede acompañar a un efecto minúsculo si la muestra es enorme."}, {"s": 2, "type": "short", "q": "[Cálculo a mano] Probaron 20,000 genes con un umbral de p &lt; 0.05, y en realidad ningún gen está alterado. ¿Cuántos falsos positivos esperan obtener, en promedio, solo por azar?", "check": [["1000", "1 000", "mil"]], "hint": "Es un porcentaje directo: el 5% de las 20,000 pruebas saldría «significativo» solo por azar.", "answer": "1,000 falsos positivos esperados", "expl": "Con alfa = 0.05, el 5% de 20,000 pruebas saldrá «significativo» por azar aunque nada sea real: 20,000 × 0.05 = 1,000. Este es exactamente el problema de las comparaciones múltiples en ómicas."}, {"s": 2, "type": "short", "q": "[Cálculo a mano] Aplica la corrección de Bonferroni: con 20,000 pruebas y un alfa global de 0.05, ¿qué umbral de p debe cumplir cada gen para declararse significativo?", "check": [["2 5", "2 5e", "0000025", "10 6", "5e 6"]], "hint": "Bonferroni reparte el alfa global entre todas las pruebas: divide 0.05 entre 20,000.", "answer": "p &lt; 2.5 × 10^-6 (0.0000025)", "expl": "Bonferroni divide el alfa global entre el número de pruebas: 0.05 / 20,000 = 0.0000025 = 2.5 × 10^-6. Es un criterio conservador, pero garantiza que la tasa global de falsos positivos se mantenga en 5%."}, {"s": 2, "type": "mc", "q": "Un archivo VCF sirve principalmente para guardar:", "options": ["Lecturas crudas de secuenciación", "Variantes: posiciones donde una muestra difiere del genoma de referencia (SNV, inserciones, deleciones)", "Estructuras tridimensionales de proteínas", "Imágenes de microscopía"], "correct": 1, "hint": "Piensa en la etapa del flujo: ¿este formato guarda lecturas crudas, lecturas alineadas, diferencias contra la referencia o anotaciones?", "answer": "b) Variantes: posiciones donde una muestra difiere del genoma de referencia", "expl": "Cada línea de un VCF es una posición donde la muestra difiere de la referencia, con el cambio observado y su calidad. Las lecturas crudas van en FASTQ y las alineadas en SAM/BAM: no confundan la etapa del flujo."}, {"s": 2, "type": "mc", "q": "¿Cuál afirmación sobre SAM y BAM es correcta?", "options": ["BAM es el formato de texto y SAM su versión comprimida", "SAM es texto legible con las lecturas ya alineadas al genoma; BAM es su versión binaria comprimida, con el mismo contenido", "SAM guarda variantes y BAM guarda genes", "BAM puede abrirse y leerse directamente como texto plano"], "correct": 1, "hint": "Uno es texto legible y el otro es el mismo contenido, pero en binario comprimido. ¿Cuál es cuál?", "answer": "b) SAM es texto legible; BAM es su versión binaria comprimida, con el mismo contenido", "expl": "SAM es el texto legible con cada lectura y su posición de alineamiento; BAM es ese mismo contenido en binario comprimido, mucho más pequeño y rápido de procesar. Por eso BAM no se lee como texto plano."}, {"s": 2, "type": "mc", "q": "Un archivo GFF/GTF describe principalmente:", "options": ["La anotación del genoma: dónde están los genes, exones y otras características, con cromosoma, inicio, fin y hebra", "La calidad de cada base leída", "Los pacientes incluidos en un estudio", "El árbol filogenético final"], "correct": 0, "hint": "Este formato no guarda lecturas: guarda el «mapa» de características anotadas sobre el genoma.", "answer": "a) La anotación del genoma: genes, exones y otras características, con cromosoma, inicio, fin y hebra", "expl": "GFF/GTF no guarda lecturas: guarda características anotadas sobre el genoma (genes, transcritos, exones) con cromosoma, coordenadas, hebra y atributos. Es el mapa que dice dónde está cada cosa."}, {"s": 2, "type": "short", "q": "[Pseudocódigo] Ejecuta mentalmente este pseudocódigo con la lista [3, 1, 4, 1, 5] y di el valor final de <code>total</code>:<br><code>total = 0<br>para cada número x en la lista:<br>&nbsp;&nbsp;si x es mayor que 2:<br>&nbsp;&nbsp;&nbsp;&nbsp;total = total + x<br>imprimir total</code>", "check": [["12", "doce"]], "hint": "Recorre la lista número por número y suma solo los que cumplan la condición (mayores que 2). Anota el valor de la variable tras cada paso.", "answer": "total = 12", "expl": "Solo suman los números mayores que 2: el 3, el 4 y el 5. Los dos 1 quedan fuera por la condición. 3 + 4 + 5 = 12."}, {"s": 2, "type": "mc", "q": "[Razonamiento algorítmico] Un programa revisa una lista de n genes y, para cada gen, lo compara con todos los demás. Si n se duplica (de 1,000 a 2,000 genes), el tiempo de ejecución aproximadamente:", "options": ["Se duplica", "Se cuadruplica", "Queda igual", "Se reduce a la mitad"], "correct": 1, "hint": "Si cada gen se compara con todos los demás, el trabajo crece como n². Sustituye n por 2n y compara.", "answer": "b) Se cuadruplica", "expl": "Comparar cada gen con todos los demás cuesta del orden de n² operaciones. Al duplicar n, el trabajo pasa de n² a (2n)² = 4n². Es la intuición básica detrás de la notación O(n²)."}, {"s": 2, "type": "mc", "q": "Necesitan la secuencia de aminoácidos curada de una proteína humana, con sus variantes y función anotadas. ¿Qué base de datos es la referencia principal para eso?", "options": ["UniProt", "GenBank, solo nucleótidos crudos", "Una hoja de cálculo local", "El archivo BAM del paciente"], "correct": 0, "hint": "Buscas la referencia curada de proteínas: secuencias con función y variantes anotadas y revisadas.", "answer": "a) UniProt", "expl": "UniProt es la referencia curada para secuencias de proteínas, con función, variantes y anotaciones revisadas. NCBI es el ecosistema general (literatura, nucleótidos, genes) y Ensembl destaca como navegador genómico anotado."}, {"s": 2, "type": "mc", "q": "Empareja cada necesidad con su recurso: (i) ver un gen en su contexto genómico, con pistas de anotación navegables; (ii) buscar literatura y secuencias de nucleótidos en el ecosistema NCBI. ¿Qué par es correcto?", "options": ["(i) Ensembl, (ii) NCBI (p. ej. Gene / Nucleotide / PubMed)", "(i) UniProt, (ii) Un archivo VCF", "(i) FASTQ, (ii) SAM", "(i) BLAST, (ii) GFF"], "correct": 0, "hint": "Un recurso es un navegador genómico con pistas de anotación; el otro es el ecosistema que reúne Gene, Nucleotide y PubMed.", "answer": "a) (i) Ensembl, (ii) NCBI (p. ej. Gene / Nucleotide / PubMed)", "expl": "Ensembl presenta el gen en su contexto genómico con pistas navegables de anotación. NCBI reúne Gene, Nucleotide y PubMed, entre otros. UniProt responde mejor a preguntas sobre la proteína misma, como en la pregunta anterior."}];
+var SET_TIPS = ["Consejo del Set 1: las preguntas de traducción y transcripción son las más rápidas de resolver y las más fáciles de perder por prisa. Escribe siempre la dirección 5′ y 3′ antes de copiar cualquier secuencia: la mitad de los errores del set nace de ahí.", "Consejo del Set 2: reparte el tiempo así: las preguntas de concepto (1, 2, 5, 6, 8 y 10) deben salir en menos de un minuto cada una. El tiempo ahorrado es el que pagan los cálculos de las preguntas 3, 4, 7 y 9, que se resuelven escribiendo, no de memoria. Trampa frecuente: en la complementaria reversa hay que hacer las dos cosas: complementar e invertir el orden.", "Consejo del Set 3: la trampa clásica es leer p = 0.03 como «97% seguro». Cada vez que veas un valor p, tradúcelo en voz alta con la frase de la respuesta 1 antes de elegir opción. Y en formatos, ubica primero la etapa: crudo (FASTQ), alineado (SAM/BAM), variantes (VCF), anotación (GFF)."];
+var state = { xp:0, answers:{}, queue:[], pos:0, selected:null, checked:false, hintUsed:false, lastQueue:[] };
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ['screen-path','screen-game','screen-results','screen-review'].forEach(function(s){ $(s).classList.toggle('hidden', s!==id); });
+  window.scrollTo(0,0);
+}
+function norm(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function checkShort(q, given){
+  var g = ' ' + norm(given) + ' ';
+  return q.check.every(function(group){
+    return group.some(function(alt){
+      return g.indexOf(' ' + norm(alt) + ' ') >= 0;
+    });
+  });
+}
+function setProgress(s){
+  var done=0, total=0;
+  QUESTIONS.forEach(function(q,i){ if(q.s===s){ total++; if(state.answers[i]) done++; } });
+  return {done:done, total:total};
+}
+function renderPath(){
+  var wrap = $('path-nodes'); wrap.innerHTML='';
+  SETS.forEach(function(sett, s){
+    var p = setProgress(s);
+    var node = document.createElement('div');
+    node.className = 'node s'+(s+1);
+    node.innerHTML = '<div class="bubble">'+(s+1)+'</div><div style="flex:1">'
+      + '<h3>'+sett.name+'</h3><p>'+sett.desc+'</p>'
+      + '<p class="meta">⏱ '+sett.mins+' min · 10 preguntas · '+(p.done===p.total && p.total>0 ? '<span class="done-badge">✔ completado ('+p.done+'/10)</span>' : ('progreso: '+p.done+'/10'))+'</p>'
+      + '<button class="btn small" data-set="'+s+'">Jugar este set</button></div>';
+    wrap.appendChild(node);
+  });
+  wrap.querySelectorAll('button[data-set]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = parseInt(b.getAttribute('data-set'),10);
+      var q = [];
+      QUESTIONS.forEach(function(qq,i){ if(qq.s===s) q.push(i); });
+      startGame(q);
+    });
+  });
+  $('codon-table').textContent = "AUG = Met (inicio) · UUU, UUC = Phe · UUA, UUG, CUU, CUC, CUA, CUG = Leu · AUU, AUC, AUA = Ile · GUU, GUC, GUA, GUG = Val · UCU, UCC, UCA, UCG, AGU, AGC = Ser · GCU, GCC, GCA, GCG = Ala · UAU, UAC = Tyr · CAU, CAC = His · CAA, CAG = Gln · AAU, AAC = Asn · AAA, AAG = Lys · GAU, GAC = Asp · GAA, GAG = Glu · UGU, UGC = Cys · UGG = Trp · CGU, CGC, CGA, CGG, AGA, AGG = Arg · GGU, GGC, GGA, GGG = Gly · UAA, UAG, UGA = Stop";
+  var ra = $('review-all'); ra.innerHTML='';
+  QUESTIONS.forEach(function(q,i){
+    var d = document.createElement('div'); d.className='review-item';
+    d.innerHTML = '<h4>'+SETS[q.s].short+' · Pregunta '+(i%10+1)+'</h4><p>'+q.q+'</p>'
+      + '<p><strong>Respuesta correcta:</strong> '+q.answer+'</p><p><strong>Explicación:</strong> '+q.expl+'</p>';
+    ra.appendChild(d);
+  });
+}
+function startGame(queue){
+  state.queue = queue.slice(); state.lastQueue = queue.slice(); state.pos = 0;
+  renderQuestion(); show('screen-game');
+}
+function currentQ(){ return QUESTIONS[state.queue[state.pos]]; }
+function renderQuestion(){
+  var qi = state.queue[state.pos], q = currentQ();
+  state.selected = null; state.checked = false; state.hintUsed = false;
+  $('xp-count').textContent = state.xp;
+  $('progress-fill').style.width = Math.round(100*state.pos/state.queue.length)+'%';
+  $('q-meta').textContent = SETS[q.s].name + ' · Pregunta ' + (state.pos+1) + ' de ' + state.queue.length;
+  $('q-text').innerHTML = q.q;
+  var opts = $('q-opts'); opts.innerHTML='';
+  var input = $('q-input'); input.value=''; input.className='answer hidden'; input.disabled=false;
+  if(q.type==='mc'){
+    q.options.forEach(function(op, oi){
+      var b = document.createElement('button'); b.className='opt'; b.type='button';
+      b.innerHTML = '<strong>'+'abcd'[oi]+')</strong> '+op;
+      b.addEventListener('click', function(){
+        if(state.checked) return;
+        state.selected = oi;
+        opts.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+      });
+      opts.appendChild(b);
+    });
+  } else {
+    input.classList.remove('hidden');
+  }
+  $('hint-box').style.display='none';
+  $('btn-hint').textContent = '💡 Necesito una pista';
+  $('feedback').className='feedback'; $('feedback').innerHTML='';
+  $('btn-check').classList.remove('hidden');
+  $('btn-next').classList.add('hidden');
+}
+$('btn-hint').addEventListener('click', function(){
+  var q = currentQ();
+  if(state.checked) return;
+  state.hintUsed = true;
+  var box = $('hint-box'); box.textContent = 'Pista: ' + q.hint; box.style.display='block';
+  $('btn-hint').textContent = '💡 Pista usada (esta pregunta vale 5 XP)';
+});
+$('btn-check').addEventListener('click', function(){
+  var qi = state.queue[state.pos], q = currentQ();
+  var givenText = '', ok = false;
+  if(q.type==='mc'){
+    if(state.selected===null){ alert('Elige una opción primero (o pide una pista).'); return; }
+    ok = state.selected === q.correct;
+    givenText = 'abcd'[state.selected]+') '+q.options[state.selected];
+    $('q-opts').querySelectorAll('.opt').forEach(function(b, oi){
+      b.disabled = true;
+      if(oi===q.correct) b.classList.add('right');
+      if(oi===state.selected && !ok) b.classList.add('wrong');
+    });
+  } else {
+    var val = $('q-input').value.trim();
+    if(!val){ alert('Escribe tu respuesta primero (o pide una pista).'); return; }
+    ok = checkShort(q, val);
+    givenText = val;
+    $('q-input').disabled = true;
+    $('q-input').classList.add(ok ? 'right' : 'wrong');
+  }
+  state.checked = true;
+  var gained = ok ? (state.hintUsed ? 5 : 10) : 0;
+  state.xp += gained;
+  $('xp-count').textContent = state.xp;
+  state.answers[qi] = {given: givenText, ok: ok, hint: state.hintUsed, xp: gained};
+  var fb = $('feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = '<h3>' + (ok ? '🎉 ¡Correcto! +' + gained + ' XP' : '❌ Casi… +0 XP') + '</h3>'
+    + '<p class="correct-answer">Respuesta correcta: ' + q.answer + '</p>'
+    + '<p><strong>Explicación:</strong> ' + q.expl + '</p>';
+  $('btn-check').classList.add('hidden');
+  var nx = $('btn-next');
+  nx.textContent = state.pos === state.queue.length-1 ? 'Ver resultados 🏆' : 'Continuar →';
+  nx.classList.remove('hidden');
+});
+$('btn-next').addEventListener('click', function(){
+  state.pos++;
+  if(state.pos >= state.queue.length){ renderResults(); show('screen-results'); }
+  else renderQuestion();
+});
+$('btn-quit').addEventListener('click', function(){ renderPath(); show('screen-path'); });
+function playedIndices(){ return Object.keys(state.answers).map(function(k){ return parseInt(k,10); }); }
+function renderResults(){
+  var played = state.lastQueue.filter(function(i){ return state.answers[i]; });
+  var correct = played.filter(function(i){ return state.answers[i].ok; }).length;
+  $('final-score').textContent = correct + ' / ' + played.length + ' correctas';
+  var xpSum = played.reduce(function(a,i){ return a + state.answers[i].xp; }, 0);
+  $('final-xp').innerHTML = '⭐ <strong>' + xpSum + ' XP</strong> en esta partida · XP total acumulado: ' + state.xp;
+  $('final-msg').textContent = correct === played.length && played.length>0 ? '¡Ruta perfecta! El equipo USEP Medicine está listo.' :
+    (correct >= played.length*0.7 ? '¡Muy bien! Repasa las explicaciones de las que fallaron y a por la siguiente.' :
+    'Buen entrenamiento: marca las falladas por tipo (concepto, cálculo o lectura apresurada) y repásalas en el modo repaso.');
+  var tb = $('breakdown'); tb.innerHTML='';
+  SETS.forEach(function(sett, s){
+    var inSet = played.filter(function(i){ return QUESTIONS[i].s===s; });
+    if(!inSet.length) return;
+    var c = inSet.filter(function(i){ return state.answers[i].ok; }).length;
+    var x = inSet.reduce(function(a,i){ return a + state.answers[i].xp; }, 0);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+sett.name+'</td><td>'+c+' / '+inSet.length+'</td><td>'+x+'</td>';
+    tb.appendChild(tr);
+    var tip = document.createElement('tr');
+    tip.innerHTML = '<td colspan="3" class="small">'+SET_TIPS[s]+'</td>';
+    tb.appendChild(tip);
+  });
+}
+function renderReview(){
+  var list = $('review-list'); list.innerHTML='';
+  var played = state.lastQueue.filter(function(i){ return state.answers[i]; });
+  if(!played.length) played = playedIndices();
+  played.forEach(function(i){
+    var q = QUESTIONS[i], a = state.answers[i];
+    var d = document.createElement('div'); d.className='review-item';
+    d.innerHTML = '<h4>'+SETS[q.s].short+' · Pregunta '+(i%10+1)+' <span class="pill '+(a.ok?'ok':'bad')+'">'+(a.ok?'correcta':'a repasar')+'</span></h4>'
+      + '<p>'+q.q+'</p>'
+      + '<p><strong>Tu respuesta:</strong> '+a.given+'</p>'
+      + '<p><strong>Respuesta correcta:</strong> '+q.answer+'</p>'
+      + '<p><strong>Explicación:</strong> '+q.expl+'</p>';
+    list.appendChild(d);
+  });
+}
+$('btn-review').addEventListener('click', function(){ renderReview(); show('screen-review'); });
+$('btn-review-back').addEventListener('click', function(){ renderPath(); show('screen-path'); });
+$('btn-back-path').addEventListener('click', function(){ renderPath(); show('screen-path'); });
+$('btn-replay').addEventListener('click', function(){ startGame(state.lastQueue); });
+$('btn-full').addEventListener('click', function(){
+  startGame(QUESTIONS.map(function(_,i){ return i; }));
+});
+renderPath();
+</script>
+
+</body>
+</html>
