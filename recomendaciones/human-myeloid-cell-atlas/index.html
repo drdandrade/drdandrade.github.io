@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Human Myeloid Cell Atlas (M.A.C.S.): página interactiva en español sobre el atlas de células mieloides que supera el modelo M1/M2 de macrófagos — 498,642 células, 581 donantes, 24 estados mieloides, TREM2, LAM y SAM, scLAVI y los cuatro ejes cardinales."/>
+<link rel="icon" href="data:,"/>
+<title>Human Myeloid Cell Atlas — M.A.C.S. | Atlas de células mieloides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfcfe; --bg2:#eef2f7; --card:#ffffff; --ink:#14202e; --muted:#54687c; --line:#d7e0ea;
+  --teal:#0e6b6e; --teal-soft:#e2f1f0; --coral:#c2410c; --coral-soft:#fbe9e2;
+  --violet:#5b4b9e; --violet-soft:#eae7f7; --amber:#9a6b12; --amber-soft:#f7ecd2;
+  --green:#2e6b34; --green-soft:#e4f0e2; --shadow:0 10px 28px rgba(20,32,46,.08); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --bg2:#121d2a; --card:#152231; --ink:#e8eef5; --muted:#9db0c2; --line:#2a3b4f;
+    --teal:#4fc4c0; --teal-soft:#123231; --coral:#f08a68; --coral-soft:#3a2018;
+    --violet:#b3a6ec; --violet-soft:#262048; --amber:#e0b45c; --amber-soft:#33290f;
+    --green:#8fce97; --green-soft:#1c2f1e; --shadow:0 10px 28px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:600}
+h2{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:600}
+a{color:var(--teal)}
+.hero{padding:34px 0 6px}
+.hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hero .lede{font-size:1.08rem;color:var(--muted);max-width:46em;margin-top:12px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:.88rem;box-shadow:var(--shadow)}
+.stat b{font-size:1.15rem;display:block}
+.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0 10px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:2.75rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none;padding-top:26px}
+.panel.active{display:block}
+.panel p{max-width:48em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.card h3{font-family:"Archivo",sans-serif;font-size:.98rem;margin-bottom:5px}
+.card p{margin:0;font-size:.93rem;color:var(--muted)}
+.card.t{border-top:5px solid var(--teal)} .card.c{border-top:5px solid var(--coral)}
+.card.v{border-top:5px solid var(--violet)} .card.a{border-top:5px solid var(--amber)}
+.card.g{border-top:5px solid var(--green)}
+.note{border:1px solid var(--line);border-left:5px solid var(--amber);background:var(--amber-soft);border-radius:12px;padding:13px 16px;margin-top:18px;font-size:.95rem}
+.note b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.93rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--bg2);font-family:"Archivo",sans-serif}
+tr:last-child td{border-bottom:none}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.axis{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);text-align:center}
+.axis .num{font-family:"Newsreader",serif;font-size:1.7rem;color:var(--teal)}
+.axis h3{font-family:"Archivo",sans-serif;font-size:.95rem;margin:4px 0}
+.axis p{margin:0;font-size:.9rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:700;min-height:2.2rem}
+details p{font-size:.95rem}
+.ok{color:var(--green);font-weight:700}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:.92rem;color:var(--muted)}
+.rev{font-size:.78rem;color:var(--muted);opacity:.75;text-align:right;margin-top:10px}
+.backlink{font-size:.9rem}
+@media (max-width:560px){ .tab{flex:1 1 44%;text-align:center} table{font-size:.86rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="backlink"><a href="/recomendaciones/">&larr; Volver a Recomendaciones</a></p>
+  <header class="hero">
+    <p class="kicker">Sesión de estudio · Post #41 · Inmunología / Biología celular</p>
+    <h1>Human Myeloid Cell Atlas — M.A.C.S.</h1>
+    <p class="lede">El atlas de células mieloides humanas que jubila al modelo binario M1/M2 de los macrófagos: en vez de dos cajones, describe <strong>24 estados mieloides</strong> definidos por quién es la célula, dónde vive, cuánto lleva ahí y en qué contexto está.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>498,642</b>células mieloides</div>
+      <div class="stat"><b>581</b>donantes</div>
+      <div class="stat"><b>33</b>estudios de célula única integrados</div>
+      <div class="stat"><b>7</b>tejidos</div>
+      <div class="stat"><b>~22</b>enfermedades</div>
+      <div class="stat"><b>24</b>estados mieloides</div>
+      <div class="stat"><b>13</b>estados residentes</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <div class="tabrow" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p1">1 · Las células</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p2">2 · M1/M2 y su límite</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p3">3 · El atlas</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p4">4 · TREM2 · LAM · SAM</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p5">5 · scLAVI y M.A.C.S.</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p6">6 · Comprensión</button>
+    </div>
+  </nav>
+
+  <section class="panel active" id="p1" role="tabpanel">
+    <h2>¿De qué células estamos hablando?</h2>
+    <p>Las <strong>células mieloides</strong> son una familia grande del sistema inmune innato. Para esta sesión quédate con tres miembros:</p>
+    <div class="cards">
+      <div class="card t"><h3>Monocitos</h3><p>Circulan en la sangre: son como patrullas.</p></div>
+      <div class="card v"><h3>Macrófagos</h3><p>Monocitos (o precursores embrionarios) ya instalados en un tejido. Comen microbios y células muertas, avisan del peligro y reparan.</p></div>
+      <div class="card a"><h3>Células dendríticas</h3><p>Presentadoras: muestran pedazos del invasor a los linfocitos T.</p></div>
+    </div>
+    <div class="note">El protagonista es el <b>macrófago</b>, la célula más plástica del sistema inmune: presente en todos los tejidos, con funciones en homeostasis, infección, reparación e inflamación. <b>Plástica</b> = cambia su programa según dónde vive y qué está pasando.</div>
+  </section>
+
+  <section class="panel" id="p2" role="tabpanel">
+    <h2>El modelo viejo: M1 vs. M2</h2>
+    <div class="cards">
+      <div class="card c"><h3>M1 «clásico»</h3><p>Proinflamatorio: mata microbios y células tumorales. En laboratorio se obtiene con LPS + interferón-γ.</p></div>
+      <div class="card g"><h3>M2 «alternativo»</h3><p>Antiinflamatorio: repara tejido. En laboratorio se obtiene con IL-4 / IL-13.</p></div>
+    </div>
+    <p style="margin-top:18px"><strong>El problema:</strong> la nomenclatura binaria ya no alcanza para la especialización funcional real <em>in vivo</em>. Un macrófago real —por ejemplo, en un hígado fibrótico humano— puede traer al mismo tiempo genes inflamatorios, de reparación, de manejo de grasa y programas impuestos por el tejido. No es M1 ni M2.</p>
+    <div class="note">El post lo dice sin rodeos: el modelo M1/M2 <b>ya cumplió su vida útil</b>, y el descubrimiento de fármacos sigue apoyándose en modelos celulares sobresimplificados.</div>
+  </section>
+
+  <section class="panel" id="p3" role="tabpanel">
+    <h2>El atlas, célula por célula</h2>
+    <p>El atlas integra <strong>33 estudios de célula única</strong> (<em>single-cell</em>): 498,642 células mieloides de 581 donantes, en <strong>7 tejidos</strong> —sinovio, riñón, hígado, pulmón, piel, intestino y corazón—, en salud y en ~22 enfermedades.</p>
+    <p><strong>Single-cell</strong> = medir qué genes están encendidos en cada célula individual, no el promedio del tejido molido; así se ven estados raros que el promedio esconde.</p>
+    <div class="note"><b>Riesgo técnico — el <em>batch effect</em>:</b> al juntar 33 estudios, cada laboratorio deja su firma técnica; si al integrar se borran las diferencias, también se pueden borrar los programas específicos de cada tejido. El atlas se diseñó para preservar las firmas de identidad, nicho, tiempo y contexto, con selección de genes ponderada por frecuencia («unión suave»).</div>
+    <h2 style="margin-top:28px">Hallazgos principales</h2>
+    <div class="cards">
+      <div class="card t"><h3>No hay 2 estados: hay 24</h3><p>24 estados mieloides únicos, definidos por consenso de varios métodos, con firmas cortas de 5 genes.</p></div>
+      <div class="card v"><h3>13 estados residentes</h3><p>Los macrófagos residentes no son uno: son 13 estados = programa central de residencia + programa específico del tejido, y esos programas se alteran en enfermedad.</p></div>
+      <div class="card a"><h3>El tejido manda</h3><p>El macrófago alveolar limpia surfactante a diario; la célula de Kupffer filtra la sangre que viene del intestino. Mismo apellido, trabajos distintos.</p></div>
+      <div class="card c"><h3>TREM2+ no es una sola caja</h3><p>Dentro de los macrófagos TREM2+ se separaron dos estados que antes se confundían: LAM y SAM (pestaña 4).</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p4" role="tabpanel">
+    <h2>Inciso desarmado: TREM2, LAM y SAM</h2>
+    <p><strong>TREM2</strong> = <em>Triggering Receptor Expressed on Myeloid Cells 2</em>: un receptor de la superficie de los macrófagos que detecta lípidos y restos de células dañadas y ayuda a comerlos y limpiarlos. Es una «proteína-bandera», como GPNMB.</p>
+    <p>Antes: ver TREM2 alto = meter a todos en la misma caja («macrófagos TREM2+»). Pero <strong>traer la misma bandera no significa hacer el mismo trabajo</strong>:</p>
+    <table>
+      <thead><tr><th></th><th>LAM — Lipid-Associated Macrophages</th><th>SAM — Scar-Associated Macrophages</th></tr></thead>
+      <tbody>
+        <tr><th>Su programa</th><td>Manejar lípidos/grasa: captarla, procesarla, guardarla.</td><td>La cicatriz: remodelar la matriz extracelular (el andamiaje de colágeno y fibras del tejido) y hacer eferocitosis.</td></tr>
+        <tr><th>Su pregunta interna</th><td>¿Qué hago con toda esta grasa?</td><td>¿Cómo limpio los muertos y reorganizo este tejido dañado?</td></tr>
+        <tr><th>Contextos</th><td>Tejido adiposo con obesidad, placa de aterosclerosis, hígado graso.</td><td>Hígado o pulmón con fibrosis.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.9rem;color:var(--muted)">Eferocitosis = comerse limpiamente las células muertas, sin escándalo inflamatorio.</p>
+    <div class="note"><b>Importancia farmacológica:</b> bloquear «a los TREM2+» en general puede bloquear a la vez al que limpia grasa y al que participa en la cicatrización; uno podría proteger y el otro dañar según la enfermedad.</div>
+  </section>
+
+  <section class="panel" id="p5" role="tabpanel">
+    <h2>scLAVI, la brújula, y el marco M.A.C.S.</h2>
+    <div class="cards">
+      <div class="card t"><h3>scLAVI</h3><p>Modelo probabilístico que mapea un conjunto nuevo de células (p. ej., macrófagos crecidos <em>in vitro</em>) contra los estados <em>in vivo</em> del atlas y dice a qué estado humano real se parece más y qué genes explican el parecido.</p></div>
+      <div class="card v"><h3>Ejemplo práctico</h3><p>El TGF-β puede inducir macrófagos tipo SAM, eferocíticos y parecidos a los <em>in vivo</em>, mucho más relevantes para enfermedad que los cócteles clásicos con los que se fabricaban los «M2» de laboratorio.</p></div>
+      <div class="card c"><h3>Traducción clínica</h3><p>Si pruebas tu fármaco en un modelo de macrófago que ni siquiera existe en el paciente, no sorprende que fracase en el ensayo clínico.</p></div>
+      <div class="card g"><h3>M.A.C.S.</h3><p><em>Myeloid Associated Cell States</em>: marco para comparar sistemáticamente estados mieloides entre tejidos, enfermedades y modelos experimentales, conectando perturbaciones <em>in vitro</em> con la especialización <em>in vivo</em>.</p></div>
+    </div>
+    <h2 style="margin-top:28px">Los cuatro ejes cardinales</h2>
+    <p>Un estado mieloide se define por cuatro ejes — no por una etiqueta binaria:</p>
+    <div class="axes">
+      <div class="axis"><div class="num">1</div><h3>Origen</h3><p>¿Quién es?</p></div>
+      <div class="axis"><div class="num">2</div><h3>Nicho / ambiente</h3><p>¿Dónde vive?</p></div>
+      <div class="axis"><div class="num">3</div><h3>Tiempo</h3><p>¿Cuánto lleva ahí, en qué momento?</p></div>
+      <div class="axis"><div class="num">4</div><h3>Contexto</h3><p>¿Inflamación o homeostasis?</p></div>
+    </div>
+    <p style="margin-top:14px">Quién + dónde + cuándo + en qué contexto = su estado.</p>
+  </section>
+
+  <section class="panel" id="p6" role="tabpanel">
+    <h2>Pregunta de comprensión</h2>
+    <p>Un macrófago de un hígado fibrótico expresa TREM2, genes de manejo de lípidos y genes inflamatorios al mismo tiempo. <strong>¿Por qué llamarlo simplemente «M2» sería no solo impreciso, sino peligroso si estás diseñando un fármaco contra él?</strong></p>
+    <p><strong>Respuesta de Daniel:</strong> sería impreciso y peligroso porque puede traer efectos colaterales no esperados. <span class="ok">✔</span></p>
+    <details>
+      <summary>Ver la respuesta completada</summary>
+      <p>Llamarlo «M2 = reparador, bueno» asume que todo su programa es reparar, pero trae <strong>tres programas mezclados</strong> a la vez: TREM2, manejo de lípidos (tipo LAM) e inflamatorio.</p>
+      <p>Un fármaco diseñado contra «los M2» podría, sin querer:</p>
+      <ul>
+        <li>Bloquear su limpieza de lípidos y de células muertas — y <strong>empeorar la fibrosis</strong> en vez de mejorarla.</li>
+        <li>No tocar su parte inflamatoria.</li>
+        <li>Funcionar en el modelo de laboratorio —donde ese estado ni siquiera existe igual— y fracasar en el paciente real.</li>
+      </ul>
+      <p>En corto: se atacó una etiqueta, no un estado real. Sesión #41 cerrada ✔</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><strong>Fuentes.</strong> Sesión de estudio del post #41 de mi lista, a partir del post de LinkedIn de Sumeet Pandey sobre el estudio M.A.C.S. / Human Myeloid Cell Atlas: <a href="https://www.linkedin.com/posts/sumeet-pandey-phd-frsb-52499174_macrophages-myeloid-translationalresearch-share-7535245167209959424-QPN6" target="_blank" rel="noopener">post original en LinkedIn</a>.</p>
+    <p><strong>Nivel de evidencia:</strong> se trata de un <em>preprint</em> publicado en bioRxiv el 27 de noviembre de 2026, <strong>aún no revisado por pares</strong>; sus cifras y estados deben leerse como resultados preliminares.</p>
+    <p class="rev">Versión en revisión</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+    panels.forEach(function(p){ p.classList.remove('active'); });
+    t.setAttribute('aria-selected','true');
+    document.getElementById(t.getAttribute('data-panel')).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }); });
+})();
+</script>
+</body>
+</html>
