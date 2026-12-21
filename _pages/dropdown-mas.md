@@ -21,4 +21,6 @@ children:
     permalink: /cursos/
   - title: recomendaciones
     permalink: /recomendaciones/
+  - title: los 14 sellos del cáncer
+    permalink: /recomendaciones/hallmarks-del-cancer/
 ---

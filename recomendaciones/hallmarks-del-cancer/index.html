@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Los 14 sellos distintivos del cáncer (hallmarks) y sus biomarcadores: explorador interactivo en español con buscador, filtros por grupo, línea de progresión tumoral, juego de emparejar y quiz."/>
+<link rel="icon" href="data:,"/>
+<title>Los 14 sellos del cáncer — Hallmarks y biomarcadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfcfe; --bg2:#eef2f7; --card:#ffffff; --ink:#14202e; --muted:#54687c; --line:#d7e0ea;
+  --teal:#0e6b6e; --teal-soft:#e2f1f0; --coral:#c2410c; --coral-soft:#fbe9e2;
+  --violet:#5b4b9e; --violet-soft:#eae7f7; --amber:#9a6b12; --amber-soft:#f7ecd2;
+  --green:#2e6b34; --green-soft:#e4f0e2; --shadow:0 10px 28px rgba(20,32,46,.08); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --bg2:#121d2a; --card:#152231; --ink:#e8eef5; --muted:#9db0c2; --line:#2a3b4f;
+    --teal:#4fc4c0; --teal-soft:#123231; --coral:#f08a68; --coral-soft:#3a2018;
+    --violet:#b3a6ec; --violet-soft:#262048; --amber:#e0b45c; --amber-soft:#33290f;
+    --green:#8fce97; --green-soft:#1c2f1e; --shadow:0 10px 28px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:600}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:600}
+a{color:var(--teal)}
+button,input{min-height:2.75rem}
+.hero{padding:34px 0 6px}
+.hero .lede{font-size:1.1rem;color:var(--muted);max-width:46em;margin-top:12px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:.88rem;box-shadow:var(--shadow)}
+.stat b{font-size:1.1rem}
+.groups-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.gintro{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.gintro h3{font-family:"Archivo",sans-serif;font-size:.95rem;margin-bottom:4px}
+.gintro p{margin:0;font-size:.92rem;color:var(--muted)}
+.gintro.adq{border-top:5px solid var(--teal)} .gintro.eme{border-top:5px solid var(--violet)} .gintro.hab{border-top:5px solid var(--amber)}
+.toolbar{position:sticky;top:57px;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:24px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.searchrow input[type="search"]{flex:1 1 260px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+.count{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.block{margin-top:40px}
+.sec-head p{color:var(--muted);max-width:46em;margin:.5em 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;box-shadow:var(--shadow)}
+.card:hover,.card:focus-visible{border-color:var(--teal);outline:none;transform:translateY(-2px)}
+.card{transition:transform .15s,border-color .15s}
+.card .num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500}
+.card h3{font-size:1.28rem}
+.card .desc{font-size:.93rem;color:var(--muted);flex:1;margin:0}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;width:fit-content}
+.b-adq{background:var(--teal-soft);color:var(--teal)} .b-eme{background:var(--violet-soft);color:var(--violet)} .b-hab{background:var(--amber-soft);color:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.card .go{color:var(--teal);font-weight:700;font-size:.9rem}
+.empty{display:none;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);margin-top:16px}
+/* Detail */
+#detail{display:none}
+.backbtn{background:var(--card);border:1px solid var(--line);color:var(--teal);font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;margin-top:20px}
+.detail-head{margin-top:16px}
+.detail-head h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-top:6px}
+.detail-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;box-shadow:var(--shadow)}
+.detail-card h3{font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.detail-card p{margin:.4em 0}
+.detail-card.clinica{background:var(--teal-soft);border-color:var(--teal)}
+.detail-card.clinica h3{color:var(--teal)}
+/* Slider */
+.sliderbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:16px}
+.stage-label{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:600}
+.stage-desc{color:var(--muted);margin:.3em 0 0;max-width:44em}
+input[type="range"]{width:100%;accent-color:var(--teal);min-height:2.75rem;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:-4px}
+.prog-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.pchip{font-size:.83rem;font-weight:600;border-radius:999px;padding:6px 12px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);opacity:.45;transition:all .25s}
+.pchip.on{opacity:1;color:var(--ink)}
+.pchip.on.g-adq{background:var(--teal-soft);border-color:var(--teal)} .pchip.on.g-eme{background:var(--violet-soft);border-color:var(--violet)} .pchip.on.g-hab{background:var(--amber-soft);border-color:var(--amber)}
+.prog-count{margin-top:12px;font-weight:700}
+/* Game */
+.gamebox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:16px}
+.game-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+@media(max-width:680px){.game-cols{grid-template-columns:1fr}}
+.game-cols h3{font-family:"Archivo",sans-serif;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.bm-list,.slot-list{display:flex;flex-direction:column;gap:8px}
+.bm{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-align:left}
+.bm small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.bm.sel{border-color:var(--teal);background:var(--teal-soft)}
+.bm.done{opacity:.45;pointer-events:none;text-decoration:line-through}
+.slot{border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:.95rem;cursor:pointer;text-align:left;width:100%}
+.slot b{display:block}
+.slot .assigned{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--teal);font-weight:500}
+.slot.correct{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.slot.wrong{border-style:solid;border-color:#c0392b;background:var(--coral-soft)}
+.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn{color:#06231f;background:var(--teal)}}
+.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.score{font-weight:800;font-size:1.05rem}
+.feedback{margin-top:10px;color:var(--muted)}
+/* Quiz */
+.quizbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:16px}
+.quiz-q{margin-top:18px}
+.quiz-q:first-of-type{margin-top:8px}
+.quiz-q p.q{font-weight:700;margin:0 0 8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-size:.94rem;cursor:pointer;text-align:left}
+.opt.correct{border-color:var(--green);background:var(--green-soft);font-weight:700}
+.opt.wrong{border-color:#c0392b;background:var(--coral-soft)}
+.opt:disabled{cursor:default;opacity:.85}
+.qexp{font-size:.9rem;color:var(--muted);margin-top:7px;display:none}
+footer.note{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.hidden{display:none!important}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.sliderbox,.gamebox,.quizbox{padding:16px}}
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item sitenav-current" href="/recomendaciones/">recomendaciones</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<div class="wrap" id="explorer-view">
+  <header class="hero">
+    <h1>Los 14 sellos del cáncer</h1>
+    <p class="lede">Un tumor no aparece de golpe: una célula va acumulando capacidades que, en conjunto, la vuelven cancerosa. Esas capacidades son los <b>sellos distintivos del cáncer</b> (<i>hallmarks</i>) del marco de Hanahan &amp; Weinberg. Aquí los recorres en español sencillo, con los biomarcadores y vías que los delatan y la implicación clínica de cada uno: qué fármaco o prueba aprovecha ese sello.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>14</b> sellos en total</div>
+      <div class="stat"><b>3</b> grupos: 6 adquiridos · 4 emergentes · 4 habilitadores</div>
+      <div class="stat"><b>3</b> formas de practicar: línea de progresión, juego y quiz</div>
+    </div>
+    <div class="groups-intro">
+      <div class="gintro adq"><h3>Adquiridos (6)</h3><p>Las capacidades clásicas que la célula tumoral gana: crecer sin permiso, ignorar frenos, no morir, dividirse sin límite, crear vasos y escapar a otros órganos.</p></div>
+      <div class="gintro eme"><h3>Emergentes (4)</h3><p>Reconocidos en la actualización de 2022: reprogramar el metabolismo, esconderse del sistema inmune, cambiar de identidad (plasticidad) y aprovechar a las células senescentes.</p></div>
+      <div class="gintro hab"><h3>Habilitadores (4)</h3><p>No son capacidades de la célula tumoral en sí, sino condiciones que hacen posible todo lo demás: mutar mucho, vivir inflamada, reescribir su epigenética y convivir con microbios que la favorecen.</p></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Busca un sello o biomarcador… (ej. VEGF, TP53, telomerasa, PD-L1)" aria-label="Buscar sellos y biomarcadores"/>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrar por grupo">
+      <button class="chip" data-filter="all" aria-pressed="true">Todos (14)</button>
+      <button class="chip" data-filter="adq" aria-pressed="false">Adquiridos (6)</button>
+      <button class="chip" data-filter="eme" aria-pressed="false">Emergentes (4)</button>
+      <button class="chip" data-filter="hab" aria-pressed="false">Habilitadores (4)</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Ningún sello coincide con tu búsqueda. Prueba con un biomarcador (p. ej. «BRCA», «VEGF», «PD-L1») o limpia el filtro.</div>
+
+  <section class="block" id="progresion">
+    <div class="sec-head"><h2>Línea de progresión tumoral</h2>
+    <p>Mueve el control y observa cómo se van acumulando los sellos. Es un modelo simplificado con fines didácticos: en un tumor real el orden varía según el tejido y la persona, pero la idea central se mantiene — el cáncer es una acumulación de capacidades, no un solo golpe de mala suerte.</p></div>
+    <div class="sliderbox">
+      <div class="stage-label" id="stageLabel">Célula normal</div>
+      <p class="stage-desc" id="stageDesc">Sin sellos adquiridos. La célula crece, se divide y muere siguiendo las señales de su entorno.</p>
+      <input type="range" id="prog" min="0" max="14" step="1" value="0" aria-label="Número de sellos acumulados"/>
+      <div class="range-labels"><span>0 · normal</span><span>7 · a mitad de camino</span><span>14 · tumor establecido</span></div>
+      <div class="prog-chips" id="progChips"></div>
+      <p class="prog-count" id="progCount">0 de 14 sellos activos</p>
+    </div>
+  </section>
+
+  <section class="block" id="juego">
+    <div class="sec-head"><h2>Modo juego · Empareja el biomarcador con su sello</h2>
+    <p>Toca (o arrastra) un biomarcador de la izquierda y luego toca el sello al que pertenece, a la derecha. Cuando tengas los 8 pares, pulsa «Comprobar». Cada acierto suma 10 puntos; terminar sin errores da un bono de 20.</p></div>
+    <div class="gamebox">
+      <div class="game-cols">
+        <div><h3>Biomarcadores</h3><div class="bm-list" id="bmList"></div></div>
+        <div><h3>Sellos</h3><div class="slot-list" id="slotList"></div></div>
+      </div>
+      <div class="game-actions">
+        <button class="btn" id="checkGame" type="button">Comprobar</button>
+        <button class="btn secondary" id="resetGame" type="button">Nueva ronda</button>
+        <span class="score" id="gameScore" aria-live="polite"></span>
+      </div>
+      <p class="feedback" id="gameFeedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block" id="quiz">
+    <div class="sec-head"><h2>Quiz corto · ¿Lo tienes?</h2>
+    <p>Cinco preguntas de repaso. Al tocar una respuesta verás al instante si acertaste y por qué.</p></div>
+    <div class="quizbox" id="quizBox">
+      <p class="score" id="quizScore" aria-live="polite">Puntaje: 0 / 5</p>
+    </div>
+  </section>
+
+  <footer class="note">
+    <p><b>Fuentes y atribución.</b> Basado en la infografía de <i>Cancer biology research</i> (Facebook, 5 de diciembre de 2026) y en el marco clásico de Hanahan &amp; Weinberg (<i>Cell</i>, 2000 / 2011 / 2022). Publicación original: <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02cMkpaCpjkSwUY8UHkrpKRHRy1LqMTrMCPjzdkRSP9zXhoRbNiGZDTgYuChuRuK1nl&amp;id=100068148904141" target="_blank" rel="noopener">ver en Facebook</a>.</p>
+    <p>Contenido educativo de síntesis propia para estudiantes de medicina y ciencias de la salud. No sustituye las guías clínicas ni la literatura primaria; verifica siempre los biomarcadores y fármacos vigentes en tu contexto.</p>
+    <p>Página de Daniel Sanchez Andrade · danielsanchezandrade.me</p>
+  </footer>
+</div>
+
+<div id="detail">
+  <div class="wrap">
+    <button class="backbtn" id="back" type="button">← Volver al explorador</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+<footer class="sitefoot sitefoot-static" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+var HALLMARKS=[
+{n:1,g:"adq",gl:"Adquirido",t:"Señalización proliferativa sostenida",d:"La célula fabrica sus propias órdenes de «crece» o deja encendidos los interruptores de crecimiento, sin esperar señales de fuera.",bm:["RAS","RAF–MEK–ERK","PI3K–AKT–mTOR"],clin:"Es la diana de muchos fármacos dirigidos: inhibidores de tirosina cinasas y de las vías MAPK y PI3K–AKT–mTOR en tumores con esas vías activadas."},
+{n:2,g:"adq",gl:"Adquirido",t:"Evasión de los supresores de crecimiento",d:"Los frenos que normalmente detienen la división —como RB y TP53, el «guardián del genoma»— se pierden o dejan de funcionar.",bm:["RB","PTEN","TP53"],clin:"La pérdida de TP53 es de las alteraciones más frecuentes del cáncer humano y se asocia a peor pronóstico; PTEN perdido activa PI3K–AKT y orienta terapias contra esa vía."},
+{n:3,g:"adq",gl:"Adquirido",t:"Resistencia a la muerte celular",d:"La célula ignora las órdenes de autodestrucción (apoptosis) y también resiste otras formas de muerte programada, así que sobrevive aunque esté dañada.",bm:["BAX","BCL-2","Beclin / LC3B (autofagia)","RIPK3 / MLKL (necroptosis)"],clin:"Venetoclax inhibe BCL-2 y restaura la apoptosis en leucemias; medir BCL-2 y BAX ayuda a entender la resistencia a quimioterapia."},
+{n:4,g:"adq",gl:"Adquirido",t:"Inmortalidad replicativa",d:"Cada división acorta los telómeros, los «topes» de los cromosomas. La célula tumoral reactiva la telomerasa y puede dividirse sin límite.",bm:["Telomerasa (TERT)","Telómeros"],clin:"Las mutaciones del promotor de TERT son biomarcador en varios tumores (p. ej. gliomas y cáncer de vejiga) y la telomerasa es una diana terapéutica en estudio."},
+{n:5,g:"adq",gl:"Adquirido",t:"Inducción de angiogénesis",d:"El tumor, al crecer, se queda sin oxígeno y lanza señales para construir vasos sanguíneos nuevos que lo alimenten.",bm:["VEGF","FGF"],clin:"Los fármacos anti-VEGF (como bevacizumab) y los inhibidores de receptores de VEGF buscan «cortar el suministro» del tumor en cáncer colorrectal, pulmón, riñón y otros."},
+{n:6,g:"adq",gl:"Adquirido",t:"Activación de invasión y metástasis",d:"La célula pierde sus anclajes con las vecinas, degrada la matriz que la rodea y viaja a otros órganos: eso es la metástasis, la principal causa de muerte por cáncer.",bm:["E-cadherina (pérdida)","Twist","Snail","ZEB1 / ZEB2","MMPs","HGF / c-MET","N-cadherina"],clin:"La pérdida de E-cadherina y el programa EMT (Twist, Snail, ZEB) marcan tumores más invasivos; c-MET es diana de fármacos en cáncer de pulmón con alteraciones de MET."},
+{n:7,g:"eme",gl:"Emergente",t:"Desregulación del metabolismo celular",d:"La célula tumoral cambia cómo produce energía: fermenta glucosa aun con oxígeno disponible (efecto Warburg) para fabricar los bloques que necesita para crecer.",bm:["IDH2","PI3K–AKT"],clin:"Las mutaciones de IDH1/IDH2 producen un oncometabolito medible y ya tienen inhibidores específicos en leucemia mieloide aguda y colangiocarcinoma."},
+{n:8,g:"eme",gl:"Emergente",t:"Evasión de la destrucción inmune",d:"El tumor aprende a «apagar» a los linfocitos que deberían destruirlo, por ejemplo encendiendo los frenos PD-1/PD-L1 y CTLA-4.",bm:["PD-1 / PD-L1","CTLA-4"],clin:"La inmunoterapia con inhibidores de puntos de control (anti-PD-1, anti-PD-L1, anti-CTLA-4) libera esos frenos; la expresión de PD-L1 es un biomarcador que guía su uso."},
+{n:9,g:"eme",gl:"Emergente",t:"Desbloqueo de la plasticidad fenotípica",d:"La célula escapa de su identidad madura y fija: se dediferencia, queda bloqueada a mitad de la diferenciación o cambia de programa, ganando flexibilidad para adaptarse.",bm:["Dediferenciación","Diferenciación bloqueada"],clin:"Forzar la diferenciación ya es terapia: el ácido transretinoico (ATRA) desbloquea la maduración en la leucemia promielocítica aguda y cambió su pronóstico."},
+{n:10,g:"eme",gl:"Emergente",t:"Células senescentes",d:"Las células senescentes dejan de dividirse, pero no mueren: se quedan secretando sustancias (el SASP) que inflaman el entorno y pueden empujar a las vecinas hacia el cáncer.",bm:["SASP","Láminas (laminas)"],clin:"Los fármacos senolíticos, que eliminan células senescentes, y los senomórficos, que silencian el SASP, son una línea de investigación oncológica activa."},
+{n:11,g:"hab",gl:"Habilitador",t:"Inestabilidad genómica y mutación",d:"La célula pierde a sus «reparadores» de ADN y empieza a acumular mutaciones a gran velocidad: así consigue, por ensayo y error, todos los demás sellos.",bm:["ATM–CHK2","PARP","BRCA1 / BRCA2"],clin:"Los tumores con BRCA1/2 mutado son sensibles a los inhibidores de PARP (olaparib y otros): la célula no puede reparar por ninguna de las dos vías y muere (letalidad sintética)."},
+{n:12,g:"hab",gl:"Habilitador",t:"Inflamación promotora de tumores",d:"La inflamación crónica, que debería defender, termina alimentando al tumor: aporta factores de crecimiento, especies reactivas y señales de supervivencia.",bm:["TNF-α","NLRP3 (inflamasoma)"],clin:"Prevenir la inflamación que precede al cáncer funciona: erradicar H. pylori o vacunar contra VPH y hepatitis B reduce cánceres concretos; el inflamasoma NLRP3 es diana en estudio."},
+{n:13,g:"hab",gl:"Habilitador",t:"Reprogramación epigenética no mutacional",d:"Sin cambiar ni una letra del ADN, la célula reescribe qué genes se leen y cuáles se silencian, solo moviendo marcas químicas como la metilación.",bm:["Metilación del ADN","HDAC / HMT (enzimas de histonas)"],clin:"Ya hay fármacos epigenéticos aprobados: inhibidores de HDAC y agentes hipometilantes (azacitidina, decitabina) en síndromes mielodisplásicos y leucemias."},
+{n:14,g:"hab",gl:"Habilitador",t:"Microbiomas polimórficos",d:"Las comunidades de microbios del cuerpo —distintas en cada persona— pueden proteger o, si se alteran, favorecer la aparición y progresión del cáncer.",bm:["Microbiota intestinal","Helicobacter spp.","Salmonella typhi"],clin:"Helicobacter pylori es carcinógeno reconocido (cáncer gástrico y linfoma MALT) y erradicarlo es prevención; la microbiota intestinal además modula la respuesta a la inmunoterapia."}
+];
+var PROG_ORDER=[11,1,2,3,12,4,7,13,5,8,9,10,6,14];
+var STAGES=[
+[0,"Célula normal","Sin sellos adquiridos. La célula crece, se divide y muere siguiendo las señales de su entorno."],
+[2,"Alteraciones tempranas","Aparecen los habilitadores: el genoma se vuelve inestable y la célula empieza a mutar más de lo normal."],
+[5,"Lesión premaligna","La célula ya crece por su cuenta, ignora frenos y resiste morir, en un entorno inflamado que la favorece."],
+[8,"Tumor in situ / localizado","Se suma la inmortalidad replicativa y el metabolismo reprogramado: la lesión crece sin invadir todavía."],
+[11,"Tumor invasivo localizado","El tumor construye sus vasos, se esconde del sistema inmune y cambia de identidad según le conviene."],
+[13,"Tumor avanzado","Con las células senescentes y su SASP alimentando el entorno, el tumor está listo para escapar."],
+[14,"Enfermedad metastásica","Se activa la invasión: las células viajan y colonizan otros órganos. Es la fase más letal del cáncer."]
+];
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+/* Explorer */
+var grid=document.getElementById("grid"), qEl=document.getElementById("q"), countEl=document.getElementById("count"), emptyEl=document.getElementById("empty");
+var activeFilter="all";
+function renderGrid(){
+  var term=norm(qEl.value.trim());
+  var shown=HALLMARKS.filter(function(h){
+    if(activeFilter!=="all"&&h.g!==activeFilter) return false;
+    if(term && norm(h.t+" "+h.d+" "+h.bm.join(" ")+" "+h.clin).indexOf(term)===-1) return false;
+    return true;
+  });
+  grid.innerHTML=shown.map(function(h){
+    return '<button class="card" data-n="'+h.n+'" type="button"><span class="badge b-'+h.g+'">'+h.gl+' · Sello '+h.n+' de 14</span><h3>'+esc(h.t)+'</h3><p class="desc">'+esc(h.d)+'</p><span class="tags">'+h.bm.map(function(b){return '<span class="tag">'+esc(b)+'</span>';}).join("")+'</span><span class="go">Ver ficha →</span></button>';
+  }).join("");
+  countEl.textContent=shown.length+" de 14 sellos";
+  emptyEl.style.display=shown.length?"none":"block";
+  Array.prototype.forEach.call(grid.querySelectorAll(".card"),function(c){
+    c.addEventListener("click",function(){ openDetail(parseInt(c.getAttribute("data-n"),10)); });
+  });
+}
+qEl.addEventListener("input",renderGrid);
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(ch){
+  ch.addEventListener("click",function(){
+    document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    ch.setAttribute("aria-pressed","true"); activeFilter=ch.getAttribute("data-filter"); renderGrid();
+  });
+});
+function openDetail(n){
+  var h=HALLMARKS.filter(function(x){return x.n===n;})[0]; if(!h) return;
+  document.getElementById("detail-body").innerHTML=
+    '<div class="detail-head"><span class="badge b-'+h.g+'">'+h.gl+' · Sello '+h.n+' de 14</span><h2>'+esc(h.t)+'</h2></div>'+
+    '<div class="detail-card"><h3>En palabras sencillas</h3><p>'+esc(h.d)+'</p></div>'+
+    '<div class="detail-card"><h3>Biomarcadores y vías clave</h3><span class="tags">'+h.bm.map(function(b){return '<span class="tag">'+esc(b)+'</span>';}).join("")+'</span></div>'+
+    '<div class="detail-card clinica"><h3>Implicación clínica / terapéutica</h3><p>'+esc(h.clin)+'</p></div>';
+  document.getElementById("explorer-view").style.display="none";
+  document.getElementById("detail").style.display="block";
+  window.scrollTo(0,0);
+}
+document.getElementById("back").addEventListener("click",function(){
+  document.getElementById("detail").style.display="none";
+  document.getElementById("explorer-view").style.display="block";
+});
+renderGrid();
+/* Slider */
+var prog=document.getElementById("prog"), progChips=document.getElementById("progChips");
+progChips.innerHTML=PROG_ORDER.map(function(n){
+  var h=HALLMARKS[n-1]; return '<span class="pchip g-'+h.g+'" data-n="'+n+'">'+n+'. '+esc(h.t)+'</span>';
+}).join("");
+function renderProg(){
+  var v=parseInt(prog.value,10);
+  var active={}; PROG_ORDER.slice(0,v).forEach(function(n){active[n]=true;});
+  Array.prototype.forEach.call(progChips.querySelectorAll(".pchip"),function(c){
+    c.classList.toggle("on", !!active[parseInt(c.getAttribute("data-n"),10)]);
+  });
+  var st=STAGES[0]; STAGES.forEach(function(s){ if(v>=s[0]) st=s; });
+  document.getElementById("stageLabel").textContent=st[1];
+  document.getElementById("stageDesc").textContent=st[2];
+  document.getElementById("progCount").textContent=v+" de 14 sellos activos";
+}
+prog.addEventListener("input",renderProg); renderProg();
+/* Game */
+var POOL=[
+["VEGF","Inducción de angiogénesis","La señal que manda construir vasos nuevos"],
+["PD-L1","Evasión de la destrucción inmune","El «no me ataques» que el tumor muestra al linfocito"],
+["BRCA1 / BRCA2","Inestabilidad genómica y mutación","Reparadores del ADN; si faltan, llegan los inhibidores de PARP"],
+["Telomerasa","Inmortalidad replicativa","La enzima que reconstruye los telómeros"],
+["Pérdida de E-cadherina","Activación de invasión y metástasis","Se suelta el ancla entre células vecinas"],
+["BCL-2","Resistencia a la muerte celular","El freno de la apoptosis que bloquea venetoclax"],
+["TP53","Evasión de los supresores de crecimiento","El «guardián del genoma» perdido"],
+["IDH2 mutado","Desregulación del metabolismo celular","Produce un oncometabolito detectable"],
+["TNF-α","Inflamación promotora de tumores","Citocina inflamatoria que alimenta al tumor"],
+["Helicobacter pylori","Microbiomas polimórficos","Bacteria ligada al cáncer gástrico"],
+["SASP","Células senescentes","Lo que secretan las células senescentes"],
+["Metilación del ADN","Reprogramación epigenética no mutacional","Marcas que silencian genes sin mutarlos"]];
+var gamePairs=[], assignments={}, selectedBm=null, gameChecked=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newGame(){
+  gamePairs=shuffle(POOL).slice(0,8); assignments={}; selectedBm=null; gameChecked=false;
+  document.getElementById("gameScore").textContent="";
+  document.getElementById("gameFeedback").textContent="Toca un biomarcador y luego su sello.";
+  var bmList=document.getElementById("bmList"), slotList=document.getElementById("slotList");
+  bmList.innerHTML=gamePairs.map(function(p,i){
+    return '<button class="bm" type="button" draggable="true" data-i="'+i+'">'+esc(p[0])+'<small>'+esc(p[2])+'</small></button>';
+  }).join("");
+  slotList.innerHTML=shuffle(gamePairs.map(function(p){return p[1];})).map(function(name){
+    return '<button class="slot" type="button" data-name="'+esc(name)+'"><b>'+esc(name)+'</b><span class="assigned">— sin asignar —</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(bmList.querySelectorAll(".bm"),function(b){
+    b.addEventListener("click",function(){
+      if(gameChecked) return;
+      selectedBm=parseInt(b.getAttribute("data-i"),10);
+      bmList.querySelectorAll(".bm").forEach(function(x){x.classList.remove("sel");});
+      b.classList.add("sel");
+    });
+    b.addEventListener("dragstart",function(e){ e.dataTransfer.setData("text/plain", b.getAttribute("data-i")); });
+  });
+  Array.prototype.forEach.call(slotList.querySelectorAll(".slot"),function(s){
+    function assign(i){
+      if(gameChecked||i===null||i===undefined) return;
+      var name=s.getAttribute("data-name");
+      Object.keys(assignments).forEach(function(k){ if(assignments[k]===name) delete assignments[k]; });
+      assignments[i]=name; paintSlots();
+    }
+    s.addEventListener("click",function(){ assign(selectedBm); });
+    s.addEventListener("dragover",function(e){ e.preventDefault(); });
+    s.addEventListener("drop",function(e){ e.preventDefault(); assign(parseInt(e.dataTransfer.getData("text/plain"),10)); });
+  });
+  function paintSlots(){
+    Array.prototype.forEach.call(slotList.querySelectorAll(".slot"),function(s){
+      var name=s.getAttribute("data-name"), found=null;
+      Object.keys(assignments).forEach(function(k){ if(assignments[k]===name) found=parseInt(k,10); });
+      s.querySelector(".assigned").textContent=found===null?"— sin asignar —":"→ "+gamePairs[found][0];
+    });
+    Array.prototype.forEach.call(bmList.querySelectorAll(".bm"),function(b){
+      var i=parseInt(b.getAttribute("data-i"),10);
+      b.classList.toggle("done", assignments[i]!==undefined);
+      if(assignments[i]!==undefined) b.classList.remove("sel");
+    });
+    if(selectedBm!==null && assignments[selectedBm]!==undefined) selectedBm=null;
+  }
+  window.__paintSlots=paintSlots;
+}
+document.getElementById("checkGame").addEventListener("click",function(){
+  if(gameChecked) return;
+  var assignedCount=Object.keys(assignments).length;
+  if(assignedCount<gamePairs.length){ document.getElementById("gameFeedback").textContent="Te faltan "+(gamePairs.length-assignedCount)+" pares por asignar."; return; }
+  gameChecked=true; var correct=0;
+  Array.prototype.forEach.call(document.querySelectorAll("#slotList .slot"),function(s){
+    var name=s.getAttribute("data-name"), found=null;
+    Object.keys(assignments).forEach(function(k){ if(assignments[k]===name) found=parseInt(k,10); });
+    var ok=found!==null && gamePairs[found][1]===name;
+    s.classList.add(ok?"correct":"wrong"); if(ok) correct++;
+    if(!ok && found!==null) s.querySelector(".assigned").textContent="→ "+gamePairs[found][0]+" ✗ (era otro sello)";
+  });
+  var score=correct*10+(correct===gamePairs.length?20:0);
+  document.getElementById("gameScore").textContent="Puntaje: "+score+" / 100";
+  document.getElementById("gameFeedback").textContent=correct===gamePairs.length?"¡Ronda perfecta! Dominas los biomarcadores de estos sellos.":"Acertaste "+correct+" de "+gamePairs.length+". Revisa los pares en rojo y pulsa «Nueva ronda» para reintentarlo con otra combinación.";
+});
+document.getElementById("resetGame").addEventListener("click",newGame);
+newGame();
+/* Quiz */
+var QUIZ=[
+{q:"¿Qué sello aprovechan los inhibidores de PARP en tumores con BRCA1/2 mutado?",opts:["La angiogénesis","La inestabilidad genómica y mutación","La evasión inmune"],a:1,exp:"Sin BRCA ni PARP la célula no puede reparar su ADN por ninguna vía y muere: es la letalidad sintética."},
+{q:"PD-L1 alto en un tumor orienta sobre todo a…",opts:["Inhibidores de puntos de control inmunitario","Anti-VEGF","Inhibidores de HDAC"],a:0,exp:"PD-1/PD-L1 es el freno que la inmunoterapia con inhibidores de puntos de control busca liberar."},
+{q:"La telomerasa reactivada explica el sello de…",opts:["Plasticidad fenotípica","Invasión y metástasis","Inmortalidad replicativa"],a:2,exp:"Al reconstruir los telómeros, la célula puede dividirse sin el límite habitual."},
+{q:"¿Cuál de estos es un sello HABILITADOR y no adquirido?",opts:["Señalización proliferativa sostenida","Inflamación promotora de tumores","Inducción de angiogénesis"],a:1,exp:"La inflamación no es una capacidad de la célula tumoral en sí: es una condición del entorno que habilita los demás sellos."},
+{q:"La pérdida de E-cadherina se relaciona principalmente con…",opts:["Resistencia a la muerte celular","Activación de invasión y metástasis","Desregulación del metabolismo"],a:1,exp:"Sin E-cadherina la célula se despega de sus vecinas: primer paso de la invasión y la metástasis (programa EMT)."}];
+var quizBox=document.getElementById("quizBox"), quizDone=0, quizRight=0;
+QUIZ.forEach(function(item,qi){
+  var div=document.createElement("div"); div.className="quiz-q";
+  div.innerHTML='<p class="q">'+(qi+1)+'. '+esc(item.q)+'</p><div class="opts">'+item.opts.map(function(o,oi){return '<button class="opt" type="button" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>';}).join("")+'</div><p class="qexp" id="exp'+qi+'">'+esc(item.exp)+'</p>';
+  quizBox.appendChild(div);
+});
+Array.prototype.forEach.call(quizBox.querySelectorAll(".opt"),function(b){
+  b.addEventListener("click",function(){
+    var qi=parseInt(b.getAttribute("data-q"),10), oi=parseInt(b.getAttribute("data-o"),10), item=QUIZ[qi];
+    Array.prototype.forEach.call(quizBox.querySelectorAll('.opt[data-q="'+qi+'"]'),function(x){
+      x.disabled=true; if(parseInt(x.getAttribute("data-o"),10)===item.a) x.classList.add("correct");
+    });
+    if(oi===item.a){ quizRight++; } else { b.classList.add("wrong"); }
+    quizDone++; document.getElementById("exp"+qi).style.display="block";
+    document.getElementById("quizScore").textContent="Puntaje: "+quizRight+" / 5"+(quizDone===5?(quizRight===5?" · ¡Perfecto!":" · Ronda completa: repasa las fichas de los sellos que fallaste."):"");
+  });
+});
+</script>
+<script>
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

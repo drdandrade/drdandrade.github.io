@@ -41,3 +41,7 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 ## Radiómica — recursos gratuitos para mi tesis
 
 **[Tablero de Radiómica Gratis](/recomendaciones/radiomica-gratis/)**: tablero estilo Pinterest con 27 recursos gratuitos y verificados para hacer radiómica sin pagar: extracción de características, plataformas sin código, segmentación e inteligencia artificial, datasets públicos, cursos gratuitos y validación metodológica IBSI, cada recurso con la captura real de su sitio, su nivel y su uso para mi tesis.
+
+## Los 14 sellos del cáncer — Hallmarks y biomarcadores
+
+**[Los 14 sellos del cáncer — Hallmarks y biomarcadores](/recomendaciones/hallmarks-del-cancer/)**: página interactiva en español con los 14 sellos distintivos del cáncer de Hanahan & Weinberg en sus tres grupos (adquiridos, emergentes y habilitadores), cada uno con su explicación sencilla, sus biomarcadores y vías clave y su implicación clínica. Incluye buscador con filtros por grupo, una línea interactiva de progresión tumoral, un juego de emparejar biomarcador con su sello y un quiz corto. Basada en la infografía de Cancer biology research (Facebook, 5 de diciembre de 2026).
