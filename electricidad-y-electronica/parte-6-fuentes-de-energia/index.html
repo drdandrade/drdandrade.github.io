@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Electricidad · Parte 6 — Fuentes de energía | Serie 1-7, Mileaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f4f6f8;--navy:#101c2c;--yellow:#ffd166;--yellow-d:#e5a100;--ink:#101c2c;--muted:#5b6b7f;--line:#dde4ec;--green:#059669;--green-d:#047857;--blue:#2563eb;--red:#dc2626;--card:#fff;--amber:#d97706;--amber-d:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+.accent{font-family:Lora,serif;font-style:italic;color:var(--yellow);font-weight:600;text-transform:none;letter-spacing:0}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Archivo;font-weight:900;font-size:17px;background:none;border:none;color:var(--navy);text-align:left;padding:6px 0}
+.logo span{color:var(--amber)}
+.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.stat b{font-family:Archivo}
+.xpbar{width:110px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--yellow);transition:width .4s}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0a141f;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a141f}
+.btn.yellow{background:var(--yellow);color:var(--navy);box-shadow:0 4px 0 var(--yellow-d)}
+.btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+.btn.green:active{box-shadow:0 1px 0 var(--green-d)}
+.btn.light{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.light:active{box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(32px,6.4vw,60px);text-transform:uppercase;max-width:880px}
+.hero p{font-size:16.5px;line-height:1.65;color:#dbe6f3;max-width:780px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--yellow-d)}
+.hero .kicker{color:var(--yellow)}
+.herofig{margin-top:22px;background:#0f1e33;border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:10px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.searchrow input{flex:1;min-width:220px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:600;font-size:15px}
+.parthead{display:flex;align-items:center;gap:12px;margin:30px 0 4px}
+.parthead .pnum{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:Archivo;font-weight:900;font-size:19px;flex:none}
+.parthead h2{font-size:clamp(21px,3.4vw,28px)}
+.parthead p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.path{position:relative;margin:14px 0 6px;padding-left:8px}
+.path:before{content:"";position:absolute;left:39px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(#e2e8f0 0 10px,transparent 10px 20px)}
+.node{display:flex;gap:14px;align-items:flex-start;position:relative;padding:9px 0}
+.node:nth-child(even){margin-left:34px}
+.nodebtn{width:64px;height:64px;flex:none;border-radius:50%;border:none;color:#fff;font-family:Archivo;font-weight:900;font-size:19px;box-shadow:0 5px 0 rgba(16,28,44,.28);display:grid;place-items:center;position:relative;z-index:1}
+.nodebtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(16,28,44,.28)}
+.node.done .nodebtn{background:var(--green)!important}
+.nodecard{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 15px;text-align:left;width:100%;font-family:inherit;cursor:pointer}
+.nodecard h3{font-size:17.5px}
+.nodecard p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.nodecard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.xp{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.chip.done{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+@media(max-width:640px){.node:nth-child(even){margin-left:0}.nodebtn{width:54px;height:54px;font-size:17px}.path:before{left:34px}}
+.lessonbar{position:sticky;top:0;z-index:55;background:#fff;border-bottom:2px solid var(--line);padding:12px 16px}
+.lessonbar .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.xclose{background:none;border:none;font-size:24px;font-weight:900;color:var(--muted);min-height:44px;min-width:44px}
+.lprogress{flex:1;height:16px;background:#e6ecf2;border-radius:999px;overflow:hidden}
+.lprogress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
+.lessonwrap{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+.stepdots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stepdots span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--soft);border:2px solid var(--line);color:var(--muted)}
+.stepdots span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepdots span.ok{background:#e7f7f0;color:var(--green-d);border-color:#9fd8bf}
+.step{display:none}.step.active{display:block}
+.step h2{font-size:clamp(25px,4.6vw,36px);margin:6px 0 12px}
+.step p{line-height:1.75;font-size:16px;color:#243447}
+.step p strong{color:var(--navy)}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.concept{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px}
+.concept b{font-family:Archivo;display:block;margin-bottom:5px;font-size:15px}
+.concept span{font-size:14px;line-height:1.6;color:#33475e}
+.fig{background:#0f1e33;border-radius:20px;padding:16px;margin:16px 0;color:#fff}
+.fig figcaption{font-size:13.5px;color:#c7d5e6;line-height:1.6;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.fact{background:#fff7e0;border:2px solid #f3d27a;border-radius:18px;padding:16px;margin:16px 0}
+.fact b{font-family:Archivo}
+.fact p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.example{background:#eef4ff;border:2px solid #c3d6fb;border-radius:18px;padding:16px;margin:16px 0}
+.example p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.lab{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.lab h3{font-size:20px;margin-bottom:6px}
+.lab p{color:var(--muted);line-height:1.65;font-size:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.ctrl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;flex:1;min-width:150px}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 10px;background:#fff;font-weight:700;font-family:inherit;width:100%}
+input[type=range]{accent-color:var(--navy);height:44px;width:100%}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:15px;line-height:1.65;font-size:15px}
+.result b{color:var(--yellow)}
+canvas.sim{width:100%;height:auto;display:block;background:#0f1e33;border-radius:16px}
+.meter{height:12px;background:#e6ecf2;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.controw{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.controw .btn{flex:1}
+.toast{background:var(--green);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;margin:14px 0;display:none;text-align:center}
+.reviewQ{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:#fff}
+.reviewQ h3{font-size:16.5px;line-height:1.45}
+.opts{margin-top:10px;display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer}
+.opts input{margin-top:3px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.reviewQ.correct{border-color:#9fd8bf;background:#f2fbf6}
+.reviewQ.wrong{border-color:#f3b1b1;background:#fdf3f3}
+.explain{font-size:14px;line-height:1.6;margin-top:10px;display:none}
+.reviewQ.correct .explain,.reviewQ.wrong .explain{display:block}
+.scorebox{display:none;border-radius:20px;padding:20px;margin-top:18px;text-align:center}
+.scorebox.show{display:block}
+a.phet{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;color:var(--navy);text-decoration:none;margin:6px 6px 0 0;box-shadow:0 3px 0 var(--line)}
+.footer{background:var(--navy);color:#cbd8e6;padding:26px 0 36px;margin-top:36px;border-radius:28px 28px 0 0;line-height:1.7;font-size:14px}
+.footer a{color:var(--yellow)}
+.small{font-size:13.5px;color:var(--muted);line-height:1.65}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 6px}
+.plancard{border:2px solid var(--line);border-radius:18px;padding:15px;background:var(--card)}
+.plancard.on{border-color:#9fd8bf;background:#f2fbf6}
+.plancard.portal{border-color:#f3d27a;background:#fffaf0}
+.plancard h3{font-size:16.5px}
+.plancard p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.plancard .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:8px}
+.plancard.on .tag{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+.plancard.portal .tag{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.badgebox{display:none;background:var(--navy);color:#fff;border-radius:22px;padding:26px 20px;margin:24px 0 6px;text-align:center}
+.badgebox.show{display:block}
+.badgebox h2{color:#fff;font-size:clamp(24px,4.4vw,34px)}
+.badgebox p{color:#dbe6f3;line-height:1.7;max-width:640px;margin:10px auto 0}
+.formula{background:#0f1e33;color:#fff;border-radius:16px;padding:16px;text-align:center;font-family:Archivo;font-weight:900;font-size:clamp(20px,4.6vw,30px);letter-spacing:.02em;margin:12px 0}
+.formula small{display:block;font-family:Manrope;font-weight:700;font-size:13px;color:#c7d5e6;margin-top:6px;letter-spacing:0}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+table.cmp th,table.cmp td{border:2px solid var(--line);padding:10px;text-align:left;line-height:1.5}
+table.cmp th{background:var(--soft);font-family:Archivo}
+.partbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.partbtns button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px}
+.partbtns button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+<style>
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+
+/* ===== Menú lateral izquierdo (sección Electricidad y Electrónica) ===== */
+.sidenav{position:fixed;top:57px;left:0;bottom:0;width:232px;z-index:1020;overflow-y:auto;
+  background:rgba(255,255,255,.97);border-right:1px solid rgba(0,0,0,.1);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.45;color:#111;
+  padding:14px 0 20px;transform:translateX(-105%);transition:transform .22s ease}
+@media (prefers-color-scheme: dark){.sidenav{background:rgba(24,24,25,.97);color:#e8e8e8;border-right-color:#424246}}
+.sidenav *{box-sizing:border-box}
+.sidenav h3{margin:16px 18px 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8e;font-weight:700}
+.sidenav h3:first-child{margin-top:2px}
+.sidenav a{display:block;padding:.32rem 18px;color:inherit;text-decoration:none}
+.sidenav a:hover{color:#b509ac;text-decoration:none}
+@media (prefers-color-scheme: dark){.sidenav a:hover{color:#2698ba}}
+.sidenav a.sidenav-current{font-weight:700;color:#b509ac;border-left:3px solid #b509ac;padding-left:15px}
+@media (prefers-color-scheme: dark){.sidenav a.sidenav-current{color:#2698ba;border-left-color:#2698ba}}
+.sidenav-course{background:rgba(181,9,172,.06);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:8px 0 10px;margin-top:10px}
+@media (prefers-color-scheme: dark){.sidenav-course{background:rgba(38,152,186,.10);border-color:#424246}}
+.sidenav-toggle{display:none;position:fixed;left:12px;bottom:84px;z-index:1021;background:#14212b;color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1rem;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:1200px){
+  .sidenav{transform:none}
+  body{padding-left:232px}
+}
+@media (max-width:1199.98px){
+  .sidenav.sidenav-open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.25)}
+  .sidenav-toggle{display:block}
+}
+
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item" href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a>
+            <a class="sitenav-item" href="/guias-eubl/">guías EUBL 2027</a>
+            <a class="sitenav-item sitenav-current" href="/electricidad-y-electronica/">electricidad y electrónica</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
+  <div class="sidenav-course">
+    <h3>Electricidad y Electrónica</h3>
+    <a href="/electricidad-y-electronica/">Portal — inicio del curso</a>
+    <a href="/electricidad-y-electronica/parte-1-fundamentos/">Parte 1 · Fundamentos</a>
+    <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/">Parte 2 · El circuito eléctrico</a>
+    <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
+    <a href="/electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr/">Parte 4 · Vectores y circuitos LCR</a>
+    <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
+    <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/" class="sidenav-current" aria-current="page">Parte 6 · Fuentes de energía</a>
+    <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+  </div>
+  <h3>Sitio</h3>
+    <a href="/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/projects/">projects</a>
+    <a href="/repositories/">repositories</a>
+    <a href="/news/">news</a>
+  <h3>Académico</h3>
+    <a href="/publications/">publications</a>
+    <a href="/teaching/">teaching</a>
+    <a href="/people/">people</a>
+    <a href="/cv/">CV</a>
+  <h3>My academy</h3>
+    <a href="/omicademy/inicio/">Omicademy — inicio</a>
+    <a href="/omicademy/connect/">Omicademy Connect</a>
+    <a href="/omicademy/research/">Omicademy Research</a>
+    <a href="/omicademy/edu/">Omicademy Edu</a>
+    <a href="/omicademy/omicademip/">OmicadeMIP</a>
+    <a href="/omicademy/stem/">Omicademy STEM</a>
+    <a href="/omicademy/sociolex/">Omicademy SocioLex</a>
+    <a href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+    <a href="/omicademy/campus/">Campus Omicademy</a>
+  <h3>Más</h3>
+    <a href="/english/">english</a>
+    <a href="/faqs/">faqs</a>
+    <a href="/media/">media</a>
+    <a href="/social/">social</a>
+    <a href="/consultas/">consultas</a>
+    <a href="/eventos/">eventos</a>
+    <a href="/cursos/">cursos</a>
+    <a href="/recomendaciones/">recomendaciones</a>
+    <a href="/guias-eubl/">guías EUBL 2027</a>
+</aside>
+<button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+<header class="topbar" id="mainTopbar">
+<button class="logo" onclick="goHome()">⚡ ELECTRICIDAD <span>· PARTE 6</span></button>
+<div class="stats">
+<div class="stat">⭐ <b id="xpNum">0</b> XP <span class="xpbar"><i id="xpFill" style="width:0%"></i></span></div>
+<div class="stat">🏅 Nivel <b id="lvlNum">1</b></div>
+<div class="stat">✅ <b id="doneNum">0</b>/27</div>
+</div>
+</header>
+
+<!-- ============ HOME ============ -->
+<div class="view active" id="view-home">
+<section class="hero"><div class="wrap">
+<div class="kicker">Electricidad · Serie 1-7 · Harry Mileaf · Limusa — Parte 6 de 7</div>
+<h1>Fuentes de <span class="accent">energía</span></h1>
+<p>Toda la electricidad que usas nace en algún lugar: dentro de una <strong style="color:#fff">celda química</strong> que convierte reacción en voltaje, o dentro de un <strong style="color:#fff">generador</strong> que convierte movimiento en corriente. En esta parte recorres las dos familias completas: de la celda húmeda de Volta a la batería de plomo-ácido de tu coche, y del generador de c-c con su conmutador al alternador trifásico que alimenta ciudades enteras — manipulando cada principio, no solo leyéndolo.</p>
+<div class="herofig"><svg viewBox="0 0 900 190" role="img" aria-label="De la celda química al generador: dos caminos para producir electricidad">
+<rect x="20" y="45" width="150" height="100" rx="12" fill="#16283f" stroke="#ffd166" stroke-width="2"/>
+<rect x="45" y="25" width="16" height="30" fill="#e8b13c"/><rect x="129" y="25" width="16" height="30" fill="#8fa8c4"/>
+<path d="M53 55 v60 M137 55 v60" stroke="#ffd166" stroke-width="3"/>
+<path d="M30 120 q15-18 30 0 t30 0 t30 0 t30 0" stroke="#38bdf8" stroke-width="3" fill="none"/>
+<text x="95" y="168" fill="#dbe6f3" font-size="14" font-weight="700" text-anchor="middle">CELDA · química → eléctrica</text>
+<circle cx="450" cy="95" r="62" fill="#16283f" stroke="#ffd166" stroke-width="2"/>
+<path d="M450 45 v100 M400 95 h100" stroke="#38bdf8" stroke-width="3"/>
+<circle cx="450" cy="95" r="16" fill="#ffd166"/>
+<path d="M388 40 a62 62 0 0 1 40-22" stroke="#ffd166" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ffd166"/></marker></defs>
+<text x="450" y="168" fill="#dbe6f3" font-size="14" font-weight="700" text-anchor="middle">GENERADOR · movimiento → eléctrica</text>
+<path d="M640 95 q20-55 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#ffd166" stroke-width="3" fill="none"/>
+<text x="745" y="168" fill="#dbe6f3" font-size="15" font-weight="700" text-anchor="middle">SALIDA · c-c o c-a útil</text>
+</svg></div>
+<div class="controw" style="max-width:520px"><button class="btn yellow" onclick="openChapter(0)">▶ Empezar la Parte 6</button><button class="btn light" onclick="document.getElementById('ruta').scrollIntoView({behavior:'smooth'})">Ver la ruta</button></div>
+</div></section>
+
+<div class="wrap" id="ruta">
+<div class="searchrow"><input id="search" type="search" placeholder="🔎 Buscar un capítulo… (ej. batería, alternador, plano neutro)" oninput="renderPath()"></div>
+<p class="small">Formato Brilliant: en cada capítulo primero <strong>aprendes manipulando</strong> (ilustración, conceptos, dato curioso, ejemplo real), luego entras al <strong>laboratorio</strong> con su simulador propio, y al final haces el <strong>repaso conjunto</strong>: respondes todo y la calificación con explicaciones aparece solo al entregar — nunca pregunta por pregunta a mitad de la lección. Ganas <strong>10 XP por paso</strong> y <strong>15 XP por acierto</strong> en el repaso. Al completar los 27 capítulos desbloqueas la insignia <strong>«Guardián de las Fuentes»</strong>. El XP vive en esta sesión y se reinicia al recargar la página.</p>
+<div id="pathRoot"></div>
+
+<div class="badgebox" id="badgeBox">
+<div style="font-size:56px">🏆</div>
+<h2>¡Insignia desbloqueada: Guardián de las Fuentes!</h2>
+<p>Completaste los 27 capítulos de la Parte 6. Ya sabes cómo nace la electricidad: la produces químicamente en celdas y baterías — y sabes cargarlas, medirlas y cuidarlas — y mecánicamente en generadores de c-c y c-a, con su regulación, su estructura y hasta el alternador de un automóvil. Siguiente parada: <strong style="color:#ffd166">Parte 7 · Motores eléctricos</strong>, donde la historia se invierte y la electricidad se vuelve movimiento.</p>
+</div>
+
+<h2 style="margin-top:34px;font-size:clamp(21px,3.4vw,28px)">El plan completo — un espacio por Parte</h2>
+<p class="small">Acordado: 7 espacios de <em>Electricidad</em> + 1 portal, vinculados entre sí. Después vendrán las 7 partes de <em>Electrónica</em>. La publicación en danielsanchezandrade.me se hará al final, con tu aprobación de cada espacio.</p>
+<div class="plan">
+<div class="plancard portal"><span class="tag">PORTAL</span><h3>Homepage — Aprende Electricidad y Electrónica</h3><p>La entrada única: ruta completa, avance y XP total, con enlaces a cada Parte.</p></div>
+<div class="plancard"><span class="tag">PARTE 1</span><h3>Fundamentos</h3><p>11 capítulos: de la estructura de la materia al electromagnetismo.</p></div>
+<div class="plancard"><span class="tag">PARTE 2</span><h3>El circuito eléctrico</h3><p>13 capítulos: Ley de Ohm, serie, paralelo y Kirchhoff.</p></div>
+<div class="plancard"><span class="tag">PARTE 3</span><h3>Corriente alterna</h3><p>Ondas, frecuencia, reactancia y potencia en c-a.</p></div>
+<div class="plancard"><span class="tag">PARTE 4</span><h3>Vectores y circuitos LCR</h3><p>Fasores, resonancia y factor de potencia.</p></div>
+<div class="plancard"><span class="tag">PARTE 5</span><h3>Equipo de prueba y medición</h3><p>Voltímetros, amperímetros, óhmetros y osciloscopio.</p></div>
+<div class="plancard on"><span class="tag">PARTE 6 · ESTÁS AQUÍ</span><h3>Fuentes de energía</h3><p>27 capítulos: celdas, baterías, generadores de c-c y c-a, alternador, motogenerador y dinamotor.</p></div>
+<div class="plancard"><span class="tag">PARTE 7</span><h3>Motores eléctricos</h3><p>El cierre del libro: la electricidad convertida en trabajo mecánico.</p></div>
+</div>
+</div>
+<footer class="footer"><div class="wrap">
+<strong style="color:#fff;font-family:Archivo">Electricidad · Parte 6 — Fuentes de energía</strong><br>
+Basado en el índice de <em>Electricidad. Serie 1-7</em> de Harry Mileaf (Editorial Limusa, 1979). Simulaciones complementarias de <a href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidad de Colorado Boulder (CC-BY). El XP de esta página vive solo en la sesión actual.
+</div></footer>
+</div>
+
+<!-- ============ LESSON ============ -->
+<div class="view" id="view-lesson">
+<div class="lessonbar"><div class="row">
+<button class="xclose" onclick="goHome()" aria-label="Volver a la ruta">✕</button>
+<div class="lprogress"><i id="lprog" style="width:0%"></i></div>
+<div class="stat">⭐ <b id="xpNum2">0</b> XP</div>
+</div></div>
+<div class="lessonwrap" id="lessonRoot"></div>
+</div>
+
+<script>
+/* ================= DATA — 27 capítulos exactos del índice de Mileaf, Parte 6 ================= */
+var PHET = {
+ batt:"https://phet.colorado.edu/en/simulations/battery-resistor-circuit",
+ cck:"https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+ gen:"https://phet.colorado.edu/en/simulations/generator",
+ faraday:"https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab",
+ law:"https://phet.colorado.edu/en/simulations/faradays-law",
+ mag:"https://phet.colorado.edu/en/simulations/magnets-and-electromagnets"
+};
+var BLOCKS=[
+ {n:"Bloque A",t:"Celdas y baterías — electricidad desde la química",c:"#d97706",from:0,to:7},
+ {n:"Bloque B",t:"Generadores de c-c — electricidad desde el movimiento",c:"#2563eb",from:8,to:15},
+ {n:"Bloque C",t:"Generadores de c-a y máquinas convertidoras",c:"#059669",from:16,to:26}
+];
+function Q(q,o,c,e){return{q:q,o:o,c:c,e:e}}
+var CH=[
+{t:"Fuentes de energía",sub:"Dos caminos para crear un voltaje",fig:"sources",phet:"gen",lab:{kind:"convert",title:"El conversor de energía"},
+ body:["Toda fuente de energía eléctrica hace lo mismo: <strong>convierte otra forma de energía en energía eléctrica</strong>. Mileaf abre la Parte 6 con esa idea porque ordena todo lo demás: si la conversión es <strong>química</strong>, tienes una celda o una batería; si es <strong>mecánica</strong>, tienes un generador; si es luminosa, una celda fotoeléctrica; si es térmica, un termopar.",
+ "La distinción práctica es enorme. Una celda entrega <strong>corriente continua</strong> limitada por su química — se agota cuando sus reactivos se consumen. Un generador entrega mientras algo lo haga girar: puede dar c-c o c-a, y su límite es mecánico, no químico. Por eso el mundo funciona así: las baterías alimentan lo portátil y los generadores alimentan las ciudades."],
+ concepts:[["Conversión de energía","Ninguna fuente «crea» electricidad de la nada: transforma energía química, mecánica, luminosa o térmica en eléctrica."],["Celda vs. generador","La celda convierte química sin partes móviles; el generador convierte movimiento con inducción electromagnética."],["Siempre c-c en la celda","Toda reacción química de celda produce voltaje de una sola polaridad: corriente continua por naturaleza."]],
+ fact:"La primera «fuente» de la historia no fue una máquina: en 1800 Alessandro Volta apiló discos de zinc y cobre separados por cartón con salmuera — la pila voltaica — y por primera vez hubo corriente eléctrica continua disponible para experimentar. Todo el Bloque A desciende de ese apilamiento.",
+ example:"Mira a tu alrededor: el control remoto vive de celdas (química), el auto arranca con una batería pero se mantiene con un alternador (mecánica), y la red de tu casa viene de turbinas gigantes (mecánica a gran escala). Tres fuentes, dos principios.",
+ qs:[Q("¿Qué hace en esencia cualquier fuente de energía eléctrica?",["Almacena electrones para después","Convierte otra forma de energía en energía eléctrica","Multiplica el voltaje de la red","Enfría los conductores"],1,"Una fuente transforma: química en la celda, mecánica en el generador, luz en la celda fotoeléctrica, calor en el termopar."),
+ Q("¿Por qué una celda siempre entrega corriente continua?",["Porque usa imanes permanentes","Porque su reacción química mantiene una sola polaridad","Porque su voltaje es muy bajo","Porque no tiene resistencia interna"],1,"La reacción separa cargas siempre en el mismo sentido: un terminal es siempre positivo y el otro siempre negativo."),
+ Q("¿Cuál es el límite natural de una celda frente a un generador?",["La celda se agota al consumirse sus reactivos; el generador dura mientras gire","La celda no puede superar 1 V","El generador no puede entregar c-c","No hay diferencia práctica"],0,"La química se consume; el movimiento puede mantenerse indefinidamente con una turbina o un motor."),
+ Q("Una celda fotoeléctrica y un termopar son fuentes que convierten, respectivamente…",["Química y mecánica","Luz y calor","Calor y luz","Movimiento y química"],1,"La fotoeléctrica convierte energía luminosa; el termopar, diferencia de temperatura (energía térmica).")]},
+
+{t:"Celda húmeda",sub:"La celda voltaica: dos metales y un líquido",fig:"wet",phet:"batt",lab:{kind:"voltcalc",title:"Arma tu celda voltaica",per:1.1},
+ body:["La celda húmeda es la forma original: <strong>dos electrodos de metales distintos sumergidos en un electrolito líquido</strong> (un ácido o una sal disuelta). En la celda voltaica clásica, el electrodo de <strong>zinc</strong> se disuelve poco a poco liberando electrones — es el terminal negativo — y en el electrodo de <strong>cobre</strong> se deposita cobre y se libera hidrógeno — es el positivo. Entre ambos aparece un voltaje de aproximadamente <strong>1.1 V</strong>.",
+ "Su gran defecto histórico fue la <strong>polarización</strong>: las burbujas de hidrógeno se pegan al cobre, forman una capa aislante y la corriente cae. Las celdas húmedas sobrevivieron donde el líquido no es problema — instalaciones fijas de telégrafo y ferrocarril — porque son baratas, robustas y el electrolito se puede reponer."],
+ concepts:[["Electrolito líquido","Solución que conduce por iones y permite la reacción entre electrodos. En la voltaica: ácido sulfúrico diluido."],["Electrodo negativo","El zinc: se oxida, pierde electrones y se va consumiendo. Es el ánodo de la celda en descarga."],["Polarización","El hidrógeno gaseoso cubre el electrodo positivo, sube la resistencia interna y desploma la corriente."]],
+ fact:"Volta no buscaba una batería: quería refutar a Galvani, que atribuía la electricidad de las ancas de rana a un «fluido animal». Volta demostró que bastaban dos metales distintos y humedad — y de paso inventó la fuente que encendió todo el siglo XIX eléctrico.",
+ example:"Las antiguas centrales telefónicas y los sistemas de señalización ferroviaria usaban baterías de celdas húmedas en cuartos dedicados: como nunca se movían, el líquido no importaba, y un técnico reponía agua y electrodos como quien mantiene un acuario.",
+ qs:[Q("En la celda voltaica, ¿qué metales forman los electrodos clásicos?",["Hierro y plomo","Zinc y cobre","Carbón y manganeso","Níquel y cadmio"],1,"Zinc (negativo, se consume) y cobre (positivo), en ácido sulfúrico diluido: ≈1.1 V por celda."),
+ Q("¿Qué papel cumple el electrolito?",["Aísla los electrodos entre sí","Conduce por iones y permite la reacción química entre electrodos","Enfría la celda","Convierte la c-c en c-a"],1,"Sin electrolito no hay camino iónico interno ni reacción: la celda no funciona."),
+ Q("La polarización en una celda húmeda consiste en…",["El hidrógeno gaseoso cubre el electrodo positivo y reduce la corriente","El zinc se vuelve positivo con el uso","El electrolito se congela","La celda invierte su polaridad sola"],0,"Las burbujas de H₂ forman una capa resistiva sobre el cobre: cae la corriente aunque la química siga activa."),
+ Q("¿Por qué las celdas húmedas se usaron en instalaciones fijas?",["Porque entregan c-a","Porque el líquido impide moverlas, pero son baratas y su electrolito se repone","Porque no tienen polarización","Porque su voltaje es el más alto"],1,"Su ventaja es mantenimiento sencillo y bajo costo; su desventaja, el líquido: ideales quietas, malas portátiles.")]},
+
+{t:"Pila seca",sub:"La celda que sí puedes llevar en el bolsillo",fig:"dry",phet:"batt",lab:{kind:"discharge",title:"Descarga una pila seca",vnom:1.5},
+ body:["La pila seca resolvió el problema de la portabilidad con un truco simple: el electrolito no es líquido libre sino una <strong>pasta húmeda</strong>. En la celda de <strong>zinc-carbón</strong> (tipo Leclanché), el recipiente de zinc es el electrodo negativo, una barra de <strong>carbón</strong> es el positivo, y la pasta de cloruro de amonio trabaja junto a un despolarizante de <strong>dióxido de manganeso</strong> que absorbe el hidrógeno y combate la polarización.",
+ "Cada pila seca entrega <strong>1.5 V</strong> — el voltaje más familiar del mundo. Su voltaje cae gradualmente al descargarse, su capacidad es modesta y, si se deja conectada hasta agotarse, la pasta puede atacar el zinc y <strong>derramarse</strong>. «Seca» es un nombre generoso: por dentro sigue siendo química húmeda, solo que contenida."],
+ concepts:[["Electrolito en pasta","Cloruro de amonio espesado: conduce por iones sin derramarse. La celda puede trabajar en cualquier posición."],["Despolarizante","El MnO₂ rodea al carbón y se combina con el hidrógeno liberado, manteniendo baja la resistencia interna."],["1.5 V por celda","Voltaje nominal de zinc-carbón (y también de la alcalina moderna del mismo tamaño)."]],
+ fact:"La pila seca comercial nació en 1886 con Carl Gassner, y su primer éxito masivo fue inesperado: las linternas eléctricas de bolsillo de 1898. De hecho, en inglés a la linterna se le dice «flashlight» porque las primeras pilas solo daban destellos breves antes de necesitar reposo.",
+ example:"El control de la TV, el mouse inalámbrico y el juguete que suena a las 3 a.m. viven de pilas AA de 1.5 V. Cuando el aparato «ya no tiene fuerza», la pila no está en cero: su voltaje cayó por debajo de lo que el circuito necesita, aunque aún le quede carga para un reloj de pared.",
+ qs:[Q("¿Qué hace «seca» a la pila seca si por dentro hay humedad?",["No contiene ningún líquido en absoluto","Su electrolito es una pasta, no un líquido libre que se derrame","Trabaja sin reacción química","Su interior es vacío"],1,"El electrolito pastoso permite usarla en cualquier posición sin derrames: de ahí su portabilidad."),
+ Q("En la pila zinc-carbón, el electrodo positivo es…",["El recipiente de zinc","La barra de carbón rodeada de MnO₂","La pasta de cloruro","La tapa metálica inferior"],1,"El carbón (grafito) es el colector positivo; el zinc es el negativo y además es el recipiente."),
+ Q("¿Para qué sirve el dióxido de manganeso?",["Para dar color a la pila","Actúa como despolarizante: absorbe el hidrógeno que causaría polarización","Para elevar el voltaje a 3 V","Para recargar la pila"],1,"El MnO₂ es el despolarizante que mantiene útil la corriente durante la descarga."),
+ Q("El voltaje nominal de una pila seca zinc-carbón es…",["1.1 V","2.0 V","1.5 V","9 V"],2,"1.5 V por celda. Una «pila de 9 V» en realidad apila seis celditas de 1.5 V en serie dentro de la misma carcasa.")]},
+
+{t:"Batería secundaria",sub:"La celda que trabaja en dos direcciones",fig:"secondary",phet:"batt",lab:{kind:"chargecycle",title:"Carga y descarga: el ciclo reversible"},
+ body:["Una celda <strong>primaria</strong> se usa una vez: su reacción no se puede deshacer de forma práctica. Una celda <strong>secundaria</strong> — la recargable — está construida para que la reacción corra en ambos sentidos: al <strong>descargar</strong>, la química produce corriente; al <strong>cargar</strong>, una corriente externa en sentido contrario restaura los materiales originales. Un conjunto de celdas secundarias conectadas es una <strong>batería de acumuladores</strong>.",
+ "La reversibilidad no es perfecta: cada ciclo cobra su precio en calor, gases y desgaste de placas, y cargar de más o descargar de menos acorta la vida. Por eso las baterías secundarias piden respeto a sus límites — y por eso existen los capítulos siguientes: las dos grandes químicas recargables clásicas, la de <strong>plomo-ácido</strong> y la <strong>alcalina</strong>."],
+ concepts:[["Primaria vs. secundaria","Primaria: un solo uso. Secundaria: reacción reversible, cientos de ciclos de carga y descarga."],["Carga","Corriente externa en sentido opuesto que deshace la reacción de descarga y restaura los electrodos."],["Batería","Dos o más celdas conectadas (serie para voltaje, paralelo para capacidad) trabajando como una unidad."]],
+ fact:"La primera celda secundaria práctica fue la de plomo-ácido de Gaston Planté, en 1859 — apenas un año después de que existiera la palabra «batería» para estos conjuntos. Sigue siendo, siglo y medio después, la química recargable más vendida del planeta por peso.",
+ example:"Tu coche es el ejemplo perfecto: la batería secundaria entrega una corriente enorme por unos segundos para arrancar el motor, y enseguida el alternador la recarga mientras conduces. Descarga breve y profunda, recarga inmediata: ese ciclo se repite miles de veces en su vida.",
+ qs:[Q("¿Qué define a una celda secundaria?",["Que entrega más voltaje que una primaria","Que su reacción química es reversible: puede cargarse y descargarse muchas veces","Que usa electrolito sólido","Que nunca se agota"],1,"La reversibilidad es su esencia: cargar deshace la reacción de la descarga."),
+ Q("Al cargar una celda secundaria, la corriente externa circula…",["En el mismo sentido que la descarga","En sentido contrario al de la descarga","Solo por el electrolito, sin pasar por los electrodos","No circula corriente al cargar"],1,"La carga fuerza la reacción inversa: la fuente externa empuja corriente contra la dirección de descarga."),
+ Q("Una batería es, técnicamente…",["Una celda muy grande","Dos o más celdas conectadas trabajando como unidad","Sinónimo de pila seca","Un generador pequeño"],1,"Batería = conjunto de celdas. La del auto tiene seis celdas de 2 V en serie: 12 V."),
+ Q("¿Por qué una secundaria no dura para siempre si su reacción es reversible?",["Porque el voltaje se olvida","Porque cada ciclo produce calor, gases y desgaste físico de las placas","Porque la carga la convierte en primaria","Porque el electrolito se evapora en un día"],1,"La reversibilidad química es casi perfecta; el daño mecánico acumulado de las placas, no.")]},
+
+{t:"Celda de plomo-ácido",sub:"2 volts por celda, toneladas de trabajo",fig:"lead",phet:"batt",lab:{kind:"leadacid",title:"Estado de carga de una batería de auto"},
+ body:["La celda de plomo-ácido pone frente a frente dos formas del plomo en <strong>ácido sulfúrico</strong>: el electrodo negativo es <strong>plomo esponjoso (Pb)</strong> y el positivo es <strong>dióxido de plomo (PbO₂)</strong>. Al descargar, ambos se convierten poco a poco en <strong>sulfato de plomo (PbSO₄)</strong> y el ácido se diluye — el agua de la reacción lo debilita. Al cargar, todo se deshace: el sulfato vuelve a ser Pb y PbO₂, y el ácido se reconcentra.",
+ "Cada celda da <strong>≈2 V</strong>, el voltaje por celda más alto de las químicas clásicas. Como el ácido participa en la reacción, su <strong>densidad</strong> (peso específico) delata el estado de carga: ácido concentrado ≈ cargada; ácido aguado ≈ descargada. Por eso el densímetro fue durante décadas el «medidor de gasolina» de las baterías. Su talón de Aquiles: dejarla descargada permite que el sulfato se endurezca — <strong>sulfatación</strong> — y la celda muere."],
+ concepts:[["2 V por celda","Seis celdas en serie = batería de 12 V; tres = 6 V de los autos antiguos."],["Densidad del electrolito","≈1.280 cargada, ≈1.150 descargada (a 25 °C). Medir la densidad es medir la carga."],["Sulfatación","Sulfato de plomo endurecido por permanecer descargada: bloquea la reacción y arruina la celda."]],
+ fact:"Una batería de auto entrega de golpe entre 300 y 600 amperes para mover el motor de arranque — más corriente que la que usa una casa entera — pero solo por unos segundos. Es una atleta de potencia, no de resistencia: su energía total apenas alcanzaría para hervir unos litros de agua.",
+ example:"Cuando un auto «se quedó sin batería» tras dejar las luces encendidas, casi nunca murió en ese momento: muere semanas después, porque la descarga profunda y prolongada sulfató las placas. Por eso los cargadores de mantenimiento existen: mantenerla cerca del 100% es mantenerla viva.",
+ qs:[Q("Los electrodos de la celda de plomo-ácido cargada son…",["Zinc y cobre","Plomo esponjoso y dióxido de plomo","Níquel y cadmio","Carbón y zinc"],1,"Pb (negativo) y PbO₂ (positivo), sumergidos en ácido sulfúrico."),
+ Q("Al descargarse, ambos electrodos tienden a convertirse en…",["Plomo puro","Dióxido de plomo","Sulfato de plomo","Ácido sulfúrico sólido"],2,"Descarga: Pb y PbO₂ → PbSO₄ en ambas placas, y el ácido se diluye. La carga revierte el proceso."),
+ Q("¿Cómo se conoce el estado de carga sin abrir el circuito?",["Por el color de la carcasa","Midiendo la densidad (peso específico) del electrolito","Pesando la batería","Por el sonido al golpearla"],1,"El ácido se concentra al cargar y se diluye al descargar: la densidad es un indicador directo de la carga."),
+ Q("La sulfatación ocurre principalmente cuando la batería…",["Se carga demasiado rápido","Permanece descargada por mucho tiempo","Se usa en clima frío un día","Se conecta en paralelo"],1,"El sulfato blando de la descarga se cristaliza y endurece si no se recarga pronto: la celda pierde capacidad de forma permanente.")]},
+
+{t:"Celda alcalina",sub:"Níquel, hierro, cadmio y potasa cáustica",fig:"alkaline",phet:"batt",lab:{kind:"comparecells",title:"Plomo-ácido contra alcalina"},
+ body:["La otra gran familia secundaria usa un electrolito <strong>alcalino</strong>: hidróxido de potasio (KOH). En la celda de <strong>níquel-hierro</strong> de Edison, el positivo es óxido de níquel y el negativo hierro; en la de <strong>níquel-cadmio</strong>, el negativo es cadmio. Ambas dan <strong>≈1.2 V por celda</strong> — menos que los 2 V del plomo-ácido — pero a cambio son casi indestructibles.",
+ "La clave está en que el KOH <strong>no participa</strong> en la reacción: solo transporta iones. Su densidad no cambia con la carga, las placas no se sulfatan ni se corroen como las de plomo, y la celda tolera sobrecargas, descargas completas y años de abandono. Por eso vivieron en ferrocarriles, minería y aviación, donde fallar no es opción y el costo inicial importa menos que la vida útil."],
+ concepts:[["Electrolito que no se consume","El KOH solo conduce: su densidad es constante y no sirve para medir la carga, pero tampoco se degrada."],["1.2 V por celda","Níquel-hierro y níquel-cadmio entregan ≈1.2 V: hacen falta más celdas para el mismo voltaje total."],["Robustez extrema","Tolera abuso eléctrico y mecánico; su precio y su menor voltaje la relegaron a usos exigentes."]],
+ fact:"Thomas Edison apostó su fortuna a la batería de níquel-hierro para los autos eléctricos de 1900–1910. Perdió contra el motor de gasolina — irónicamente, gracias al arranque eléctrico alimentado por baterías de plomo — pero sus celdas Edison originales seguían funcionando 50 años después en servicio ferroviario.",
+ example:"Los vagones de tren y los sistemas de emergencia de aviones usaron níquel-cadmio durante décadas: una batería que puede quedarse descargada todo el invierno, recibir una sobrecarga por error y seguir trabajando es exactamente lo que quieres cuando la carga es la iluminación de emergencia.",
+ qs:[Q("El electrolito de las celdas alcalinas clásicas es…",["Ácido sulfúrico","Hidróxido de potasio (KOH)","Cloruro de amonio","Agua destilada"],1,"Potasa cáustica: un álcali, de ahí el nombre de la familia."),
+ Q("El voltaje por celda de níquel-cadmio y níquel-hierro es aproximadamente…",["2.0 V","1.5 V","1.2 V","3.6 V"],2,"≈1.2 V por celda: hacen falta 10 celdas alcalinas para igualar los 12 V de 6 celdas de plomo."),
+ Q("¿Por qué la densidad del electrolito NO indica la carga en una alcalina?",["Porque el electrolito es sólido","Porque el KOH no participa en la reacción: solo transporta iones y su densidad no cambia","Porque la celda no tiene electrolito","Porque la densidad solo cambia con la temperatura"],1,"A diferencia del ácido sulfúrico, el KOH no se consume ni se produce: densidad constante, carga invisible para el densímetro."),
+ Q("La gran ventaja práctica de la celda alcalina secundaria es…",["El voltaje más alto por celda","Su robustez: tolera sobrecarga, descarga total y larga vida útil","Que es la más barata","Que no pesa nada"],1,"Vida larguísima y tolerancia al abuso: por eso dominó ferrocarriles y aviación pese a costar más.")]},
+
+{t:"Características de una batería",sub:"Capacidad, régimen y resistencia interna",fig:"battery",phet:"cck",lab:{kind:"capacity",title:"Calculadora de autonomía"},
+ body:["Para comparar baterías no basta el voltaje: importa <strong>cuánta energía</strong> guardan y <strong>qué tan rápido</strong> pueden entregarla. La <strong>capacidad</strong> se mide en <strong>amperes-hora (Ah)</strong>: una batería de 60 Ah puede dar 6 A durante 10 horas, o 3 A durante 20. El régimen de descarga importa: la misma batería rinde menos Ah si la exprimes rápido, porque la química no alcanza a seguir el ritmo.",
+ "La tercera característica es la <strong>resistencia interna</strong>: toda batería real se comporta como una fuente ideal en serie con una resistencia pequeña. Al circular corriente, parte del voltaje se pierde adentro — <strong>V<sub>terminal</sub> = E − I·r</strong> — y se convierte en calor. Una batería «buena» con poca carga o ya vieja se delata así: marca 12 V en vacío, pero su voltaje se desploma en cuanto le pides corriente."],
+ concepts:[["Amperes-hora (Ah)","Carga total entregable: corriente × tiempo. 1 Ah = 1 A durante 1 hora."],["Régimen de descarga","Descargar rápido reduce la capacidad efectiva; el régimen nominal clásico es el de 20 horas."],["Resistencia interna","Causa la caída de voltaje bajo carga y el calentamiento. Crece con la edad y la descarga."]],
+ fact:"El efecto por el que una batería rinde menos al descargar rápido tiene nombre propio en el plomo-ácido: ley de Peukert (1897). Una batería de 100 Ah a régimen de 20 h puede entregar apenas ~60 Ah si la descargas en 1 hora. Los Ah de la etiqueta siempre esconden un «a qué velocidad».",
+ example:"Por eso el multímetro solo no diagnostica una batería de auto: en vacío puede leer 12.4 V y parecer sana. La prueba real es bajo carga — el probador de baterías aplica decenas de amperes y observa cuánto cae el voltaje: esa caída es la resistencia interna hablando.",
+ qs:[Q("Una batería de 80 Ah descargada a 4 A dura idealmente…",["20 horas","320 horas","8 horas","No se puede saber"],0,"Tiempo = capacidad ÷ corriente = 80 Ah ÷ 4 A = 20 h (al régimen nominal; más rápido rendiría menos)."),
+ Q("La capacidad de una batería se expresa en…",["Volts","Watts","Amperes-hora","Ohms"],2,"Ah: cuánta corriente puede entregar durante cuánto tiempo."),
+ Q("Si una batería marca 12.6 V en vacío pero cae a 8 V al arrancar, el culpable probable es…",["El voltaje nominal","Su resistencia interna elevada (edad, descarga o sulfatación)","El alternador","La temperatura ambiente solamente"],1,"Bajo corriente, V = E − I·r: si r creció, el voltaje en terminales se desploma aunque en vacío parezca normal."),
+ Q("Descargar una batería al doble de corriente hace que su capacidad efectiva…",["Se duplique","Sea exactamente la mitad en tiempo y la misma en Ah","Disminuya: entrega menos Ah totales que al régimen nominal","No cambie en absoluto"],2,"Por la ley de Peukert, la descarga rápida desperdicia capacidad: menos Ah útiles que en descarga lenta.")]},
+
+{t:"Otras celdas voltaicas",sub:"Daniell, Leclanché y la familia extendida",fig:"othercells",phet:"batt",lab:{kind:"matchvolt",title:"El muestrario de celdas"},
+ body:["La celda voltaica original inspiró una familia entera. La <strong>celda Daniell</strong> (1836) separó los electrodos en dos soluciones con un puente poroso — zinc en sulfato de zinc, cobre en sulfato de cobre — y eliminó casi por completo la polarización: entregaba <strong>1.1 V estables</strong> durante horas, el primer voltaje confiable para el telégrafo. La <strong>celda Leclanché</strong> húmeda, con cloruro de amonio y MnO₂, es la madre directa de la pila seca.",
+ "El siglo XX añadió celdas de precisión: la <strong>celda de mercurio</strong> (1.35 V extraordinariamente constantes, usada en audífonos y equipos médicos), la de <strong>óxido de plata</strong> (1.55 V, relojes y cámaras) y la <strong>celda patrón de Weston</strong> (1.0186 V tan exactos que sirvió como referencia internacional de voltaje en los laboratorios). Cada química es un compromiso distinto entre voltaje, estabilidad, capacidad y precio."],
+ concepts:[["Celda Daniell","Dos electrolitos separados por tabique poroso: sin polarización práctica y 1.1 V estables."],["Celdas de botón","Mercurio (1.35 V) y óxido de plata (1.55 V): voltaje muy constante en tamaño mínimo."],["Celda patrón","La de Weston no alimentaba aparatos: definía el volt. Era un instrumento de laboratorio, no una fuente de potencia."]],
+ fact:"Durante casi todo el siglo XX, el volt «oficial» del mundo se materializaba en celdas Weston guardadas en baños de aceite a temperatura controlada en los laboratorios nacionales. El patrón de voltaje de la humanidad era, literalmente, una batería húmeda muy bien cuidada.",
+ example:"El audífono de un abuelo y el reloj de pulsera comparten el problema: necesitan voltaje casi constante hasta el último día, porque una caída gradual desajusta el aparato. Por eso usaban celdas de mercurio u óxido de plata: su curva de descarga es una meseta, no una rampa.",
+ qs:[Q("La celda Daniell mejoró a la voltaica porque…",["Usa dos electrolitos separados que evitan la polarización","Entrega 10 V por celda","No usa metales","Trabaja sin electrolito"],0,"Al separar las soluciones con un tabique poroso, el cobre se deposita sin generar la capa de hidrógeno: 1.1 V estables."),
+ Q("La celda Leclanché es históricamente importante porque…",["Fue la primera recargable","Es la base química de la pila seca zinc-carbón","Alimentó las primeras computadoras","Usa litio"],1,"Leclanché (húmeda) → Gassner la convirtió en pila seca cambiando el electrolito a pasta."),
+ Q("¿Qué hacía especial a la celda patrón de Weston?",["Su enorme corriente","Su voltaje de 1.0186 V tan reproducible que sirvió como patrón internacional del volt","Que era recargable infinitamente","Que funcionaba bajo el agua"],1,"No era para alimentar: era la referencia física contra la que se calibraban los voltímetros del mundo."),
+ Q("Las celdas de mercurio y óxido de plata se elegían en audífonos y relojes por…",["Su voltaje altísimo","Su curva de descarga casi plana: voltaje constante hasta agotarse","Ser las más baratas","Poder recargarse"],1,"Meseta de voltaje: el aparato trabaja igual el primer día y el último, y luego la celda muere de golpe.")]},
+
+{t:"Generadores",sub:"Cuando el movimiento se convierte en voltaje",fig:"gen",phet:"faraday",lab:{kind:"canvasgen",mode:"ac",title:"Tu primer generador: gira y genera"},
+ body:["El generador invierte la historia del Bloque A: en vez de química, usa <strong>inducción electromagnética</strong>. Cuando un conductor corta líneas de flujo magnético, en él se induce un voltaje — la ley de Faraday que ya viste en la Parte 1. La forma práctica de lograrlo sin parar es <strong>girar una bobina dentro de un campo magnético</strong> (o girar el campo frente a una bobina fija): cada vuelta, el flujo enlazado cambia de forma continua y aparece un voltaje inducido sostenido.",
+ "El voltaje generado depende de tres palancas que manipularás en toda la parte: <strong>la intensidad del campo</strong> (más flujo, más volts), <strong>el número de vueltas</strong> del devanado y <strong>la velocidad de giro</strong>. Duplica cualquiera y — en primera aproximación — duplicas el voltaje. De esa bobina giratoria nacen dos familias: si la corriente se extrae con un <strong>conmutador</strong>, obtienes c-c; si sale por <strong>anillos rozantes</strong>, obtienes c-a."],
+ concepts:[["Inducción electromagnética","Voltaje inducido al variar el flujo que enlaza un conductor: e = N·(ΔΦ/Δt). Sin cambio de flujo, no hay voltaje."],["Tres palancas del voltaje","Campo más fuerte, más vueltas o giro más rápido: las tres aumentan el voltaje generado."],["Conmutador vs. anillos","La misma bobina da c-c con conmutador (rectifica) o c-a con anillos rozantes (deja pasar la alternancia)."]],
+ fact:"El primer generador práctico de Faraday (1831) era un disco de cobre girando entre los polos de un imán de herradura — el disco homopolar. Producía apenas unos volts pero corriente continua pura, y Faraday tuvo que explicar a un político escéptico para qué servía: «¿de qué sirve un recién nacido?», respondió.",
+ example:"La dinamo de bicicleta clásica es este capítulo en miniatura: una ruedita dentada roza la llanta, hace girar un imán dentro de una bobina, y el faro enciende solo cuando pedaleas — y brilla más cuando pedaleas más rápido. Campo, vueltas y velocidad, en tu pierna.",
+ qs:[Q("El principio físico de todo generador es…",["La electrólisis","La inducción electromagnética: voltaje inducido al variar el flujo en un conductor","La fricción entre metales","La reacción química reversible"],1,"Faraday: si el flujo que enlaza al conductor cambia, aparece un voltaje inducido."),
+ Q("¿Cuáles tres factores aumentan el voltaje generado?",["Temperatura, color y tamaño del cable","Intensidad del campo, número de vueltas y velocidad de giro","Resistencia, capacitancia e inductancia","Presión, humedad y altitud"],1,"e crece con B (campo), con N (vueltas) y con la rapidez del cambio de flujo (velocidad)."),
+ Q("Una bobina girando en un campo produce naturalmente voltaje alterno. Para obtener c-c se usa…",["Un transformador","Un conmutador que invierte las conexiones cada media vuelta","Un condensador","Un segundo imán fijo"],1,"El conmutador rectifica mecánicamente: invierte la salida justo cuando el voltaje interno cambia de signo."),
+ Q("Si duplicas la velocidad de giro de un generador, su voltaje generado…",["No cambia","Se reduce a la mitad","Se duplica aproximadamente","Se cuadruplica"],2,"El flujo cambia el doble de rápido: e = N·ΔΦ/Δt se duplica. También se duplica la frecuencia en c-a.")]},
+
+{t:"Generador de c-c",sub:"El conmutador: un rectificador mecánico",fig:"gendc",phet:"gen",lab:{kind:"canvasgen",mode:"dc",title:"Conmutador en acción: c-a interna, c-c externa"},
+ body:["Dentro de un generador de c-c, la bobina de la <strong>armadura</strong> produce voltaje alterno — no hay forma de evitarlo. El truco está en la salida: el <strong>conmutador</strong>, un cilindro de segmentos de cobre aislados entre sí que gira con la armadura. Las <strong>escobillas</strong> fijas rozan sobre él y, en cada media vuelta, el segmento conectado a cada escobilla se intercambia justo en el instante en que el voltaje de la bobina cambia de signo. Resultado: afuera, la polaridad nunca se invierte.",
+ "Con una sola bobina, la salida es una c-c <strong>pulsante</strong>: sube y baja entre cero y el máximo dos veces por vuelta. Los generadores reales usan <strong>muchas bobinas</strong> repartidas en la armadura y muchos segmentos: los pulsos se traslapan y la salida se acerca a una c-c casi constante, con una pequeña ondulación llamada <strong>rizado</strong>. Esa es la c-c que cargaba baterías y alimentaba tranvías mucho antes de que existieran los diodos."],
+ concepts:[["Conmutador","Segmentos de cobre giratorios que invierten la conexión en cada media vuelta: rectificación mecánica."],["Escobillas","Contactos fijos de carbón que recogen la corriente del conmutador giratorio (o de los anillos)."],["Rizado","Ondulación restante en la salida de c-c; disminuye con más bobinas y más segmentos."]],
+ fact:"El conmutador fue tan central en la era de la c-c que «la guerra de las corrientes» se peleó también en sus escobillas: el sistema de Edison necesitaba generadores de c-c con conmutadores que echaban chispas y pedían mantenimiento constante, una de las razones prácticas por las que la c-a de Tesla y Westinghouse terminó ganando la red pública.",
+ example:"El motor de arranque y los motores de c-c de taladros y licuadoras usan el mismo dúo conmutador-escobillas, pero al revés: es exactamente la misma máquina. Un generador de c-c alimentado como motor gira, y un motor de c-c girado a la fuerza genera — la máquina de c-c es reversible.",
+ qs:[Q("El voltaje dentro de la armadura de un generador de c-c es…",["Continuo puro desde el origen","Alterno: el conmutador lo rectifica al salir","Inexistente sin escobillas","De frecuencia fija de 60 Hz"],1,"La bobina siempre induce c-a; el conmutador intercambia conexiones cada media vuelta y la salida mantiene polaridad."),
+ Q("La función del conmutador es…",["Aumentar la velocidad","Invertir las conexiones de la armadura cada media vuelta para que la salida no cambie de polaridad","Crear el campo magnético","Enfriar la armadura"],1,"Es un interruptor giratorio sincronizado con la bobina: rectificación mecánica."),
+ Q("¿Cómo se reduce el rizado en la salida de un generador de c-c real?",["Girando más lento","Usando muchas bobinas y muchos segmentos cuyos pulsos se traslapan","Quitando las escobillas","Usando un solo segmento grande"],1,"Cada bobina aporta su pulso en distinto momento: la suma es una c-c casi plana."),
+ Q("Las escobillas suelen ser de carbón porque…",["El carbón es el mejor conductor que existe","El carbón es blando, se desgasta en vez de desgastar al conmutador y mantiene buen contacto","El carbón no conduce, solo limpia","Son magnéticas"],1,"Contacto deslizante sacrificial: se gasta la escobilla (barata y cambiable), no el conmutador.")]},
+
+{t:"Devanado de campo",sub:"Serie, derivación y compuesto: tres caracteres",fig:"field",phet:"mag",lab:{kind:"fieldcfg",title:"Elige el carácter del generador"},
+ body:["Los polos de un generador de c-c necesitan un campo magnético. Los generadores pequeños usan imanes permanentes, pero los de verdad lo crean con <strong>devanados de campo</strong>: bobinas sobre los polos alimentadas con corriente continua. La pregunta de diseño es de dónde sale esa corriente, y de la respuesta nacen tres personalidades.",
+ "En el generador <strong>serie</strong>, el devanado de campo — pocas vueltas de alambre grueso — está en serie con la carga: todo lo que consume la carga pasa por el campo. En el <strong>derivación (shunt)</strong>, el campo — muchas vueltas de alambre fino — está en paralelo con la armadura y toma solo una fracción pequeña de corriente. En el <strong>compuesto (compound)</strong>, hay ambos devanados y sus efectos se combinan. Cada conexión regula el voltaje a su manera, como verás en el capítulo de regulación: el serie sube con la carga, el derivación cae con la carga, y el compuesto bien ajustado casi no se mueve."],
+ concepts:[["Campo serie","Pocas vueltas gruesas, en serie con la carga: el campo crece cuando crece la corriente de carga."],["Campo derivación","Muchas vueltas finas, en paralelo: campo casi constante, independiente de la carga."],["Campo compuesto","Serie + derivación combinados: el serie compensa la caída natural del derivación."]],
+ fact:"Un generador derivación puede «autoexcitarse»: arranca con el magnetismo remanente microscópico que queda en sus polos tras el último uso. Ese resto induce un voltajito, que manda corriente al campo, que refuerza el campo, que induce más voltaje… en segundos la máquina se despierta sola desde casi nada.",
+ example:"Los cargadores de baterías de taller antiguos eran generadores compuestos: necesitaban entregar el mismo voltaje con la batería vacía (mucha corriente) que casi llena (poca), sin que un operador estuviera girando perillas. La compensación serie-derivación hacía ese trabajo automáticamente.",
+ qs:[Q("En un generador serie, el devanado de campo se conecta…",["En paralelo con la armadura, con alambre fino","En serie con la carga, con pocas vueltas de alambre grueso","Solo a una batería externa","No se conecta a la armadura"],1,"Toda la corriente de carga atraviesa el campo serie: por eso necesita alambre grueso y pocas vueltas."),
+ Q("El devanado derivación (shunt) se caracteriza por…",["Muchas vueltas de alambre fino en paralelo con la armadura","Dos vueltas de alambre grueso","Estar desconectado durante la carga","Trabajar solo en c-a"],0,"Muchas vueltas finas: toma poca corriente pero genera los amperes-vuelta necesarios para el campo."),
+ Q("Un generador compuesto (compound) combina…",["Dos armaduras en un eje","Devanados de campo serie y derivación en los mismos polos","Imanes permanentes con electroimanes de c-a","Dos conmutadores"],1,"Ambos devanados sobre los mismos polos: sus flujos se suman (acumulativo) o se restan (diferencial)."),
+ Q("La autoexcitación del generador derivación arranca gracias a…",["Una batería auxiliar obligatoria","El magnetismo remanente en los polos","El rozamiento de las escobillas","La corriente de la carga"],1,"El flujo remanente induce el primer voltaje, que alimenta al campo y se refuerza a sí mismo hasta el voltaje nominal.")]},
+
+{t:"Devanado de armadura",sub:"Imbricado y ondulado: dos formas de enrollar",fig:"armature",phet:"gen",lab:{kind:"winding",title:"Caminos en paralelo: imbricado vs. ondulado"},
+ body:["La armadura lleva las bobinas donde se induce el voltaje, alojadas en ranuras de un núcleo de hierro laminado. Hay dos grandes maneras de conectar esas bobinas al conmutador. En el devanado <strong>imbricado (lap)</strong>, cada bobina regresa sobre sí misma y se conecta al segmento vecino: el resultado es que hay <strong>tantos caminos en paralelo como polos</strong> tenga la máquina. En el devanado <strong>ondulado (wave)</strong>, la bobina avanza dando la vuelta a la armadura como una ola: siempre hay solo <strong>dos caminos en paralelo</strong>, tenga la máquina los polos que tenga.",
+ "La consecuencia práctica es directa: el devanado imbricado reparte la corriente entre muchos caminos — ideal para <strong>mucha corriente a bajo voltaje</strong>. El ondulado suma los voltajes de más bobinas en serie por camino — ideal para <strong>alto voltaje con corriente moderada</strong>. Mismo hierro, misma cobre: la topología del enrollado decide el carácter eléctrico de la máquina."],
+ concepts:[["Devanado imbricado","Caminos en paralelo = número de polos (A = P). Para alta corriente y bajo voltaje."],["Devanado ondulado","Siempre 2 caminos en paralelo (A = 2). Para alto voltaje y corriente moderada."],["Núcleo laminado","La armadura se construye con láminas aisladas para frenar las corrientes parásitas (de Foucault)."]],
+ fact:"Las máquinas gigantes de las antiguas centrales de tranvías usaban devanado imbricado con tantos caminos en paralelo como polos porque debían entregar miles de amperes a solo 600 V. Cada escobilla recogía la suma de varios caminos: por eso esas máquinas llevaban conjuntos de escobillas enormes, en abanico.",
+ example:"Piensa en mangueras: el devanado imbricado es muchas mangueras cortas en paralelo (mucho caudal, poca presión); el ondulado es pocas mangueras largas en serie (mucha presión, menos caudal). El electricista elige según pida la aplicación: corriente o voltaje.",
+ qs:[Q("En un devanado imbricado, el número de caminos en paralelo es igual a…",["Siempre 2","El número de polos de la máquina","El número de escobillas al cuadrado","El número de segmentos del conmutador"],1,"A = P en imbricado: cada camino lleva 1/P de la corriente total."),
+ Q("El devanado ondulado se prefiere cuando se busca…",["Máxima corriente a bajo voltaje","Alto voltaje con corriente moderada, pues solo tiene 2 caminos en paralelo","Eliminar el conmutador","Trabajar sin campo"],1,"Con solo 2 caminos, más bobinas quedan en serie por camino: se suma voltaje, no corriente."),
+ Q("¿Por qué el núcleo de la armadura es laminado?",["Para que pese menos solamente","Para reducir las corrientes parásitas y su calentamiento","Para hacerlo más barato de pintar","Para aumentar el rizado"],1,"Las láminas aisladas cortan los circuitos de las corrientes de Foucault dentro del hierro giratorio."),
+ Q("Si una máquina de 6 polos con devanado imbricado entrega 600 A en total, cada camino en paralelo lleva…",["600 A","300 A","100 A","50 A"],2,"600 A ÷ 6 caminos = 100 A por camino: por eso el imbricado sirve para corrientes totales enormes.")]},
+
+{t:"Plano neutro",sub:"Dónde deben rozar las escobillas",fig:"neutral",phet:"gen",lab:{kind:"neutral",title:"Desplaza las escobillas y observa las chispas"},
+ body:["Las escobillas deben hacer contacto con la bobina justo cuando su voltaje inducido pasa por cero — cuando la bobina está en el <strong>plano neutro</strong>, la posición entre polos donde no corta flujo. Si la conmutación ocurre con voltaje en la bobina, la corriente se interrumpe a la fuerza y saltan <strong>chispas</strong> que queman escobillas y conmutador.",
+ "El problema es que el plano neutro <strong>se mueve</strong>: la corriente de la propia armadura crea su campo (reacción de armadura) que tuerce el campo principal, y al aumentar la carga el plano neutro se desplaza en el sentido de giro en un generador. Las máquinas clásicas permitían <strong>desplazar las escobillas</strong> unos grados para seguirlo; las modernas usan <strong>polos de conmutación (interpolos)</strong>: polos pequeños entre los principales que cancelan el voltaje en la bobina que conmuta, justo donde y cuando se necesita."],
+ concepts:[["Plano neutro","Posición donde la bobina no corta flujo y su voltaje inducido es cero: el momento ideal para conmutar."],["Reacción de armadura","El campo creado por la corriente de la armadura distorsiona el campo principal y desplaza el plano neutro con la carga."],["Inter polos","Polos auxiliares que inducen un voltaje corrector en la bobina en conmutación: adiós chispas sin mover escobillas."]],
+ fact:"Las chispas del conmutador no eran solo un problema de desgaste: en las minas de carbón y los molinos de harina, una máquina chispeante podía encender el polvo inflamable del aire. La ingeniería del plano neutro y los interpolos también fue, literalmente, ingeniería de seguridad contra explosiones.",
+ example:"Si alguna vez viste el motor de una licuadora o un taladro echando un abanico de chispas azules al acelerar, viste conmutación fuera del plano neutro (o escobillas gastadas). Un motor sano apenas muestra un punto luminoso tenue: sus escobillas están donde el voltaje de la bobina es casi cero.",
+ qs:[Q("El plano neutro es la posición donde…",["El campo es máximo","La bobina no corta flujo y su voltaje inducido es cero","La corriente de armadura es máxima","Las escobillas se desgastan menos por fricción"],1,"Conmutar con voltaje cero en la bobina = conmutación sin chispas."),
+ Q("Al aumentar la carga de un generador, el plano neutro…",["Desaparece","Se desplaza en el sentido de giro por la reacción de armadura","Se desplaza contra el giro siempre","No se mueve jamás"],1,"El campo de la armadura tuerce el campo total: el neutro magnético real se adelanta en el sentido de rotación (en generador)."),
+ Q("Los interpolos (polos de conmutación) sirven para…",["Aumentar la velocidad de la máquina","Inducir un voltaje que cancela el de la bobina que conmuta y evitar chispas","Sustituir al devanado de campo principal","Convertir la salida en c-a"],1,"Son polos pequeños entre los principales, conectados en serie con la armadura: su corrección crece justo con la carga."),
+ Q("Conmutar lejos del plano neutro produce…",["Mayor voltaje útil","Chispas que dañan escobillas y conmutador","Menor resistencia interna","Corriente más pura"],1,"Interrumpir corriente en una bobina con voltaje genera arco: el famoso chisporroteo del conmutador.")]},
+
+{t:"Regulación del voltaje",sub:"Qué tanto se cae el voltaje al pedirle trabajo",fig:"reg",phet:"cck",lab:{kind:"regcalc",title:"Calcula la regulación"},
+ body:["Ninguna fuente real mantiene su voltaje clavado: al conectar carga, el voltaje en terminales cambia. La <strong>regulación de voltaje</strong> mide ese cambio como porcentaje: <strong>%Reg = (V<sub>sin carga</sub> − V<sub>plena carga</sub>) ÷ V<sub>plena carga</sub> × 100</strong>. Una regulación de 5% significa que el voltaje cae (o sube) 5% entre vacío y plena carga. Menor porcentaje, fuente más «dura» y predecible.",
+ "El signo cuenta la historia de cada máquina: el generador <strong>derivación</strong> tiene regulación positiva (el voltaje cae con la carga, por la resistencia interna y la reacción de armadura), el <strong>serie</strong> tiene regulación negativa (¡el voltaje sube con la carga, porque el campo crece con ella!), y el <strong>compuesto acumulativo</strong> puede acercarse a 0%: el devanado serie levanta justo lo que el derivación deja caer. Regular no es solo medir: es diseñar la máquina para que su voltaje se comporte como la aplicación necesita."],
+ concepts:[["Fórmula de regulación","%Reg = (Vsc − Vpc) / Vpc × 100. Se compara el voltaje en vacío contra el de plena carga."],["Regulación positiva","El voltaje cae al cargar: típico de fuentes con resistencia interna y generadores derivación."],["Regulación negativa","El voltaje sube al cargar: el generador serie, cuyo campo se refuerza con la propia corriente de carga."]],
+ fact:"Las redes eléctricas modernas exigen regulación de ±5% en el voltaje que llega a tu casa. Detrás de ese número hay un siglo de esta misma idea: cada generador, transformador y alimentador de la red aporta su pequeña caída, y los reguladores automáticos la compensan paso a paso.",
+ example:"Un foco conectado a un generador derivación sin regular se atenúa visiblemente cuando arranca un motor en la misma línea: la corriente del arranque hace caer el voltaje unos instantes. Ese parpadeo es la regulación (y la resistencia interna) hechas visibles.",
+ qs:[Q("Un generador marca 120 V en vacío y 114 V a plena carga. Su regulación es…",["−5%","5%","6%","0.95%"],1,"%Reg = (120 − 114) ÷ 114 × 100 ≈ 5.3% ≈ 5%: el voltaje cae 5% al cargar."),
+ Q("Una regulación de voltaje pequeña (cercana a 0%) significa que la fuente…",["Entrega poca corriente","Mantiene casi el mismo voltaje entre vacío y plena carga","Es muy ineficiente","Solo trabaja en vacío"],1,"0% = voltaje idéntico con y sin carga: la fuente ideal a la que se aspira."),
+ Q("El generador serie presenta regulación negativa porque…",["Su voltaje cae más que ningún otro","Su campo se fortalece con la corriente de carga y el voltaje sube al cargar","No tiene campo","Su resistencia interna es infinita"],1,"Más carga → más corriente por el campo serie → más flujo → más voltaje: regulación «al revés»."),
+ Q("La caída de voltaje al cargar a un generador derivación se debe principalmente a…",["Solo al color de los cables","La resistencia interna, la reacción de armadura y la caída en el propio campo derivación","La frecuencia de la red","La temperatura del cuarto únicamente"],1,"Son tres efectos sumados: I·R interna, debilitamiento del flujo por reacción de armadura y menor corriente de campo al caer el voltaje.")]},
+
+{t:"Estructura del generador de c-c",sub:"Anatomía completa de la máquina",fig:"structdc",phet:"gen",lab:{kind:"partsdc",title:"Explora las piezas del generador de c-c"},
+ body:["Recorramos la máquina pieza por pieza. La <strong>carcasa o yugo</strong> sostiene todo y cierra el circuito magnético. Sobre ella van los <strong>polos principales</strong> con sus devanados de campo, y entre ellos los <strong>interpolos</strong>. En el centro gira la <strong>armadura</strong>: eje, núcleo laminado ranurado con el devanado, y el <strong>conmutador</strong> en un extremo. Las <strong>escobillas</strong>, montadas en portaescobillas ajustables, rozan el conmutador y entregan la corriente al circuito externo.",
+ "Cada pieza responde a un problema: el núcleo es laminado contra las corrientes parásitas; el conmutador usa mica entre segmentos porque debe aislar y resistir el desgaste; las escobillas son de carbón grafito porque conducen, lubrican y se sacrifican; los rodamientos y las tapas mantienen el <strong>entrehierro</strong> — el milimétrico espacio de aire entre armadura y polos — uniforme, porque de él depende que el campo sea parejo y la máquina no vibre."],
+ concepts:[["Yugo o carcasa","Soporte mecánico y camino de retorno del flujo magnético entre polos."],["Conmutador","Segmentos de cobre aislados con mica, conectados a las bobinas de la armadura."],["Entrehierro","Espacio de aire entre armadura y polos: pequeño y uniforme para un campo eficiente y sin vibraciones."]],
+ fact:"La mica que aísla los segmentos del conmutador es un mineral que se exfolia en láminas flexibles y soporta calor y alto voltaje. En las máquinas grandes, tras años de servicio, el cobre se desgasta más rápido que la mica y hay que «rebajarla» a mano: un ritual de mantenimiento que los electricistas de taller conocen bien.",
+ example:"Abre mentalmente el motor de un taladro: el olor característico a «eléctrico caliente», las chispitas en las rejillas y los dos carboncitos que se cambian cuando se acaban son esta anatomía en versión bolsillo — conmutador, escobillas, armadura y campo, todo ahí.",
+ qs:[Q("El circuito magnético de un generador de c-c se cierra a través de…",["El aire libre","El yugo o carcasa de hierro","Los cables externos","Las escobillas"],1,"La carcasa de hierro es parte del camino del flujo: une magnéticamente los polos."),
+ Q("Entre los segmentos del conmutador se usa como aislante…",["Papel","Mica","Goma","Vidrio fundido"],1,"La mica aísla entre segmentos, soporta la temperatura y resiste el desgaste del roce."),
+ Q("El entrehierro debe ser…",["Lo más grande posible","Pequeño y uniforme en todo el giro","Variable según la hora","Lleno de aceite"],1,"Un entrehierro parejo mantiene el flujo uniforme: si varía, aparecen vibraciones y ruido magnético."),
+ Q("Las escobillas se montan en portaescobillas ajustables para…",["Cambiar el voltaje nominal","Ajustar su presión y su posición sobre el plano neutro","Enfriar el conmutador","Conectar el campo serie"],1,"Presión correcta (ni chispas por rebote ni desgaste por exceso) y posición sobre el neutro magnético.")]},
+
+{t:"Regulación del generador de c-c",sub:"Mantener el voltaje en su sitio",fig:"regdc",phet:"cck",lab:{kind:"regcurves",title:"Tres generadores, tres comportamientos"},
+ body:["Ya sabes medir la regulación; ahora toca controlarla. En el generador <strong>derivación</strong>, el método clásico es un <strong>reóstato en serie con el campo</strong>: más resistencia de campo → menos corriente de campo → menos flujo → menos voltaje. Es el control manual de voltaje de toda la era electromecánica, y funciona también al revés en los sistemas automáticos que vinieron después.",
+ "La elección del tipo de generador ya es media regulación: el <strong>compuesto acumulativo</strong> se autorregula pasivamente porque su devanado serie refuerza el campo justo cuando la carga lo debilita. Si el refuerzo iguala la caída, es <strong>compuesto plano</strong> (mismo voltaje en vacío y a plena carga); si se pasa, es <strong>sobrecompuesto</strong> (el voltaje sube un poco con la carga, útil para compensar caídas en líneas largas); si se queda corto, <strong>subcompuesto</strong>. El diferencial, con el serie restando, casi no se usa como generador: su voltaje se desploma con la carga."],
+ concepts:[["Reóstato de campo","Resistencia variable en serie con el campo derivación: la perilla de voltaje del generador."],["Compuesto plano","La compensación serie iguala exactamente la caída: V vacío = V plena carga."],["Sobrecompuesto","El serie compensa de más, para vencer también la caída de voltaje en los cables hasta la carga lejana."]],
+ fact:"Los tableros de las centrales de 1900 eran paredes de mármol con reóstatos de campo del tamaño de ruedas de timón. El «regulador de voltaje» era un operador que, con un ojo en el voltímetro, giraba la rueda todo el día. El primer regulador automático exitoso, el de vibración de Tirrill (1903), hacía ese mismo ajuste cientos de veces por segundo con un contacto vibrante.",
+ example:"Las plantas de emergencia con generador derivación y reóstato manual heredaron el problema: al entrar una carga grande, alguien debía subir el campo. Las modernas lo hacen con un regulador electrónico (AVR) que sensa el voltaje y ajusta el campo en milisegundos — el mismo principio, sin el operador.",
+ qs:[Q("Para bajar el voltaje de un generador derivación se debe…",["Aumentar la resistencia en serie con el campo (menos corriente de campo)","Disminuir la resistencia del campo","Aumentar la velocidad siempre es la única vía","Desconectar las escobillas"],0,"Menos corriente de campo → menos flujo → menos voltaje generado. El reóstato de campo es el control clásico."),
+ Q("Un generador compuesto plano se caracteriza por…",["Entregar el mismo voltaje en vacío y a plena carga","No tener devanado serie","Trabajar solo en vacío","Su voltaje se duplica con la carga"],0,"La compensación serie está ajustada para igualar exactamente la caída natural."),
+ Q("El sobrecompuesto se usa cuando…",["La carga está pegada al generador","Hay que compensar además la caída de voltaje en una línea larga hasta la carga","Se quiere el mínimo voltaje posible","La máquina es muy pequeña"],1,"El voltaje sube ligeramente con la carga en bornes del generador, para que al final de la línea llegue el voltaje correcto."),
+ Q("En el generador compuesto diferencial, el devanado serie…",["Suma su flujo al del derivación","Resta su flujo al del derivación: el voltaje cae fuertemente con la carga","No lleva corriente","Sustituye al derivación"],1,"Serie opuesto al shunt: a más carga, menos flujo total. Inútil como generador común, útil en ciertas máquinas de soldar antiguas.")]},
+
+{t:"Generadores de c-a",sub:"El alternador: dejar salir la onda tal como nace",fig:"genac",phet:"gen",lab:{kind:"canvasgen",mode:"ac",title:"La senoidal al natural"},
+ body:["El generador de c-a — el <strong>alternador</strong> — toma la decisión contraria al de c-c: en vez de rectificar la onda con un conmutador, la deja salir tal cual por <strong>anillos rozantes</strong>. La bobina gira, el flujo enlazado varía senoidalmente, y el voltaje inducido es una <strong>senoidal</strong> cuya frecuencia depende de la velocidad y del número de polos: <strong>f = (P/2) × (rpm/60)</strong>. Una máquina de 2 polos a 3600 rpm entrega 60 Hz; una de 4 polos los entrega a 1800 rpm.",
+ "Esa senoidal «gratis» lo cambió todo: la c-a se puede <strong>transformar</strong> — subir a cientos de miles de volts para viajar cientos de kilómetros con poca corriente y pocas pérdidas, y bajar de nuevo al llegar. Por eso el alternador, y no el generador de c-c, es la máquina de las centrales eléctricas. Todo el Bloque C es su biografía."],
+ concepts:[["Anillos rozantes","Anillos continuos (sin segmentos): la escobilla siempre toca el mismo extremo de la bobina y la c-a sale sin rectificar."],["Frecuencia","f = polos/2 × vueltas por segundo. La red exige f constante: la velocidad del alternador se gobierna con precisión."],["Transformabilidad","La c-a se eleva y se reduce con transformadores: la razón económica de que el mundo sea de c-a."]],
+ fact:"La frecuencia de la red es tan sagrada que los operadores de interconexión cuentan los ciclos acumulados del día: si la red «perdió» ciclos por ir lenta, la aceleran ligeramente después para recuperarlos. Los relojes eléctricos antiguos, que contaban ciclos para medir el tiempo, dependían de esa contabilidad.",
+ example:"La turbina de una hidroeléctrica gira acoplada directamente al alternador: si la máquina tiene 24 polos, solo necesita 300 rpm para dar 60 Hz — por eso los alternadores hidráulicos son enormes en diámetro y lentos, mientras los de turbina de vapor son largos, delgados y giran a 3600 rpm.",
+ qs:[Q("La diferencia de salida entre un generador de c-c y uno de c-a con la misma bobina está en…",["El tamaño de los imanes","Conmutador (segmentos) contra anillos rozantes (continuos)","El material del núcleo","La dirección de giro"],1,"Anillos continuos: cada escobilla siempre recoge el mismo extremo; la alternancia sale tal cual nace."),
+ Q("Un alternador de 4 polos que gira a 1800 rpm produce…",["30 Hz","60 Hz","120 Hz","400 Hz"],1,"f = (4/2) × (1800/60) = 2 × 30 = 60 Hz."),
+ Q("¿Por qué el alternador ganó la generación a gran escala?",["Porque no necesita campo","Porque la c-a se puede transformar para transmitir lejos con bajas pérdidas","Porque sus escobillas duran más","Porque gira más rápido siempre"],1,"Sin transformadores no hay transmisión eficiente a distancia: la c-a es la única que se deja transformar."),
+ Q("Para mantener la frecuencia de red constante, el alternador debe…",["Cambiar su número de polos según la carga","Mantener su velocidad de giro constante y gobernada","Variar su voltaje continuamente","Desconectarse cada hora"],1,"f depende solo de polos (fijos) y velocidad: el gobernador de la turbina es el guardián de los 60 Hz.")]},
+
+{t:"Generador de c-a con armadura estacionaria",sub:"Girar el campo, no la potencia",fig:"stat",phet:"faraday",lab:{kind:"rotfield",title:"¿Qué conviene girar?"},
+ body:["En un alternador grande, la potencia de salida es enorme y su voltaje altísimo. Extraerla por escobillas y anillos giratorios sería un desastre de aislamiento y chispas. La solución que adoptaron casi todos los alternadores reales: <strong>invertir los papeles</strong>. La <strong>armadura</strong> — donde se induce la potencia — queda <strong>estacionaria</strong> (el estator), y lo que gira es el <strong>campo</strong> (el rotor), alimentado con una corriente de c-c pequeña y de bajo voltaje a través de dos anillos rozantes.",
+ "Las ventajas se acumulan: la potencia sale por <strong>terminales fijos</strong>, fáciles de aislar para decenas de miles de volts; por los anillos solo pasa la excitación, una fracción pequeña de la potencia; el devanado pesado y centrifugado es el campo, mecánicamente más simple; y el estator se puede refrigerar mejor. El generador de tu auto y el de una central nuclear comparten esta misma arquitectura."],
+ concepts:[["Estator = armadura","El devanado que entrega la potencia va fijo en la carcasa: conexiones e aislamiento sin partes móviles."],["Rotor = campo","El electroimán gira, excitado con c-c de baja potencia por dos anillos rozantes."],["Excitación pequeña, salida grande","Por las escobillas del alternador moderno circula solo la corriente de campo: típicamente 2–5% de la potencia de salida."]],
+ fact:"El alternador de una gran central puede entregar 20 000 volts y más de 100 000 amperes por su estator fijo. Si esa corriente tuviera que salir por anillos giratorios, las escobillas serían del tamaño de puertas y el arco eléctrico, permanente. La armadura estacionaria no es una preferencia: es lo que hace posible la escala.",
+ example:"El alternador del automóvil es la versión en miniatura: el rotor con su bobina de campo gira dentro de un estator trifásico fijo, y la corriente de campo (unos pocos amperes, controlada por el regulador) decide cuánta potencia — decenas de amperes a 14 V — entrega el estator.",
+ qs:[Q("En un alternador moderno de armadura estacionaria, lo que gira es…",["La armadura completa","El campo (rotor excitado con c-c)","El estator","El conmutador"],1,"Gira el electroimán de campo; la armadura que entrega la potencia permanece fija."),
+ Q("La ventaja decisiva de la armadura estacionaria es…",["Que no necesita escobillas en absoluto","Que la alta potencia y el alto voltaje salen por terminales fijos, fáciles de aislar","Que produce c-c directamente","Que elimina el campo magnético"],1,"Aislar y conectar conductores fijos a 20 kV es factible; hacerlo sobre anillos giratorios, no."),
+ Q("La corriente que pasa por los anillos rozantes de este alternador es…",["Toda la corriente de salida","Solo la corriente de excitación del campo, pequeña y de c-c","Corriente trifásica de salida","Ninguna: no lleva anillos"],1,"Dos anillos, una sola tarea modesta: alimentar el campo giratorio con c-c."),
+ Q("El devanado del estator de un alternador trifásico lleva…",["Una sola bobina","Tres devanados desplazados 120° eléctricos entre sí","El devanado de campo","Las escobillas principales"],1,"Tres fases en el estator fijo, separadas 120°: de ahí sale la trifásica de la red.")]},
+
+{t:"Fase de salida",sub:"Monofásica, bifásica y la reina: trifásica",fig:"phase",phet:"gen",lab:{kind:"phase",title:"Tres ondas desfasadas 120°"},
+ body:["Un alternador puede entregar una sola onda (<strong>monofásico</strong>), dos ondas desfasadas 90° (<strong>bifásico</strong>, hoy histórico) o tres ondas desfasadas <strong>120°</strong> (<strong>trifásico</strong>). Basta repartir los devanados del estator en grupos desplazados ese ángulo eléctrico: cada grupo induce su senoidal en su momento, y las tres conviven en la misma máquina compartiendo hierro y campo.",
+ "La trifásica ganó por razones que se sienten en los números: entrega <strong>potencia constante</strong> (cuando una fase baja, otra sube: la suma nunca pulsa a cero como en monofásica), transmite la misma potencia con <strong>menos cobre</strong> que tres sistemas monofásicos separados, y crea <strong>campos giratorios</strong> naturales que hacen posibles los motores de inducción simples y robustos que mueven la industria. Por eso la red nace trifásica y solo se vuelve monofásica en la última cuadra, al entrar a tu casa."],
+ concepts:[["Desfase de 120°","Tres senoidales idénticas separadas por un tercio de ciclo: su suma instantánea de potencias es constante."],["Potencia constante","En monofásica la potencia pulsa al doble de la frecuencia; en trifásica equilibrada, no pulsa: par suave en motores y generadores."],["Ahorro de cobre","Un sistema trifásico transmite más potencia por kilogramo de conductor que cualquier otra configuración práctica."]],
+ fact:"La demostración que convenció al mundo fue la transmisión Lauffen–Fráncfort de 1891: energía trifásica generada en una cascada del río Neckar viajó 175 km hasta la Exposición Electrotécnica de Fráncfort y encendió mil focos y un motor, con una eficiencia asombrosa para la época. La era trifásica empezó ese día.",
+ example:"A tu casa llegan dos cables (monofásica), pero si sigues el poste hacia atrás, la línea de la calle es trifásica: las casas se reparten entre las tres fases para equilibrarlas. La lavandería industrial, en cambio, se conecta directo a las tres: su motor trifásico arranca solo, sin capacitor, gracias al campo giratorio.",
+ qs:[Q("En un sistema trifásico, las tres ondas están desfasadas entre sí…",["90°","60°","120°","180°"],2,"120° eléctricos: un tercio de ciclo entre fase y fase."),
+ Q("La gran ventaja dinámica de la trifásica equilibrada es que…",["Su voltaje es mayor","Su potencia instantánea total es constante, sin pulsaciones","No necesita neutro nunca","Su frecuencia se triplica"],1,"Las pulsaciones de las tres fases se cancelan en la suma: par y potencia suaves, sin vibración de doble frecuencia."),
+ Q("El sistema bifásico histórico usaba un desfase de…",["120°","90°","45°","0°"],1,"Bifásico: dos fases a 90°. Fue el sistema de las primeras instalaciones de Niágara antes de ceder ante la trifásica."),
+ Q("¿Por qué la industria prefiere motores trifásicos?",["Porque hacen menos ruido solamente","Porque el sistema trifásico crea un campo magnético giratorio que los hace arrancar solos y ser muy robustos","Porque no usan electricidad","Porque son monofásicos por dentro"],1,"Tres fases desfasadas = campo giratorio natural: el motor de inducción trifásico no necesita escobillas ni ayuda de arranque.")]},
+
+{t:"Regulación del generador de c-a",sub:"El voltaje cae por dos enemigos invisibles",fig:"regac",phet:"gen",lab:{kind:"regcalcac",title:"Regulación en un alternador"},
+ body:["En el alternador, la caída de voltaje al cargar tiene dos causas que no existen igual en c-c: la <strong>reactancia síncrona</strong> — el devanado del estator se comporta como una inductancia grande frente a su propia corriente — y la <strong>reacción de armadura</strong>, cuyo efecto depende del <strong>factor de potencia</strong> de la carga. Con carga resistiva, la caída es moderada; con carga <strong>inductiva</strong> (motores), la reacción de armadura <em>debilita</em> el campo y el voltaje se desploma; con carga <strong>capacitiva</strong>, lo refuerza ¡y el voltaje puede <em>subir</em> al cargar!",
+ "Por eso la regulación de un alternador no es un solo número: se declara a un factor de potencia dado, típicamente 0.8 inductivo. Y por eso todo alternador de red lleva un <strong>regulador automático de voltaje (AVR)</strong> que vigila la salida y ajusta la excitación del campo en cada instante: es el reóstato de campo de la Parte de c-c, pero electrónico, rápido e incansable."],
+ concepts:[["Reactancia síncrona","La oposición inductiva interna del alternador: parte de su «resistencia interna» en c-a, pero reactiva."],["Factor de potencia manda","Carga inductiva: el voltaje cae mucho. Carga capacitiva: puede subir. La regulación se especifica a FP 0.8 inductivo."],["AVR","Regulador automático que ajusta la corriente de campo para mantener el voltaje de salida constante ante cualquier carga."]],
+ fact:"Un alternador grande puede tener una regulación «natural» de 30–40% con carga inductiva: sin AVR, conectar los motores de una fábrica hundiría el voltaje de la red en segundos. Que tu foco no parpadee cuando arranca el elevador del edificio es el AVR ganando esa batalla miles de veces al día.",
+ example:"Las plantas de emergencia de hospitales especifican su regulación con lupa: los equipos de imagen y los motores de los elevadores son cargas inductivas duras. El AVR de respuesta rápida no es un lujo: es lo que mantiene el voltaje dentro de norma entre el instante en que entra la carga y el siguiente ciclo de red.",
+ qs:[Q("En un alternador, la caída de voltaje con carga depende fuertemente de…",["El color del estator","El factor de potencia de la carga","La hora del día","El número de escobillas solamente"],1,"La reacción de armadura suma o resta flujo según el FP: con carga inductiva debilita el campo; con capacitiva lo refuerza."),
+ Q("Con carga fuertemente capacitiva, un alternador puede presentar…",["Regulación infinita","Voltaje que sube al aumentar la carga","Voltaje cero","Frecuencia duplicada"],1,"La reacción de armadura magnetizante de la carga capacitiva refuerza el campo: la regulación puede ser negativa."),
+ Q("La función del AVR (regulador automático de voltaje) es…",["Cambiar la velocidad de la turbina","Ajustar la corriente de excitación del campo para mantener constante el voltaje de salida","Convertir c-a en c-c","Contar los ciclos de la red"],1,"Sensa el voltaje, compara con la referencia y mueve la excitación: el heredero electrónico del reóstato de campo manual."),
+ Q("La regulación de un alternador suele especificarse a un factor de potencia de…",["1.0 capacitivo","0.8 inductivo","0.5 resistivo","No se especifica nunca"],1,"0.8 en atraso es la carga típica de motores e industria: la condición exigente estándar para declarar la regulación.")]},
+
+{t:"Clasificación de generadores de c-a",sub:"Un mapa para no perderse entre alternadores",fig:"class",phet:"gen",lab:{kind:"classify",title:"Clasifica el alternador"},
+ body:["Los alternadores se clasifican por varias rutas que se cruzan. Por su <strong>salida</strong>: monofásicos y trifásicos. Por su <strong>construcción</strong>: de armadura giratoria (solo máquinas pequeñas e históricas) y de <strong>campo giratorio</strong> con armadura estacionaria (casi todos). Por su <strong>rotor</strong>: de <strong>polos salientes</strong> — polos que sobresalen, muchos, para velocidades bajas — y de <strong>rotor cilíndrico o liso</strong> — devanado en ranuras de un cilindro de acero, 2 o 4 polos, para velocidades altas.",
+ "Y por su <strong>motor primario</strong>: turbina de vapor o gas (alta velocidad, rotor liso), turbina hidráulica (baja velocidad, polos salientes, gran diámetro) o motor diésel (velocidad media). Clasificar no es burocracia: cada etiqueta predice cómo se ve la máquina, a qué velocidad gira, qué frecuencia entrega y dónde la encontrarás trabajando."],
+ concepts:[["Polos salientes","Rotor con polos que sobresalen: muchos polos, baja velocidad, gran diámetro. Típico hidráulico."],["Rotor cilíndrico","Acero forjado con devanado en ranuras: 2–4 polos, 3600/1800 rpm. Típico de turbina de vapor."],["Por el motor primario","Vapor, agua o diésel deciden velocidad y forma: la clasificación sigue a la máquina que lo mueve."]],
+ fact:"El alternador de polos salientes más extremo gira tan lento que su rotor parece una rueda de carreta gigante: en algunas hidroeléctricas el rotor mide más de 10 metros de diámetro y da apenas 100 rpm, con 72 polos trabajando en paralelo magnético para entregar los 60 Hz.",
+ example:"Compara dos fotos mentales: la turbina de vapor de una termoeléctrica — un eje largo y delgado zumbando a 3600 rpm — contra la turbina Kaplan de una presa — una rueda enorme girando despacio. Ambos entregan 60 Hz trifásicos: la clasificación por rotor y velocidad explica por qué se ven tan distintos.",
+ qs:[Q("Un rotor de polos salientes se asocia con…",["Alta velocidad y pocos polos","Baja velocidad y muchos polos, como en turbinas hidráulicas","Generadores de c-c pequeños","Alternadores de avión de 400 Hz solamente"],1,"Polos que sobresalen, decenas de ellos, gran diámetro: la forma de generar 60 Hz girando lento."),
+ Q("El rotor cilíndrico (liso) se usa en alternadores de turbina de vapor porque…",["Es más barato de pintar","Soporta las enormes fuerzas centrífugas de girar a 3600 rpm con 2 polos","No necesita campo","Produce c-c"],1,"A 3600 rpm, unos polos salientes saldrían volando: el devanado va embutido en ranuras de un cilindro forjado."),
+ Q("Por su salida, los alternadores se dividen principalmente en…",["Serie y derivación","Monofásicos y trifásicos","Húmedos y secos","Grandes y pequeños"],1,"Número de fases de la salida: la clasificación eléctrica básica del alternador."),
+ Q("Si un alternador hidráulico de 60 Hz tiene 36 polos, su velocidad es…",["3600 rpm","600 rpm","200 rpm","100 rpm"],2,"rpm = 120·f/P = 120×60/36 = 200 rpm. Muchos polos = giro lento.")]},
+
+{t:"Estructura de generadores de c-a",sub:"Estator, rotor y excitatriz: la familia completa",fig:"structac",phet:"faraday",lab:{kind:"partsac",title:"Explora el alternador por dentro"},
+ body:["El alternador de campo giratorio tiene tres actores. El <strong>estator</strong>: carcasa con núcleo laminado ranurado que lleva el devanado trifásico — la armadura fija que entrega la potencia. El <strong>rotor</strong>: de polos salientes o cilíndrico, con el devanado de campo alimentado por c-c. Y la <strong>excitatriz</strong>: la fuente de esa c-c, que puede ser un pequeño generador de c-c montado en el mismo eje, o un sistema estático con rectificadores que toma energía de la propia salida.",
+ "Los alternadores modernos eliminaron hasta las escobillas de excitación: la <strong>excitatriz sin escobillas</strong> es un pequeño alternador invertido en el mismo eje cuyo rotor alimenta, mediante diodos giratorios, directamente al campo principal. Nada roza, nada se desgasta: solo quedan los rodamientos. Es la misma arquitectura que hace funcionar al alternador de tu auto, donde los diodos van fijos en el estator y rectifican la salida completa."],
+ concepts:[["Estator laminado","Núcleo de láminas ranuradas con el devanado trifásico: fijo, aislado y refrigerado."],["Excitatriz","La fuente de c-c para el campo: generador auxiliar en el eje o rectificador estático."],["Sistema sin escobillas","Excitatriz invertida + diodos giratorios: excitación sin contactos deslizantes."]],
+ fact:"En un alternador de central de 500 MW, la corriente de campo puede superar los 5000 amperes de c-c circulando por el rotor a través de anillos y escobillas especiales de alta corriente — o por diodos giratorios en los diseños sin escobillas, que deben rectificar esa corriente mientras giran a 3600 rpm soportando miles de gravedades.",
+ example:"Cuando el alternador de un auto falla «el regulador» o «los carbones», hablas de esta estructura: los carbones alimentan el campo del rotor, y el regulador decide cuánta corriente de campo mandar. El estator y sus diodos casi nunca son el problema: lo que se gasta es, otra vez, el contacto deslizante.",
+ qs:[Q("En el alternador de campo giratorio, el devanado trifásico de salida está en…",["El rotor","El estator (armadura estacionaria)","La excitatriz","Los anillos rozantes"],1,"El estator fijo aloja la armadura trifásica: la potencia sale sin pasar por contactos móviles."),
+ Q("La excitatriz tiene como única misión…",["Enfriar el estator","Suministrar la corriente continua al devanado de campo del rotor","Rectificar la salida trifásica","Gobernar la velocidad de la turbina"],1,"Sin c-c de campo no hay flujo: la excitatriz es la fuente pequeña que alimenta a la máquina grande."),
+ Q("Un sistema de excitación sin escobillas elimina el desgaste porque…",["No usa campo magnético","La excitatriz invertida y los diodos giratorios entregan la c-c al campo sin contactos deslizantes","El rotor no gira","Usa imanes permanentes gigantes"],1,"Todo el camino de excitación gira solidario: nada roza, nada se consume como las escobillas."),
+ Q("El núcleo del estator es laminado para…",["Ahorrar acero","Reducir las corrientes parásitas en el hierro sometido al flujo alterno","Hacerlo más ligero de transportar solamente","Aumentar la reactancia"],1,"El estator ve flujo alterno a 60 Hz: sin laminación, las corrientes de Foucault lo calentarían como una parrilla.")]},
+
+{t:"Comparación de generadores",sub:"C-C contra C-A, frente a frente",fig:"compare",phet:"gen",lab:{kind:"comparedcac",title:"Elige la máquina correcta"},
+ body:["Llegó el momento de poner a las dos familias en la misma mesa. El generador de <strong>c-c</strong> entrega directamente la corriente que necesitan baterías, motores de tracción y procesos electrolíticos, pero paga con el <strong>conmutador</strong>: chispas, desgaste, mantenimiento y un límite práctico de voltaje por máquina (el arco entre segmentos impide subir mucho). El generador de <strong>c-a</strong> entrega la onda transformable que conquistó la transmisión y la distribución, con construcción más simple y robusta, pero su salida no sirve tal cual para cargar una batería ni para ciertos motores: hay que <strong>rectificarla</strong>.",
+ "La historia resolvió el duelo por especialidades: la c-a ganó la <strong>generación y transmisión</strong> a gran escala; la c-c sobrevivió donde su corriente es el producto — carga de baterías, tracción, galvanoplastia — y en el siglo XX volvió disfrazada: todo alternador de auto es un generador de c-a con rectificador integrado, es decir, ambas máquinas en una carcasa."],
+ concepts:[["Límite del conmutador","El voltaje entre segmentos vecinos limita la c-c a unos cientos de volts por máquina; la c-a no tiene ese techo."],["Mantenimiento","C-C: escobillas y conmutador piden servicio continuo. C-A de campo giratorio: contactos mínimos o nulos."],["La síntesis moderna","Alternador + rectificador: se genera en c-a (robusto) y se entrega en c-c (útil). Lo mejor de ambos."]],
+ fact:"La última gran fortaleza de la c-c pura fue el sistema Ward-Leonard (1891): un conjunto motor-generador que controlaba la velocidad de motores de c-c con una suavidad imposible para la época. Elevadores, grúas de astillero y laminadoras lo usaron durante casi un siglo, hasta que la electrónica de potencia hizo el mismo truco sin máquinas giratorias.",
+ example:"Un taller de cromado necesita c-c pura de miles de amperes a pocos volts: históricamente, un generador de c-c gigante; hoy, un alternador con rectificador de silicio. La aplicación nunca cambió — cambió qué máquina la alimenta mejor.",
+ qs:[Q("El principal límite práctico del generador de c-c es…",["Su frecuencia","El conmutador: desgaste, chispas y techo de voltaje entre segmentos","Que no puede girar rápido nunca","Que necesita agua"],1,"La rectificación mecánica cobra en mantenimiento y limita el voltaje por máquina."),
+ Q("El generador de c-a ganó la generación a gran escala sobre todo porque…",["Sus escobillas duran más","Su salida se puede transformar para transmitir a alto voltaje y baja corriente","Entrega c-c sin rectificador","Es más pequeño siempre"],1,"Transformador = transmisión eficiente = centrales grandes y lejanas: la c-a es la máquina de ese sistema."),
+ Q("¿Dónde sobrevivió el generador de c-c como producto directo?",["En la transmisión nacional","En carga de baterías, tracción y procesos que consumen c-c (electrólisis, galvanoplastia)","En las radios modernas","En ningún lado: desapareció en 1900"],1,"Donde la carga exige c-c, el generador de c-c fue la fuente natural durante décadas."),
+ Q("El alternador de automóvil representa la síntesis de ambas familias porque…",["Tiene dos conmutadores","Genera en c-a (estator trifásico) y entrega en c-c mediante diodos rectificadores","Funciona sin campo","Alterna manualmente entre c-c y c-a"],1,"Generación robusta en c-a + rectificación electrónica: la comparación se resolvió fusionando.")]},
+
+{t:"Alternador de automóvil",sub:"Trifásico, diodos y 14 volts bien regulados",fig:"alternator",phet:"gen",lab:{kind:"alternator",title:"El alternador del auto en marcha"},
+ body:["El alternador de automóvil es un alternador trifásico de campo giratorio en miniatura — con dos adaptaciones. Primera: su salida pasa por un <strong>puente de diodos</strong> (seis diodos de potencia) que rectifica la trifásica a c-c, porque el auto vive de una batería de 12 V. Segunda: un <strong>regulador de voltaje</strong> — hoy electrónico — que controla la corriente del campo para mantener la salida en ≈<strong>14 V</strong> (un poco arriba de los 12.6 V de la batería, para poder cargarla) sin importar las rpm ni la carga.",
+ "El rotor lleva un devanado de campo entre dos piezas polares de <strong>garra</strong> que entrelazan sus dedos creando polos norte y sur alternados — típicamente 12 o 14 polos — alimentado por dos anillos y escobillas pequeñas. Como la frecuencia de su c-a interna varía con las rpm y a nadie le importa (se rectifica enseguida), el alternador puede girar de 1800 a 18000 rpm con la polea multiplicadora del motor. A ralentí ya carga; a plena velocidad, el regulador simplemente recorta el campo."],
+ concepts:[["Rectificación trifásica","Seis diodos forman el puente que convierte la c-a trifásica del estator en c-c para la batería."],["Regulación por campo","El regulador no toca la salida: modula la pequeña corriente del rotor para clavar la salida en ≈14 V."],["Polos de garra","Dos discos con dedos entrelazados magnetizan polos alternados con una sola bobina de campo: barato y robusto."]],
+ fact:"El alternador desplazó al generador de c-c en los autos alrededor de 1960, cuando los diodos de silicio se abarataron. La razón fue el tráfico urbano: el generador de c-c casi no cargaba a ralentí y las baterías morían en los embotellamientos; el alternador, con sus muchos polos, carga incluso con el motor en marcha lenta.",
+ example:"La luz de «batería» del tablero no vigila la batería: vigila al alternador. Si se enciende en marcha, el regulador dejó de excitar el campo o se rompió la banda — y el auto está viviendo solo de la batería, con unos minutos de energía prestada.",
+ qs:[Q("El alternador de auto entrega c-c al sistema porque…",["Su rotor produce c-c","Un puente de seis diodos rectifica la c-a trifásica del estator","La batería convierte la c-a","El regulador invierte la onda"],1,"Por dentro es un alternador trifásico completo; los diodos hacen el trabajo que antes hacía el conmutador, sin desgaste."),
+ Q("El voltaje regulado típico de salida es ≈14 V y no 12 V porque…",["Es un error de diseño histórico","Debe superar el voltaje de la batería (12.6 V) para poder cargarla","El motor gira muy rápido","Los focos necesitan 14 V exactamente"],1,"Para empujar corriente hacia dentro de la batería, la fuente debe estar por encima de su voltaje: 13.8–14.4 V es el rango sano."),
+ Q("El regulador de voltaje del alternador controla…",["La velocidad del motor","La corriente del devanado de campo del rotor","La banda de la polea","La capacidad de la batería"],1,"Poca corriente de campo = poco flujo = poca salida, a cualquier rpm. Es el mismo principio del reóstato de campo, en electrónico."),
+ Q("¿Por qué el alternador carga bien a ralentí y el viejo generador de c-c no?",["Porque usa gasolina","Por sus muchos polos: aun a bajas rpm del rotor, la frecuencia y el voltaje inducido alcanzan para cargar","Porque no tiene escobillas en absoluto","Porque su batería es distinta"],1,"12–14 polos multiplican la frecuencia efectiva: con la polea multiplicadora, el rotor gira ~2–3 veces las rpm del motor y genera desde el ralentí.")]},
+
+{t:"Resistencia interna del generador",sub:"El voltaje que se queda dentro de la máquina",fig:"internalr",phet:"cck",lab:{kind:"internal",title:"La caída interna bajo carga"},
+ body:["Todo generador real se modela igual que la batería del capítulo 7: una <strong>fem ideal E</strong> en serie con una <strong>resistencia interna</strong>. En la máquina de c-c, esa resistencia es la suma de la resistencia de la <strong>armadura</strong>, los devanados serie e interpolos y el contacto de las escobillas. El voltaje en terminales resulta <strong>V = E − I<sub>a</sub>·R<sub>a</sub></strong>: a plena corriente, varios volts se quedan dentro de la máquina convertidos en calor.",
+ "Este modelo explica media regulación del Bloque B: el generador derivación cae porque al crecer I<sub>a</sub> crece la caída interna <em>y</em> cae la corriente de su propio campo. También explica el límite de cortocircuito: un generador puesto en corto entrega I = E/R<sub>a</sub>, una corriente enorme pero finita, que los fusibles y el diseño deben soportar. Medir la resistencia interna es medir la «firmeza» de la fuente."],
+ concepts:[["Modelo real","Fuente ideal E + resistencia interna en serie: vale para celdas, baterías y generadores."],["V = E − Ia·Ra","El voltaje útil es el generado menos la caída interna, proporcional a la corriente de armadura."],["Calor interno","La potencia Ia²·Ra se disipa dentro de la máquina: parte del calentamiento normal de todo generador cargado."]],
+ fact:"La caída en las escobillas no es óhmica pura: el contacto carbón-cobre mantiene una caída casi constante de ≈1 V por escobilla, casi independiente de la corriente. En los generadores de bajo voltaje para galvanoplastia (6–12 V), esa caída «fija» se comía una fracción enorme de la salida: otra razón de su diseño tan peculiar.",
+ example:"Un generador de taller que «da 120 V» con el foco de prueba pero se cae a 100 V al conectar la carga completa no está embrujado: estás viendo E constante y una caída interna de 20 V a plena corriente. El modelo E − I·R lo predice con una resta.",
+ qs:[Q("El voltaje en terminales de un generador de c-c bajo carga es…",["V = E + Ia·Ra","V = E − Ia·Ra","V = E × Ra","V = Ia ÷ Ra"],1,"La caída interna resta: a más corriente de armadura, menos voltaje disponible afuera."),
+ Q("La resistencia interna de un generador de c-c incluye…",["Solo los cables externos","Armadura, devanados serie, interpolos y contacto de escobillas","Únicamente el aire del entrehierro","La resistencia de la carga"],1,"Todo lo que la corriente atraviesa dentro de la máquina antes de llegar a los terminales."),
+ Q("Si E = 130 V, Ra = 0.5 Ω y la carga toma 40 A, el voltaje en terminales es…",["130 V","120 V","110 V","90 V"],2,"V = 130 − 40×0.5 = 130 − 20 = 110 V."),
+ Q("En cortocircuito franco, la corriente de un generador queda limitada solo por…",["El fusible de la casa","Su resistencia interna: I = E ÷ Ra","La velocidad del primotor únicamente","El voltaje de la red"],1,"Sin resistencia de carga, solo Ra frena la corriente: por eso los cortos en generadores son tan violentos.")]},
+
+{t:"Motogenerador",sub:"Dos máquinas, un eje: convertir transformando dos veces",fig:"mg",phet:"gen",lab:{kind:"motogen",title:"La cadena de conversión del motogenerador"},
+ body:["El <strong>motogenerador</strong> (grupo motor-generador) resuelve la conversión a la fuerza bruta elegante: un <strong>motor</strong> — alimentado con la energía disponible — mueve un <strong>generador</strong> — que entrega la energía deseada — montados en el <strong>mismo eje</strong>. ¿Tienes c-a y necesitas c-c pura y aislada? Motor de c-a + generador de c-c. ¿Necesitas otra frecuencia, como los 400 Hz de aviación? Motor síncrono + alternador de muchos polos. La conversión eléctrica→mecánica→eléctrica parece un rodeo, pero da dos regalos: <strong>aislamiento total</strong> entre entrada y salida, y una salida cuya forma depende solo de la máquina generadora.",
+ "Su precio es la <strong>eficiencia multiplicada</strong>: si el motor rinde 90% y el generador 90%, el conjunto rinde 81% — y hay que pagar, mantener y escuchar a dos máquinas. Por eso la electrónica de potencia lo jubiló de casi todo… excepto donde el aislamiento, la inercia giratoria que suaviza picos, o la pureza absoluta de la salida siguen valiendo el rodeo."],
+ concepts:[["Conversión en dos pasos","Eléctrica → mecánica → eléctrica: el eje común es el puente entre dos mundos eléctricos distintos."],["Aislamiento galvánico","Entrada y salida no comparten ningún conductor: solo comparten movimiento."],["Eficiencia del conjunto","Se multiplican: ηtotal = ηmotor × ηgenerador. Dos máquinas buenas dan un conjunto apenas aceptable."]],
+ fact:"Los primeros «convertidores» de frecuencia para las radios de onda larga eran motogeneradores gigantes, y los estudios de cine los amaban por otra razón: su salida de c-c era tan limpia de rizado y ruido que alimentaban los arcos de los proyectores sin el zumbido que la c-a rectificada dejaba en las bandas sonoras.",
+ example:"Un hospital que necesita c-c perfectamente aislada de la red para un equipo sensible, o un barco que convierte la c-a de a bordo en la frecuencia especial de un instrumento, son nichos donde el motogenerador sobrevivió décadas después de que los rectificadores fueran más baratos.",
+ qs:[Q("Un motogenerador está formado por…",["Un transformador y un rectificador","Un motor y un generador acoplados en el mismo eje","Dos baterías en serie","Un solo devanado con dos conmutadores"],1,"Dos máquinas independientes que solo comparten el eje: una consume la forma de energía disponible y la otra produce la deseada."),
+ Q("Si el motor rinde 92% y el generador 88%, la eficiencia del conjunto es aproximadamente…",["90%","180%","81%","4%"],2,"Las eficiencias en cadena se multiplican: 0.92 × 0.88 ≈ 0.81 = 81%."),
+ Q("La ventaja distintiva del motogenerador frente a un convertidor estático es…",["Que no consume energía","El aislamiento total entre entrada y salida y la salida independiente de la forma de onda de entrada","Que es más pequeño siempre","Que no tiene partes móviles"],1,"Sin conexión eléctrica entre ambos lados: solo el eje transmite. La salida nace limpia de la máquina generadora."),
+ Q("Un uso clásico del motogenerador fue…",["Elevar el voltaje de transmisión","Convertir c-a de red en c-c pura y aislada, o en otra frecuencia (p. ej. 400 Hz)","Cargar pilas secas","Sustituir a las escobillas"],1,"Conversión de forma, de tipo de corriente y de frecuencia: todo lo que un transformador solo no puede hacer.")]},
+
+{t:"Dinamotor",sub:"Un dinamotor: dos máquinas en una sola armadura",fig:"dynamotor",phet:"gen",lab:{kind:"dynamotor",title:"Una armadura, dos voltajes"},
+ body:["El <strong>dinamotor</strong> lleva la idea del motogenerador a su mínima expresión: <strong>una sola armadura</strong> con <strong>dos devanados independientes</strong> y <strong>dos conmutadores</strong>, dentro de un solo campo. Un devanado trabaja como motor — recibe, por ejemplo, 12 o 24 V de una batería — y el otro trabaja como generador sobre el mismo núcleo giratorio, entregando el voltaje alto que se necesita, típicamente cientos de volts. Una máquina, un campo, dos voltajes.",
+ "Su aplicación clásica fueron los <strong>equipos de radio móviles y militares</strong> de la era de los tubos: los filamentos y la electrónica pedían la baja tensión de la batería del vehículo, pero las placas de los tubos transmisores exigían 300–600 V de c-c. El dinamotor, zumbando bajo el asiento, hacía esa conversión en una sola carcasa compacta. La relación entre voltajes la fija la <strong>relación de vueltas</strong> entre ambos devanados: es, en el fondo, un transformador de c-c hecho con movimiento."],
+ concepts:[["Doble devanado, doble conmutador","La misma armadura aloja el devanado motor (bajo voltaje, mucha corriente) y el generador (alto voltaje, poca corriente)."],["Relación de transformación","Vsalida ÷ Ventrada ≈ vueltas del devanado generador ÷ vueltas del devanado motor."],["Aplicación histórica","Radios de tubos en vehículos y aviones: de la batería de 12/24 V a los cientos de volts de placa."]],
+ fact:"Los equipos de radio de los aviones de la Segunda Guerra Mundial dependían de dinamotores: al despegar se escuchaba su zumbido agudo subiendo de tono bajo los paneles. Los radioaficionados los siguieron usando décadas después, y su arranque era tan característico que «echar a andar el dinamotor» era sinónimo de encender la estación móvil.",
+ example:"Piensa en el problema sin dinamotor: para obtener 400 V de c-c desde una batería de 12 V en 1940 no había transistores ni convertidores electrónicos. Las opciones eran un vibrador con transformador o el dinamotor. En los equipos serios, ganaba el dinamotor por potencia y continuidad.",
+ qs:[Q("Lo que distingue al dinamotor del motogenerador es que…",["No convierte energía","Usa una sola armadura con dos devanados y dos conmutadores en un solo campo","Trabaja solo con c-a","No tiene partes móviles"],1,"Motogenerador: dos máquinas en un eje. Dinamotor: dos funciones en una misma armadura y campo compartido."),
+ Q("Un dinamotor alimentado con 24 V entrega 480 V. Su relación de vueltas generador/motor es aproximadamente…",["1:20","20:1","1:1","480:1 sin relación con vueltas"],1,"La relación de voltajes sigue a la de vueltas entre devanados: 480/24 = 20 veces más vueltas en el devanado generador."),
+ Q("La aplicación clásica del dinamotor fue…",["Alimentar ciudades enteras","Elevar la baja tensión de baterías de vehículos a los cientos de volts que pedían los tubos de radio","Rectificar la red doméstica","Cargar baterías de plomo"],1,"Radios móviles y militares de la era de los tubos: compacto, robusto y de la potencia adecuada."),
+ Q("Si el dinamotor entrega 480 V a 0.1 A (48 W) con eficiencia de 60%, la corriente que toma de la batería de 24 V es aproximadamente…",["0.1 A","2 A","3.3 A","20 A"],2,"Potencia de entrada = 48 ÷ 0.6 = 80 W; I = 80 W ÷ 24 V ≈ 3.3 A. Subir voltaje con movimiento también paga su peaje en corriente.")]}
+];
+</script>
+<script>
+/* ================= ENGINE ================= */
+var state={xp:0,done:{},stepXP:{},cur:0,step:0,anim:null};
+function lvl(){return Math.floor(state.xp/150)+1}
+function syncStats(){document.getElementById('xpNum').textContent=state.xp;document.getElementById('xpNum2').textContent=state.xp;document.getElementById('lvlNum').textContent=lvl();var d=Object.keys(state.done).length;document.getElementById('doneNum').textContent=d;document.getElementById('xpFill').style.width=Math.min(100,(state.xp%150)/150*100)+'%';document.getElementById('badgeBox').classList.toggle('show',d===27)}
+function addXP(n,key){if(key){if(state.stepXP[key])return;state.stepXP[key]=1}state.xp+=n;syncStats();toast('⭐ +'+n+' XP')}
+var toastT=null;
+function toast(msg){var t=document.getElementById('toastEl');if(!t){t=document.createElement('div');t.id='toastEl';t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:#059669;color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){t.style.display='none'},1600)}
+function goHome(){stopAnim();document.getElementById('view-lesson').classList.remove('active');document.getElementById('view-home').classList.add('active');document.getElementById('mainTopbar').style.display='flex';renderPath();window.scrollTo(0,0)}
+function blockOf(i){for(var k=0;k<BLOCKS.length;k++)if(i>=BLOCKS[k].from&&i<=BLOCKS[k].to)return BLOCKS[k];return BLOCKS[0]}
+function renderPath(){
+ var q=(document.getElementById('search').value||'').toLowerCase();var root=document.getElementById('pathRoot');root.innerHTML='';
+ BLOCKS.forEach(function(b){
+  var items=[];for(var i=b.from;i<=b.to;i++)items.push(i);
+  var filtered=items.filter(function(i){return !q||CH[i].t.toLowerCase().indexOf(q)>=0||CH[i].sub.toLowerCase().indexOf(q)>=0});
+  if(!filtered.length)return;
+  var h=document.createElement('div');h.innerHTML='<div class="parthead"><div class="pnum" style="background:'+b.c+'">'+b.n.split(' ')[1]+'</div><div><h2>'+b.n+' · '+b.t+'</h2><p>'+(b.to-b.from+1)+' capítulos del índice de Mileaf, en orden.</p></div></div>';
+  root.appendChild(h);
+  var path=document.createElement('div');path.className='path';
+  filtered.forEach(function(i){var ch=CH[i];var done=!!state.done[i];
+   var node=document.createElement('div');node.className='node'+(done?' done':'');
+   node.innerHTML='<button class="nodebtn" style="background:'+b.c+'" onclick="openChapter('+i+')" aria-label="Abrir capítulo '+(i+1)+'">'+(done?'✓':(i+1))+'</button><button class="nodecard" onclick="openChapter('+i+')"><h3>'+(i+1)+'. '+ch.t+'</h3><p>'+ch.sub+'</p><div class="meta"><span class="chip">📖 Aprende</span><span class="chip">🧪 Laboratorio</span><span class="chip">📝 Repaso final</span><span class="chip xp">⭐ hasta '+(20+ch.qs.length*15)+' XP</span>'+(done?'<span class="chip done">✅ Completado</span>':'')+'</div></button>';
+   path.appendChild(node)});
+  root.appendChild(path)});
+ syncStats()}
+/* ---------- figures (inline SVG illustrations) ---------- */
+function figSVG(kind){
+ var cell='<rect x="70" y="70" width="260" height="120" rx="10" fill="#16283f" stroke="#5b7a9e" stroke-width="2"/><path d="M70 120 h260" stroke="#38bdf8" stroke-width="26" opacity=".35"/><rect x="120" y="30" width="26" height="110" fill="#e8b13c"/><rect x="254" y="30" width="26" height="110" fill="#8fa8c4"/><text x="133" y="22" fill="#ffd166" font-size="16" font-weight="800" text-anchor="middle">−</text><text x="267" y="22" fill="#dbe6f3" font-size="16" font-weight="800" text-anchor="middle">+</text>';
+ var gen='<circle cx="200" cy="115" r="72" fill="#16283f" stroke="#ffd166" stroke-width="2"/><rect x="112" y="88" width="34" height="54" rx="6" fill="#dc2626"/><rect x="254" y="88" width="34" height="54" rx="6" fill="#2563eb"/><rect x="168" y="83" width="64" height="64" rx="8" fill="none" stroke="#38bdf8" stroke-width="3" transform="rotate(30 200 115)"/><circle cx="200" cy="115" r="9" fill="#ffd166"/>';
+ var wave='<path d="M30 115 q35-75 70 0 t70 0 t70 0 t70 0 t70 0" stroke="#ffd166" stroke-width="3" fill="none"/><path d="M30 115 h340" stroke="#5b7a9e" stroke-width="1.5" stroke-dasharray="5 5"/>';
+ var m={
+ sources:'<rect x="40" y="60" width="130" height="90" rx="10" fill="#16283f" stroke="#ffd166" stroke-width="2"/><text x="105" y="112" fill="#ffd166" font-size="15" font-weight="800" text-anchor="middle">QUÍMICA</text><path d="M170 105 h50" stroke="#38bdf8" stroke-width="3"/><circle cx="285" cy="105" r="42" fill="#16283f" stroke="#ffd166" stroke-width="2"/><path d="M285 72 v66 M252 105 h66" stroke="#38bdf8" stroke-width="3"/><text x="285" y="170" fill="#dbe6f3" font-size="13" text-anchor="middle">MECÁNICA</text>',
+ wet:cell+'<text x="200" y="215" fill="#c7d5e6" font-size="13" text-anchor="middle">Zn y Cu en electrolito líquido · ≈1.1 V</text>',
+ dry:'<rect x="150" y="35" width="100" height="160" rx="10" fill="#16283f" stroke="#ffd166" stroke-width="2"/><rect x="188" y="18" width="24" height="20" fill="#e8b13c"/><rect x="193" y="45" width="14" height="120" fill="#dbe6f3"/><path d="M158 70 h84 M158 95 h84 M158 120 h84 M158 145 h84" stroke="#38bdf8" stroke-width="5" opacity=".5"/><text x="200" y="218" fill="#c7d5e6" font-size="13" text-anchor="middle">Zinc (recipiente −) · Carbón (+) · Pasta y MnO₂ · 1.5 V</text>',
+ secondary:'<path d="M60 105 h90 M250 105 h90" stroke="#38bdf8" stroke-width="3"/><rect x="150" y="60" width="100" height="90" rx="10" fill="#16283f" stroke="#ffd166" stroke-width="2"/><text x="200" y="100" fill="#ffd166" font-size="14" font-weight="800" text-anchor="middle">DESCARGA →</text><text x="200" y="128" fill="#38bdf8" font-size="14" font-weight="800" text-anchor="middle">← CARGA</text><text x="200" y="185" fill="#c7d5e6" font-size="13" text-anchor="middle">La reacción corre en ambos sentidos</text>',
+ lead:'<rect x="60" y="55" width="280" height="120" rx="10" fill="#16283f" stroke="#5b7a9e" stroke-width="2"/><path d="M60 140 h280" stroke="#f59e0b" stroke-width="22" opacity=".4"/><path d="M95 70 v85 M130 70 v85 M165 70 v85 M200 70 v85 M235 70 v85 M270 70 v85 M305 70 v85" stroke="#dbe6f3" stroke-width="7"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">Pb | PbO₂ en H₂SO₄ · 2 V por celda · 6 celdas = 12 V</text>',
+ alkaline:'<rect x="60" y="55" width="280" height="120" rx="10" fill="#16283f" stroke="#5b7a9e" stroke-width="2"/><path d="M60 140 h280" stroke="#a78bfa" stroke-width="22" opacity=".4"/><path d="M95 70 v85 M145 70 v85 M195 70 v85 M245 70 v85 M295 70 v85" stroke="#dbe6f3" stroke-width="9"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">Ni-Fe / Ni-Cd en KOH · ≈1.2 V por celda · el electrolito no se consume</text>',
+ battery:'<rect x="90" y="60" width="220" height="105" rx="12" fill="#16283f" stroke="#ffd166" stroke-width="2"/><rect x="120" y="42" width="34" height="20" fill="#e8b13c"/><rect x="246" y="42" width="34" height="20" fill="#8fa8c4"/><rect x="105" y="80" width="150" height="22" rx="6" fill="#1e293b"/><rect x="105" y="80" width="105" height="22" rx="6" fill="#ffd166"/><text x="200" y="195" fill="#c7d5e6" font-size="13" text-anchor="middle">Capacidad (Ah) · Régimen · Resistencia interna</text>',
+ othercells:'<circle cx="110" cy="110" r="48" fill="#16283f" stroke="#ffd166" stroke-width="2"/><circle cx="230" cy="110" r="34" fill="#16283f" stroke="#38bdf8" stroke-width="2"/><circle cx="325" cy="110" r="22" fill="#16283f" stroke="#a78bfa" stroke-width="2"/><text x="200" y="195" fill="#c7d5e6" font-size="13" text-anchor="middle">Daniell · Leclanché · Mercurio · Óxido de plata · Weston</text>',
+ gen:gen+'<text x="200" y="215" fill="#c7d5e6" font-size="13" text-anchor="middle">Bobina que gira en un campo: nace el voltaje inducido</text>',
+ gendc:gen+'<rect x="268" y="98" width="52" height="34" rx="5" fill="#e8b13c"/><path d="M278 98 v34 M294 98 v34 M310 98 v34" stroke="#101c2c" stroke-width="2.5"/><text x="200" y="215" fill="#c7d5e6" font-size="13" text-anchor="middle">El conmutador (segmentos) rectifica la salida</text>',
+ field:'<path d="M60 60 h280 v110 H60 Z" fill="none" stroke="#5b7a9e" stroke-width="2"/><path d="M90 85 q25-22 50 0 t50 0 t50 0 t50 0" stroke="#ffd166" stroke-width="3" fill="none"/><path d="M90 140 q25-22 50 0 t50 0 t50 0 t50 0" stroke="#38bdf8" stroke-width="3" fill="none"/><text x="200" y="200" fill="#c7d5e6" font-size="13" text-anchor="middle">Serie (grueso) · Derivación (fino) · Compuesto (ambos)</text>',
+ armature:'<circle cx="200" cy="110" r="70" fill="#16283f" stroke="#ffd166" stroke-width="2"/><path d="M145 70 l110 80 M255 70 L145 150 M200 42 v136 M132 110 h136" stroke="#38bdf8" stroke-width="2.5"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">Imbricado: A = P · Ondulado: A = 2</text>',
+ neutral:'<circle cx="200" cy="110" r="70" fill="#16283f" stroke="#ffd166" stroke-width="2"/><path d="M200 40 v140" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/><path d="M222 44 v132" stroke="#f59e0b" stroke-width="2.5"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">El plano neutro se desplaza con la carga (reacción de armadura)</text>',
+ reg:'<path d="M45 45 v130 h320" stroke="#5b7a9e" stroke-width="2"/><path d="M45 70 C150 72 260 120 360 155" stroke="#ffd166" stroke-width="3" fill="none"/><path d="M45 165 C160 130 260 82 360 62" stroke="#38bdf8" stroke-width="3" fill="none"/><text x="330" y="150" fill="#ffd166" font-size="13" font-weight="700">derivación ↓</text><text x="300" y="55" fill="#38bdf8" font-size="13" font-weight="700">serie ↑</text>',
+ sources2:'',
+ structdc:gen+'<rect x="52" y="30" width="296" height="170" rx="16" fill="none" stroke="#5b7a9e" stroke-width="2"/><text x="200" y="222" fill="#c7d5e6" font-size="13" text-anchor="middle">Yugo · Polos · Interpolos · Armadura · Conmutador · Escobillas</text>',
+ regdc:'<path d="M45 45 v130 h320" stroke="#5b7a9e" stroke-width="2"/><path d="M45 95 h320" stroke="#ffd166" stroke-width="3"/><path d="M45 75 C160 78 260 118 360 148" stroke="#38bdf8" stroke-width="3" fill="none"/><text x="255" y="88" fill="#ffd166" font-size="13" font-weight="700">compuesto plano</text><text x="200" y="200" fill="#c7d5e6" font-size="13" text-anchor="middle">La compensación serie aplana la curva</text>',
+ genac:wave+'<text x="200" y="185" fill="#c7d5e6" font-size="13" text-anchor="middle">La senoidal sale tal cual por los anillos rozantes</text>',
+ stat:'<rect x="55" y="40" width="290" height="150" rx="14" fill="#16283f" stroke="#5b7a9e" stroke-width="2"/><circle cx="200" cy="115" r="46" fill="none" stroke="#ffd166" stroke-width="3"/><path d="M200 78 v74 M163 115 h74" stroke="#ffd166" stroke-width="3"/><path d="M85 70 q14 45 0 90 M130 70 q14 45 0 90 M270 70 q14 45 0 90 M315 70 q14 45 0 90" stroke="#38bdf8" stroke-width="2.5" fill="none"/><text x="200" y="218" fill="#c7d5e6" font-size="13" text-anchor="middle">Estator fijo = armadura · Rotor giratorio = campo</text>',
+ phase:'<path d="M30 115 q35-75 70 0 t70 0 t70 0 t70 0 t70 0" stroke="#ffd166" stroke-width="2.5" fill="none"/><path d="M30 115 q35-75 70 0 t70 0 t70 0 t70 0 t70 0" stroke="#38bdf8" stroke-width="2.5" fill="none" transform="translate(46,0)" opacity=".85"/><path d="M30 115 q35-75 70 0 t70 0 t70 0 t70 0 t70 0" stroke="#a78bfa" stroke-width="2.5" fill="none" transform="translate(93,0)" opacity=".85"/><text x="200" y="200" fill="#c7d5e6" font-size="13" text-anchor="middle">Tres fases desfasadas 120°</text>',
+ regac:wave+'<path d="M45 175 h320" stroke="#5b7a9e" stroke-width="2"/><text x="200" y="200" fill="#c7d5e6" font-size="13" text-anchor="middle">Reactancia síncrona + reacción de armadura según el FP</text>',
+ class:'<circle cx="130" cy="110" r="55" fill="#16283f" stroke="#ffd166" stroke-width="2"/><path d="M95 75 l20 20 M165 75 l-20 20 M95 145 l20-20 M165 145 l-20-20" stroke="#ffd166" stroke-width="4"/><rect x="245" y="58" width="110" height="104" rx="52" fill="#16283f" stroke="#38bdf8" stroke-width="2"/><text x="130" y="195" fill="#c7d5e6" font-size="13" text-anchor="middle">Polos salientes</text><text x="300" y="195" fill="#c7d5e6" font-size="13" text-anchor="middle">Rotor cilíndrico</text>',
+ structac:'<rect x="55" y="40" width="290" height="150" rx="14" fill="#16283f" stroke="#5b7a9e" stroke-width="2"/><circle cx="200" cy="115" r="50" fill="none" stroke="#38bdf8" stroke-width="3"/><circle cx="200" cy="115" r="26" fill="none" stroke="#ffd166" stroke-width="3"/><circle cx="200" cy="115" r="6" fill="#ffd166"/><text x="200" y="218" fill="#c7d5e6" font-size="13" text-anchor="middle">Estator · Rotor · Excitatriz (con o sin escobillas)</text>',
+ compare:'<rect x="45" y="55" width="140" height="110" rx="12" fill="#16283f" stroke="#2563eb" stroke-width="2"/><rect x="215" y="55" width="140" height="110" rx="12" fill="#16283f" stroke="#059669" stroke-width="2"/><text x="115" y="105" fill="#7aa5e8" font-size="17" font-weight="800" text-anchor="middle">C-C</text><text x="115" y="132" fill="#c7d5e6" font-size="12" text-anchor="middle">conmutador</text><text x="285" y="105" fill="#4ade80" font-size="17" font-weight="800" text-anchor="middle">C-A</text><text x="285" y="132" fill="#c7d5e6" font-size="12" text-anchor="middle">transformable</text><text x="200" y="195" fill="#c7d5e6" font-size="13" text-anchor="middle">Frente a frente: cada una ganó su territorio</text>',
+ alternator:'<rect x="60" y="50" width="280" height="125" rx="14" fill="#16283f" stroke="#ffd166" stroke-width="2"/><circle cx="150" cy="112" r="38" fill="none" stroke="#ffd166" stroke-width="3"/><path d="M150 84 v56 M122 112 h56" stroke="#ffd166" stroke-width="3"/><path d="M215 82 l22 26-22 26 M258 82 l22 26-22 26 M301 82 l22 26-22 26" stroke="#38bdf8" stroke-width="2.5" fill="none"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">Rotor de garra · Estator trifásico · Puente de 6 diodos · ≈14 V</text>',
+ internalr:'<circle cx="110" cy="110" r="42" fill="#16283f" stroke="#ffd166" stroke-width="2"/><text x="110" y="118" fill="#ffd166" font-size="17" font-weight="800" text-anchor="middle">E</text><rect x="185" y="95" width="70" height="30" rx="6" fill="#dc2626"/><text x="220" y="115" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Ra</text><path d="M152 110 h33 M255 110 h60" stroke="#38bdf8" stroke-width="3"/><text x="200" y="185" fill="#c7d5e6" font-size="13" text-anchor="middle">V = E − Ia·Ra : el modelo de toda fuente real</text>',
+ mg:'<circle cx="120" cy="110" r="52" fill="#16283f" stroke="#2563eb" stroke-width="2"/><circle cx="290" cy="110" r="52" fill="#16283f" stroke="#059669" stroke-width="2"/><path d="M172 110 h66" stroke="#ffd166" stroke-width="5"/><text x="120" y="118" fill="#7aa5e8" font-size="15" font-weight="800" text-anchor="middle">MOTOR</text><text x="290" y="118" fill="#4ade80" font-size="13" font-weight="800" text-anchor="middle">GENERADOR</text><text x="205" y="95" fill="#ffd166" font-size="12" font-weight="800" text-anchor="middle">EJE</text>',
+ dynamotor:'<circle cx="200" cy="110" r="68" fill="#16283f" stroke="#ffd166" stroke-width="2"/><rect x="118" y="92" width="36" height="36" rx="5" fill="#2563eb"/><rect x="246" y="92" width="36" height="36" rx="5" fill="#059669"/><path d="M154 110 h92" stroke="#38bdf8" stroke-width="3"/><text x="200" y="205" fill="#c7d5e6" font-size="13" text-anchor="middle">Una armadura · Dos devanados · Dos conmutadores</text>'
+ };
+ return '<svg viewBox="0 0 400 235" role="img" aria-label="Ilustración del capítulo">'+(m[kind]||gen)+'</svg>'}
+/* ---------- lesson ---------- */
+function openChapter(i){state.cur=i;state.step=0;document.getElementById('view-home').classList.remove('active');document.getElementById('view-lesson').classList.add('active');document.getElementById('mainTopbar').style.display='none';renderLesson();window.scrollTo(0,0)}
+function stopAnim(){if(state.anim){cancelAnimationFrame(state.anim);state.anim=null}}
+function renderLesson(){
+ stopAnim();var i=state.cur,ch=CH[i],b=blockOf(i);var root=document.getElementById('lessonRoot');
+ document.getElementById('lprog').style.width=(state.step/3*100)+'%';
+ var dots=['📖 Aprende','🧪 Laboratorio','📝 Repaso final'].map(function(s,k){return '<span class="'+(k===state.step?'on':(k<state.step?'ok':''))+'">'+(k+1)+' · '+s+'</span>'}).join('');
+ var head='<div class="stepdots">'+dots+'</div><div class="kicker" style="color:'+b.c+'">Parte 6 · '+b.n+' · Capítulo '+(i+1)+' de 27</div>';
+ var html=head;
+ if(state.step===0){
+  html+='<div class="step active"><h2>'+ch.t+'</h2><p style="font-weight:700;color:var(--muted)">'+ch.sub+'</p>'
+   +ch.body.map(function(p){return '<p>'+p+'</p>'}).join('')
+   +'<div class="concepts">'+ch.concepts.map(function(c){return '<div class="concept"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join('')+'</div>'
+   +'<figure class="fig">'+figSVG(ch.fig)+'<figcaption>Ilustración del capítulo · '+ch.t+' — '+ch.sub+'.</figcaption></figure>'
+   +'<div class="fact"><b>💡 Dato curioso</b><p>'+ch.fact+'</p></div>'
+   +'<div class="example"><b style="font-family:Archivo">🌍 En el mundo real</b><p>'+ch.example+'</p></div>'
+   +'<div><a class="phet" href="'+PHET[ch.phet]+'" target="_blank" rel="noopener">▶ Simulación PhET relacionada (Univ. de Colorado Boulder)</a></div>'
+   +'<div class="controw"><button class="btn light" onclick="goHome()">← Ruta</button><button class="btn yellow" onclick="nextStep()">Ir al laboratorio 🧪</button></div></div>';
+ } else if(state.step===1){
+  html+='<div class="step active"><h2>Laboratorio · '+ch.lab.title+'</h2><p>Manipula las variables y observa. En Brilliant no se aprende leyendo la respuesta: se aprende <strong>moviendo el mundo</strong> y viendo qué pasa.</p><div id="labRoot"></div>'
+   +'<div class="controw"><button class="btn light" onclick="prevStep()">← Volver a la teoría</button><button class="btn yellow" onclick="nextStep()">Ya experimenté · Al repaso final →</button></div></div>';
+ } else {
+  html+='<div class="step active"><h2>Repaso final · '+ch.t+'</h2><p>Como en Brilliant, la revisión es <strong>conjunta y solo al final del capítulo</strong>: responde las '+ch.qs.length+' preguntas y pulsa <strong>Entregar repaso</strong>. Hasta entonces no verás aciertos ni explicaciones. Cada acierto vale <strong>15 XP</strong>.</p><div id="reviewRoot">'
+   +ch.qs.map(function(q,qi){return '<div class="reviewQ" id="rq'+qi+'"><h3>'+(qi+1)+'. '+q.q+'</h3><div class="opts">'+q.o.map(function(o,oi){return '<label><input type="radio" name="rq'+qi+'" value="'+oi+'"> '+o+'</label>'}).join('')+'</div><div class="explain"></div></div>'}).join('')
+   +'</div><div class="scorebox" id="scoreBox"></div>'
+   +'<div class="controw"><button class="btn light" onclick="prevStep()">← Laboratorio</button><button class="btn green" id="submitBtn" onclick="submitReview()">Entregar repaso ✓</button></div>'
+   +(i<26?'<div class="controw"><button class="btn" id="nextChBtn" style="display:none" onclick="openChapter('+(i+1)+')">Siguiente capítulo: '+(i+2)+'. '+CH[i+1].t+' →</button></div>':'<div class="controw"><button class="btn" id="nextChBtn" style="display:none" onclick="goHome()">Volver a la ruta · Ver la insignia 🏆</button></div>')
+   +'</div>';
+ }
+ root.innerHTML=html;
+ if(state.step===1)buildLab(ch);
+ window.scrollTo(0,0);
+}
+function nextStep(){addXP(10,'s'+state.cur+'-'+state.step);state.step=Math.min(2,state.step+1);renderLesson()}
+function prevStep(){state.step=Math.max(0,state.step-1);renderLesson()}
+function submitReview(){
+ var ch=CH[state.cur],correct=0,total=ch.qs.length;
+ ch.qs.forEach(function(q,qi){var sel=document.querySelector('input[name="rq'+qi+'"]:checked');var box=document.getElementById('rq'+qi);var ex=box.querySelector('.explain');
+  if(sel&&parseInt(sel.value)===q.c){box.classList.add('correct');box.classList.remove('wrong');correct++;ex.innerHTML='✅ <strong>Correcto.</strong> '+q.e}
+  else{box.classList.add('wrong');box.classList.remove('correct');ex.innerHTML='❌ <strong>La respuesta era:</strong> «'+q.o[q.c]+'». '+q.e}});
+ var gained=correct*15;addXP(gained,'rev'+state.cur);
+ state.done[state.cur]=1;syncStats();
+ var sb=document.getElementById('scoreBox');sb.className='scorebox show';
+ sb.style.background=correct===total?'#e7f7f0':'#fff7e0';sb.style.border='2px solid '+(correct===total?'#9fd8bf':'#f3d27a');
+ sb.innerHTML='<div style="font-size:40px">'+(correct===total?'🏆':'📚')+'</div><h3 style="font-size:22px;margin:8px 0">Acertaste '+correct+' de '+total+' · +'+gained+' XP</h3><p style="line-height:1.65;margin:0">'+(correct===total?'Capítulo dominado por completo. La insignia «Guardián de las Fuentes» está un paso más cerca.':'Capítulo marcado como completado. Revisa las explicaciones de arriba: ahí está justo lo que faltaba afianzar.')+' Progreso de la Parte 6: <strong>'+Object.keys(state.done).length+' de 27 capítulos</strong>.</p>';
+ document.getElementById('submitBtn').disabled=true;
+ var nb=document.getElementById('nextChBtn');if(nb)nb.style.display='block';
+ sb.scrollIntoView({behavior:'smooth',block:'center'})}
+/* ================= LABS ================= */
+function slider(id,label,min,max,val,unit,step){return '<label class="ctrl">'+label+': <b><span id="'+id+'V">'+val+'</span> '+unit+'</b><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" step="'+(step||1)+'"></label>'}
+function buildLab(ch){
+ var R=document.getElementById('labRoot');if(!R)return;var L=ch.lab,k=L.kind;
+ function bind(id,fn){var e=document.getElementById(id);if(e){e.addEventListener('input',function(){var v=document.getElementById(id+'V');if(v)v.textContent=e.value;fn(parseFloat(e.value))});e.addEventListener('change',function(){fn(parseFloat(e.value))})}}
+ if(k==='convert'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Elige una fuente y mira qué conversión hace y con qué eficiencia típica trabaja.</p><div class="controls"><label class="ctrl">Fuente<select id="cvSel"><option value="0">Celda química (pila)</option><option value="1">Batería plomo-ácido</option><option value="2">Generador (turbina)</option><option value="3">Celda fotoeléctrica (panel)</option><option value="4">Termopar</option></select></label></div><div class="result" id="cvOut"></div></div>';
+  var data=[['Química → Eléctrica','Sin partes móviles · c-c · se agota con el uso','Eficiencia típica: 70–90% en descarga útil'],['Química ⇄ Eléctrica (reversible)','Recargable · c-c · 2 V por celda','Eficiencia del ciclo: 70–85%'],['Mecánica → Eléctrica','Inducción · c-c o c-a · dura mientras gire','Eficiencia: 90–98% en máquinas grandes'],['Luz → Eléctrica','Sin partes móviles · c-c · depende del sol','Eficiencia comercial: 15–23%'],['Calor → Eléctrica','Efecto Seebeck · c-c · sin partes móviles','Eficiencia: 5–8% (baja, pero eterna)']];
+  var f=function(){var d=data[document.getElementById('cvSel').value];document.getElementById('cvOut').innerHTML='<b>'+d[0]+'</b><br>'+d[1]+'<br>'+d[2]};
+  document.getElementById('cvSel').addEventListener('change',f);f();
+ } else if(k==='voltcalc'||k==='matchvolt'){
+  var per=L.per||1.5;
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Cada celda aporta <b>'+per+' V</b>. Conecta celdas en serie y alimenta una carga: el voltaje se suma, la corriente manda.</p><div class="controls">'+slider('vcN','Celdas en serie',1,12,k==='matchvolt'?6:4,'celdas')+slider('vcR','Resistencia de carga',2,60,12,'Ω')+'</div><canvas class="sim" id="vcCv" width="640" height="150"></canvas><div class="result" id="vcOut" style="margin-top:12px"></div></div>';
+  var upd=function(){var n=parseFloat(document.getElementById('vcN').value),r=parseFloat(document.getElementById('vcR').value);var V=n*per,I=V/r,P=V*I;
+   document.getElementById('vcOut').innerHTML='Voltaje total: <b>'+V.toFixed(1)+' V</b> · Corriente: <b>'+I.toFixed(2)+' A</b> · Potencia en la carga: <b>'+P.toFixed(1)+' W</b><br>'+(k==='matchvolt'?'Compara: Daniell 1.1 V · Leclanché/pila seca 1.5 V · Plomo-ácido 2.0 V · Mercurio 1.35 V · Óxido de plata 1.55 V · Ni-Cd 1.2 V.':'La celda voltaica da ≈1.1 V: para alimentar un foco de 6 V necesitarías 6 celdas en serie.');
+   var cv=document.getElementById('vcCv'),x=cv.getContext('2d');x.clearRect(0,0,640,150);x.strokeStyle='#5b7a9e';x.lineWidth=3;x.strokeRect(60,35,520,80);x.fillStyle='#ffd166';for(var j=0;j<n&&j<12;j++){x.fillRect(80+j*38,55,22,40)}x.fillStyle='#fff';x.font='bold 15px Manrope';x.fillText(V.toFixed(1)+' V',300,28);x.fillStyle='#38bdf8';var sp=Math.min(6,I*3+1);for(var d=0;d<5;d++){var px=60+((Date.now()/ (60/sp) + d*128)%520);x.beginPath();x.arc(px,35,4,0,7);x.fill()}};
+  bind('vcN',upd);bind('vcR',upd);upd();(function loop(){if(document.getElementById('vcCv')){upd();state.anim=requestAnimationFrame(loop)}})();
+ } else if(k==='discharge'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>La pila seca entrega <b>1.5 V</b> nueva y su voltaje cae con el uso. Exige más corriente y observa cómo se acorta su vida: la curva de descarga lo cuenta todo.</p><div class="controls">'+slider('dcI','Corriente de descarga',10,500,80,'mA',10)+'</div><canvas class="sim" id="dcCv" width="640" height="220"></canvas><div class="result" id="dcOut" style="margin-top:12px"></div></div>';
+  var upd2=function(){var I=parseFloat(document.getElementById('dcI').value);var cap=2200*(80/Math.max(10,I))*0+ (I<=60?2400:I<=150?1900:I<=300?1300:800);var hours=cap/I;
+   document.getElementById('dcOut').innerHTML='Capacidad efectiva estimada: <b>'+cap+' mAh</b> · Autonomía: <b>'+hours.toFixed(1)+' horas</b><br>A mayor corriente, menos capacidad útil: la química no sigue el ritmo (efecto Peukert). El aparato «muere» cuando el voltaje cae bajo ≈1.1 V.';
+   var cv=document.getElementById('dcCv'),x=cv.getContext('2d');x.clearRect(0,0,640,220);x.strokeStyle='#5b7a9e';x.beginPath();x.moveTo(45,15);x.lineTo(45,185);x.lineTo(625,185);x.stroke();x.strokeStyle='#ffd166';x.lineWidth=3;x.beginPath();for(var px=0;px<=560;px+=8){var t=px/560;var v=1.5-0.12*t-0.55*Math.pow(Math.max(0,t-0.72)/0.28,2);var y=185-((v-0.7)/1.0)*160;x.lineTo(45+px,Math.max(18,y))}x.stroke();x.strokeStyle='#dc2626';x.setLineDash([5,5]);x.beginPath();var ycut=185-((1.1-0.7)/1.0)*160;x.moveTo(45,ycut);x.lineTo(625,ycut);x.stroke();x.setLineDash([]);x.fillStyle='#fff';x.font='13px Manrope';x.fillText('1.1 V — el aparato se apaga',470,ycut-8);x.fillText('Voltaje',8,30);x.fillText('Tiempo →',560,205)};
+  bind('dcI',upd2);upd2();
+ } else if(k==='chargecycle'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Mueve el ciclo completo de una celda secundaria de 2 V: descarga entregando energía, carga restaurando la química.</p><div class="controls">'+slider('ccS','Estado del ciclo (−100 descarga … +100 carga)',-100,100,-60,'%')+'</div><div class="meter"><i id="ccM" style="width:40%"></i></div><div class="result" id="ccOut" style="margin-top:12px"></div></div>';
+  var upd3=function(){var s=parseFloat(document.getElementById('ccS').value);var soc=50+s/2;var v=(1.85+0.35*(soc/100)).toFixed(2);document.getElementById('ccM').style.width=soc+'%';
+   document.getElementById('ccOut').innerHTML=(s<0?'🔋 <b>Descargando</b>: la reacción avanza, los electrodos se sulfatan (plomo-ácido) y el voltaje baja.':'🔌 <b>Cargando</b>: la corriente externa revierte la reacción y restaura los materiales.')+'<br>Estado de carga ≈ <b>'+soc.toFixed(0)+'%</b> · Voltaje por celda ≈ <b>'+v+' V</b><br>Regla de oro: una secundaria feliz vive entre 20% y 100%; los extremos del ciclo cobran vida útil.'};
+  bind('ccS',upd3);upd3();
+ } else if(k==='leadacid'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>En el plomo-ácido, la densidad del ácido y el voltaje cuentan la misma historia. Mueve el estado de carga de una batería de 12 V (6 celdas):</p><div class="controls">'+slider('laS','Estado de carga',0,100,75,'%')+'</div><div class="result" id="laOut"></div></div>';
+  var upd4=function(){var s=parseFloat(document.getElementById('laS').value);var dens=(1.150+0.130*(s/100)).toFixed(3);var v=(11.9+0.9*(s/100)).toFixed(1);
+   document.getElementById('laOut').innerHTML='Densidad del electrolito: <b>'+dens+' g/cm³</b> · Voltaje en vacío: <b>'+v+' V</b><br>'+(s<30?'⚠️ Zona de peligro: por debajo del 30% la sulfatación empieza a endurecerse. ¡A cargar ya!':s<70?'Zona de trabajo: úsala, pero recarga pronto para mantenerla sana.':'✅ Bien cargada: así debe «dormir» una batería de plomo-ácido para vivir años.')};
+  bind('laS',upd4);upd4();
+ } else if(k==='comparecells'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Compara las dos grandes secundarias clásicas, característica por característica:</p><table class="cmp"><tr><th>Característica</th><th>Plomo-ácido</th><th>Alcalina (Ni-Cd / Ni-Fe)</th></tr><tr><td>Voltaje por celda</td><td><b>2.0 V</b></td><td><b>1.2 V</b></td></tr><tr><td>Electrolito</td><td>Ácido sulfúrico (participa)</td><td>KOH (solo transporta)</td></tr><tr><td>¿Densidad = carga?</td><td>Sí</td><td>No</td></tr><tr><td>Tolerancia al abuso</td><td>Baja (sulfatación)</td><td>Altísima</td></tr><tr><td>Costo inicial</td><td>Bajo</td><td>Alto</td></tr><tr><td>Reino típico</td><td>Autos, UPS, arranque</td><td>Ferrocarril, aviación, emergencia</td></tr></table><div class="result">No hay «la mejor batería»: hay <b>la mejor para cada trabajo</b>. El auto premia volts por peso y precio; el tren premia no fallar jamás.</div></div>';
+ } else if(k==='capacity'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Capacidad entre corriente: esa división es la autonomía. Pero cuidado: descarga rápido y la capacidad efectiva se encoge.</p><div class="controls">'+slider('cpAh','Capacidad nominal',10,200,60,'Ah',5)+slider('cpI','Corriente de descarga',1,40,6,'A')+'</div><div class="result" id="cpOut"></div></div>';
+  var upd5=function(){var ah=parseFloat(document.getElementById('cpAh').value),I=parseFloat(document.getElementById('cpI').value);var nominal=I<=ah/20?1:Math.pow((ah/20)/I,0.12);var eff=ah*Math.min(1,nominal);var t=eff/I;
+   document.getElementById('cpOut').innerHTML='Tiempo ideal: <b>'+(ah/I).toFixed(1)+' h</b> · Con el efecto de régimen (Peukert): <b>'+t.toFixed(1)+' h</b> con ≈<b>'+eff.toFixed(0)+' Ah</b> útiles.<br>Descargar al régimen de 20 h (aquí '+(ah/20).toFixed(1)+' A) aprovecha el 100% de la etiqueta.'};
+  bind('cpAh',upd5);bind('cpI',upd5);upd5();
+ } else if(k==='canvasgen'){
+  var mode=L.mode;
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>'+(mode==='dc'?'La bobina induce c-a adentro; el <b>conmutador</b> invierte la salida cada media vuelta: afuera solo hay pulsos de un mismo signo.':'La bobina gira y el voltaje inducido sigue al seno del ángulo: eso es la c-a, sin intermediarios.')+'</p><canvas class="sim" id="gnCv" width="640" height="250"></canvas><div class="controls">'+slider('gnW','Velocidad de giro',1,10,4,'×')+slider('gnN','Vueltas de la bobina',1,10,4,'×')+slider('gnB','Intensidad del campo',1,10,6,'×')+'</div><div class="result" id="gnOut"></div></div>';
+  var ang=0,hist=[];
+  (function loop(){var cv=document.getElementById('gnCv');if(!cv){return}
+   var w=parseFloat(document.getElementById('gnW').value),n=parseFloat(document.getElementById('gnN').value),bf=parseFloat(document.getElementById('gnB').value);
+   ang+=0.02*w;var e=Math.sin(ang)*n*bf;var out=mode==='dc'?Math.abs(e):e;hist.push(out);if(hist.length>150)hist.shift();
+   var x=cv.getContext('2d');x.clearRect(0,0,640,250);
+   x.save();x.translate(130,105);x.rotate(ang);x.strokeStyle='#38bdf8';x.lineWidth=3;x.strokeRect(-42,-30,84,60);x.restore();
+   x.fillStyle='#dc2626';x.fillRect(28,55,26,100);x.fillStyle='#2563eb';x.fillRect(206,55,26,100);
+   x.fillStyle='#fff';x.font='bold 14px Manrope';x.fillText('N',38,48);x.fillText('S',216,48);x.fillText('Bobina',95,180);
+   x.strokeStyle='#5b7a9e';x.beginPath();x.moveTo(300,105);x.lineTo(625,105);x.stroke();
+   x.strokeStyle='#ffd166';x.lineWidth=2.5;x.beginPath();hist.forEach(function(v,j){var px=300+j*(325/150),py=105-v*3.4;j?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+   x.fillStyle='#fff';x.fillText(mode==='dc'?'Salida con conmutador: c-c pulsante':'Salida por anillos: c-a senoidal',330,28);
+   document.getElementById('gnOut').innerHTML='Voltaje máximo inducido: <b>'+(n*bf).toFixed(0)+' V</b> (relativos) · '+(mode==='dc'?'El rizado se suaviza con muchas bobinas reales traslapando sus pulsos.':'Frecuencia ∝ velocidad: al doble de giro, doble voltaje y doble frecuencia.');
+   state.anim=requestAnimationFrame(loop)})();
+ } else if(k==='fieldcfg'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Tres conexiones de campo, tres personalidades de voltaje al variar la carga:</p><div class="partbtns"><button data-f="0" class="on">Derivación</button><button data-f="1">Serie</button><button data-f="2">Compuesto</button></div><div class="controls">'+slider('fcL','Carga aplicada',0,100,20,'%')+'</div><div class="meter"><i id="fcM" style="width:100%"></i></div><div class="result" id="fcOut" style="margin-top:12px"></div></div>';
+  var cur=0;
+  var upd6=function(){var l=parseFloat(document.getElementById('fcL').value);var v=cur===0?120-14*(l/100):cur===1?40+85*(l/100):120-2*(l/100);document.getElementById('fcM').style.width=Math.min(100,v/1.4)+'%';
+   document.getElementById('fcOut').innerHTML='Voltaje en terminales ≈ <b>'+v.toFixed(0)+' V</b> con '+l+'% de carga.<br>'+(cur===0?'Derivación: cae con la carga (resistencia interna + reacción de armadura + menos corriente de campo).':cur===1?'Serie: ¡sube con la carga! El campo se alimenta de la propia corriente de carga. Por eso no sirve como fuente de voltaje constante.':'Compuesto acumulativo: el devanado serie levanta justo lo que el derivación deja caer. Casi plano.')};
+  R.querySelectorAll('[data-f]').forEach(function(btn){btn.addEventListener('click',function(){R.querySelectorAll('[data-f]').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');cur=parseInt(btn.dataset.f);upd6()})});
+  bind('fcL',upd6);upd6();
+ } else if(k==='winding'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Elige el devanado y el número de polos: observa los caminos en paralelo y para qué sirve cada uno.</p><div class="controls"><label class="ctrl">Devanado<select id="wdSel"><option value="lap">Imbricado (lap)</option><option value="wave">Ondulado (wave)</option></select></label>'+slider('wdP','Polos de la máquina',2,12,6,'polos',2)+slider('wdI','Corriente total de armadura',60,1200,600,'A',20)+'</div><div class="result" id="wdOut"></div></div>';
+  var upd7=function(){var t=document.getElementById('wdSel').value,p=parseFloat(document.getElementById('wdP').value),I=parseFloat(document.getElementById('wdI').value);var A=t==='lap'?p:2;
+   document.getElementById('wdOut').innerHTML='Caminos en paralelo: <b>'+A+'</b> · Corriente por camino: <b>'+(I/A).toFixed(0)+' A</b><br>'+(t==='lap'?'Imbricado: muchos caminos reparten la corriente → máquinas de <b>baja tensión y gran corriente</b>.':'Ondulado: solo 2 caminos, más bobinas en serie por camino → máquinas de <b>alto voltaje</b>.')};
+  document.getElementById('wdSel').addEventListener('change',upd7);bind('wdP',upd7);bind('wdI',upd7);upd7();
+ } else if(k==='neutral'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Sin carga, las escobillas sobre el plano neutro conmutan en silencio. Sube la carga y mira cómo la reacción de armadura empuja el neutro — y lo que pasa si las escobillas no lo siguen.</p><div class="controls">'+slider('ntL','Carga de la máquina',0,100,15,'%')+slider('ntS','Desplazamiento de escobillas',0,30,0,'°')+'</div><canvas class="sim" id="ntCv" width="640" height="210"></canvas><div class="result" id="ntOut" style="margin-top:12px"></div></div>';
+  var upd8=function(){var l=parseFloat(document.getElementById('ntL').value),s=parseFloat(document.getElementById('ntS').value);var shift=l*0.28;var err=Math.abs(shift-s);var cv=document.getElementById('ntCv'),x=cv.getContext('2d');x.clearRect(0,0,640,210);
+   x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();x.arc(320,105,78,0,7);x.stroke();
+   x.strokeStyle='#5b7a9e';x.setLineDash([6,5]);x.beginPath();x.moveTo(320,20);x.lineTo(320,190);x.stroke();x.setLineDash([]);
+   var a=(shift-90)*Math.PI/180;x.strokeStyle='#f59e0b';x.lineWidth=3;x.beginPath();x.moveTo(320+Math.cos(a)*88,105+Math.sin(a)*88);x.lineTo(320-Math.cos(a)*88,105-Math.sin(a)*88);x.stroke();
+   x.fillStyle='#fff';x.font='13px Manrope';x.fillText('neutro sin carga',330,32);x.fillStyle='#f59e0b';x.fillText('neutro real: +'+shift.toFixed(0)+'°',430,60);
+   for(var j=0;j<Math.floor(err/4);j++){x.fillStyle='#fbbf24';x.beginPath();x.arc(300+Math.random()*40,95+Math.random()*20,2.5,0,7);x.fill()}
+   document.getElementById('ntOut').innerHTML='Desplazamiento del plano neutro: <b>'+shift.toFixed(0)+'°</b> · Error de las escobillas: <b>'+err.toFixed(0)+'°</b><br>'+(err<4?'✅ Conmutación limpia: las escobillas están sobre el neutro real. Sin chispas.':err<12?'⚡ Chispas moderadas: la bobina conmuta con algo de voltaje. Desgaste acelerado.':'🔥 Chisporroteo fuerte: arco continuo que quema escobillas y conmutador. ¡Ajusta las escobillas o revisa los interpolos!')};
+  bind('ntL',upd8);bind('ntS',upd8);upd8();
+ } else if(k==='regcalc'||k==='regcalcac'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Ajusta los voltajes en vacío y a plena carga: la regulación se calcula sola. '+(k==='regcalcac'?'En el alternador, prueba también cambiar el tipo de carga.':'')+'</p><div class="controls">'+slider('rgNL','Voltaje sin carga',90,150,124,'V')+slider('rgFL','Voltaje a plena carga',80,150,116,'V')+(k==='regcalcac'?'<label class="ctrl">Tipo de carga<select id="rgT"><option value="0">Resistiva (FP 1)</option><option value="1">Inductiva (FP 0.8)</option><option value="2">Capacitiva</option></select></label>':'')+'</div><div class="result" id="rgOut"></div></div>';
+  var upd9=function(){var nl=parseFloat(document.getElementById('rgNL').value),fl=parseFloat(document.getElementById('rgFL').value);var reg=(nl-fl)/fl*100;
+   document.getElementById('rgOut').innerHTML='% Regulación = ('+nl+' − '+fl+') ÷ '+fl+' × 100 = <b>'+reg.toFixed(1)+'%</b><br>'+(reg<0?'Regulación <b>negativa</b>: el voltaje sube al cargar '+(k==='regcalcac'?'(típico con carga capacitiva que refuerza el campo).':'(típico del generador serie).'):reg<=5?'Excelente: una fuente «dura», casi ideal.':reg<=15?'Aceptable para muchas aplicaciones; un regulador la dejaría fina.':'Alta: la carga sentirá cada cambio. Toca regular (campo, AVR o compensación).')};
+  bind('rgNL',upd9);bind('rgFL',upd9);var t=document.getElementById('rgT');if(t)t.addEventListener('change',function(){var v=t.value;if(v==='1'){document.getElementById('rgFL').value=100}if(v==='2'){document.getElementById('rgFL').value=132}if(v==='0'){document.getElementById('rgFL').value=116}document.getElementById('rgFLV').textContent=document.getElementById('rgFL').value;upd9()});upd9();
+ } else if(k==='partsdc'||k==='partsac'){
+  var parts=k==='partsdc'?[['Yugo / carcasa','Soporte mecánico y retorno del flujo magnético entre polos.'],['Polos y devanado de campo','Crean el campo principal. Serie, derivación o ambos (compuesto).'],['Inter polos','Polos pequeños entre los principales: cancelan el voltaje en la bobina que conmuta. Adiós chispas.'],['Armadura','Núcleo laminado ranurado con el devanado donde se induce el voltaje.'],['Conmutador','Segmentos de cobre aislados con mica: rectifica mecánicamente la salida.'],['Escobillas','Carbón grafito: contacto deslizante sacrificial que entrega la corriente.']]:[['Estator','Carcasa + núcleo laminado con el devanado trifásico: la armadura fija que entrega la potencia.'],['Rotor de polos salientes','Muchos polos, baja velocidad: máquinas hidráulicas.'],['Rotor cilíndrico','Devanado en ranuras de acero forjado: 2–4 polos, 3600/1800 rpm, turbinas de vapor.'],['Excitatriz','La fuente de c-c del campo: generador en el eje o sistema estático con rectificadores.'],['Anillos rozantes','Solo llevan la pequeña corriente de excitación al rotor (en sistemas con escobillas).'],['Diodos giratorios','En la excitación sin escobillas: rectifican sobre el propio eje, sin contactos que se gasten.']];
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Toca cada pieza y descubre su trabajo dentro de la máquina:</p><div class="partbtns">'+parts.map(function(p,j){return '<button data-p="'+j+'" class="'+(j===0?'on':'')+'">'+p[0]+'</button>'}).join('')+'</div><div class="result" id="ptOut"></div></div>';
+  var show=function(j){document.getElementById('ptOut').innerHTML='<b>'+parts[j][0]+'</b> — '+parts[j][1]};
+  R.querySelectorAll('[data-p]').forEach(function(btn){btn.addEventListener('click',function(){R.querySelectorAll('[data-p]').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');show(parseInt(btn.dataset.p))})});show(0);
+ } else if(k==='regcurves'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>La misma carga, cuatro generadores: compara cómo se comporta el voltaje de cada uno al trabajar.</p><div class="controls">'+slider('rcL','Carga',0,100,60,'%')+'</div><div class="result" id="rcOut"></div></div>';
+  var upd10=function(){var l=parseFloat(document.getElementById('rcL').value)/100;var sh=120-16*l,se=45+80*l,cp=120-1*l,df=120-45*l;
+   document.getElementById('rcOut').innerHTML='Con '+Math.round(l*100)+'% de carga → Derivación: <b>'+sh.toFixed(0)+' V</b> (cae) · Serie: <b>'+se.toFixed(0)+' V</b> (sube) · Compuesto plano: <b>'+cp.toFixed(0)+' V</b> (casi fijo) · Compuesto diferencial: <b>'+df.toFixed(0)+' V</b> (se desploma).<br>Por eso el compuesto acumulativo fue el generador «sin operador»: se regula solo.'};
+  bind('rcL',upd10);upd10();
+ } else if(k==='phase'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Tres senoidales separadas 120°. Suma sus potencias en cualquier instante: la total nunca pulsa. Compárala con la monofásica.</p><canvas class="sim" id="phCv" width="640" height="230"></canvas><div class="controls"><label class="ctrl">Sistema<select id="phSel"><option value="3">Trifásico equilibrado</option><option value="1">Monofásico</option></select></label></div><div class="result" id="phOut"></div></div>';
+  (function loop(){var cv=document.getElementById('phCv');if(!cv)return;var mode=document.getElementById('phSel').value;var x=cv.getContext('2d');x.clearRect(0,0,640,230);
+   var t0=Date.now()/600;var cols=['#ffd166','#38bdf8','#a78bfa'];var phases=mode==='3'?[0,2.094,4.189]:[0];
+   x.strokeStyle='#5b7a9e';x.beginPath();x.moveTo(30,105);x.lineTo(620,105);x.stroke();
+   phases.forEach(function(ph,idx){x.strokeStyle=cols[idx];x.lineWidth=2.5;x.beginPath();for(var px=0;px<=580;px+=4){var v=Math.sin(px/46+t0+ph);var y=105-v*62;px?x.lineTo(30+px,y):x.moveTo(30+px,y)}x.stroke()});
+   var sum=phases.reduce(function(a,ph){var v=Math.sin(t0+ph);return a+v*v},0);
+   document.getElementById('phOut').innerHTML=mode==='3'?'Potencia total instantánea ahora: <b>'+sum.toFixed(2)+' (constante ≈1.50)</b> — las tres fases se turnan: nunca hay un instante sin potencia. Par suave.':'Potencia instantánea ahora: <b>'+sum.toFixed(2)+' (pulsa entre 0 y 1)</b> — dos veces por ciclo la potencia pasa por cero: vibración y par pulsante.';
+   state.anim=requestAnimationFrame(loop)})();
+ } else if(k==='rotfield'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Dos arquitecturas, la misma potencia de salida. Compara lo que debe pasar por los contactos giratorios en cada una:</p><div class="partbtns"><button data-r="0" class="on">Armadura giratoria (antigua)</button><button data-r="1">Campo giratorio (moderna)</button></div><div class="result" id="rfOut"></div></div>';
+  var txt=['<b>Armadura giratoria:</b> toda la potencia de salida (p. ej. 20 000 V y decenas de miles de amperes) debe salir por anillos y escobillas giratorias. Aislamiento casi imposible, chispas y desgaste enormes. Solo sobrevivió en máquinas pequeñas.','<b>Campo giratorio:</b> por los anillos solo pasa la excitación: c-c de bajo voltaje y apenas 2–5% de la potencia de salida. La potencia grande sale por terminales <b>fijos</b> del estator. Por eso todos los alternadores serios se construyen así.'];
+  var show2=function(j){document.getElementById('rfOut').innerHTML=txt[j]};show2(0);
+  R.querySelectorAll('[data-r]').forEach(function(btn){btn.addEventListener('click',function(){R.querySelectorAll('[data-r]').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');show2(parseInt(btn.dataset.r))})});
+ } else if(k==='classify'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Describe la máquina y el clasificador te dice qué alternador es y dónde vive:</p><div class="controls"><label class="ctrl">Motor primario<select id="clP"><option value="0">Turbina hidráulica (lenta)</option><option value="1">Turbina de vapor (rápida)</option><option value="2">Motor diésel (media)</option></select></label><label class="ctrl">Salida<select id="clF"><option value="3">Trifásica</option><option value="1">Monofásica</option></select></label></div><div class="result" id="clOut"></div></div>';
+  var upd11=function(){var p=document.getElementById('clP').value,f=document.getElementById('clF').value;var rot=p==='0'?['Polos salientes','≈100–600 rpm, decenas de polos, gran diámetro','una presa hidroeléctrica']:p==='1'?['Rotor cilíndrico liso','3600 rpm (2 polos) o 1800 rpm (4 polos)','una termoeléctrica o nucleoeléctrica']:['Polos salientes','≈900–1200 rpm, polos salientes moderados','una planta de emergencia o un barco'];
+   document.getElementById('clOut').innerHTML='Rotor: <b>'+rot[0]+'</b> · Velocidad: <b>'+rot[1]+'</b> · Salida: <b>'+(f==='3'?'trifásica':'monofásica')+'</b> · Lo encontrarás en <b>'+rot[2]+'</b>.'};
+  document.getElementById('clP').addEventListener('change',upd11);document.getElementById('clF').addEventListener('change',upd11);upd11();
+ } else if(k==='comparedcac'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Elige la aplicación y la máquina correcta se revela:</p><div class="partbtns"><button data-c="0" class="on">Red nacional</button><button data-c="1">Cargar baterías</button><button data-c="2">Galvanoplastia</button><button data-c="3">Auto moderno</button></div><div class="result" id="cmOut"></div></div>';
+  var txt2=['<b>Generador de c-a, sin dudar.</b> Solo la c-a se transforma para viajar a 400 000 V y volver a bajar. La c-c no puede cruzar un país.','<b>Históricamente, generador de c-c</b> (o un alternador con rectificador hoy): la batería solo acepta c-c, con la polaridad correcta.','<b>C-C pura de gran corriente y bajo voltaje:</b> el reino clásico del generador de c-c gigante; hoy lo sirve un rectificador de potencia.','<b>Las dos a la vez:</b> alternador trifásico + puente de diodos. Genera como c-a, entrega como c-c. La comparación terminó en matrimonio.'];
+  var show3=function(j){document.getElementById('cmOut').innerHTML=txt2[j]};show3(0);
+  R.querySelectorAll('[data-c]').forEach(function(btn){btn.addEventListener('click',function(){R.querySelectorAll('[data-c]').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');show3(parseInt(btn.dataset.c))})});
+ } else if(k==='alternator'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>El motor gira, la polea multiplica, el rotor induce en el estator trifásico y los diodos rectifican. El regulador recorta el campo para clavar la salida en ≈14 V:</p><canvas class="sim" id="alCv" width="640" height="180"></canvas><div class="controls">'+slider('alR','RPM del motor',700,5000,1800,'rpm',100)+slider('alL','Carga eléctrica del auto',10,100,40,'%')+'</div><div class="result" id="alOut"></div></div>';
+  var upd12=function(){var rpm=parseFloat(document.getElementById('alR').value),ld=parseFloat(document.getElementById('alL').value);var rotor=rpm*2.5;var raw=rotor/18000*22;var field=Math.min(100,Math.max(8,(14.1/Math.max(raw,0.1))*38*(0.7+ld/200)));var v=Math.min(14.4,raw*(field/38)*0.62+ (raw>2?11.9:0));if(raw<3)v=12.4;
+   document.getElementById('alOut').innerHTML='Rotor: <b>'+rotor.toFixed(0)+' rpm</b> (polea ×2.5) · Campo aplicado por el regulador: <b>'+field.toFixed(0)+'%</b> · Voltaje del sistema: <b>'+v.toFixed(1)+' V</b><br>'+(v<13?'El motor apenas gira: el alternador aún no supera el voltaje de la batería.':v>=13.8?'Cargando: el voltaje supera los 12.6 V de la batería y la energía fluye hacia ella y las cargas.':'Zona de transición: el regulador está despertando el campo.');
+   var cv=document.getElementById('alCv'),x=cv.getContext('2d');x.clearRect(0,0,640,180);x.strokeStyle='#5b7a9e';x.beginPath();x.moveTo(30,95);x.lineTo(615,95);x.stroke();var cols=['#ffd166','#38bdf8','#a78bfa'];for(var f=0;f<3;f++){x.strokeStyle=cols[f];x.lineWidth=2;x.beginPath();for(var px=0;px<=560;px+=5){var val=Math.abs(Math.sin(px/30+Date.now()/300+f*2.09));var y=95-val*55*(Math.min(1,raw/8));px?x.lineTo(40+px,y):x.moveTo(40+px,y)}x.stroke()}x.fillStyle='#fff';x.font='13px Manrope';x.fillText('Tras los diodos: c-c con rizado trifásico (antes de la batería)',150,168)};
+  bind('alR',upd12);bind('alL',upd12);upd12();(function loop(){if(document.getElementById('alCv')){upd12();state.anim=requestAnimationFrame(loop)}})();
+ } else if(k==='internal'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>Toda fuente real es E en serie con su resistencia interna. Sube la corriente y mira cuánto voltaje se queda dentro:</p><div class="controls">'+slider('inE','Fem generada E',100,150,130,'V')+slider('inR','Resistencia interna Ra',0.1,2,0.5,'Ω',0.1)+slider('inI','Corriente de armadura',0,80,40,'A')+'</div><div class="result" id="inOut"></div></div>';
+  var upd13=function(){var E=parseFloat(document.getElementById('inE').value),r=parseFloat(document.getElementById('inR').value),I=parseFloat(document.getElementById('inI').value);var V=E-I*r;var loss=I*I*r;
+   document.getElementById('inOut').innerHTML='Caída interna: <b>'+(I*r).toFixed(1)+' V</b> · Voltaje en terminales: <b>V = '+E+' − '+I+'×'+r+' = '+V.toFixed(1)+' V</b> · Calor interno: <b>'+loss.toFixed(0)+' W</b><br>En cortocircuito (V=0): I = E/Ra = <b>'+(E/r).toFixed(0)+' A</b>. Por eso los cortos en generadores son tan violentos.'};
+  bind('inE',upd13);bind('inR',upd13);bind('inI',upd13);upd13();
+ } else if(k==='motogen'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>La eficiencia total es el producto de las dos máquinas. Mueve cada una y siente el peaje de convertir dos veces:</p><div class="controls">'+slider('mgM','Eficiencia del motor',70,98,90,'%')+slider('mgG','Eficiencia del generador',70,98,90,'%')+slider('mgP','Potencia de entrada',1,20,10,'kW')+'</div><div class="result" id="mgOut"></div></div>';
+  var upd14=function(){var m=parseFloat(document.getElementById('mgM').value)/100,g=parseFloat(document.getElementById('mgG').value)/100,p=parseFloat(document.getElementById('mgP').value);var out=p*m*g;
+   document.getElementById('mgOut').innerHTML='η total = '+document.getElementById('mgM').value+'% × '+document.getElementById('mgG').value+'% = <b>'+(m*g*100).toFixed(0)+'%</b> · Salida útil: <b>'+out.toFixed(1)+' kW</b> · Perdido en calor y fricción: <b>'+(p-out).toFixed(1)+' kW</b><br>A cambio recibes: aislamiento total y una salida que nace limpia de la segunda máquina.'};
+  bind('mgM',upd14);bind('mgG',upd14);bind('mgP',upd14);upd14();
+ } else if(k==='dynamotor'){
+  R.innerHTML='<div class="lab"><h3>🧪 '+L.title+'</h3><p>La relación de vueltas entre devanados es la relación de voltajes: el dinamotor es un transformador de c-c con movimiento.</p><div class="controls">'+slider('dyV','Voltaje de entrada (batería)',6,32,24,'V',2)+slider('dyR','Relación de vueltas (gen/motor)',2,40,20,'×')+slider('dyI','Corriente de salida',0.05,0.5,0.1,'A',0.05)+'</div><div class="result" id="dyOut"></div></div>';
+  var upd15=function(){var v=parseFloat(document.getElementById('dyV').value),r=parseFloat(document.getElementById('dyR').value),io=parseFloat(document.getElementById('dyI').value);var vo=v*r;var po=vo*io;var pin=po/0.6;var iin=pin/v;
+   document.getElementById('dyOut').innerHTML='Voltaje de salida: <b>'+vo.toFixed(0)+' V</b> · Potencia de salida: <b>'+po.toFixed(0)+' W</b> · Con η≈60%: entrada <b>'+pin.toFixed(0)+' W</b>, corriente de batería ≈ <b>'+iin.toFixed(1)+' A</b><br>Subir de 24 V a cientos de volts sin electrónica: por eso los radios de tubos lo llevaban bajo el asiento.'};
+  bind('dyV',upd15);bind('dyR',upd15);bind('dyI',upd15);upd15();
+ }
+}
+renderPath();syncStats();
+</script>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+
+
+(function(){
+  var btn = document.getElementById('sidenavToggle');
+  var bar = document.getElementById('sidenav');
+  if(!btn || !bar) return;
+  btn.addEventListener('click', function(){
+    var open = bar.classList.toggle('sidenav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
+</script>
+</body>
+</html>

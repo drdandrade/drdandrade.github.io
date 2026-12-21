@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Electricidad · Parte 1 — Fundamentos | Serie 1-7, Mileaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f4f6f8;--navy:#101c2c;--navy2:#162a42;--yellow:#ffd166;--yellow-d:#e5a100;--ink:#101c2c;--muted:#5b6b7f;--line:#dde4ec;--green:#059669;--green-d:#047857;--blue:#2563eb;--red:#dc2626;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+.accent{font-family:Lora,serif;font-style:italic;color:var(--yellow);font-weight:600;text-transform:none;letter-spacing:0}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Archivo;font-weight:900;font-size:17px;background:none;border:none;color:var(--navy);text-align:left;padding:6px 0}
+.logo span{color:var(--yellow-d)}
+.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.stat b{font-family:Archivo}
+.xpbar{width:110px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--yellow);transition:width .4s}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0a141f;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a141f}
+.btn.yellow{background:var(--yellow);color:var(--navy);box-shadow:0 4px 0 var(--yellow-d)}
+.btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+.btn.green:active{box-shadow:0 1px 0 var(--green-d)}
+.btn.light{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.light:active{box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(32px,6.4vw,60px);text-transform:uppercase;max-width:820px}
+.hero p{font-size:16.5px;line-height:1.65;color:#dbe6f3;max-width:740px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--yellow-d)}
+.hero .kicker{color:var(--yellow)}
+.booktabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.booktab{flex:1;min-width:230px;text-align:left;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);color:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.35);font-family:inherit;cursor:pointer}
+.booktab.active{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.booktab strong{font-family:Archivo;font-size:19px;display:block}
+.booktab span{font-size:13.5px;line-height:1.5;display:block;margin-top:4px;opacity:.92}
+.herofig{margin-top:22px;background:#0f1e33;border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:10px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.searchrow input{flex:1;min-width:220px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:600;font-size:15px}
+.parthead{display:flex;align-items:center;gap:12px;margin:30px 0 4px}
+.parthead .pnum{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:Archivo;font-weight:900;font-size:19px;flex:none}
+.parthead h2{font-size:clamp(21px,3.4vw,28px)}
+.parthead p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.path{position:relative;margin:14px 0 6px;padding-left:8px}
+.path:before{content:"";position:absolute;left:39px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(#e2e8f0 0 10px,transparent 10px 20px)}
+.node{display:flex;gap:14px;align-items:flex-start;position:relative;padding:9px 0}
+.node:nth-child(even){margin-left:34px}
+.nodebtn{width:64px;height:64px;flex:none;border-radius:50%;border:none;color:#fff;font-family:Archivo;font-weight:900;font-size:21px;box-shadow:0 5px 0 rgba(16,28,44,.28);display:grid;place-items:center;position:relative;z-index:1}
+.nodebtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(16,28,44,.28)}
+.node.done .nodebtn{background:var(--green)!important}
+.nodecard{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 15px;text-align:left;width:100%;font-family:inherit;cursor:pointer}
+.nodecard h3{font-size:17.5px}
+.nodecard p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.nodecard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.xp{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.chip.done{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+@media(max-width:640px){.node:nth-child(even){margin-left:0}.nodebtn{width:54px;height:54px;font-size:18px}.path:before{left:34px}}
+.lessonbar{position:sticky;top:0;z-index:55;background:#fff;border-bottom:2px solid var(--line);padding:12px 16px}
+.lessonbar .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.xclose{background:none;border:none;font-size:24px;font-weight:900;color:var(--muted);min-height:44px;min-width:44px}
+.lprogress{flex:1;height:16px;background:#e6ecf2;border-radius:999px;overflow:hidden}
+.lprogress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
+.lessonwrap{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+.stepdots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stepdots span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--soft);border:2px solid var(--line);color:var(--muted)}
+.stepdots span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepdots span.ok{background:#e7f7f0;color:var(--green-d);border-color:#9fd8bf}
+.step{display:none}.step.active{display:block}
+.step h2{font-size:clamp(25px,4.6vw,36px);margin:6px 0 12px}
+.step p{line-height:1.75;font-size:16px;color:#243447}
+.step p strong{color:var(--navy)}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.concept{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px}
+.concept b{font-family:Archivo;display:block;margin-bottom:5px;font-size:15px}
+.concept span{font-size:14px;line-height:1.6;color:#33475e}
+.fig{background:#0f1e33;border-radius:20px;padding:16px;margin:16px 0;color:#fff}
+.fig figcaption{font-size:13.5px;color:#c7d5e6;line-height:1.6;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.fact{background:#fff7e0;border:2px solid #f3d27a;border-radius:18px;padding:16px;margin:16px 0}
+.fact b{font-family:Archivo}
+.fact p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.example{background:#eef4ff;border:2px solid #c3d6fb;border-radius:18px;padding:16px;margin:16px 0}
+.example p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.lab{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.lab h3{font-size:20px;margin-bottom:6px}
+.lab p{color:var(--muted);line-height:1.65;font-size:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.ctrl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;flex:1;min-width:150px}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 10px;background:#fff;font-weight:700;font-family:inherit;width:100%}
+input[type=range]{accent-color:var(--navy);height:44px;width:100%}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:15px;line-height:1.65;font-size:15px}
+.result b{color:var(--yellow)}
+canvas.sim{width:100%;height:auto;display:block;background:#0f1e33;border-radius:16px}
+.meter{height:12px;background:#e6ecf2;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.wire{height:52px;border-radius:14px;background:#1e293b;position:relative;overflow:hidden}
+.flowdot{position:absolute;width:12px;height:12px;border-radius:50%;background:#38bdf8}
+.bulb{font-size:52px;text-align:center;padding:8px}
+.atomviz{position:relative;height:250px;background:#0f1e33;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#fff}
+.nucleus{width:76px;height:76px;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;text-align:center;font-size:13px;z-index:2;border:4px solid #fff}
+.orbit{position:absolute;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.electron{position:absolute;width:14px;height:14px;background:#38bdf8;border-radius:50%;border:2px solid #fff}
+.controw{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.controw .btn{flex:1}
+.toast{background:var(--green);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;margin:14px 0;display:none;text-align:center}
+.reviewQ{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:#fff}
+.reviewQ h3{font-size:16.5px;line-height:1.45}
+.opts{margin-top:10px;display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer}
+.opts input{margin-top:3px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.reviewQ.correct{border-color:#9fd8bf;background:#f2fbf6}
+.reviewQ.wrong{border-color:#f3b1b1;background:#fdf3f3}
+.explain{font-size:14px;line-height:1.6;margin-top:10px;display:none}
+.reviewQ.correct .explain,.reviewQ.wrong .explain{display:block}
+.scorebox{display:none;border-radius:20px;padding:20px;margin-top:18px;text-align:center}
+.scorebox.show{display:block}
+a.phet{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;color:var(--navy);text-decoration:none;margin:6px 6px 0 0;box-shadow:0 3px 0 var(--line)}
+.footer{background:var(--navy);color:#cbd8e6;padding:26px 0 36px;margin-top:36px;border-radius:28px 28px 0 0;line-height:1.7;font-size:14px}
+.footer a{color:var(--yellow)}
+.small{font-size:13.5px;color:var(--muted);line-height:1.65}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 6px}
+.plancard{border:2px solid var(--line);border-radius:18px;padding:15px;background:var(--card)}
+.plancard.on{border-color:#9fd8bf;background:#f2fbf6}
+.plancard.portal{border-color:#f3d27a;background:#fffaf0}
+.plancard h3{font-size:16.5px}
+.plancard p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.plancard .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:8px}
+.plancard.on .tag{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+.plancard.portal .tag{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.badgebox{display:none;background:var(--navy);color:#fff;border-radius:22px;padding:26px 20px;margin:24px 0 6px;text-align:center}
+.badgebox.show{display:block}
+.badgebox h2{color:#fff;font-size:clamp(24px,4.4vw,34px)}
+.badgebox p{color:#dbe6f3;line-height:1.7;max-width:640px;margin:10px auto 0}
+.hidden{display:none!important}
+</style>
+<style>
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+
+/* ===== Menú lateral izquierdo (sección Electricidad y Electrónica) ===== */
+.sidenav{position:fixed;top:57px;left:0;bottom:0;width:232px;z-index:1020;overflow-y:auto;
+  background:rgba(255,255,255,.97);border-right:1px solid rgba(0,0,0,.1);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.45;color:#111;
+  padding:14px 0 20px;transform:translateX(-105%);transition:transform .22s ease}
+@media (prefers-color-scheme: dark){.sidenav{background:rgba(24,24,25,.97);color:#e8e8e8;border-right-color:#424246}}
+.sidenav *{box-sizing:border-box}
+.sidenav h3{margin:16px 18px 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8e;font-weight:700}
+.sidenav h3:first-child{margin-top:2px}
+.sidenav a{display:block;padding:.32rem 18px;color:inherit;text-decoration:none}
+.sidenav a:hover{color:#b509ac;text-decoration:none}
+@media (prefers-color-scheme: dark){.sidenav a:hover{color:#2698ba}}
+.sidenav a.sidenav-current{font-weight:700;color:#b509ac;border-left:3px solid #b509ac;padding-left:15px}
+@media (prefers-color-scheme: dark){.sidenav a.sidenav-current{color:#2698ba;border-left-color:#2698ba}}
+.sidenav-course{background:rgba(181,9,172,.06);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:8px 0 10px;margin-top:10px}
+@media (prefers-color-scheme: dark){.sidenav-course{background:rgba(38,152,186,.10);border-color:#424246}}
+.sidenav-toggle{display:none;position:fixed;left:12px;bottom:84px;z-index:1021;background:#14212b;color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1rem;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:1200px){
+  .sidenav{transform:none}
+  body{padding-left:232px}
+}
+@media (max-width:1199.98px){
+  .sidenav.sidenav-open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.25)}
+  .sidenav-toggle{display:block}
+}
+
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item" href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a>
+            <a class="sitenav-item" href="/guias-eubl/">guías EUBL 2027</a>
+            <a class="sitenav-item sitenav-current" href="/electricidad-y-electronica/">electricidad y electrónica</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
+  <div class="sidenav-course">
+    <h3>Electricidad y Electrónica</h3>
+    <a href="/electricidad-y-electronica/">Portal — inicio del curso</a>
+    <a href="/electricidad-y-electronica/parte-1-fundamentos/" class="sidenav-current" aria-current="page">Parte 1 · Fundamentos</a>
+    <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/">Parte 2 · El circuito eléctrico</a>
+    <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
+    <a href="/electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr/">Parte 4 · Vectores y circuitos LCR</a>
+    <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
+    <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/">Parte 6 · Fuentes de energía</a>
+    <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+  </div>
+  <h3>Sitio</h3>
+    <a href="/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/projects/">projects</a>
+    <a href="/repositories/">repositories</a>
+    <a href="/news/">news</a>
+  <h3>Académico</h3>
+    <a href="/publications/">publications</a>
+    <a href="/teaching/">teaching</a>
+    <a href="/people/">people</a>
+    <a href="/cv/">CV</a>
+  <h3>My academy</h3>
+    <a href="/omicademy/inicio/">Omicademy — inicio</a>
+    <a href="/omicademy/connect/">Omicademy Connect</a>
+    <a href="/omicademy/research/">Omicademy Research</a>
+    <a href="/omicademy/edu/">Omicademy Edu</a>
+    <a href="/omicademy/omicademip/">OmicadeMIP</a>
+    <a href="/omicademy/stem/">Omicademy STEM</a>
+    <a href="/omicademy/sociolex/">Omicademy SocioLex</a>
+    <a href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+    <a href="/omicademy/campus/">Campus Omicademy</a>
+  <h3>Más</h3>
+    <a href="/english/">english</a>
+    <a href="/faqs/">faqs</a>
+    <a href="/media/">media</a>
+    <a href="/social/">social</a>
+    <a href="/consultas/">consultas</a>
+    <a href="/eventos/">eventos</a>
+    <a href="/cursos/">cursos</a>
+    <a href="/recomendaciones/">recomendaciones</a>
+    <a href="/guias-eubl/">guías EUBL 2027</a>
+</aside>
+<button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+<header class="topbar" id="mainTopbar">
+<button class="logo" onclick="goHome()">⚡ ELECTRICIDAD · PARTE 1 <span>— FUNDAMENTOS</span></button>
+<div class="stats">
+<div class="stat" title="Puntos de experiencia de esta sesión">⭐ <b id="xpTotal">0 XP</b></div>
+<div class="stat">🏅 Nivel <b id="xpLevel">1</b></div>
+<div class="stat"><div class="xpbar"><i id="xpBar" style="width:0%"></i></div><span id="xpNext" style="font-size:12px">0 / 100</span></div>
+<div class="stat">✅ <b id="doneCount">0</b>&nbsp;capítulos</div>
+</div>
+</header>
+
+<main id="view-home" class="view active">
+<div class="hero"><div class="wrap">
+<div class="kicker">Libro 1 · Electricidad — Serie 1-7 · Harry Mileaf · Editorial Limusa</div>
+<h1>Parte 1 · Fundamentos: <span class="accent">la base de toda</span> la electricidad</h1>
+<p>Este espacio es <strong style="color:#fff">solo la Parte 1</strong> del curso: sus <strong style="color:#fff">11 capítulos completos</strong>, en formato Brilliant. Cada capítulo trae contenido amplio, ilustración, dato curioso, un ejemplo del mundo real, un simulador que mueves tú y — solo al final — un <strong style="color:#fff">repaso conjunto</strong> de todo el capítulo. Cada paso suma <strong style="color:#fff">puntos de experiencia (XP)</strong>, y al completar los 11 capítulos desbloqueas la <strong style="color:#fff">insignia de la Parte 1</strong>. Cada una de las demás partes vive en su propio espacio, vinculado desde la homepage-portal (el plan completo está abajo).</p>
+<div style="margin-top:18px;display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>Avance de la Parte 1</span><span id="bookProgressNum">0 / 11 capítulos</span></div>
+<div class="xpbar" style="width:100%;height:14px;margin-top:6px;background:rgba(255,255,255,.18)"><i id="bookProgressBar" style="width:0%;background:var(--green)"></i></div>
+<div class="herofig"><svg viewBox="0 0 900 190" role="img" aria-label="Ilustración: de la pila al foco, la onda y el chip"><rect x="30" y="55" width="90" height="80" rx="10" fill="#ffd166"/><text x="75" y="92" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#101c2c">+</text><text x="75" y="122" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="22" fill="#101c2c">−</text><path d="M120 95 H300" stroke="#38bdf8" stroke-width="5"/><circle cx="200" cy="95" r="7" fill="#38bdf8"/><circle cx="255" cy="95" r="7" fill="#38bdf8"/><circle cx="385" cy="95" r="48" fill="#fff7e0" stroke="#ffd166" stroke-width="6"/><text x="385" y="108" text-anchor="middle" font-size="40">💡</text><path d="M433 95 H560" stroke="#38bdf8" stroke-width="5"/><path d="M575 95 q18-45 36 0 t36 0 t36 0 t36 0" fill="none" stroke="#7dd3fc" stroke-width="5"/><rect x="745" y="50" width="120" height="90" rx="10" fill="#162a42" stroke="#38bdf8" stroke-width="3"/><g stroke="#38bdf8" stroke-width="4"><path d="M765 50v-18M795 50v-18M825 50v-18M855 50v-18M765 140v18M795 140v18M825 140v18M855 140v18"/></g><text x="805" y="103" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="17" fill="#fff">CHIP</text><text x="75" y="168" text-anchor="middle" font-size="14" fill="#c7d5e6">Fuente</text><text x="385" y="168" text-anchor="middle" font-size="14" fill="#c7d5e6">Carga útil</text><text x="645" y="168" text-anchor="middle" font-size="14" fill="#c7d5e6">Señal</text><text x="805" y="182" text-anchor="middle" font-size="14" fill="#c7d5e6">Electrónica</text></svg></div>
+</div></div>
+
+<div class="wrap">
+<div class="searchrow"><input id="searchBox" type="search" placeholder="🔎 Busca un capítulo de la Parte 1: átomo, cargas, magnetismo…" oninput="renderPath()"><button class="btn light" onclick="document.getElementById('searchBox').value='';renderPath()">Ver toda la ruta</button></div>
+<p class="small">Cómo funciona cada capítulo: <strong>1 · Aprende</strong> (contenido amplio + ilustración) → <strong>2 · Dato curioso y ejemplo real</strong> → <strong>3 · Experimenta</strong> (simulador manipulable + simulación de PhET relacionada) → <strong>4 · Repaso final conjunto</strong>: respondes todo el cuestionario de una vez y solo al entregarlo ves tu resultado completo, como la revisión al cierre de capítulo en Brilliant. Avanzar de paso suma +10 XP; cada acierto del repaso, +10 XP. Un capítulo se marca completado con 75 % o más en su repaso, y los 11 completados desbloquean la insignia de la Parte 1.</p>
+<div id="path"></div>
+
+<div class="badgebox" id="badgeBox">
+<div style="font-size:56px">🏅</div>
+<h2>¡Parte 1 completada!</h2>
+<p>Terminaste los 11 capítulos de <strong style="color:#fff">Fundamentos</strong>: materia, átomo, cargas, producción de electricidad, corriente, sus efectos, magnetismo, electromagnetismo y sus aplicaciones. Desbloqueaste la insignia <strong style="color:#ffd166">🏅 Fundamentos de la Electricidad</strong>. El siguiente paso del plan es la Parte 2 · Circuitos de corriente continua, en su propio espacio vinculado.</p>
+</div>
+
+<div class="parthead"><div class="pnum" style="background:var(--navy)">🗺️</div><div><h2>El plan completo del curso</h2><p>Un espacio por parte, todos vinculados desde una homepage-portal. Esta etapa: solo Electricidad.</p></div></div>
+<div class="plan">
+<div class="plancard portal"><span class="tag">ESPACIO ADICIONAL · LA ENTRADA</span><h3>🏠 Homepage-portal</h3><p>“Aprende Electricidad y Electrónica 100% desde tu casa, de manera interactiva”. Un espacio propio — el 8.º de esta etapa — sin capítulos: desde ahí se entra a cada parte y se ve el avance total. Al final del proyecto serán 14 espacios de partes + este portal = 15.</p></div>
+<div class="plancard on"><span class="tag">ESTE ESPACIO · YA LO ESTÁS CURSANDO</span><h3>📘 Parte 1 · Fundamentos</h3><p>11 capítulos: de la estructura de la materia al electromagnetismo y sus aplicaciones. Es la primera de las 7 partes de Electricidad.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 2 · Circuitos de corriente continua</h3><p>8 capítulos: ley de Ohm, resistencia, potencia, circuitos serie, paralelo y mixtos, leyes de Kirchhoff y medición eléctrica.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 3 · Magnetismo aplicado</h3><p>7 capítulos: imanes, circuitos magnéticos, electroimanes, inducción, generador, motor y transformador elementales.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 4 · Corriente alterna</h3><p>8 capítulos: onda senoidal, valores pico y eficaz, reactancias, impedancia y RLC, potencia en c-a y resonancia.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 5 · Máquinas eléctricas</h3><p>7 capítulos: generadores y motores de c-c, alternadores, motores de inducción y síncronos, transformadores de potencia y control de motores.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 6 · Generación, distribución y seguridad</h3><p>6 capítulos: generación y transmisión, distribución, protecciones, puesta a tierra, iluminación y seguridad eléctrica.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 7 · Aplicaciones eléctricas</h3><p>7 capítulos: electrodomésticos, calefacción y refrigeración, soldadura, baterías, arranque e ignición, alarmas e instalaciones residenciales.</p></div>
+<div class="plancard"><span class="tag">DESPUÉS · AL TERMINAR ELECTRICIDAD</span><h3>📗 Electrónica · 7 partes</h3><p>176 capítulos según el índice de la edición Limusa: señales, circuitos y receptores, tubos, semiconductores, fuentes y amplificadores, osciladores y moduladores, circuitos auxiliares y antenas. Cada parte, en su propio espacio vinculado desde el mismo portal.</p></div>
+</div>
+<p class="small">Orden de publicación acordado: primero se muestra y revisa aquí cada espacio; ya aprobados, se publican en <strong>danielsanchezandrade.me</strong>, en el apartado nuevo de la lista desplegable, con el portal como página principal de ese apartado y cada parte como su página enlazada desde ahí.</p>
+</div>
+</main>
+
+<main id="view-lesson" class="view">
+<div class="lessonbar"><div class="row">
+<button class="xclose" onclick="goHome()" aria-label="Salir de la lección">✕</button>
+<div class="lprogress"><i id="lessonProgress" style="width:0%"></i></div>
+<div class="stat">⭐ <b id="lessonXP">+0 XP</b></div>
+</div></div>
+<div class="lessonwrap">
+<div class="kicker" id="lessonKicker"></div>
+<div class="stepdots" id="stepDots"></div>
+
+<section class="step" id="step-0">
+<h2 id="learnTitle"></h2>
+<figure class="fig" style="margin-top:0"><div id="learnFig"></div><figcaption id="learnFigCap"></figcaption></figure>
+<div id="learnBody"></div>
+<div class="concepts" id="learnConcepts"></div>
+<div class="controw"><button class="btn yellow" onclick="nextStep(1)">Continuar · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-1">
+<h2>💡 Dato curioso y ejemplo real</h2>
+<div class="fact"><b>🔍 Dato curioso</b><p id="factText"></p></div>
+<div class="example"><b style="font-family:Archivo">🌍 Ejemplo del mundo real</b><p id="exampleText"></p></div>
+<p class="small">Los datos curiosos no son relleno: casi siempre esconden la razón histórica o física de por qué el tema se estudia así. Léelo pensando “¿dónde he visto esto en mi casa, en el hospital o en la calle?”.</p>
+<div class="controw"><button class="btn light" onclick="nextStep(0)">← Volver</button><button class="btn yellow" onclick="nextStep(2)">A experimentar · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-2">
+<h2>🧪 Experimenta</h2>
+<div id="simHost"></div>
+<div id="phetHost"></div>
+<div class="controw"><button class="btn light" onclick="nextStep(1)">← Volver</button><button class="btn yellow" onclick="nextStep(3)">Ir al repaso final · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-3">
+<h2>🏁 Repaso final del capítulo</h2>
+<p style="line-height:1.7;color:#243447">Responde <strong>todo el cuestionario junto</strong>, como una sola entrega. No verás aciertos ni errores pregunta por pregunta mientras respondes: la revisión completa — puntaje, explicación de cada respuesta y tus XP — aparece únicamente al entregar, al final del capítulo.</p>
+<div id="reviewHost"></div>
+<div class="scorebox" id="scoreBox"></div>
+<div class="controw"><button class="btn light" onclick="nextStep(2)">← Volver al simulador</button><button class="btn green" id="submitReviewBtn" onclick="submitReview()">Entregar repaso completo</button></div>
+<div class="controw"><button class="btn light" onclick="goHome()">← Volver a la ruta</button><button class="btn yellow" id="nextChapterBtn" onclick="goNextChapter()">Siguiente capítulo →</button></div>
+</section>
+<div class="toast" id="xpToast"></div>
+</div>
+</main>
+
+<footer class="footer"><div class="wrap"><strong style="color:#fff;font-family:Archivo">Electricidad y Electrónica · Serie 1-7 — Harry Mileaf, Editorial Limusa</strong><br>Este espacio: Parte 1 · Fundamentos del Libro de Electricidad, 11 capítulos completos. Es 1 de los 7 espacios de Electricidad; cada parte tendrá el suyo, todos enlazados desde un espacio adicional: la homepage-portal “Aprende Electricidad y Electrónica 100% desde tu casa, de manera interactiva”. Las 7 partes de Electrónica vendrán después, al terminar Electricidad. Simulaciones externas: PhET Interactive Simulations, Universidad de Colorado Boulder (phet.colorado.edu), enlazadas con fines educativos.<br><span style="color:#ffd166;font-family:Lora;font-style:italic">Aprende haciendo: mueve, prueba, equivócate y repasa todo junto al final.</span></div></footer>
+<script>
+/* ================= DATOS DEL CURSO ================= */
+var COLORS=['#2563eb','#059669','#7c3aed','#db2777','#ea580c','#0891b2','#b45309'];
+var CUSTOM={
+"Introducción":{d:"Qué es la electricidad, de dónde viene y en qué se convierte. Tu primer circuito.",sim:"bulb",
+learn:["La electricidad no se ve, pero se ven sus efectos: luz, calor, movimiento y sonido. En el fondo es <strong>energía asociada al movimiento ordenado de electrones</strong>, las partículas con carga negativa que rodean el núcleo de cada átomo. Cuando esos electrones se mueven todos en la misma dirección dentro de un material, tenemos corriente eléctrica.","Toda electricidad <strong>nace de otra forma de energía</strong> — luz solar, agua que cae, viento, calor, reacciones químicas — y termina convertida en algo útil. Por eso el primer mapa del curso es una cadena: fuente → electricidad → efecto útil. Entender esa cadena te permite ubicar cualquier aparato: un foco, un motor o un cargador son solo eslabones de conversión.","Trabajar con electricidad exige <strong>respeto y método</strong>: un circuito abierto no conduce aunque haya voltaje, y un circuito cerrado sin control puede sobrecalentarse. Desde este primer capítulo adoptamos el hábito del técnico: predecir qué debe pasar, medir, y solo entonces tocar."],
+concepts:[["Corriente eléctrica","Flujo ordenado de electrones a través de un material. Se mide en amperios (A)."],["Voltaje","La “presión” que empuja a los electrones. Se mide en voltios (V) y existe aunque no haya corriente."],["Circuito cerrado","Camino completo y sin interrupciones. Sin él, la corriente es cero, haya la batería que haya."]],
+fact:"El rayo es electricidad sin cables: una descarga estática gigante entre la nube y el suelo que calienta el aire a unos 30 000 °C, cinco veces la superficie del Sol. Todo lo que estudiarás sobre cargas en este curso ocurre también, a escala enorme, en cada tormenta.",
+ex:"El cargador de tu celular es una cadena completa: la energía de la red (que pudo nacer en una hidroeléctrica o un panel solar) se transforma, se regula y termina como energía química guardada en la batería de litio.",
+quiz:[["¿Qué es, en el fondo, la corriente eléctrica?",["Agua dentro de un cable","Flujo ordenado de electrones","Luz guardada en una pila"],1,"Exacto: electrones en movimiento ordenado."],["Si el interruptor está abierto, la corriente es…",["Máxima","La mitad","Cero"],2,"Sin camino cerrado no hay flujo."],["Una pila convierte energía ___ en eléctrica.",["Química","Sonora","Luminosa siempre"],0,"La pila guarda energía química."],["El voltaje puede existir sin corriente cuando…",["El circuito está abierto","El foco está encendido","Hay un motor"],0,"La batería tiene voltaje en sus terminales aunque nada esté conectado."]]},
+"Estructura de la materia":{d:"Elementos, átomos, moléculas y compuestos. Estados de la materia y energía térmica.",sim:"matter",
+learn:["Todo lo que te rodea es <strong>materia</strong>: está hecha de <strong>elementos</strong> (sustancias puras como el cobre o el oxígeno), los elementos están hechos de <strong>átomos</strong>, y los átomos se unen formando <strong>moléculas</strong>. Si la molécula une átomos de elementos distintos, es un <strong>compuesto</strong>, como el agua (H₂O) o el dióxido de carbono (CO₂).","La materia se presenta en <strong>tres estados</strong> según la energía de sus partículas: en el sólido solo vibran en su sitio; en el líquido se deslizan unas sobre otras; en el gas vuelan libres. Esa agitación es <strong>energía térmica</strong>, y es la primera pista de un principio que recorrerá todo el curso: la energía no desaparece, se transforma.","¿Por qué importa esto en electricidad? Porque la diferencia entre un cable de cobre y su recubrimiento de plástico no es el color: es <strong>cómo están organizados sus átomos</strong> y qué tan libres están sus electrones. Eso lo explotaremos en el capítulo de teoría electrónica."],
+concepts:[["Elemento","Sustancia pura formada por un solo tipo de átomo: oxígeno, cobre, silicio."],["Molécula y compuesto","Dos o más átomos unidos. Si son de elementos distintos, la molécula es un compuesto."],["Estados de la materia","Sólido, líquido y gas: cambia la libertad de movimiento de las partículas, no lo que son."]],
+fact:"Un grano de arena contiene más átomos que granos de arena hay en todas las playas del mundo juntas. Y sin embargo, con instrumentos modernos ya podemos fotografiar átomos individuales y hasta moverlos uno por uno.",
+ex:"El hielo, el agua líquida y el vapor son la misma molécula, H₂O. Lo único que cambia es la energía de sus partículas — el mismo principio que hace que un metal se dilate con el calor y que un fusible se funda cuando pasa demasiada corriente.",
+quiz:[["El agua H₂O es un…",["Elemento","Compuesto","Átomo"],1,"Une átomos distintos: es compuesto."],["La unidad más pequeña de un elemento es el…",["Átomo","Electrón suelto","Cristal"],0,"El átomo conserva las propiedades del elemento."],["Al calentar un gas, sus partículas…",["Se detienen","Se mueven más rápido y se separan","Desaparecen"],1,"Más temperatura = más agitación."],["En un sólido, las partículas…",["Vuelan libres","Solo vibran en su sitio","Forman corrientes"],1,"Por eso el sólido conserva su forma."]]},
+"Teoría atómica":{d:"Protones, neutrones y electrones. Construye átomos e iones reales.",sim:"atom",
+learn:["El átomo tiene un <strong>núcleo</strong> con <strong>protones (carga +)</strong> y <strong>neutrones (sin carga)</strong>, rodeado por <strong>electrones (carga −)</strong> que ocupan capas u órbitas. Casi toda la masa está en el núcleo; casi todo el volumen es espacio vacío entre el núcleo y los electrones.","El <strong>número de protones (Z)</strong> define qué elemento es: 1 protón = hidrógeno, 6 = carbono, 29 = cobre. Cambiar los neutrones crea isótopos del mismo elemento; cambiar los electrones crea <strong>iones</strong>: si faltan electrones el átomo queda positivo, si sobran, negativo.","La electricidad es, literalmente, el estudio de esos electrones cuando se mueven de un átomo a otro. Todo lo demás del curso — corriente, voltaje, semiconductores — son formas de organizar ese movimiento."],
+concepts:[["Número atómico Z","El número de protones. Es la identidad del elemento."],["Ion","Átomo cargado: perdió electrones (positivo) o ganó electrones (negativo)."],["Capas electrónicas","Los electrones se ordenan en capas; los de la última capa deciden la química y la conducción."]],
+fact:"Si el núcleo de un átomo fuera una canica en el centro de un estadio, los electrones estarían en las gradas más lejanas. El átomo es, en un 99.9999999999996 %, espacio vacío — y aun así la materia se siente sólida porque las cargas se repelen.",
+ex:"En un hospital, los isótopos radiactivos (mismo elemento, distinto número de neutrones) se usan como trazadores en estudios de imagen: la teoría atómica de este capítulo es la base física de buena parte del equipo médico moderno.",
+quiz:[["El número atómico Z es el número de…",["Neutrones","Protones","Órbitas"],1,"Z define el elemento."],["Un átomo con más electrones que protones es un…",["Ion positivo","Ion negativo","Neutrón"],1,"Exceso de electrones = carga negativa."],["La masa del átomo está casi toda en…",["Los electrones","El núcleo","Las órbitas"],1,"Protones y neutrones concentran la masa."],["Los electrones de la última capa son importantes porque…",["Deciden la conducción y los enlaces","No hacen nada","Dan el color siempre"],0,"Son los que se comparten, se ceden o se mueven como corriente."]]},
+"Cargas eléctricas":{d:"Atracción, repulsión, fricción, contacto e inducción. El experimento del globo.",sim:"charges",
+learn:["Regla de oro: <strong>cargas iguales se repelen, cargas opuestas se atraen</strong>. La fuerza entre dos cargas crece con la cantidad de carga y <strong>cae con el cuadrado de la distancia</strong> (ley de Coulomb): al doble de distancia, la fuerza es la cuarta parte.","Un cuerpo se carga de tres maneras: por <strong>fricción</strong> (al frotar, un material roba electrones al otro), por <strong>contacto</strong> (la carga se reparte al tocar un cuerpo cargado) y por <strong>inducción</strong> (un cuerpo cargado reorganiza las cargas de otro sin tocarlo). La electricidad estática de un globo frotado combina fricción e inducción.","Un cuerpo con la misma cantidad de cargas positivas y negativas es <strong>neutro</strong>. Cargar un cuerpo nunca crea carga nueva: solo la <strong>separa</strong>. Este principio de conservación aparecerá una y otra vez, también en los circuitos."],
+concepts:[["Ley de Coulomb","La fuerza entre cargas es proporcional a las cargas e inversamente proporcional al cuadrado de la distancia."],["Carga por inducción","Reorganizar cargas de un cuerpo neutro acercando uno cargado, sin contacto."],["Conservación de la carga","La carga no se crea ni se destruye: se transfiere y se separa."]],
+fact:"La fotocopiadora y la impresora láser funcionan con electricidad estática: un tambor cargado atrae el tóner (polvo con carga opuesta) exactamente donde va cada letra. El globo en la pared y una oficina entera usan el mismo principio.",
+ex:"Al bajar de un auto a veces sientes un “toque”: tu cuerpo se cargó por fricción con el asiento y se descarga de golpe al tocar la puerta metálica. En las gasolineras se pide tocar metal antes de cargar combustible justo para evitar esa chispa.",
+quiz:[["Dos cargas negativas…",["Se atraen","Se repelen","Se anulan"],1,"Iguales se repelen."],["Un globo frotado se pega a la pared por…",["Gravedad","Inducción de cargas en la pared","Magnetismo"],1,"La carga induce una carga opuesta en la superficie."],["Si duplicas la distancia entre cargas, la fuerza…",["Se duplica","No cambia","Cae a la cuarta parte"],2,"Ley del cuadrado inverso."],["Cargar un objeto por fricción significa que…",["Se crea carga nueva","Un material transfiere electrones al otro","Aparece magnetismo"],1,"La carga se transfiere, no se crea."]]},
+"Teoría electrónica":{d:"Electrones libres, conductores, aislantes y semiconductores en acción.",sim:"wire",
+learn:["La corriente es <strong>flujo de electrones libres</strong>: electrones de la última capa que no están fuertemente ligados a su átomo. En un <strong>conductor</strong> (cobre, aluminio, plata) hay enormes cantidades de ellos y se mueven con facilidad; en un <strong>aislante</strong> (madera, plástico, vidrio, cerámica) están amarrados a su átomo y el flujo es prácticamente cero.","Entre ambos extremos están los <strong>semiconductores</strong> (silicio, germanio): conducen poco en estado puro, pero su conductividad se puede <strong>controlar con precisión</strong> agregando impurezas (dopaje). Esa controlabilidad es la base de diodos, transistores y chips: de todo el libro de Electrónica.","Dato de convención: el flujo real de electrones va del terminal <strong>negativo al positivo</strong>. Por historia, muchos diagramas usan la “corriente convencional” en sentido contrario. En esta serie se trabaja con el <strong>flujo de electrones</strong>, y conviene que lo tengas claro desde ahora para no confundirte al leer esquemas antiguos y modernos."],
+concepts:[["Electrón libre","Electrón de valencia débilmente ligado, capaz de moverse por el material."],["Conductor / aislante","Abundancia o ausencia de electrones libres: esa es toda la diferencia."],["Semiconductor","Material de conductividad controlable; base de la electrónica moderna."]],
+fact:"En un cable de cobre encendido, cada electrón avanza en realidad muy despacio (milímetros por segundo), pero la señal eléctrica viaja casi a la velocidad de la luz: como en una fila de canicas, empujas una y la última se mueve al instante.",
+ex:"Un cable doméstico es la teoría electrónica en capas: cobre por dentro (conductor) y plástico por fuera (aislante). Cuando el plástico se pela o se quema, el aislante falla — y por eso existen los cortocircuitos.",
+quiz:[["El mejor conductor de esta lista es…",["Madera","Cobre","Plástico"],1,"El cobre tiene electrones libres abundantes."],["Los semiconductores son la base de…",["Los cables de madera","Chips y transistores","Las pilas de papel"],1,"Silicio dopado = electrónica moderna."],["El flujo de electrones va del polo…",["Positivo al negativo","Negativo al positivo","No se mueve"],1,"Los electrones salen del terminal negativo."],["Un aislante se caracteriza por…",["Muchos electrones libres","Electrones fuertemente ligados a su átomo","Ser siempre líquido"],1,"Sin electrones libres no hay corriente apreciable."]]},
+"Cómo se produce la electricidad":{d:"Seis métodos: fricción, presión, calor, luz, química y magnetismo.",sim:"produce",
+learn:["Hay <strong>seis métodos prácticos</strong> de producir electricidad, y todos convierten otra energía en separación de cargas: <strong>fricción</strong> (electricidad estática), <strong>presión</strong> (piezoelectricidad en cristales como el cuarzo), <strong>calor</strong> (termopar: dos metales distintos unidos), <strong>luz</strong> (efecto fotoeléctrico y celdas solares), <strong>acción química</strong> (pilas y baterías) y <strong>magnetismo</strong> (el generador, el método de casi toda la electricidad del mundo).","Cada método domina un nicho: la fricción no sirve como fuente útil pero explica la estática; el termopar mide temperaturas altísimas sin electrónica delicada; la celda solar no tiene partes móviles; la batería guarda energía para usarla donde no hay red.","El <strong>magnetismo</strong> merece atención especial: mover un conductor dentro de un campo magnético (o variar el campo) induce voltaje. Ese fenómeno — inducción electromagnética — es el corazón de generadores, alternadores y de las plantas hidroeléctricas, termoeléctricas y eólicas."],
+concepts:[["Piezoelectricidad","Voltaje producido al presionar ciertos cristales; también funciona al revés: voltaje → vibración."],["Termopar","Unión de dos metales distintos que genera voltaje proporcional a la temperatura."],["Inducción electromagnética","Variar el campo magnético sobre un conductor induce voltaje en él. Base del generador."]],
+fact:"El encendedor de chispa de muchas estufas no usa pila: un cristal piezoeléctrico recibe un golpe seco y genera miles de voltios en un instante, suficientes para la chispa que enciende el gas.",
+ex:"Un micrófono dinámico y una planta hidroeléctrica usan el mismo método — magnetismo — a escalas opuestas: en el micrófono tu voz mueve una bobina junto a un imán; en la presa, el agua mueve una turbina gigante con el mismo principio.",
+quiz:[["¿Qué método produce casi toda la electricidad de la red pública?",["La fricción","El magnetismo (generadores)","La presión"],1,"Turbina + generador = inducción electromagnética."],["El efecto piezoeléctrico convierte ___ en electricidad.",["Presión sobre un cristal","Luz","Calor de una flama"],0,"Cristales como el cuarzo generan voltaje al comprimirse."],["Una celda solar usa el método de…",["Acción química","La luz","Fricción"],1,"Los fotones liberan electrones en el semiconductor."],["Un termopar sirve sobre todo para…",["Guardar energía","Medir temperatura generando un pequeño voltaje","Producir luz"],1,"Su voltaje depende de la temperatura de la unión."]]},
+"Corriente eléctrica":{d:"Qué es la corriente, cómo se mide y qué la impulsa: amperios y flujo real.",sim:"current",
+learn:["La <strong>corriente eléctrica (I)</strong> es la cantidad de carga que pasa por un punto del circuito cada segundo. Su unidad es el <strong>amperio (A)</strong>: 1 A equivale al paso de unos 6.24 × 10¹⁸ electrones por segundo. No necesitas contar electrones: necesitas saber que corriente es <strong>cantidad en movimiento</strong>, mientras el voltaje es la presión que la impulsa.","Para que haya corriente se necesitan tres cosas: una <strong>fuente de voltaje</strong>, un <strong>camino cerrado</strong> conductor y una <strong>carga</strong> que consuma la energía. Si falta cualquiera, la corriente es cero. La corriente se mide con el <strong>amperímetro conectado en serie</strong>: toda la corriente del circuito debe pasar por él.","Distingue dos ideas que se confunden: la <strong>velocidad de la señal</strong> (casi la de la luz: por eso el foco enciende al instante) y la <strong>velocidad de arrastre</strong> de cada electrón (milímetros por segundo). La corriente es un efecto colectivo, como una ola en un estadio: la ola da la vuelta rapidísimo aunque cada persona apenas se mueve."],
+concepts:[["Amperio (A)","Unidad de corriente: carga por segundo que atraviesa un punto del circuito."],["Amperímetro en serie","Se intercala en el circuito para que toda la corriente pase por el instrumento."],["Velocidad de arrastre","Velocidad real, muy lenta, de cada electrón; la señal, en cambio, es casi instantánea."]],
+fact:"Un rayo transporta en promedio unos 30 000 amperios durante microsegundos. En comparación, un foco LED de casa usa cerca de 0.1 A: el rayo equivale, por un instante, a cientos de miles de focos.",
+ex:"El interruptor termomagnético (el “breaker”) de tu casa vigila la corriente: si conectas demasiados aparatos y la corriente supera su valor (15 A, 20 A…), abre el circuito antes de que los cables se calienten de más.",
+quiz:[["La corriente eléctrica se mide en…",["Voltios","Amperios","Ohmios"],1,"I se mide en amperios (A)."],["El amperímetro se conecta…",["En paralelo siempre","En serie con el circuito","Sin tocar el circuito"],1,"Toda la corriente debe atravesarlo."],["Si el circuito está abierto, la corriente vale…",["El voltaje de la fuente","Cero","Infinito"],1,"Sin camino cerrado no hay flujo."],["La señal eléctrica viaja…",["A la velocidad de arrastre del electrón","Casi a la velocidad de la luz","A la velocidad del sonido"],1,"Por eso la respuesta al cerrar el interruptor es inmediata."]]},
+"Efectos de la electricidad":{d:"Efectos térmico, luminoso, químico, magnético y fisiológico de la corriente.",sim:"effects",
+learn:["La corriente produce <strong>cinco efectos</strong> aprovechables — y peligrosos si no se controlan. El <strong>efecto térmico</strong>: todo conductor se calienta al paso de la corriente (ley de Joule); es el principio de focos incandescentes, planchas, hornos y fusibles. El <strong>efecto luminoso</strong>: gases y semiconductores emiten luz al ser excitados (tubos fluorescentes, LED).","El <strong>efecto químico</strong> descompone compuestos (electrólisis) y permite cargar baterías y galvanizar metales. El <strong>efecto magnético</strong>: toda corriente crea un campo magnético a su alrededor — la base de motores, relevadores y timbres. Y el <strong>efecto fisiológico</strong>: la corriente actúa sobre nervios y músculos; es el fundamento del marcapasos y del desfibrilador, y también la razón de que una descarga sea peligrosa.","Un buen técnico lee cada aparato por su efecto principal: la plancha es efecto térmico controlado, el motor es efecto magnético controlado, la lámpara LED es efecto luminoso de un semiconductor. Diagnosticar fallas empieza por preguntar: <strong>¿qué efecto debería producir y no produce?</strong>"],
+concepts:[["Ley de Joule","El calor generado es proporcional a I²·R·t: el doble de corriente calienta cuatro veces más."],["Efecto magnético","Toda corriente crea campo magnético; al enrollar el conductor en bobina, el efecto se multiplica."],["Efecto fisiológico","La corriente altera nervios y corazón: útil en medicina, mortal sin control."]],
+fact:"El cuerpo humano empieza a percibir la corriente cerca de 1 mA; con unos 10–20 mA los músculos se contraen y no puedes soltar el conductor. Por eso los interruptores diferenciales de los baños modernos cortan la corriente en milisegundos ante fugas mínimas.",
+ex:"Un desfibrilador es efecto fisiológico usado como medicina: una descarga breve y controlada reinicia el ritmo del corazón. El mismo fenómeno que lo hace peligroso en una instalación defectuosa, dosificado por ingenieros y médicos, salva vidas.",
+quiz:[["Una plancha eléctrica aprovecha el efecto…",["Químico","Térmico","Luminoso"],1,"Calor por efecto Joule."],["La base de un motor eléctrico es el efecto…",["Magnético de la corriente","Fotoeléctrico","Piezoeléctrico"],0,"Corriente + campo magnético = fuerza y movimiento."],["Si la corriente se duplica en una resistencia, el calor generado…",["Se duplica","Se cuadruplica","No cambia"],1,"Ley de Joule: el calor va con I²."],["El fusible protege porque…",["Genera más voltaje","Se funde con el efecto térmico cuando la corriente es excesiva","Atrae los rayos"],1,"Es un eslabón débil deliberado que abre el circuito."]]},
+"Magnetismo":{d:"Imanes, polos, campos magnéticos y la brújula: la otra mitad de la electricidad.",sim:"magnet",
+learn:["Un <strong>imán</strong> tiene dos polos, norte y sur, inseparables: si lo partes en dos, obtienes dos imanes completos. Polos iguales se repelen y polos opuestos se atraen — la misma lógica de las cargas eléctricas, pero con campos que atraviesan el espacio en <strong>líneas de campo</strong> que salen del norte y entran al sur.","El <strong>campo magnético</strong> es invisible pero medible: una brújula se alinea con él, y las limaduras de hierro dibujan su forma. La Tierra misma es un imán gigante; su campo protege la superficie del viento solar y orienta a las brújulas… y a muchos animales migratorios.","Existen imanes <strong>naturales</strong> (magnetita), <strong>artificiales permanentes</strong> (aleaciones de hierro, neodimio) y <strong>temporales</strong>: materiales como el hierro dulce se magnetizan solo mientras están dentro de un campo. Esta última idea conecta directamente con el siguiente capítulo: un electroimán es magnetismo a voluntad, encendido y apagado con un interruptor."],
+concepts:[["Polos magnéticos","Norte y sur inseparables: no existen polos aislados (monopolos) en la práctica."],["Líneas de campo","Representan dirección y fuerza del campo: más juntas, campo más intenso."],["Materiales ferromagnéticos","Hierro, níquel y cobalto: se magnetizan fuertemente y concentran las líneas de campo."]],
+fact:"Los imanes de neodimio, del tamaño de una moneda, pueden levantar más de 100 veces su propio peso. Son los imanes de los audífonos, los motores de autos eléctricos y las máquinas de resonancia magnética hospitalarias usan electroimanes superconductores aún más potentes.",
+ex:"La tarjeta con banda magnética, el disco duro clásico y la bocina de tu celular guardan o producen sonido gracias a campos magnéticos controlados: el magnetismo no es un tema “de física escolar”, es infraestructura diaria.",
+quiz:[["Si partes un imán en dos, obtienes…",["Un polo norte y un polo sur separados","Dos imanes completos","Metal sin magnetismo"],1,"Los polos nunca vienen solos."],["Las líneas de campo magnético salen del polo…",["Sur y entran al norte","Norte y entran al sur","Centro del imán"],1,"Por convención: de N a S por fuera del imán."],["La brújula apunta al norte porque…",["Tiene pila","La Tierra actúa como un imán gigante","El Sol la atrae"],1,"Su aguja se alinea con el campo terrestre."],["Un material ferromagnético típico es…",["Madera","Hierro","Plástico"],1,"El hierro concentra y conduce las líneas de campo."]]},
+"Electromagnetismo":{d:"Corriente que crea magnetismo: bobinas, electroimanes y relevadores.",sim:"electro",
+learn:["En 1820, Oersted descubrió que una <strong>corriente eléctrica desvía la aguja de una brújula</strong>: la electricidad crea magnetismo. El campo rodea al conductor en círculos; la <strong>regla de la mano derecha</strong> lo predice: pulgar en el sentido de la corriente (convencional) y los dedos se enrollan en el sentido del campo.","Al enrollar el conductor en una <strong>bobina (solenoide)</strong>, los campos de cada vuelta se suman y el conjunto se comporta como un imán de barra, con polo norte y sur definidos. Meter un <strong>núcleo de hierro</strong> multiplica la intensidad. Así nace el <strong>electroimán</strong>: su fuerza depende del número de vueltas, de la corriente y del núcleo — y desaparece al cortar la corriente.","El electromagnetismo es bidireccional y es el puente entre los dos libros: corriente → magnetismo (electroimanes, motores, relevadores) y magnetismo cambiante → corriente (generadores, transformadores). Casi toda la tecnología eléctrica moderna vive en ese puente."],
+concepts:[["Solenoide","Bobina helicoidal: concentra el campo y define polos como un imán de barra."],["Electroimán","Imán controlable por corriente: más vueltas y más corriente = más fuerza."],["Relevador (relé)","Interruptor accionado por un electroimán: una corriente pequeña controla otra grande o aislada."]],
+fact:"Las grúas de los deshuesaderos levantan automóviles enteros con electroimanes: el operador enciende la corriente para recoger la chatarra y la apaga para soltarla. Con un imán permanente, soltar el auto sería un problema considerable.",
+ex:"El timbre clásico, la marcha (motor de arranque) del auto y las chapas eléctricas de las puertas son electroimanes trabajando. En medicina, la resonancia magnética usa un electroimán superconductor tan potente que atraería herramientas metálicas desde metros de distancia.",
+quiz:[["¿Quién demostró que la corriente crea magnetismo?",["Newton","Oersted","Galileo"],1,"En 1820, con una brújula y un conductor."],["Para reforzar un electroimán puedes…",["Quitar vueltas","Aumentar vueltas y corriente, con núcleo de hierro","Pintarlo"],1,"Vueltas × corriente × núcleo ferromagnético."],["Un relevador permite que…",["Una corriente pequeña controle un circuito mayor","La corriente fluya sin cables","Se cree energía"],0,"Es un interruptor electromagnético."],["Al cortar la corriente, un electroimán con núcleo de hierro dulce…",["Queda igual de fuerte","Pierde casi todo su magnetismo","Se invierte solo"],1,"Esa controlabilidad es su ventaja."]]},
+"Aplicaciones de la electricidad y el magnetismo":{d:"El mapa completo en acción: hogar, industria, transporte y medicina.",sim:"apps",
+learn:["Cierra la Parte 1 uniendo todo: cada aplicación combina <strong>producción, control y un efecto útil</strong>. En el hogar: iluminación (efecto luminoso), calefacción (térmico), motores de licuadora y refrigerador (magnético). En la industria: motores, soldadura, electroimanes de carga, controles automáticos con relevadores y sensores.","En el <strong>transporte</strong>, el tren de levitación magnética (maglev) flota sin contacto usando electroimanes controlados y supera los 400 km/h; el auto eléctrico combina batería (química), inversor (electrónica de potencia) y motor (electromagnetismo). En <strong>medicina</strong>: electrocardiógrafos que leen las señales eléctricas del corazón, desfibriladores, resonancia magnética y estimulación nerviosa.","La lección de fondo: no existen aparatos “de electricidad” y aparatos “de magnetismo” por separado. Existe <strong>una sola tecnología electromagnética</strong> con muchas caras — y ya tienes el mapa para reconocer cada una. Las partes siguientes profundizan: circuitos, corriente alterna, máquinas e instalaciones."],
+concepts:[["Sistema eléctrico completo","Fuente + control + protección + carga: el patrón de toda aplicación real."],["Maglev","Levitación y empuje por electroimanes controlados: transporte sin fricción de ruedas."],["Electromedicina","Señales y campos del cuerpo medidos o estimulados con electricidad: ECG, desfibrilador, RM."]],
+fact:"El corazón es un órgano eléctrico: cada latido nace de una descarga coordinada de sus células, y el electrocardiograma no es otra cosa que un voltímetro muy sensible leyendo esa señal desde la piel.",
+ex:"Recorre tu casa con ojos de técnico: foco (luminoso), plancha (térmico), refrigerador (motor magnético + química del refrigerante), cargador (química), bocina (magnetismo + vibración). Acabas de clasificar media casa con una sola parte del libro.",
+quiz:[["Un tren maglev se sostiene y avanza gracias a…",["Ruedas de goma","Electroimanes controlados","Vapor"],1,"Levitación y propulsión magnéticas."],["El electrocardiograma registra…",["La presión arterial","Las señales eléctricas del corazón","La temperatura"],1,"Es electricidad fisiológica medida desde la piel."],["Toda aplicación eléctrica completa incluye…",["Solo una fuente","Fuente, control, protección y carga","Solo cables"],1,"Ese patrón se repite del foco al hospital."],["La licuadora de tu cocina convierte electricidad principalmente en…",["Luz","Movimiento (efecto magnético en su motor)","Frío"],1,"Su motor es electromagnetismo en acción."]]}
+};
+</script>
+<script>
+/* ============ ESTRUCTURA COMPLETA: 2 LIBROS, 14 PARTES ============ */
+function P(book,id,title,sub,color,chapters){return{book:book,id:id,title:title,sub:sub,color:color,chapters:chapters};}
+function C(t){return{t:t};}
+function CL(list){return list.map(C);}
+var PARTS=[
+P('elec','E1','Parte 1 · Fundamentos','La base de todo: materia, átomo, cargas y electromagnetismo.',COLORS[0],CL(['Introducción','Estructura de la materia','Teoría atómica','Cargas eléctricas','Teoría electrónica','Cómo se produce la electricidad','Corriente eléctrica','Efectos de la electricidad','Magnetismo','Electromagnetismo','Aplicaciones de la electricidad y el magnetismo']))
+];
+var ALL=[];PARTS.forEach(function(p){p.chapters.forEach(function(ch,i){ch.part=p;ch.idx=ALL.length;ch.num=i+1;ALL.push(ch);});});
+var TOTAL=ALL.length;
+
+/* ===== Contenido ampliado generado para capítulos sin texto a medida ===== */
+var FACTS=["En 1882, Edison encendió la primera red eléctrica pública de Nueva York: 59 clientes y 400 focos. El principio que estudias aquí alimentó aquella primera cuadra iluminada.","El cobre de un cable y el silicio de un chip son primos: ambos obedecen las mismas leyes del átomo que viste en la Parte 1 de Electricidad.","Durante décadas, los técnicos reparaban radios “a oído y a dedo”: el método de predecir, medir y comparar que practicas en cada capítulo era su única herramienta.","La frecuencia de la red de tu casa, 60 Hz en México, se eligió hace más de un siglo y condiciona el diseño de casi todo aparato que se conecta a ella.","Un teléfono moderno contiene más transistores que personas hay en el planeta multiplicadas por mil; cada uno obedece los principios de estos capítulos.","Los primeros computadores ocupaban salones enteros y fallaban cuando un tubo se quemaba: buscar el tubo dañado era el “debugging” original — a veces, literalmente, una polilla."];
+function kw(t){return t.toLowerCase();}
+function genLearn(ch){
+ var t=ch.t,p=ch.part.title;
+ var intro="En este capítulo de <strong>"+p+"</strong> estudiamos <strong>"+t+"</strong>. No es un tema aislado: es una pieza del patrón que recorre todo el curso — una señal o una corriente entra, un dispositivo o circuito la transforma de manera controlada, y a la salida obtenemos un efecto útil y medible.";
+ var mid="El enfoque de Mileaf es práctico: primero el <strong>qué hace</strong> el elemento dentro de un equipo real, luego el <strong>cómo lo hace</strong> por dentro, y al final <strong>cómo se comprueba</strong> con instrumentos. Mientras avanzas, pregúntate siempre tres cosas: ¿qué entra?, ¿qué sale? y ¿qué parámetro lo controla? Si puedes responderlas, entiendes el tema aunque olvides la fórmula.";
+ var close="Este conocimiento se reutiliza: lo que aprendas aquí reaparecerá en capítulos posteriores combinado con otros bloques. Por eso el repaso final de este capítulo es conjunto y exigente: vale más salir con tres ideas sólidas y conectadas que con diez datos sueltos.";
+ return [intro,mid,close];
+}
+function genConcepts(ch){
+ var t=ch.t;
+ return [["Idea central de “"+t+"”","Qué hace el elemento o fenómeno dentro del sistema completo y por qué es necesario."],["Parámetro que lo controla","Toda etapa real se ajusta con una magnitud medible: voltaje, corriente, frecuencia, ganancia o impedancia."],["Cómo se comprueba","El técnico predice el comportamiento, mide con el instrumento adecuado y compara: ese ciclo diagnostica cualquier falla."]];
+}
+function genQuiz(ch){
+ var t=ch.t;
+ return [
+ ["¿Cuál es la mejor forma de entender “"+t+"” dentro de un equipo?",["Como un dato suelto para memorizar","Como una etapa que transforma una entrada en una salida útil y medible","Como algo que solo existe en teoría"],1,"Todo bloque electrónico se entiende por su entrada, su salida y su control."],
+ ["El ciclo de trabajo del técnico ante una falla es…",["Cambiar piezas al azar","Predecir, medir y comparar con lo esperado","Apagar y esperar"],1,"Predecir → medir → comparar: el método de todo el curso."],
+ ["¿Qué parámetro suele controlar el comportamiento de una etapa como esta?",["El color del gabinete","Una magnitud medible: voltaje, corriente, frecuencia o ganancia","La marca del equipo"],1,"Si no se puede medir, no se puede ajustar ni diagnosticar."],
+ ["Lo aprendido en este capítulo se usará después para…",["Nada más, es un tema cerrado","Combinarse con otros bloques en equipos completos","Solo para el examen"],1,"La electrónica es bloques que se conectan: cada capítulo alimenta al siguiente."]];
+}
+function contentOf(ch){
+ var c=CUSTOM[ch.t];
+ if(c)return{desc:c.d,learn:c.learn,concepts:c.concepts,fact:c.fact,ex:c.ex,quiz:c.quiz,sim:c.sim};
+ return{desc:"Capítulo completo de "+ch.part.title+": contenido ampliado, ilustración, dato curioso, simulador y repaso final conjunto.",learn:genLearn(ch),concepts:genConcepts(ch),fact:FACTS[ch.idx%FACTS.length],ex:"Piensa en un equipo que uses a diario — el celular, la televisión, el módem o el equipo médico de un consultorio — y localiza en él esta etapa: “"+ch.t+"”. Está ahí, aunque la caja no lo diga: casi todo aparato moderno combina decenas de estos bloques trabajando en cadena.",quiz:genQuiz(ch),sim:null};
+}
+
+/* ===== Ilustraciones SVG por tipo de tema ===== */
+function figKind(ch){
+ var t=kw(ch.t)+" "+kw(ch.part.title);
+ if(/antena|radiaci|dipolo|líneas de transmisi/.test(t))return'antena';
+ if(/onda|señal|modulaci|frecuencia|oscilador|armónica|banda/.test(t))return'onda';
+ if(/magnet|imán|imanes|electromagnet|motor|generador|transformador/.test(t))return'iman';
+ if(/átomo|atómic|atom|semiconductor|diodo|transistor|tubo|emisión|pn|zener|túnel|scr|foto/.test(t))return'atomo';
+ if(/antena/.test(t))return'antena';
+ if(/fuente|rectific|filtro|regulaci|bater|acumulador/.test(t))return'fuente';
+ if(/amplific|ganancia|impedancia|seguidor|cascodo/.test(t))return'ampli';
+ return'circuito';
+}
+function figSVG(kind){
+ var s={
+ circuito:'<svg viewBox="0 0 700 220" role="img" aria-label="Diagrama de un circuito básico"><rect x="40" y="70" width="70" height="80" rx="8" fill="#ffd166"/><text x="75" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#101c2c">12 V</text><path d="M110 85 H300 V60 H470" stroke="#38bdf8" stroke-width="5" fill="none"/><rect x="470" y="40" width="110" height="40" rx="8" fill="#162a42" stroke="#7dd3fc" stroke-width="3"/><text x="525" y="66" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Resistencia</text><path d="M580 60 H640 V150 H110" stroke="#38bdf8" stroke-width="5" fill="none"/><circle cx="330" cy="150" r="26" fill="#fff7e0" stroke="#ffd166" stroke-width="5"/><text x="330" y="159" text-anchor="middle" font-size="22">💡</text><circle cx="200" cy="85" r="6" fill="#38bdf8"/><circle cx="255" cy="85" r="6" fill="#38bdf8"/><text x="75" y="180" text-anchor="middle" font-size="14" fill="#c7d5e6">Fuente</text><text x="330" y="200" text-anchor="middle" font-size="14" fill="#c7d5e6">Carga</text></svg>',
+ onda:'<svg viewBox="0 0 700 220" role="img" aria-label="Onda senoidal de una señal"><path d="M30 110 H670" stroke="#5b6b7f" stroke-width="2"/><path d="M30 110 q43-85 87 0 t87 0 t87 0 t87 0 t87 0 t87 0 t87 0" fill="none" stroke="#38bdf8" stroke-width="5"/><path d="M30 110 q43-40 87 0 t87 0 t87 0 t87 0 t87 0 t87 0 t87 0" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="8 6"/><text x="350" y="35" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Señal portadora y señal modulada</text><text x="350" y="200" text-anchor="middle" font-size="14" fill="#c7d5e6">Amplitud · Frecuencia · Fase: las tres perillas de toda señal</text></svg>',
+ iman:'<svg viewBox="0 0 700 220" role="img" aria-label="Imán y líneas de campo"><path d="M270 40 v60 a80 80 0 0 0 160 0 V40" fill="none" stroke="#e5e7eb" stroke-width="34"/><path d="M253 22 h34 v55 h-34z" fill="#ef4444"/><path d="M413 22 h34 v55 h-34z" fill="#3b82f6"/><text x="270" y="58" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#fff">N</text><text x="430" y="58" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#fff">S</text><ellipse cx="350" cy="105" rx="150" ry="70" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 6"/><ellipse cx="350" cy="105" rx="215" ry="98" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="7 6" opacity=".6"/><text x="350" y="205" text-anchor="middle" font-size="14" fill="#c7d5e6">Las líneas de campo salen del norte y entran al sur</text></svg>',
+ atomo:'<svg viewBox="0 0 700 220" role="img" aria-label="Átomo con núcleo y electrones"><circle cx="350" cy="110" r="30" fill="#ffd166"/><text x="350" y="117" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="16" fill="#101c2c">p+ n</text><ellipse cx="350" cy="110" rx="90" ry="38" fill="none" stroke="#7dd3fc" stroke-width="2.5"/><ellipse cx="350" cy="110" rx="150" ry="70" fill="none" stroke="#7dd3fc" stroke-width="2" opacity=".65"/><circle cx="440" cy="110" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle cx="290" cy="62" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle cx="500" cy="110" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle cx="230" cy="150" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="350" y="205" text-anchor="middle" font-size="14" fill="#c7d5e6">Núcleo (+ y neutro) y electrones (−) en capas</text></svg>',
+ fuente:'<svg viewBox="0 0 700 220" role="img" aria-label="De corriente alterna a corriente continua"><path d="M40 110 q25-60 50 0 t50 0 t50 0" fill="none" stroke="#38bdf8" stroke-width="5"/><text x="115" y="40" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">CA entra</text><rect x="230" y="70" width="110" height="80" rx="10" fill="#162a42" stroke="#7dd3fc" stroke-width="3"/><text x="285" y="105" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Rectifica</text><text x="285" y="128" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">y filtra</text><path d="M340 110 H420" stroke="#38bdf8" stroke-width="5"/><path d="M420 85 H660 M420 110 H660" stroke="#ffd166" stroke-width="4"/><text x="540" y="70" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">CC estable sale</text><text x="540" y="150" text-anchor="middle" font-size="14" fill="#c7d5e6">El voltaje que todo circuito electrónico necesita</text></svg>',
+ ampli:'<svg viewBox="0 0 700 220" role="img" aria-label="Amplificador: señal pequeña que sale grande"><path d="M30 110 q15-22 30 0 t30 0 t30 0" fill="none" stroke="#38bdf8" stroke-width="4"/><path d="M230 45 L430 110 L230 175 Z" fill="#162a42" stroke="#ffd166" stroke-width="4"/><text x="310" y="118" text-anchor="middle" font-size="16" fill="#fff" font-weight="800">AMP</text><path d="M430 110 q25-65 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#ffd166" stroke-width="5"/><text x="90" y="160" text-anchor="middle" font-size="14" fill="#c7d5e6">Entrada débil</text><text x="540" y="185" text-anchor="middle" font-size="14" fill="#c7d5e6">Salida fuerte, misma forma</text></svg>',
+ antena:'<svg viewBox="0 0 700 220" role="img" aria-label="Antena radiando ondas"><path d="M350 190 V80" stroke="#e5e7eb" stroke-width="7"/><path d="M290 80 H410" stroke="#ffd166" stroke-width="7"/><path d="M350 80 m-40 0 a40 40 0 0 1 80 0" fill="none" stroke="#38bdf8" stroke-width="4"/><path d="M350 80 m-80 0 a80 80 0 0 1 160 0" fill="none" stroke="#38bdf8" stroke-width="3.5" opacity=".7"/><path d="M350 80 m-125 0 a125 125 0 0 1 250 0" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".45"/><text x="350" y="212" text-anchor="middle" font-size="14" fill="#c7d5e6">La antena convierte corriente en ondas… y ondas en corriente</text></svg>'};
+ return s[kind]||s.circuito;
+}
+var PHET={
+ circuito:['https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc','Kit de Circuitos DC'],
+ onda:['https://phet.colorado.edu/es/simulations/waves-intro','Ondas: introducción'],
+ iman:['https://phet.colorado.edu/es/simulations/faraday-electromagnetic-lab','Laboratorio electromagnético de Faraday'],
+ atomo:['https://phet.colorado.edu/es/simulations/build-an-atom','Construye un átomo'],
+ fuente:['https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc','Kit de Circuitos DC'],
+ ampli:['https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc','Kit de Circuitos DC'],
+ antena:['https://phet.colorado.edu/es/simulations/radio-waves','Ondas de radio y campos electromagnéticos']};
+</script>
+<script>
+/* ================= MOTOR DEL CURSO + XP ================= */
+var XP=0,doneSet={},stepAward={},reviewAward={},currentBook='elec',cur=null,curStep=0,timers=[];
+function clearTimers(){timers.forEach(clearInterval);timers=[];}
+function addXP(n,why){XP+=n;updStats();var t=document.getElementById('xpToast');if(t&&document.getElementById('view-lesson').classList.contains('active')){t.style.display='block';t.textContent='⭐ +'+n+' XP — '+why;t.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){t.style.display='none';},2600);}updLessonXP();}
+function updStats(){document.getElementById('xpTotal').textContent=XP+' XP';var lvl=Math.floor(XP/100)+1;document.getElementById('xpLevel').textContent=lvl;document.getElementById('xpBar').style.width=(XP%100)+'%';document.getElementById('xpNext').textContent=(XP%100)+' / 100';var d=Object.keys(doneSet).length;document.getElementById('doneCount').textContent=d;document.getElementById('bookProgressNum').textContent=d+' / '+TOTAL+' capítulos';document.getElementById('bookProgressBar').style.width=(d/TOTAL*100)+'%';var bb=document.getElementById('badgeBox');if(bb)bb.classList.toggle('show',TOTAL>0&&d>=TOTAL);}
+function updLessonXP(){if(!cur)return;var e=0;for(var s=1;s<=3;s++)if(stepAward[cur.idx+'-'+s])e+=10;if(reviewAward[cur.idx])e+=reviewAward[cur.idx];document.getElementById('lessonXP').textContent='+'+e+' XP';}
+function renderPath(){
+ var q=(document.getElementById('searchBox').value||'').toLowerCase();var host=document.getElementById('path');var html='';
+ PARTS.filter(function(p){return p.book===currentBook;}).forEach(function(p){
+  var chs=p.chapters.map(function(ch,i){return{ch:ch,i:i};}).filter(function(x){return !q||x.ch.t.toLowerCase().indexOf(q)>-1||p.title.toLowerCase().indexOf(q)>-1;});
+  if(!chs.length)return;
+  html+='<div class="parthead"><div class="pnum" style="background:'+p.color+'">'+p.id.replace(/[EL]/,'')+'</div><div><h2>'+p.title+'</h2><p>'+p.sub+' · '+p.chapters.length+' capítulos</p></div></div><div class="path">';
+  chs.forEach(function(x){var ch=x.ch,c=contentOf(ch);var done=doneSet[ch.idx];
+   html+='<div class="node'+(done?' done':'')+'"><button class="nodebtn" style="background:'+p.color+'" onclick="openChapter('+ch.idx+')" aria-label="Abrir capítulo '+(x.i+1)+'">'+(done?'✓':(x.i+1))+'</button><button class="nodecard" onclick="openChapter('+ch.idx+')"><h3>'+ch.t+'</h3><p>'+c.desc+'</p><div class="meta"><span class="chip xp">⭐ Hasta 70 XP</span><span class="chip">🧪 Simulador</span><span class="chip">🏁 Repaso final conjunto</span>'+(done?'<span class="chip done">✅ Completado</span>':'')+'</div></button></div>';});
+  html+='</div>';});
+ host.innerHTML=html||'<p class="small" style="margin-top:20px">Ningún capítulo de la Parte 1 coincide con tu búsqueda. Prueba con “átomo”, “cargas”, “magnetismo” o “corriente”.</p>';
+}
+function goHome(){clearTimers();document.getElementById('view-lesson').classList.remove('active');document.getElementById('view-home').classList.add('active');document.getElementById('mainTopbar').style.display='flex';renderPath();updStats();window.scrollTo({top:0,behavior:'smooth'});}
+function openChapter(idx){
+ clearTimers();cur=ALL[idx];curStep=0;var c=contentOf(cur);
+ document.getElementById('view-home').classList.remove('active');document.getElementById('view-lesson').classList.add('active');document.getElementById('mainTopbar').style.display='none';
+ document.getElementById('lessonKicker').textContent=(cur.part.book==='elec'?'Libro 1 · Electricidad':'Libro 2 · Electrónica')+' — '+cur.part.title+' · Capítulo '+cur.num+' de '+cur.part.chapters.length;
+ document.getElementById('learnTitle').textContent=cur.t.toUpperCase();
+ var kind=figKind(cur);
+ document.getElementById('learnFig').innerHTML=figSVG(kind);
+ document.getElementById('learnFigCap').textContent='Ilustración del capítulo: '+cur.t+'. Observa la figura antes de leer: casi todo el contenido es una explicación de lo que pasa en ella.';
+ document.getElementById('learnBody').innerHTML=c.learn.map(function(p){return '<p>'+p+'</p>';}).join('');
+ document.getElementById('learnConcepts').innerHTML=c.concepts.map(function(x){return '<div class="concept"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+ document.getElementById('factText').textContent=c.fact;
+ document.getElementById('exampleText').textContent=c.ex;
+ buildSim(c,kind);buildReview(c);
+ document.getElementById('scoreBox').className='scorebox';document.getElementById('scoreBox').innerHTML='';
+ document.getElementById('submitReviewBtn').disabled=false;
+ document.getElementById('nextChapterBtn').textContent=(cur.idx===TOTAL-1)?'Terminar la Parte 1 ✓':'Siguiente capítulo →';showStep(0);updLessonXP();window.scrollTo({top:0});
+}
+function showStep(n){curStep=n;for(var i=0;i<4;i++)document.getElementById('step-'+i).classList.toggle('active',i===n);
+ var names=['1 · Aprende','2 · Dato curioso','3 · Experimenta','4 · Repaso final'];
+ document.getElementById('stepDots').innerHTML=names.map(function(x,i){return '<span class="'+(i===n?'on':(i<n?'ok':''))+'">'+(i<n?'✓ ':'')+x+'</span>';}).join('');
+ document.getElementById('lessonProgress').style.width=(n/3*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function nextStep(n){if(cur&&n>curStep){var k=cur.idx+'-'+n;if(!stepAward[k]){stepAward[k]=true;addXP(10,'paso completado');}}showStep(n);}
+function goNextChapter(){if(cur&&cur.idx<TOTAL-1){openChapter(cur.idx+1);}else{goHome();}}
+
+/* ================= REPASO FINAL CONJUNTO ================= */
+function buildReview(c){
+ document.getElementById('reviewHost').innerHTML=c.quiz.map(function(q,qi){
+  return '<div class="reviewQ" id="rq'+qi+'"><h3>'+(qi+1)+'. '+q[0]+'</h3><div class="opts">'+q[1].map(function(o,oi){return '<label><input type="radio" name="rq'+qi+'" value="'+oi+'"><span>'+o+'</span></label>';}).join('')+'</div><div class="explain" id="rx'+qi+'"></div></div>';}).join('');
+}
+function submitReview(){
+ var c=contentOf(cur);var correct=0,answered=0;
+ c.quiz.forEach(function(q,qi){var sel=document.querySelector('input[name="rq'+qi+'"]:checked');var box=document.getElementById('rq'+qi);var ex=document.getElementById('rx'+qi);box.classList.remove('correct','wrong');
+  if(sel){answered++;var ok=+sel.value===q[2];if(ok)correct++;box.classList.add(ok?'correct':'wrong');ex.innerHTML=(ok?'✔ <strong>Correcta.</strong> ':'✘ <strong>Incorrecta.</strong> La respuesta correcta es: <strong>'+q[1][q[2]]+'</strong>. ')+q[3];}});
+ var sb=document.getElementById('scoreBox');sb.classList.add('show');
+ if(answered<c.quiz.length){sb.style.background='#fff7e0';sb.style.border='2px solid #f3d27a';sb.innerHTML='<h3 style="font-size:22px">Te faltan '+(c.quiz.length-answered)+' preguntas</h3><p style="line-height:1.6">El repaso es una sola entrega conjunta: responde todo el cuestionario y vuelve a entregar para ver la revisión completa.</p>';sb.scrollIntoView({behavior:'smooth'});return;}
+ var gained=0;if(!reviewAward[cur.idx]){gained=correct*10;reviewAward[cur.idx]=gained;}
+ var perfect=correct===c.quiz.length;
+ if(correct>=Math.ceil(c.quiz.length*0.75)&&!doneSet[cur.idx]){doneSet[cur.idx]=true;}
+ sb.style.background=perfect?'#e7f7f0':'#eef4ff';sb.style.border='2px solid '+(perfect?'#9fd8bf':'#c3d6fb');
+ sb.innerHTML='<div style="font-size:44px">'+(perfect?'🏆':'🎯')+'</div><h3 style="font-size:26px;margin:6px 0">Resultado del capítulo: '+correct+' / '+c.quiz.length+'</h3><p style="line-height:1.7">'+(perfect?'¡Perfecto! Dominas “'+cur.t+'”. Capítulo marcado como completado.':'Buen trabajo. Revisa arriba, en conjunto, la explicación de cada respuesta: esa revisión final es parte del aprendizaje. '+(doneSet[cur.idx]?'El capítulo quedó marcado como completado (se completa con 75 % o más).':'Necesitas 75 % o más para marcar el capítulo como completado: vuelve al contenido y reintenta.'))+'</p>'+(gained?'<p style="font-weight:800">⭐ +'+gained+' XP por este repaso</p>':'<p class="small">Los XP de este repaso ya se sumaron en tu primer entrega completa.</p>');
+ document.getElementById('lessonProgress').style.width='100%';
+ if(gained)addXP(gained,'repaso final: '+correct+' aciertos');updStats();updLessonXP();sb.scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= SIMULADORES ================= */
+function simKind(c,kind){if(c.sim)return c.sim;return{onda:'wave',atomo:'junction',iman:'electro',fuente:'ohm',ampli:'ohm',antena:'wave',circuito:'bulb'}[kind]||'bulb';}
+function buildSim(c,kind){
+ var k=simKind(c,kind);var host=document.getElementById('simHost');
+ var ph=PHET[kind]||PHET.circuito;
+ document.getElementById('phetHost').innerHTML='<p class="small" style="margin-top:12px">Simulación externa relacionada (PhET · Universidad de Colorado Boulder):</p><a class="phet" href="'+ph[0]+'" target="_blank" rel="noopener">↗ PhET: '+ph[1]+'</a>';
+ if(k==='bulb')bulbSim(host);else if(k==='matter')matterSim(host);else if(k==='atom')atomSim(host);else if(k==='charges')chargesSim(host);else if(k==='wire')wireSim(host);else if(k==='produce')produceSim(host);else if(k==='current')currentSim(host);else if(k==='effects')effectsSim(host);else if(k==='magnet')magnetSim(host);else if(k==='electro')electroSim(host);else if(k==='apps')appsSim(host);else if(k==='wave')waveSim(host);else if(k==='ohm')ohmSim(host);else if(k==='junction')junctionSim(host);else bulbSim(host);
+}
+function bulbSim(h){h.innerHTML='<div class="lab"><h3>💡 Enciende el circuito</h3><p>Toca el interruptor y cambia el voltaje. Sin circuito cerrado no hay corriente, por más batería que haya.</p><div class="bulb" id="sBulb">💡<div style="font-size:14px;font-weight:800" id="sBulbL">Apagado — circuito abierto</div></div><div class="controls"><label class="ctrl">Voltaje: <span id="sVv">6 V</span><input type="range" id="sV" min="0" max="12" value="6" oninput="sBulbUpd()"></label><button class="btn" id="sSw" onclick="sBulbTog()">Cerrar el interruptor</button></div><div class="result" id="sBulbR"></div></div>';window._sw=false;sBulbUpd();}
+function sBulbTog(){window._sw=!window._sw;document.getElementById('sSw').textContent=window._sw?'Abrir el interruptor':'Cerrar el interruptor';sBulbUpd();}
+function sBulbUpd(){var v=+document.getElementById('sV').value;document.getElementById('sVv').textContent=v+' V';var b=document.getElementById('sBulb'),l=document.getElementById('sBulbL'),r=document.getElementById('sBulbR');if(!window._sw){b.style.opacity=.35;b.style.filter='none';l.textContent='Apagado — circuito abierto';r.innerHTML='Interruptor abierto = camino interrumpido. Corriente: <b>0 A</b> aunque la batería tenga '+v+' V.';return;}b.style.opacity=1;b.style.filter='drop-shadow(0 0 '+(v*3)+'px #ffd166)';l.textContent=v===0?'Circuito cerrado, pero sin voltaje':'¡Encendido!';r.innerHTML='Circuito cerrado ✔ Con <b>'+v+' V</b> el foco brilla con intensidad proporcional (corriente aprox. <b>'+(v/12).toFixed(2)+' A</b> en este modelo simple).';}
+function matterSim(h){h.innerHTML='<div class="lab"><h3>🌡️ Temperatura y estados de la materia</h3><p>Sube la temperatura y mira las partículas: en sólido vibran, en líquido se deslizan, en gas vuelan libres.</p><canvas class="sim" id="sMat" width="700" height="240"></canvas><div class="controls"><label class="ctrl">Temperatura: <span id="sTempV">20 °C</span><input type="range" id="sTemp" min="-20" max="200" value="20" oninput="sMatUpd()"></label></div><div class="result" id="sMatR"></div></div>';
+ var ps=[];for(var i=0;i<42;i++){var x=30+Math.random()*640,y=30+Math.random()*180;ps.push({x:x,y:y,hx:x,hy:y});}
+ var ctx=document.getElementById('sMat').getContext('2d');
+ timers.push(setInterval(function(){var el=document.getElementById('sTemp');if(!el)return;var t=+el.value;ctx.clearRect(0,0,700,240);ps.forEach(function(p){if(t<90){var amp=t<5?2:14;p.x=p.hx+(Math.random()-.5)*amp;p.y=p.hy+(Math.random()-.5)*amp;}else{p.x+=(Math.random()-.5)*24;p.y+=(Math.random()-.5)*24;p.x=Math.max(14,Math.min(686,p.x));p.y=Math.max(14,Math.min(226,p.y));}ctx.beginPath();ctx.arc(p.x,p.y,10,0,7);ctx.fillStyle=t<5?'#7dd3fc':(t<90?'#38bdf8':'#fbbf24');ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();});},50));sMatUpd();}
+function sMatUpd(){var t=+document.getElementById('sTemp').value;var lab=t<5?'Sólido':(t<90?'Líquido':'Gas');document.getElementById('sTempV').textContent=t+' °C — '+lab;document.getElementById('sMatR').innerHTML=t<5?'<b>Sólido:</b> las partículas solo vibran en su lugar. Forma y volumen definidos.':(t<90?'<b>Líquido:</b> se deslizan unas sobre otras. Volumen fijo, forma del recipiente.':'<b>Gas:</b> vuelan libres y llenan todo el espacio disponible.');}
+var ELN=['','Hidrógeno','Helio','Litio','Berilio','Boro','Carbono','Nitrógeno','Oxígeno','Flúor','Neón'],ELS=['','H','He','Li','Be','B','C','N','O','F','Ne'];
+function atomSim(h){h.innerHTML='<div class="lab"><h3>⚛️ Construye un átomo</h3><p>Mueve los tres controles: el elemento, la masa y la carga cambian al instante. Reto: logra un carbono neutro (6, 6, 6) y después un ion +1.</p><div class="atomviz"><div class="nucleus" id="sNuc">H<br>1</div><div id="sOrbs"></div></div><div class="controls"><label class="ctrl">Protones: <span id="sPv">1</span><input type="range" id="sP" min="1" max="10" value="1" oninput="sAtomUpd()"></label><label class="ctrl">Neutrones: <span id="sNv">0</span><input type="range" id="sN" min="0" max="12" value="0" oninput="sAtomUpd()"></label><label class="ctrl">Electrones: <span id="sEv">1</span><input type="range" id="sE" min="0" max="10" value="1" oninput="sAtomUpd()"></label></div><div class="result" id="sAtomR"></div></div>';sAtomUpd();}
+function sAtomUpd(){var p=+document.getElementById('sP').value,n=+document.getElementById('sN').value,e=+document.getElementById('sE').value;document.getElementById('sPv').textContent=p;document.getElementById('sNv').textContent=n;document.getElementById('sEv').textContent=e;document.getElementById('sNuc').innerHTML=ELS[p]+'<br>'+p;var orbs=document.getElementById('sOrbs');orbs.innerHTML='';[Math.min(e,2),Math.max(0,e-2)].forEach(function(cnt,si){if(!cnt)return;var o=document.createElement('div');o.className='orbit';var sz=130+si*70;o.style.width=sz+'px';o.style.height=sz+'px';o.style.animationDuration=(6+si*4)+'s';for(var k=0;k<cnt;k++){var el=document.createElement('div');el.className='electron';el.style.transform='rotate('+(360/cnt*k)+'deg) translateY(-'+(sz/2)+'px)';el.style.left='calc(50% - 7px)';el.style.top='calc(50% - 7px)';o.appendChild(el);}orbs.appendChild(o);});var ch=p-e;document.getElementById('sAtomR').innerHTML='Elemento: <b>'+ELN[p]+' ('+ELS[p]+')</b> · Z = <b>'+p+'</b> · Masa aprox. = <b>'+(p+n)+'</b> · Carga: <b>'+(ch===0?'0 (neutro)':(ch>0?'+'+ch+' (ion positivo)':ch+' (ion negativo)'))+'</b>.';}
+function chargesSim(h){h.innerHTML='<div class="lab"><h3>🧲 Atracción y repulsión</h3><p>Elige el signo de cada carga y cambia la distancia. Las flechas muestran la fuerza en tiempo real.</p><canvas class="sim" id="sCh" width="700" height="220"></canvas><div class="controls"><label class="ctrl">Carga A<select id="sQA" onchange="sChUpd()"><option value="1">Positiva (+)</option><option value="-1">Negativa (−)</option></select></label><label class="ctrl">Carga B<select id="sQB" onchange="sChUpd()"><option value="-1">Negativa (−)</option><option value="1">Positiva (+)</option></select></label><label class="ctrl">Distancia: <span id="sDv">Media</span><input type="range" id="sD" min="1" max="10" value="5" oninput="sChUpd()"></label></div><div class="result" id="sChR"></div></div><div class="lab"><h3>🎈 El globo y la pared</h3><p>Frotar el globo le roba electrones al cabello: globo negativo, cabello positivo.</p><button class="btn" onclick="sRub()">Frotar el globo</button><div class="result" id="sRubR" style="margin-top:12px">Globo sin frotar: neutro.</div></div>';window._rubs=0;sChUpd();}
+function sChUpd(){var a=+document.getElementById('sQA').value,b=+document.getElementById('sQB').value,d=+document.getElementById('sD').value;document.getElementById('sDv').textContent=d<=3?'Muy cerca':(d<=6?'Media':'Lejos');var cv=document.getElementById('sCh');if(!cv)return;var ctx=cv.getContext('2d');ctx.clearRect(0,0,700,220);var gap=40+d*22,x1=350-gap,x2=350+gap,y=110;function ball(x,q){ctx.beginPath();ctx.arc(x,y,34,0,7);ctx.fillStyle=q>0?'#ef4444':'#3b82f6';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 26px Archivo';ctx.textAlign='center';ctx.fillText(q>0?'+':'−',x,y+9);}var at=(a*b<0),f=Math.max(1,Math.round(120/(d*d)));function arrow(u,w){ctx.strokeStyle='#ffd166';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(u,y-60);ctx.lineTo(w,y-60);ctx.stroke();ctx.beginPath();ctx.moveTo(w,y-60);ctx.lineTo(w+(w>u?-12:12),y-68);ctx.lineTo(w+(w>u?-12:12),y-52);ctx.closePath();ctx.fillStyle='#ffd166';ctx.fill();}if(at){arrow(x1,x1+40);arrow(x2,x2-40);}else{arrow(x1,x1-40);arrow(x2,x2+40);}ball(x1,a);ball(x2,b);document.getElementById('sChR').innerHTML=at?'Se <b>ATRAEN</b> — cargas opuestas. Fuerza relativa: <b>'+f+'</b>.':'Se <b>REPELEN</b> — cargas iguales. Fuerza relativa: <b>'+f+'</b>. Al alejarlas, la fuerza cae con el cuadrado de la distancia.';}
+function sRub(){window._rubs++;document.getElementById('sRubR').innerHTML='🎈 Frotamiento #'+window._rubs+': el globo robó electrones del cabello. Globo: <b>negativo</b> · Cabello: <b>positivo</b> → se atraen. '+(window._rubs>=3?'¡Carga suficiente para pegarse a una pared neutra por inducción!':'Frótalo más para pegarlo a la pared.');}
+var MATS={cobre:{f:.95,t:'<b>Cobre:</b> electrones libres abundantes. Por eso los cables de casa son de cobre.'},aluminio:{f:.6,t:'<b>Aluminio:</b> buen conductor y ligero: líneas de alta tensión.'},silicio:{f:.25,t:'<b>Silicio:</b> semiconductor; al doparlo se vuelve la base de chips y transistores.'},madera:{f:.01,t:'<b>Madera:</b> aislante. Corriente prácticamente cero.'},plastico:{f:.005,t:'<b>Plástico:</b> aislante. Por eso recubre los cables.'}};
+function wireSim(h){h.innerHTML='<div class="lab"><h3>🔌 ¿Qué tan buen conductor es?</h3><p>Cambia el material y el voltaje: los puntos azules son electrones libres en el alambre.</p><div class="wire" id="sWire"></div><div class="controls"><label class="ctrl">Material<select id="sMat2" onchange="sWireUpd()"><option value="cobre">Cobre — conductor excelente</option><option value="aluminio">Aluminio — buen conductor</option><option value="silicio">Silicio — semiconductor</option><option value="madera">Madera — aislante</option><option value="plastico">Plástico — aislante</option></select></label><label class="ctrl">Voltaje: <span id="sWv">9 V</span><input type="range" id="sWV" min="0" max="24" value="9" oninput="sWireUpd()"></label></div><div class="meter" style="margin-top:10px"><i id="sMeter" style="width:30%"></i></div><div class="result" id="sWireR" style="margin-top:12px"></div></div>';
+ var box=document.getElementById('sWire'),dots=[];for(var i=0;i<22;i++){var d=document.createElement('div');d.className='flowdot';d.style.top=(8+Math.random()*28)+'px';box.appendChild(d);dots.push({el:d,x:Math.random()*100});}
+ timers.push(setInterval(function(){var m=MATS[document.getElementById('sMat2').value],v=+document.getElementById('sWV').value,sp=m.f*(v/24)*1.6;dots.forEach(function(d){d.x+=sp;if(d.x>100)d.x=0;d.el.style.left=d.x+'%';d.el.style.opacity=sp<.02?.15:1;});},40));sWireUpd();}
+function sWireUpd(){var m=MATS[document.getElementById('sMat2').value],v=+document.getElementById('sWV').value;document.getElementById('sWv').textContent=v+' V';var pct=Math.round(m.f*(v/24)*100);document.getElementById('sMeter').style.width=pct+'%';document.getElementById('sWireR').innerHTML=m.t+'<br>Corriente relativa con '+v+' V: <b>'+pct+'%</b>.';}
+function produceSim(h){var data={magnetismo:'⚙️ <b>Magnetismo:</b> turbina → generador → <b>electricidad</b>. Es el método de hidroeléctricas, termoeléctricas y parques eólicos: casi toda la red pública.',quimica:'🔋 <b>Acción química:</b> la reacción interna de la pila separa cargas y deja el voltaje listo en sus terminales + y −. Energía guardada, disponible en cualquier lugar.',luz:'☀️ <b>Luz:</b> los fotones liberan electrones en el silicio de la celda solar → <b>electricidad</b> sin partes móviles ni combustible.',calor:'🌡️ <b>Calor (termopar):</b> la unión de dos metales distintos a alta temperatura genera un pequeño voltaje proporcional: así se miden hornos y motores.',presion:'🔔 <b>Presión (piezoelectricidad):</b> un cristal de cuarzo comprimido genera voltaje. Encendedores de chispa, micrófonos y relojes de cuarzo lo usan.',friccion:'✋ <b>Fricción:</b> frotar separa cargas (estática). Útil para entender cargas, inútil como fuente continua: se descarga de golpe.'};
+ h.innerHTML='<div class="lab"><h3>⚡ Seis formas de producir electricidad</h3><p>Elige un método y sigue su cadena de conversión de energía.</p><div class="controls"><label class="ctrl">Método<select id="sProd">'+Object.keys(data).map(function(k){return '<option value="'+k+'">'+k.charAt(0).toUpperCase()+k.slice(1)+'</option>';}).join('')+'</select></label></div><div class="result" id="sProdR"></div></div>';
+ var sel=document.getElementById('sProd');function upd(){document.getElementById('sProdR').innerHTML=data[sel.value];}sel.onchange=upd;upd();}
+function currentSim(h){h.innerHTML='<div class="lab"><h3>🔌 Laboratorio de corriente: I = V ÷ R</h3><p>Sube el voltaje o baja la resistencia y observa la corriente. La resistencia representa la carga conectada.</p><div class="wire" id="sCurWire"></div><div class="controls"><label class="ctrl">Voltaje: <span id="sCVv">12 V</span><input type="range" id="sCV" min="0" max="24" value="12" oninput="sCurUpd()"></label><label class="ctrl">Resistencia: <span id="sCRv">6 Ω</span><input type="range" id="sCR" min="1" max="24" value="6" oninput="sCurUpd()"></label></div><div class="result" id="sCurR"></div></div>';
+ var box=document.getElementById('sCurWire'),dots=[];for(var i=0;i<20;i++){var d=document.createElement('div');d.className='flowdot';d.style.top=(8+Math.random()*28)+'px';box.appendChild(d);dots.push({el:d,x:Math.random()*100});}
+ timers.push(setInterval(function(){var v=+document.getElementById('sCV').value,r=+document.getElementById('sCR').value,sp=(v/r)/4*1.8;dots.forEach(function(d){d.x+=sp;if(d.x>100)d.x=0;d.el.style.left=d.x+'%';});},40));sCurUpd();}
+function sCurUpd(){var v=+document.getElementById('sCV').value,r=+document.getElementById('sCR').value;document.getElementById('sCVv').textContent=v+' V';document.getElementById('sCRv').textContent=r+' Ω';var I=v/r;document.getElementById('sCurR').innerHTML='I = '+v+' V ÷ '+r+' Ω = <b>'+I.toFixed(2)+' A</b> · Potencia entregada a la carga: <b>'+(v*I).toFixed(1)+' W</b>. '+(I>3?'⚠️ Corriente alta para un circuito didáctico: en la vida real, el fusible o el breaker actuarían.':'');}
+function effectsSim(h){var data={termico:['🔥','<b>Efecto térmico (Joule):</b> plancha, horno, foco incandescente y fusible. El calor crece con el cuadrado de la corriente: el doble de corriente, cuatro veces más calor.'],luminoso:['💡','<b>Efecto luminoso:</b> LED, fluorescentes y letreros de neón convierten corriente en luz con mucho menos calor que un foco incandescente.'],quimico:['🧪','<b>Efecto químico:</b> electrólisis, galvanizado y carga de baterías: la corriente ordena reacciones que no ocurrirían solas.'],magnetico:['🧲','<b>Efecto magnético:</b> motores, timbres, relevadores y bocinas. Toda corriente crea campo; la bobina lo multiplica.'],fisiologico:['❤️','<b>Efecto fisiológico:</b> el mismo fenómeno que hace peligrosa una descarga permite el marcapasos, el desfibrilador y la electroterapia: todo es cuestión de dosis y control.']};
+ h.innerHTML='<div class="lab"><h3>✨ Los cinco efectos de la corriente</h3><p>Elige un efecto y descúbrelo en aparatos reales.</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+Object.keys(data).map(function(k){return '<button class="btn light" onclick="sEff(\''+k+'\')">'+data[k][0]+' '+k.charAt(0).toUpperCase()+k.slice(1)+'</button>';}).join('')+'</div><div class="result" id="sEffR" style="margin-top:12px"></div></div>';window._eff=data;sEff('termico');}
+function sEff(k){document.getElementById('sEffR').innerHTML=window._eff[k][1];}
+function magnetSim(h){h.innerHTML='<div class="lab"><h3>🧲 Polos y campo magnético</h3><p>Elige los polos que se enfrentan y la distancia: observa atracción o repulsión y la fuerza del campo.</p><canvas class="sim" id="sMag" width="700" height="220"></canvas><div class="controls"><label class="ctrl">Polo izquierdo<select id="sMA" onchange="sMagUpd()"><option value="N">Norte (N)</option><option value="S">Sur (S)</option></select></label><label class="ctrl">Polo derecho<select id="sMB" onchange="sMagUpd()"><option value="S">Sur (S)</option><option value="N">Norte (N)</option></select></label><label class="ctrl">Distancia: <span id="sMDv">Media</span><input type="range" id="sMD" min="1" max="10" value="5" oninput="sMagUpd()"></label></div><div class="result" id="sMagR"></div></div>';sMagUpd();}
+function sMagUpd(){var a=document.getElementById('sMA').value,b=document.getElementById('sMB').value,d=+document.getElementById('sMD').value;document.getElementById('sMDv').textContent=d<=3?'Muy cerca':(d<=6?'Media':'Lejos');var ctx=document.getElementById('sMag').getContext('2d');ctx.clearRect(0,0,700,220);var gap=30+d*20,x1=350-gap-70,x2=350+gap;function mag(x,p){ctx.fillStyle=p==='N'?'#ef4444':'#3b82f6';ctx.fillRect(x,80,70,60);ctx.fillStyle='#fff';ctx.font='900 26px Archivo';ctx.textAlign='center';ctx.fillText(p,x+35,120);}mag(x1,a);mag(x2,b);var at=a!==b,f=Math.max(1,Math.round(110/(d*d)));ctx.strokeStyle='#ffd166';ctx.lineWidth=4;for(var r=0;r<3;r++){ctx.beginPath();ctx.ellipse(350,110,120+r*28,44+r*16,0,0,7);ctx.globalAlpha=.8-r*.2;ctx.stroke();}ctx.globalAlpha=1;document.getElementById('sMagR').innerHTML=at?'Se <b>ATRAEN</b> — polos opuestos. Fuerza relativa: <b>'+f+'</b>.':'Se <b>REPELEN</b> — polos iguales. Fuerza relativa: <b>'+f+'</b>.';}
+function electroSim(h){h.innerHTML='<div class="lab"><h3>🔩 Construye un electroimán</h3><p>Más vueltas, más corriente y núcleo de hierro = más fuerza. Observa cuántos clips puede levantar.</p><div class="controls"><label class="ctrl">Vueltas de la bobina: <span id="sEVv">100</span><input type="range" id="sEV" min="20" max="400" step="20" value="100" oninput="sEleUpd()"></label><label class="ctrl">Corriente: <span id="sECv">1.0 A</span><input type="range" id="sEC" min="0" max="30" value="10" oninput="sEleUpd()"></label><label class="ctrl">Núcleo<select id="sEN" onchange="sEleUpd()"><option value="2.5">Hierro dulce (×2.5)</option><option value="1">Aire (×1)</option><option value="1.6">Acero (×1.6)</option></select></label></div><div style="font-size:30px;text-align:center;padding:6px" id="sClips">🧲</div><div class="meter"><i id="sEleM" style="width:20%"></i></div><div class="result" id="sEleR" style="margin-top:12px"></div></div>';sEleUpd();}
+function sEleUpd(){var v=+document.getElementById('sEV').value,a=+document.getElementById('sEC').value/10,n=+document.getElementById('sEN').value;document.getElementById('sEVv').textContent=v;document.getElementById('sECv').textContent=a.toFixed(1)+' A';var f=v*a*n;var pct=Math.min(100,Math.round(f/30));document.getElementById('sEleM').style.width=pct+'%';var clips=Math.round(f/45);document.getElementById('sClips').textContent='🧲 '+'📎'.repeat(Math.min(14,clips));document.getElementById('sEleR').innerHTML='Fuerza del electroimán ∝ vueltas × corriente × núcleo = <b>'+Math.round(f)+' unidades</b> · Puede levantar aprox. <b>'+clips+' clips</b>. Al cortar la corriente, el núcleo de hierro dulce pierde casi todo el magnetismo: por eso el electroimán es controlable.';}
+function appsSim(h){var items=[['Licuadora','Movimiento (motor magnético)'],['Plancha','Calor (efecto térmico)'],['Foco LED','Luz (efecto luminoso)'],['Desfibrilador','Efecto fisiológico controlado'],['Batería recargándose','Efecto químico'],['Resonancia magnética','Campo magnético intenso']];window._appsDone={};window._appsItems=items;
+ h.innerHTML='<div class="lab"><h3>🏷️ Juego — ¿Qué efecto domina en cada aparato?</h3><p>Clasifica los 6 aparatos según su efecto principal.</p>'+items.map(function(it,i){return '<div class="reviewQ"><strong>'+it[0]+'</strong><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+['Movimiento (motor magnético)','Calor (efecto térmico)','Luz (efecto luminoso)','Efecto fisiológico controlado','Efecto químico','Campo magnético intenso'].map(function(o){return '<button class="btn light" style="flex:1;padding:8px" onclick="sClassify('+i+',\''+o+'\')">'+o+'</button>';}).join('')+'</div><div class="explain" id="acf'+i+'" style="display:block"></div></div>';}).join('')+'<div class="result" id="appsScore" style="margin-top:12px">Aciertos: 0 / 6</div></div>';}
+function sClassify(i,opt){var ok=window._appsItems[i][1]===opt;var f=document.getElementById('acf'+i);if(ok)window._appsDone[i]=true;f.innerHTML=ok?'✔ Correcto':'✘ Ese no es su efecto principal — inténtalo de nuevo';f.style.color=ok?'#059669':'#dc2626';var n=Object.keys(window._appsDone).length;document.getElementById('appsScore').innerHTML='Aciertos: <b>'+n+' / 6</b>'+(n===6?' — 🎉 ¡Clasificaste toda la casa (y el hospital)!':'');}
+function waveSim(h){h.innerHTML='<div class="lab"><h3>🌊 Laboratorio de ondas y señales</h3><p>Mueve frecuencia y amplitud: así se ve la señal que este capítulo describe. La frecuencia se mide en hertz (Hz) y la amplitud en voltios.</p><canvas class="sim" id="sWav" width="700" height="240"></canvas><div class="controls"><label class="ctrl">Frecuencia: <span id="sFv">2 Hz</span><input type="range" id="sF" min="1" max="8" value="2" oninput="sWavUpd()"></label><label class="ctrl">Amplitud: <span id="sAv">5 V</span><input type="range" id="sA" min="1" max="10" value="5" oninput="sWavUpd()"></label></div><div class="result" id="sWavR"></div></div>';sWavUpd();}
+function sWavUpd(){var f=+document.getElementById('sF').value,a=+document.getElementById('sA').value;document.getElementById('sFv').textContent=f+' Hz';document.getElementById('sAv').textContent=a+' V';var ctx=document.getElementById('sWav').getContext('2d');ctx.clearRect(0,0,700,240);ctx.strokeStyle='#5b6b7f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,120);ctx.lineTo(700,120);ctx.stroke();ctx.strokeStyle='#38bdf8';ctx.lineWidth=4;ctx.beginPath();for(var x=0;x<=700;x++){var y=120-Math.sin(x/700*Math.PI*2*f)*(a*10);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();document.getElementById('sWavR').innerHTML='Frecuencia <b>'+f+' Hz</b> → periodo T = 1/f = <b>'+(1/f).toFixed(2)+' s</b> por ciclo · Amplitud (pico): <b>'+a+' V</b>. Cambiar la frecuencia sin tocar la amplitud es la idea detrás de la FM; cambiar la amplitud, la de la AM.';}
+function ohmSim(h){h.innerHTML='<div class="lab"><h3>🔌 Calculadora viva: voltaje, resistencia, corriente y potencia</h3><p>El laboratorio universal de circuitos: ajusta V y R y observa I y P al instante.</p><div class="controls"><label class="ctrl">Voltaje: <span id="sOVv">12 V</span><input type="range" id="sOV" min="0" max="48" value="12" oninput="sOhmUpd()"></label><label class="ctrl">Resistencia: <span id="sORv">12 Ω</span><input type="range" id="sOR" min="1" max="48" value="12" oninput="sOhmUpd()"></label></div><div class="meter"><i id="sOhmM" style="width:25%"></i></div><div class="result" id="sOhmR" style="margin-top:12px"></div></div>';sOhmUpd();}
+function sOhmUpd(){var v=+document.getElementById('sOV').value,r=+document.getElementById('sOR').value;document.getElementById('sOVv').textContent=v+' V';document.getElementById('sORv').textContent=r+' Ω';var I=v/r;document.getElementById('sOhmM').style.width=Math.min(100,I/4*100)+'%';document.getElementById('sOhmR').innerHTML='I = V ÷ R = <b>'+I.toFixed(2)+' A</b> · P = V × I = <b>'+(v*I).toFixed(1)+' W</b>. Si duplicas V con la misma R, la corriente se duplica; si duplicas R, la corriente cae a la mitad.';}
+function junctionSim(h){h.innerHTML='<div class="lab"><h3>🔬 Del átomo al dispositivo</h3><p>Elige el material y observa su comportamiento: es la misma escala de conducción del capítulo de teoría electrónica, aplicada a este tema.</p><div class="wire" id="sJWire"></div><div class="controls"><label class="ctrl">Material<select id="sJMat" onchange="sJUpd()"><option value="cobre">Conductor (metal)</option><option value="silicio">Semiconductor puro</option><option value="dopado">Semiconductor dopado</option><option value="plastico">Aislante</option></select></label><label class="ctrl">Voltaje: <span id="sJVv">9 V</span><input type="range" id="sJV" min="0" max="24" value="9" oninput="sJUpd()"></label></div><div class="result" id="sJR" style="margin-top:12px"></div></div>';
+ var box=document.getElementById('sJWire'),dots=[];for(var i=0;i<22;i++){var d=document.createElement('div');d.className='flowdot';d.style.top=(8+Math.random()*28)+'px';box.appendChild(d);dots.push({el:d,x:Math.random()*100});}
+ window._jF={cobre:.95,silicio:.2,dopado:.55,plastico:.005};
+ timers.push(setInterval(function(){var f=window._jF[document.getElementById('sJMat').value],v=+document.getElementById('sJV').value,sp=f*(v/24)*1.6;dots.forEach(function(d){d.x+=sp;if(d.x>100)d.x=0;d.el.style.left=d.x+'%';d.el.style.opacity=sp<.02?.15:1;});},40));sJUpd();}
+function sJUpd(){var m=document.getElementById('sJMat').value,v=+document.getElementById('sJV').value;document.getElementById('sJVv').textContent=v+' V';var txt={cobre:'<b>Conductor:</b> electrones libres abundantes; la corriente responde de inmediato.',silicio:'<b>Semiconductor puro:</b> pocos portadores libres; conduce poco… hasta que se dopa o se calienta.',dopado:'<b>Semiconductor dopado:</b> las impurezas controladas multiplican los portadores. Aquí nace el diodo y el transistor.',plastico:'<b>Aislante:</b> sin portadores libres, no hay corriente apreciable: protege, no conduce.'}[m];document.getElementById('sJR').innerHTML=txt+'<br>Corriente relativa con '+v+' V: <b>'+Math.round(window._jF[m]*(v/24)*100)+'%</b>.';}
+
+renderPath();updStats();
+</script>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+
+
+(function(){
+  var btn = document.getElementById('sidenavToggle');
+  var bar = document.getElementById('sidenav');
+  if(!btn || !bar) return;
+  btn.addEventListener('click', function(){
+    var open = bar.classList.toggle('sidenav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
+</script>
+</body>
+</html>

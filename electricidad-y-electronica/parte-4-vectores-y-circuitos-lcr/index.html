@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Electricidad · Parte 4 — Vectores y circuitos LCR | Serie 1-7, Mileaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f2f5f9;--navy:#0f1e33;--navy2:#162c47;--yellow:#ffd166;--yellow-d:#d99a00;--ink:#101c2c;--muted:#5b6b7f;--line:#dde4ec;--green:#059669;--red:#dc2626;--blue:#2563eb;--violet:#6d28d9;--card:#fff;--teal:#0e7490}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1626;--soft:#152238;--ink:#eef3f9;--muted:#9db0c5;--line:#24344c;--card:#122036}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+.accent{font-family:Lora,serif;font-style:italic;font-weight:600}
+.topbar{position:sticky;top:0;z-index:60;background:var(--card);border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Archivo;font-weight:900;font-size:17px;background:none;border:none;color:var(--ink);text-align:left;padding:6px 0}
+.logo span{color:var(--violet)}
+.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.xpbar{width:110px;height:10px;background:#dbe4ef;border-radius:999px;overflow:hidden}.xpbar i{display:block;height:100%;background:var(--yellow);width:0%}
+.view{display:none}.view.active{display:block}
+.hero{background:var(--navy);color:#fff;padding:34px 20px 30px}
+.wrap{max-width:1060px;margin:0 auto}
+.kicker{font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--yellow)}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:10px 0}
+.hero h1 .accent{color:var(--yellow)}
+.hero p{line-height:1.75;color:#d7e1ee;max-width:820px;font-size:16.5px}
+.hero p strong{color:#fff}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{border:1.5px solid #35507a;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;color:#e8eef7;background:#162c47}
+.progressbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:22px auto 0;max-width:1060px}
+.bigbar{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}.bigbar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--blue));width:0%}
+main{max-width:1060px;margin:0 auto;padding:22px 16px 40px}
+.small{color:var(--muted);font-size:14px;line-height:1.65}
+.search{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink);margin:8px 0 20px}
+.path{display:flex;flex-direction:column;gap:12px}
+.node{display:flex;gap:14px;align-items:stretch}
+.nodebtn{flex:0 0 58px;width:58px;height:58px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(16,28,44,.22);color:#fff;font-family:Archivo;font-weight:900;font-size:19px;align-self:center}
+.node.done .nodebtn{background:var(--green)!important}
+.nodecard{flex:1;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 17px;color:var(--ink)}
+.nodecard h3{font-size:19px;margin-bottom:4px}
+.nodecard p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.chip.xp{background:#fff6db;border-color:#f0d48a;color:#7a5200}
+.chip.done{background:#e6f7ef;border-color:#8fd8b6;color:#065f46}
+.badge{display:none;background:linear-gradient(135deg,#2b1055,#6d28d9);color:#fff;border-radius:20px;padding:26px;margin-top:26px;text-align:center}
+.badge.show{display:block}
+.badge h2{font-size:28px}
+.lessonhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.backbtn{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800;color:var(--ink)}
+.dots{display:flex;gap:7px;margin:14px 0 20px;flex-wrap:wrap}
+.dot{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;color:var(--muted)}
+.dot.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.step{display:none}.step.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px}
+.card h2{font-size:clamp(24px,4vw,34px);margin-bottom:12px}
+.card p{line-height:1.78;font-size:16px}
+.fig{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;margin:16px 0}
+.fig svg{max-width:100%;height:auto}
+.figcap{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.concept{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px}
+.concept b{display:block;margin-bottom:3px}
+.formula{background:#0f1e33;color:#fff;border-radius:14px;padding:16px 18px;font-family:Archivo;font-weight:800;font-size:clamp(17px,3.4vw,23px);text-align:center;margin:16px 0;line-height:1.5}
+.formula span{color:var(--yellow)}
+.fact{background:#fff8e1;border:2px solid #f0d48a;border-radius:16px;padding:18px;color:#4a3500}
+@media (prefers-color-scheme:dark){.fact{background:#2a2110;color:#ffe9a8;border-color:#6b5518}}
+.fact h3,.example h3{font-size:19px;margin-bottom:8px}
+.fact p,.example p{line-height:1.75;margin:0}
+.example{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.controw{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border-radius:13px;padding:11px 20px;font-weight:800;font-size:15.5px;border:2px solid transparent}
+.btn.yellow{background:var(--yellow);color:#231a00;border-color:var(--yellow-d)}
+.btn.light{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.navy{background:var(--navy);color:#fff}
+.sim{background:#0b1728;border-radius:18px;padding:18px;color:#e8eef7}
+.sim h3{color:#fff;font-size:21px;margin-bottom:4px}
+.sim .hint{color:#a9bdd4;font-size:14px;line-height:1.6}
+.ctl{margin:13px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:5px}
+.ctl label output{color:var(--yellow);font-family:Archivo}
+input[type=range]{width:100%;accent-color:var(--yellow);min-height:36px}
+canvas.lab{width:100%;background:#0f2238;border:1.5px solid #2b4767;border-radius:12px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}
+.ro{background:#132a45;border:1.5px solid #2b4767;border-radius:12px;padding:10px 12px}
+.ro b{display:block;font-family:Archivo;font-size:19px;color:#fff}
+.ro span{font-size:12.5px;color:#a9bdd4;font-weight:700}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.seg button{background:#132a45;color:#cfe0f2;border:2px solid #2b4767;border-radius:11px;padding:8px 15px;font-weight:800}
+.seg button.on{background:var(--yellow);color:#231a00;border-color:var(--yellow-d)}
+.phet{margin-top:16px;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:16px 18px;line-height:1.65}
+.phet a{color:var(--blue);font-weight:800}
+.q{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:13px;background:var(--card)}
+.q h4{margin:0 0 10px;font-size:16.5px;line-height:1.5}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;margin-bottom:8px;cursor:pointer;line-height:1.5;min-height:44px}
+.q label:has(input:checked){border-color:var(--violet);background:#f3efff}
+@media (prefers-color-scheme:dark){.q label:has(input:checked){background:#241a45}}
+.q.correct{border-color:var(--green)} .q.wrong{border-color:var(--red)}
+.expl{display:none;line-height:1.65;font-size:14.5px;border-radius:11px;padding:11px 13px;margin-top:6px}
+.q.correct .expl{display:block;background:#e9f9f1;color:#065f46}
+.q.wrong .expl{display:block;background:#fdecec;color:#7f1d1d}
+@media (prefers-color-scheme:dark){.q.correct .expl{background:#0d2b1e;color:#8ff0c2}.q.wrong .expl{background:#331416;color:#ffb4b4}}
+.score{display:none;border-radius:18px;padding:22px;text-align:center;margin-top:16px}
+.toast{display:none;background:#fff6db;border:2px solid #f0d48a;color:#6b4e00;border-radius:13px;padding:11px 15px;font-weight:800;margin:14px 0}
+footer{border-top:2px solid var(--line);padding:24px 16px 34px;max-width:1060px;margin:0 auto}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.footnav a{display:inline-block;padding:11px 16px;border:2px solid var(--line);border-radius:12px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--card)}
+</style>
+<style>
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+
+/* ===== Menú lateral izquierdo (sección Electricidad y Electrónica) ===== */
+.sidenav{position:fixed;top:57px;left:0;bottom:0;width:232px;z-index:1020;overflow-y:auto;
+  background:rgba(255,255,255,.97);border-right:1px solid rgba(0,0,0,.1);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.45;color:#111;
+  padding:14px 0 20px;transform:translateX(-105%);transition:transform .22s ease}
+@media (prefers-color-scheme: dark){.sidenav{background:rgba(24,24,25,.97);color:#e8e8e8;border-right-color:#424246}}
+.sidenav *{box-sizing:border-box}
+.sidenav h3{margin:16px 18px 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8e;font-weight:700}
+.sidenav h3:first-child{margin-top:2px}
+.sidenav a{display:block;padding:.32rem 18px;color:inherit;text-decoration:none}
+.sidenav a:hover{color:#b509ac;text-decoration:none}
+@media (prefers-color-scheme: dark){.sidenav a:hover{color:#2698ba}}
+.sidenav a.sidenav-current{font-weight:700;color:#b509ac;border-left:3px solid #b509ac;padding-left:15px}
+@media (prefers-color-scheme: dark){.sidenav a.sidenav-current{color:#2698ba;border-left-color:#2698ba}}
+.sidenav-course{background:rgba(181,9,172,.06);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:8px 0 10px;margin-top:10px}
+@media (prefers-color-scheme: dark){.sidenav-course{background:rgba(38,152,186,.10);border-color:#424246}}
+.sidenav-toggle{display:none;position:fixed;left:12px;bottom:84px;z-index:1021;background:#14212b;color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1rem;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:1200px){
+  .sidenav{transform:none}
+  body{padding-left:232px}
+}
+@media (max-width:1199.98px){
+  .sidenav.sidenav-open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.25)}
+  .sidenav-toggle{display:block}
+}
+
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item" href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a>
+            <a class="sitenav-item" href="/guias-eubl/">guías EUBL 2027</a>
+            <a class="sitenav-item sitenav-current" href="/electricidad-y-electronica/">electricidad y electrónica</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
+  <div class="sidenav-course">
+    <h3>Electricidad y Electrónica</h3>
+    <a href="/electricidad-y-electronica/">Portal — inicio del curso</a>
+    <a href="/electricidad-y-electronica/parte-1-fundamentos/">Parte 1 · Fundamentos</a>
+    <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/">Parte 2 · El circuito eléctrico</a>
+    <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
+    <a href="/electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr/" class="sidenav-current" aria-current="page">Parte 4 · Vectores y circuitos LCR</a>
+    <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
+    <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/">Parte 6 · Fuentes de energía</a>
+    <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+  </div>
+  <h3>Sitio</h3>
+    <a href="/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/projects/">projects</a>
+    <a href="/repositories/">repositories</a>
+    <a href="/news/">news</a>
+  <h3>Académico</h3>
+    <a href="/publications/">publications</a>
+    <a href="/teaching/">teaching</a>
+    <a href="/people/">people</a>
+    <a href="/cv/">CV</a>
+  <h3>My academy</h3>
+    <a href="/omicademy/inicio/">Omicademy — inicio</a>
+    <a href="/omicademy/connect/">Omicademy Connect</a>
+    <a href="/omicademy/research/">Omicademy Research</a>
+    <a href="/omicademy/edu/">Omicademy Edu</a>
+    <a href="/omicademy/omicademip/">OmicadeMIP</a>
+    <a href="/omicademy/stem/">Omicademy STEM</a>
+    <a href="/omicademy/sociolex/">Omicademy SocioLex</a>
+    <a href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+    <a href="/omicademy/campus/">Campus Omicademy</a>
+  <h3>Más</h3>
+    <a href="/english/">english</a>
+    <a href="/faqs/">faqs</a>
+    <a href="/media/">media</a>
+    <a href="/social/">social</a>
+    <a href="/consultas/">consultas</a>
+    <a href="/eventos/">eventos</a>
+    <a href="/cursos/">cursos</a>
+    <a href="/recomendaciones/">recomendaciones</a>
+    <a href="/guias-eubl/">guías EUBL 2027</a>
+</aside>
+<button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+<header class="topbar">
+  <button class="logo" onclick="goHome()">⚡ Electricidad <span>· Serie 1-7</span></button>
+  <div class="stats">
+    <div class="stat">⭐ <b id="xpTotal">0 XP</b></div>
+    <div class="stat">Nivel <b id="xpLevel">1</b></div>
+    <div class="stat"><span class="xpbar"><i id="xpBar"></i></span> <span id="xpNext">0 / 100</span></div>
+    <div class="stat">✓ <b id="doneCount">0</b>&nbsp;capítulos</div>
+  </div>
+</header>
+
+<div id="view-home" class="view active">
+  <section class="hero"><div class="wrap">
+    <div class="kicker">Electricidad · Serie 1-7 de Harry Mileaf · Editorial Limusa</div>
+    <h1>Parte 4 — Vectores y <span class="accent">circuitos LCR</span></h1>
+    <p>En la Parte 3 la corriente alterna dejó de ser un número y se volvió una <strong>onda que gira</strong>. Aquí aprendes el idioma para dominarla: los <strong>vectores (fasores)</strong>. Con ellos sumas lo que no se puede sumar directo — resistencia con reactancia — y entiendes los circuitos <strong>RL, RC y LCR</strong> en serie y en paralelo, el fenómeno de la <strong>resonancia</strong>, los <strong>circuitos sintonizados</strong> que eligen una estación de radio, los <strong>filtros</strong> que dejan pasar unas frecuencias y bloquean otras, los <strong>vectores de los transformadores</strong> y el <strong>acoplamiento de impedancia</strong> para transferir la máxima potencia.</p>
+    <p>Formato Brilliant: contenido amplio, ilustración en cada capítulo, dato curioso, ejemplo real, un laboratorio de fasores que mueves tú y — solo al final de cada capítulo — el <strong>repaso conjunto</strong>. Cada paso suma <strong>XP</strong>; al completar los 22 capítulos desbloqueas la insignia <strong>«Maestro de Fasores y Resonancia»</strong>.</p>
+    <div class="pillrow"><span class="pill">📘 22 capítulos · índice exacto de Mileaf</span><span class="pill">🧭 Laboratorio de fasores en vivo</span><span class="pill">🎛️ Resonancia y filtros manipulables</span><span class="pill">🔗 Simulaciones PhET · U. de Colorado Boulder</span></div>
+  </div></section>
+  <main>
+    <div class="progressbox" style="margin-top:0">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="font-size:21px">Tu avance en la Parte 4</h2><b id="bookProgressNum">0 / 22 capítulos</b></div>
+      <div class="bigbar" style="margin-top:12px"><i id="bookProgressBar"></i></div>
+      <p class="small" style="margin-bottom:0">Cómo funciona cada capítulo: <strong>1 · Aprende</strong> (contenido amplio + ilustración) → <strong>2 · Dato curioso y ejemplo real</strong> → <strong>3 · Experimenta</strong> (laboratorio manipulable + PhET) → <strong>4 · Repaso final conjunto</strong>: respondes todo de una vez y solo al entregarlo ves tu resultado completo, como la revisión al cierre en Brilliant. Avanzar de paso suma +10 XP; cada acierto del repaso, +10 XP. Un capítulo se completa con 75 % o más. El XP vive en esta sesión y se reinicia al recargar; el guardado permanente llegará en la versión de tu página web.</p>
+    </div>
+    <input class="search" id="searchBox" type="search" placeholder="Buscar capítulo… (ej. resonancia, filtro, transformador)" oninput="renderPath()"/>
+    <div class="path" id="path"></div>
+    <div class="badge" id="badgeBox"><div style="font-size:52px">🏅</div><h2>Insignia desbloqueada: Maestro de Fasores y Resonancia</h2><p style="line-height:1.7;max-width:640px;margin:10px auto 0;color:#ddd0ff">Completaste los 22 capítulos de la Parte 4: vectores, circuitos RL, RC y LCR, resonancia en serie y en paralelo, sintonía, filtros, transformadores y acoplamiento de impedancia. Ya piensas en fasores.</p></div>
+  </main>
+</div>
+
+<div id="view-lesson" class="view">
+  <main>
+    <div class="lessonhead">
+      <button class="backbtn" onclick="goHome()">← Ruta de la Parte 4</button>
+      <div class="stat">⭐ <b id="lessonXP">+0 XP</b> en este capítulo</div>
+    </div>
+    <div class="kicker" id="lessonKicker" style="color:var(--violet)"></div>
+    <h1 id="lessonTitle" style="font-size:clamp(28px,5vw,42px);margin:6px 0 2px"></h1>
+    <p class="small" id="lessonSub" style="font-size:15.5px"></p>
+    <div class="dots" id="stepDots"></div>
+    <div class="toast" id="xpToast"></div>
+
+    <section class="step" id="step-0"><div class="card">
+      <h2 id="learnTitle"></h2>
+      <div class="fig"><div id="learnFig"></div><div class="figcap" id="learnFigCap"></div></div>
+      <div id="learnBody"></div>
+      <div class="formula" id="learnFormula"></div>
+      <div class="concepts" id="learnConcepts"></div>
+      <div class="controw"><button class="btn yellow" onclick="nextStep(1)">Continuar · +10 XP →</button></div>
+    </div></section>
+
+    <section class="step" id="step-1"><div class="card">
+      <h2>Dato curioso y ejemplo real</h2>
+      <div class="fact"><h3>💡 Dato curioso</h3><p id="factText"></p></div>
+      <div class="example"><h3>🌍 En el mundo real</h3><p id="exampleText"></p></div>
+      <div class="controw"><button class="btn light" onclick="showStep(0)">← Volver</button><button class="btn yellow" onclick="nextStep(2)">A experimentar · +10 XP →</button></div>
+    </div></section>
+
+    <section class="step" id="step-2"><div class="card">
+      <h2>Laboratorio: muévelo tú</h2>
+      <p class="small" style="font-size:15px">Predice primero qué debería pasar y luego mueve los controles. El diagrama de fasores y las lecturas se recalculan en vivo con las fórmulas del capítulo.</p>
+      <div id="simHost"></div>
+      <div class="phet" id="phetHost"></div>
+      <div class="controw"><button class="btn light" onclick="showStep(1)">← Volver</button><button class="btn yellow" onclick="nextStep(3)">Ir al repaso final · +10 XP →</button></div>
+    </div></section>
+
+    <section class="step" id="step-3"><div class="card">
+      <h2>🏁 Repaso final del capítulo — todo junto</h2>
+      <p style="line-height:1.7">Responde <strong>todo el cuestionario junto</strong>, como una sola entrega. No verás aciertos ni errores mientras respondes: la revisión completa — puntaje, explicación de cada respuesta y tus XP — aparece únicamente al entregar, al final del capítulo, como en Brilliant.</p>
+      <div id="reviewHost"></div>
+      <div class="score" id="scoreBox"></div>
+      <div class="controw"><button class="btn light" onclick="showStep(2)">← Volver al laboratorio</button><button class="btn navy" id="submitReviewBtn" onclick="submitReview()">Entregar repaso completo</button><button class="btn yellow" id="nextChapterBtn" onclick="nextChapter()">Siguiente capítulo →</button></div>
+    </div></section>
+  </main>
+</div>
+
+<footer>
+  <h2 style="font-size:20px">Serie completa · Electricidad (Mileaf, Limusa)</h2>
+  <p class="small">Este es el espacio de la <strong>Parte 4</strong>. Las demás partes viven en sus propios espacios, vinculados desde el portal «Aprende Electricidad y Electrónica 100% desde tu casa, de manera interactiva». Al terminar los 7 espacios de Electricidad siguen las 7 partes de Electrónica, y ya aprobados se publican en danielsanchezandrade.me.</p>
+  <div class="footnav">
+    <a href="#" onclick="goHome();return false;">Parte 4 · Vectores y circuitos LCR (estás aquí)</a>
+    <a href="#" onclick="alertNav();return false;">Parte 3 · Corriente alterna</a>
+    <a href="#" onclick="alertNav();return false;">Parte 5 · Equipo de prueba y medición</a>
+    <a href="#" onclick="alertNav();return false;">Portal · Aprende Electricidad y Electrónica</a>
+  </div>
+  <p class="small" style="margin-top:16px">Contenido basado en el índice de <em>Electricidad, Serie 1-7</em>, de Harry Mileaf (Editorial Limusa, 1979). Simulaciones externas: PhET Interactive Simulations, Universidad de Colorado Boulder.</p>
+</footer>
+<script>
+function alertNav(){var t=document.getElementById('xpToast');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+<script>
+/* ============ FIGURAS SVG por tipo ============ */
+function figSVG(kind){
+ var c1='#6d28d9',c2='#2563eb',cy='#d99a00',cg='#059669',cr='#dc2626',ink='#5b6b7f';
+ function circ(elems){return '<svg viewBox="0 0 520 190" role="img" aria-label="Diagrama del circuito"><rect x="60" y="25" width="400" height="140" rx="8" fill="none" stroke="'+ink+'" stroke-width="3"/><circle cx="60" cy="95" r="17" fill="none" stroke="'+c2+'" stroke-width="3"/><path d="M43 95h7M77 88v14" stroke="'+c2+'" stroke-width="3"/>'+elems+'<text x="52" y="185" font-size="13" fill="'+ink+'" font-weight="700">Fuente de c.a.</text></svg>';}
+ var R='<rect x="215" y="12" width="90" height="26" fill="#fde68a" stroke="'+cy+'" stroke-width="2.5"/><text x="238" y="60" font-size="14" font-weight="800" fill="'+cy+'">R</text>';
+ var L='<path d="M215 25 q11-22 22 0 q11-22 22 0 q11-22 22 0 q11-22 22 0" fill="none" stroke="'+c1+'" stroke-width="3.5"/><text x="248" y="60" font-size="14" font-weight="800" fill="'+c1+'">L</text>';
+ var C='<path d="M252 8v34M268 8v34" stroke="'+cg+'" stroke-width="4"/><text x="250" y="66" font-size="14" font-weight="800" fill="'+cg+'">C</text>';
+ var phasor=function(a1,a2,lab){return '<svg viewBox="0 0 520 240" role="img" aria-label="Diagrama de fasores"><line x1="60" y1="200" x2="490" y2="200" stroke="'+ink+'" stroke-width="2"/><line x1="90" y1="215" x2="90" y2="25" stroke="'+ink+'" stroke-width="2"/><line x1="90" y1="200" x2="330" y2="200" stroke="'+c2+'" stroke-width="5" marker-end="url(#ah)"/><line x1="330" y1="200" x2="330" y2="'+(200-a1)+'" stroke="'+c1+'" stroke-width="5"/><line x1="90" y1="200" x2="330" y2="'+(200-a1)+'" stroke="'+cr+'" stroke-width="4" stroke-dasharray="7 5"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="'+c2+'"/></marker></defs><text x="200" y="222" font-size="14" font-weight="800" fill="'+c2+'">Componente en fase (R · I)</text><text x="340" y="'+(195-a1)+'" font-size="14" font-weight="800" fill="'+c1+'">'+a2+'</text><text x="150" y="'+(185-a1/2)+'" font-size="14" font-weight="800" fill="'+cr+'">'+lab+'</text></svg>';};
+ switch(kind){
+  case 'vector': return '<svg viewBox="0 0 520 240" role="img" aria-label="Suma de vectores"><line x1="40" y1="205" x2="495" y2="205" stroke="'+ink+'" stroke-width="2"/><line x1="70" y1="220" x2="70" y2="20" stroke="'+ink+'" stroke-width="2"/><line x1="70" y1="205" x2="300" y2="205" stroke="'+c2+'" stroke-width="5"/><line x1="300" y1="205" x2="300" y2="95" stroke="'+c1+'" stroke-width="5"/><line x1="70" y1="205" x2="300" y2="95" stroke="'+cr+'" stroke-width="4" stroke-dasharray="7 5"/><path d="M130 205 A60 60 0 0 0 122 168" fill="none" stroke="'+cy+'" stroke-width="3"/><text x="138" y="192" font-size="15" font-weight="800" fill="'+cy+'">θ</text><text x="165" y="228" font-size="14" font-weight="800" fill="'+c2+'">a = 4 (eje x)</text><text x="310" y="150" font-size="14" font-weight="800" fill="'+c1+'">b = 3</text><text x="130" y="120" font-size="15" font-weight="800" fill="'+cr+'">Resultante = 5</text><text x="330" y="60" font-size="13.5" fill="'+ink+'">3-4-5: el triángulo de Pitágoras</text><text x="330" y="80" font-size="13.5" fill="'+ink+'">que usarás en todo este curso.</text></svg>';
+  case 'rl': return circ(L);
+  case 'rls': return phasor(110,'V_L adelanta 90°','V total');
+  case 'rlp': return '<svg viewBox="0 0 520 210" role="img" aria-label="RL en paralelo"><rect x="70" y="30" width="380" height="130" fill="none" stroke="'+ink+'" stroke-width="3"/><line x1="240" y1="30" x2="240" y2="160" stroke="'+ink+'" stroke-width="3"/><rect x="195" y="80" width="90" height="26" fill="#fde68a" stroke="'+cy+'" stroke-width="2.5"/><path d="M330 95 q11-22 22 0 q11-22 22 0 q11-22 22 0" fill="none" stroke="'+c1+'" stroke-width="3.5" transform="translate(-18,0)"/><text x="222" y="128" font-size="14" font-weight="800" fill="'+cy+'">Rama R</text><text x="330" y="128" font-size="14" font-weight="800" fill="'+c1+'">Rama L</text><text x="80" y="195" font-size="13.5" fill="'+ink+'">Mismo voltaje en ambas ramas; las corrientes se suman como fasores.</text></svg>';
+  case 'rc': return circ(C);
+  case 'rcs': return phasor(110,'V_C atrasa 90°','V total');
+  case 'rcp': return '<svg viewBox="0 0 520 210" role="img" aria-label="RC en paralelo"><rect x="70" y="30" width="380" height="130" fill="none" stroke="'+ink+'" stroke-width="3"/><line x1="240" y1="30" x2="240" y2="160" stroke="'+ink+'" stroke-width="3"/><rect x="195" y="80" width="90" height="26" fill="#fde68a" stroke="'+cy+'" stroke-width="2.5"/><path d="M345 78v34M361 78v34" stroke="'+cg+'" stroke-width="4"/><text x="222" y="128" font-size="14" font-weight="800" fill="'+cy+'">Rama R</text><text x="330" y="128" font-size="14" font-weight="800" fill="'+cg+'">Rama C</text><text x="80" y="195" font-size="13.5" fill="'+ink+'">La corriente del capacitor adelanta 90° al voltaje común.</text></svg>';
+  case 'lc': return circ(L+C);
+  case 'lcr': return circ(R+L+C);
+  case 'res': return '<svg viewBox="0 0 520 230" role="img" aria-label="Curva de resonancia"><line x1="55" y1="195" x2="495" y2="195" stroke="'+ink+'" stroke-width="2"/><line x1="70" y1="210" x2="70" y2="20" stroke="'+ink+'" stroke-width="2"/><path d="M80 192 Q230 190 262 45 Q275 15 288 45 Q320 190 470 192" fill="none" stroke="'+cr+'" stroke-width="4"/><line x1="275" y1="45" x2="275" y2="195" stroke="'+cy+'" stroke-width="2.5" stroke-dasharray="6 5"/><text x="248" y="212" font-size="14" font-weight="800" fill="'+cy+'">f₀ resonancia</text><text x="300" y="60" font-size="14" font-weight="800" fill="'+cr+'">I máxima</text><text x="90" y="40" font-size="13.5" fill="'+ink+'">Corriente contra frecuencia:</text><text x="90" y="60" font-size="13.5" fill="'+ink+'">un solo pico, en f₀.</text></svg>';
+  case 'tank': return '<svg viewBox="0 0 520 210" role="img" aria-label="Circuito tanque LC paralelo"><circle cx="180" cy="100" r="62" fill="none" stroke="'+c1+'" stroke-width="3.5"/><path d="M180 38 v-14 M118 100 h-20" stroke="'+ink+'" stroke-width="3"/><path d="M300 60 q14-26 28 0 q14-26 28 0 q14-26 28 0" fill="none" stroke="'+c1+'" stroke-width="3.5"/><path d="M415 42v40M431 42v40" stroke="'+cg+'" stroke-width="4"/><path d="M300 60 h-40 M260 140 h170" stroke="'+ink+'" stroke-width="3" fill="none"/><path d="M300 60 v80 M430 82 v58" stroke="'+ink+'" stroke-width="3"/><text x="130" y="185" font-size="13.5" fill="'+ink+'">La energía oscila entre L y C,</text><text x="330" y="185" font-size="13.5" fill="'+ink+'">como un péndulo eléctrico.</text></svg>';
+  case 'filter': return '<svg viewBox="0 0 520 220" role="img" aria-label="Respuesta de filtros"><line x1="50" y1="180" x2="250" y2="180" stroke="'+ink+'" stroke-width="2"/><path d="M60 60 H170 Q215 62 228 175" fill="none" stroke="'+cg+'" stroke-width="4"/><text x="70" y="45" font-size="14" font-weight="800" fill="'+cg+'">Pasa bajas</text><line x1="290" y1="180" x2="490" y2="180" stroke="'+ink+'" stroke-width="2"/><path d="M300 175 Q315 70 345 62 H480" fill="none" stroke="'+c2+'" stroke-width="4"/><text x="330" y="45" font-size="14" font-weight="800" fill="'+c2+'">Pasa altas</text><text x="60" y="205" font-size="13" fill="'+ink+'">frecuencia →</text><text x="330" y="205" font-size="13" fill="'+ink+'">frecuencia →</text></svg>';
+  case 'trans': return '<svg viewBox="0 0 520 200" role="img" aria-label="Transformador"><rect x="235" y="30" width="14" height="140" fill="#cbd5e1"/><rect x="271" y="30" width="14" height="140" fill="#cbd5e1"/><path d="M205 55 q30-18 30 0 q-30 18-30 0 M205 95 q30-18 30 0 q-30 18-30 0 M205 135 q30-18 30 0 q-30 18-30 0" fill="none" stroke="'+c1+'" stroke-width="3.5"/><path d="M285 65 q30-18 30 0 q-30 18-30 0 M285 115 q30-18 30 0 q-30 18-30 0" fill="none" stroke="'+c2+'" stroke-width="3.5"/><text x="150" y="190" font-size="13.5" font-weight="800" fill="'+c1+'">Primario N₁</text><text x="300" y="190" font-size="13.5" font-weight="800" fill="'+c2+'">Secundario N₂</text><text x="330" y="100" font-size="13.5" fill="'+ink+'">V₂/V₁ = N₂/N₁</text></svg>';
+  case 'match': return '<svg viewBox="0 0 520 220" role="img" aria-label="Máxima transferencia de potencia"><line x1="55" y1="185" x2="495" y2="185" stroke="'+ink+'" stroke-width="2"/><line x1="70" y1="200" x2="70" y2="20" stroke="'+ink+'" stroke-width="2"/><path d="M75 182 Q240 178 268 55 Q282 25 296 55 Q330 178 480 182" fill="none" stroke="'+cy+'" stroke-width="4"/><line x1="282" y1="55" x2="282" y2="185" stroke="'+cr+'" stroke-width="2.5" stroke-dasharray="6 5"/><text x="230" y="207" font-size="14" font-weight="800" fill="'+cr+'">R carga = R fuente</text><text x="310" y="70" font-size="14" font-weight="800" fill="'+cy+'">P máxima</text></svg>';
+  default: return phasor(90,'Reactancia','Resultante');
+ }
+}
+
+/* ============ DATOS: 22 capítulos exactos del índice ============ */
+var PHET_AC=['https://phet.colorado.edu/es/simulations/circuit-construction-kit-ac','Kit de Construcción de Circuitos: CA (PhET)'];
+var PHET_ACL=['https://phet.colorado.edu/es/simulations/circuit-construction-kit-ac-virtual-lab','Kit de Construcción de Circuitos: CA — Laboratorio virtual (PhET)'];
+var CH=[
+{t:'Vectores',d:'El idioma de la c.a.: magnitudes con dirección. Forma rectangular y polar, y suma de fasores.',fig:'vector',figcap:'Un vector tiene magnitud y ángulo. Dos efectos a 90° no se suman como números: se suman como lados de un triángulo.',color:'#6d28d9',sim:'vector',phet:PHET_AC,
+ body:['<p>En corriente continua bastaba un número: 12 V, 3 A. En corriente alterna eso ya no alcanza, porque dos voltajes senoidales del <strong>mismo valor</strong> pueden reforzarse, cancelarse o quedar a medias según el <strong>instante</strong> en que cada uno alcanza su pico. La herramienta que captura magnitud <em>y</em> momento es el <strong>vector</strong>, y cuando representa una senoidal girando se llama <strong>fasor</strong>.</p>','<p>Todo vector se describe de dos maneras equivalentes. En <strong>forma rectangular</strong> se dan sus componentes: la horizontal (eje real, en fase) y la vertical (eje imaginario, a 90°), escritas como <strong>a + jb</strong>. En <strong>forma polar</strong> se dan su longitud y su ángulo: <strong>M ∠ θ</strong>. Pasar de una a otra es Pitágoras y trigonometría: M = √(a² + b²) y θ = arctan(b/a).</p>','<p>La regla de oro de este curso entero: <strong>solo se suman directamente vectores que apuntan en la misma dirección</strong>. Voltaje en una resistencia (en fase con la corriente) y voltaje en una bobina (a 90°) jamás se suman como 30 + 40 = 70; se suman como catetos: √(30² + 40²) = 50. Cada capítulo de esta parte es, en el fondo, esa misma idea aplicada a un circuito distinto.</p>'],
+ formula:'M = √(a² + b²) &nbsp;·&nbsp; θ = arctan(b / a) &nbsp;·&nbsp; <span>3 + j4 = 5 ∠ 36.9°</span>',
+ concepts:[['Magnitud y ángulo','Un fasor congela una senoidal en un instante: su largo es el valor y su ángulo, el desfase.'],['Operador j','j gira un vector 90° contra las manecillas. j² = −1: dos giros de 90° invierten el sentido.'],['En fase = eje real','Todo lo resistivo vive sobre el eje horizontal: no adelanta ni atrasa.'],['A 90° = eje j','Inductores adelantan (+j) y capacitores atrasan (−j) respecto a la resistencia.']],
+ fact:'El 3-4-5 no es casualidad escolar: es el triángulo egipcio. Los agrimensores del Nilo tensaban una cuerda con 12 nudos en tramos 3-4-5 para trazar ángulos rectos perfectos tras cada crecida del río.',
+ example:'Un taller recibe dos voltajes parciales: 30 V en fase con la corriente y 40 V a 90°. El voltaje total no es 70 V sino 50 V (3-4-5 escalado), con un ángulo de 53.1°. Medir 50 V donde se esperaban 70 es la primera sorpresa de todo técnico que pasa de c.c. a c.a.',
+ quiz:[['Un vector 3 + j4 tiene magnitud…',['7','5','12'],1,'√(3²+4²) = √25 = 5.'],['La forma polar de un vector da…',['Sus componentes x e y','Su magnitud y su ángulo','Solo su magnitud'],1,'Polar = M ∠ θ: largo y dirección.'],['Dos voltajes de 30 V y 40 V desfasados 90° suman…',['70 V','50 V','10 V'],1,'Son catetos: √(30²+40²) = 50 V.'],['El operador j representa un giro de…',['45°','180°','90°'],2,'Multiplicar por j rota el fasor 90°.']]},
+{t:'Circuitos RL',d:'Resistencia + inductancia: qué es la reactancia inductiva X_L y por qué la corriente atrasa.',fig:'rl',figcap:'La bobina se opone a los cambios de corriente: su oposición crece con la frecuencia y con la inductancia.',color:'#7c3aed',sim:'rl',phet:PHET_AC,
+ body:['<p>Un circuito <strong>RL</strong> combina el elemento que disipa energía (la resistencia R) con el que la almacena en un campo magnético (la inductancia L). Al aplicarle c.a., la bobina genera una <strong>fuerza contraelectromotriz</strong> que se opone a cada cambio de la corriente: es la inercia eléctrica.</p>','<p>Esa oposición se mide en ohmios y se llama <strong>reactancia inductiva</strong>: X<sub>L</sub> = 2πfL. Fíjate en sus dos dependencias: si la frecuencia se duplica, X<sub>L</sub> se duplica (los cambios son más rápidos y la bobina «empuja» más fuerte); si L crece, también. En c.c. pura (f = 0), X<sub>L</sub> = 0: para la continua, una bobina ideal es solo un alambre.</p>','<p>La consecuencia fasorial clave: en una inductancia pura, la <strong>corriente atrasa 90° al voltaje</strong>. La nemotecnia clásica lo resume en «ELI»: en un circuito inductivo (L), la fem E llega antes que la corriente I. Ese atraso de un cuarto de ciclo gobernará todos los cálculos RL de los próximos capítulos.</p>'],
+ formula:'X<sub>L</sub> = 2πfL &nbsp;·&nbsp; <span>en L pura: I atrasa 90° a V</span>',
+ concepts:[['Reactancia ≠ resistencia','La reactancia se mide en Ω pero no disipa calor: almacena y devuelve energía.'],['X_L crece con f','A mayor frecuencia, mayor oposición de la bobina. En f = 0, X_L = 0.'],['ELI','En el inductor (L), E va primero, I después: la corriente atrasa.'],['Factor de calidad Q','Q = X_L / R mide qué tan «pura» es una bobina real frente a su resistencia de alambre.']],
+ fact:'Una bobina real nunca es pura: el alambre tiene resistencia. Por eso los inductores se especifican con su factor Q; un Q alto significa una bobina que se comporta casi como la ideal de los diagramas.',
+ example:'El balastro de una lámpara fluorescente clásica es un circuito RL en acción: una bobina en serie limita la corriente del tubo aprovechando su reactancia — sin disipar casi calor, como sí lo haría una resistencia equivalente.',
+ quiz:[['La reactancia inductiva se calcula como…',['X_L = 1/(2πfL)','X_L = 2πfL','X_L = L / f'],1,'X_L = 2πfL, en ohmios.'],['Si la frecuencia se duplica, X_L…',['Se reduce a la mitad','No cambia','Se duplica'],2,'X_L es directamente proporcional a f.'],['En una inductancia pura, la corriente respecto al voltaje…',['Adelanta 90°','Atrasa 90°','Está en fase'],1,'ELI: en L, la corriente llega después.'],['Para c.c. (f = 0), la reactancia de una bobina ideal vale…',['Infinito','Cero','2πL'],1,'Sin cambios no hay oposición: X_L = 0.']]},
+{t:'Serie RL',d:'R y L en serie: impedancia Z, triángulo de voltajes y ángulo de fase.',fig:'rls',figcap:'En serie hay una sola corriente: V_R queda en fase con ella y V_L la adelanta 90°. La suma es fasorial.',color:'#2563eb',sim:'rls',phet:PHET_AC,
+ body:['<p>En un circuito <strong>RL en serie</strong> la misma corriente atraviesa R y L, así que la corriente es la referencia común del diagrama. El voltaje en la resistencia, V<sub>R</sub> = I·R, queda <strong>en fase</strong> con esa corriente; el voltaje en la bobina, V<sub>L</sub> = I·X<sub>L</sub>, la <strong>adelanta 90°</strong>.</p>','<p>El voltaje total es la suma fasorial de ambos: V = √(V<sub>R</sub>² + V<sub>L</sub>²). Dividiendo entre la corriente común aparece el <strong>triángulo de impedancias</strong>: Z = √(R² + X<sub>L</sub>²), con ángulo φ = arctan(X<sub>L</sub>/R). La impedancia Z es la oposición total al paso de la c.a., en ohmios, y la ley de Ohm se generaliza: <strong>I = V / Z</strong>.</p>','<p>El ángulo φ dice cuánto atrasa la corriente total respecto al voltaje aplicado. Si R domina, φ es pequeño y el circuito se parece a uno resistivo; si X<sub>L</sub> domina, φ se acerca a 90° y casi toda la energía va y viene del campo magnético sin consumirse.</p>'],
+ formula:'Z = √(R² + X<sub>L</sub>²) &nbsp;·&nbsp; φ = arctan(X<sub>L</sub>/R) &nbsp;·&nbsp; <span>I = V / Z</span>',
+ concepts:[['Una sola corriente','En serie, I es la misma en R y en L: es el fasor de referencia.'],['Triángulo de voltajes','V_R y V_L son catetos a 90°; V total es la hipotenusa.'],['Triángulo de impedancias','El mismo triángulo dividido entre I: R, X_L y Z con el mismo ángulo φ.'],['φ entre 0° y 90°','Positivo (inductivo): la corriente total atrasa al voltaje.']],
+ fact:'Con R = 30 Ω y X_L = 40 Ω, Z = 50 Ω exactos: el triángulo 3-4-5 aparece disfrazado en miles de problemas y circuitos reales de esta parte del libro.',
+ example:'Un motor monofásico se modela como RL serie: su devanado aporta inductancia y su resistencia de cobre, R. Por eso un motor «consume» una corriente mayor que la que su potencia útil sugiere: parte de ella solo magnetiza, desfasada casi 90°.',
+ quiz:[['En serie RL, el fasor de referencia natural es…',['El voltaje total','La corriente, común a ambos elementos','V_L'],1,'Una sola corriente atraviesa todo: se toma como referencia.'],['Con R = 30 Ω y X_L = 40 Ω, Z vale…',['70 Ω','50 Ω','10 Ω'],1,'Z = √(30²+40²) = 50 Ω.'],['El ángulo φ en un RL serie indica que la corriente…',['Adelanta al voltaje','Atrasa al voltaje','Está en fase'],1,'Circuito inductivo: I atrasa entre 0° y 90°.'],['La ley de Ohm generalizada en c.a. es…',['I = V · Z','I = V / Z','I = Z / V'],1,'I = V/Z, con Z la impedancia total.']]},
+{t:'Paralelo RL',d:'R y L en ramas: mismo voltaje, corrientes que se suman como fasores.',fig:'rlp',figcap:'En paralelo manda el voltaje: es común a las dos ramas. La corriente de la bobina atrasa 90° a la de la resistencia.',color:'#0891b2',sim:'rlp',phet:PHET_ACL,
+ body:['<p>Al conectar R y L <strong>en paralelo</strong>, ambos reciben el <strong>mismo voltaje</strong>, que ahora es el fasor de referencia. La corriente de la rama resistiva, I<sub>R</sub> = V/R, está en fase con él; la de la rama inductiva, I<sub>L</sub> = V/X<sub>L</sub>, atrasa 90°.</p>','<p>La corriente total de la línea es la suma fasorial: I = √(I<sub>R</sub>² + I<sub>L</sub>²), y atrasa al voltaje un ángulo φ = arctan(I<sub>L</sub>/I<sub>R</sub>). La impedancia equivalente se obtiene como Z = V / I, y también por la fórmula de producto sobre suma fasorial: Z = (R · jX<sub>L</sub>) / (R + jX<sub>L</sub>).</p>','<p>Un detalle que sorprende: la impedancia equivalente en paralelo es <strong>menor que cualquiera de las dos ramas</strong> tomada sola en magnitud de corriente — la línea entrega la suma fasorial de ambas corrientes —, pero el ángulo hace que I total sea menor que la suma aritmética I<sub>R</sub> + I<sub>L</sub>. Sumar sin fasores, otra vez, daría un número equivocado.</p>'],
+ formula:'I = √(I<sub>R</sub>² + I<sub>L</sub>²) &nbsp;·&nbsp; <span>Z = V / I</span>',
+ concepts:[['Un solo voltaje','En paralelo, V es común: es el fasor de referencia.'],['Triángulo de corrientes','I_R en fase, I_L a −90°: I total es la hipotenusa.'],['Z equivalente','Z = V/I total; siempre sale del triángulo, no de sumar ohmios.'],['φ inductivo','La corriente de línea atrasa al voltaje: la rama L manda el signo.']],
+ fact:'Las cargas industriales son, en conjunto, un gran RL en paralelo: muchos motores en ramas. Por eso la red ve una corriente total atrasada — el famoso «bajo factor de potencia» que las compañías eléctricas penalizan.',
+ example:'En una planta, cada motor que arranca añade una rama inductiva en paralelo: el voltaje de la barra se mantiene, pero la corriente total crece y se atrasa más. El medidor de factor de potencia de la subestación está, en esencia, dibujando este triángulo de corrientes.',
+ quiz:[['En paralelo RL, el fasor de referencia es…',['La corriente total','El voltaje, común a las ramas','I_L'],1,'Ambas ramas comparten el mismo voltaje.'],['I_R = 3 A e I_L = 4 A: la corriente total es…',['7 A','5 A','1 A'],1,'Hipotenusa: √(3²+4²) = 5 A.'],['La corriente de la rama inductiva atrasa al voltaje…',['0°','45°','90°'],2,'En L pura, I atrasa 90° a V.'],['Al agregar ramas en paralelo, la corriente total de línea…',['Disminuye','Aumenta','Se vuelve cero'],1,'Cada rama suma su corriente (fasorialmente) a la total.']]},
+{t:'Comparación RL serie y paralelo',d:'El mismo R y la misma L, dos comportamientos: qué se conserva y qué cambia.',fig:'rls',figcap:'Serie y paralelo comparten fórmulas de triángulo, pero intercambian los papeles de V e I.',color:'#0e7490',sim:'rlcomp',phet:PHET_AC,
+ body:['<p>Este capítulo pone frente a frente las dos conexiones RL con los <strong>mismos componentes</strong> y la <strong>misma fuente</strong>, para fijar la diferencia que más se confunde. En <strong>serie</strong>: una sola corriente, los voltajes se reparten y se suman fasorialmente, y Z = √(R² + X<sub>L</sub>²) es <strong>mayor</strong> que R. En <strong>paralelo</strong>: un solo voltaje, las corrientes se reparten, y la corriente total es la hipotenusa de su triángulo.</p>','<p>La impedancia cuenta la historia completa: en serie, Z crece por encima de R porque la bobina «suma» oposición en cuadratura; en paralelo, Z equivalente es <strong>menor</strong> que la menor de las ramas en el sentido de que la fuente entrega más corriente que por cualquier rama sola. Mismo R, misma L: dos Z muy distintas.</p>','<p>También se intercambia el triángulo que conviene dibujar: en serie, el de <strong>voltajes</strong> (o impedancias); en paralelo, el de <strong>corrientes</strong> (o admitancias). Elegir mal el triángulo es el error número uno en los exámenes de esta unidad — y en el taller, al diagnosticar por qué un equipo «pide» más corriente de la esperada.</p>'],
+ formula:'Serie: triángulo de <span>V</span> · Paralelo: triángulo de <span>I</span> · Mismo φ, otro significado',
+ concepts:[['Serie: I común','Voltajes fasoriales; Z > R siempre.'],['Paralelo: V común','Corrientes fasoriales; I total > cada rama.'],['φ no cambia de signo','Ambos son inductivos: la corriente (total o única) atrasa.'],['La pregunta guía','¿Qué comparten los elementos: la corriente o el voltaje? Eso elige el método.']],
+ fact:'Un mismo motor se analiza en serie (su devanado: R del cobre + L del bobinado, uno tras otro) y la planta entera se analiza en paralelo (muchos motores sobre la misma barra). Los dos modelos conviven en el mismo sistema.',
+ example:'Si mides la impedancia de un relevador desconectado obtienes su RL serie. Al conectarlo a la barra junto a otros equipos, tu medición pasa a ser un problema de paralelo: la corriente que medirá la pinza amperimétrica es la hipotenusa, no la suma.',
+ quiz:[['En un RL serie, lo que es igual en R y en L es…',['El voltaje','La corriente','La potencia'],1,'Serie = un solo camino = una sola corriente.'],['En un RL paralelo, lo que es igual en R y en L es…',['El voltaje','La corriente','El ángulo de cada rama'],0,'Paralelo = mismos dos nodos = mismo voltaje.'],['La impedancia de un RL serie frente a R es…',['Menor','Igual','Mayor'],2,'Z = √(R²+X_L²) > R.'],['El triángulo natural del RL paralelo es el de…',['Voltajes','Corrientes','Potencias aparentes'],1,'V común → se suman las corrientes como fasores.']]},
+{t:'Circuitos RC',d:'Resistencia + capacitancia: reactancia capacitiva X_C y la corriente que adelanta.',fig:'rc',figcap:'El capacitor se opone a los cambios de voltaje: su reactancia baja cuando la frecuencia sube.',color:'#059669',sim:'rc',phet:PHET_AC,
+ body:['<p>El circuito <strong>RC</strong> combina la resistencia con el elemento que almacena energía en un campo eléctrico: el capacitor. Su oposición a la c.a. es la <strong>reactancia capacitiva</strong>, X<sub>C</sub> = 1 / (2πfC), también en ohmios, pero con el comportamiento opuesto al de la bobina.</p>','<p>Fíjate en la fórmula: X<sub>C</sub> es <strong>inversamente</strong> proporcional a la frecuencia y a la capacitancia. A frecuencia alta, el capacitor se carga y descarga tan rápido que apenas se opone: se acerca a un cortocircuito. A frecuencia cero (c.c.), X<sub>C</sub> es infinita: un capacitor cargado bloquea la continua por completo. Es el espejo exacto de la bobina.</p>','<p>Y el desfase también se espeja: en un capacitor puro, la <strong>corriente adelanta 90° al voltaje</strong> — la nemotecnia lo completa: «ICE»: en el capacitor (C), la corriente I va antes que la fem E. Primero fluye la corriente que carga las placas; el voltaje entre ellas aparece como consecuencia.</p>'],
+ formula:'X<sub>C</sub> = 1 / (2πfC) &nbsp;·&nbsp; <span>en C puro: I adelanta 90° a V</span>',
+ concepts:[['Espejo de la bobina','X_C baja cuando f sube; X_L subía. En c.c., X_C = ∞: bloquea.'],['ICE','En el Capacitor, I va primero, E después: la corriente adelanta.'],['Sin disipación ideal','El capacitor almacena y devuelve energía; no la convierte en calor.'],['Signo −j','La reactancia capacitiva se escribe −jX_C: apunta hacia abajo en el diagrama.']],
+ fact:'Un capacitor de 1 µF a 60 Hz tiene X_C ≈ 2 653 Ω, pero a 1 MHz su X_C cae a ≈ 0.16 Ω. El mismo componente es «pared» para la red eléctrica y «puerta abierta» para la radiofrecuencia.',
+ example:'El capacitor de arranque de un motor monofásico crea, junto con el devanado auxiliar, un desfase que imita una segunda fase para arrancar. Y el humilde «capacitor de acoplamiento» entre etapas de audio deja pasar la señal (c.a.) bloqueando la c.c. de polarización: pura X_C trabajando.',
+ quiz:[['La reactancia capacitiva se calcula como…',['X_C = 2πfC','X_C = 1/(2πfC)','X_C = C / f'],1,'X_C = 1/(2πfC), en ohmios.'],['Si la frecuencia se duplica, X_C…',['Se duplica','Se reduce a la mitad','No cambia'],1,'X_C es inversa a f.'],['En un capacitor puro, la corriente respecto al voltaje…',['Atrasa 90°','Adelanta 90°','Está en fase'],1,'ICE: en C, I va primero.'],['Para c.c. constante, un capacitor ideal se comporta como…',['Un corto','Un circuito abierto','Una resistencia'],1,'Cargado, bloquea la continua: X_C → ∞.']]},
+{t:'Serie RC',d:'R y C en serie: impedancia con ángulo negativo y voltaje que se adelanta en corriente.',fig:'rcs',figcap:'En serie RC, V_C atrasa 90° a la corriente de referencia; el ángulo total es negativo (capacitivo).',color:'#0d9488',sim:'rcs',phet:PHET_AC,
+ body:['<p>En el <strong>RC en serie</strong> vuelve a mandar la corriente común. V<sub>R</sub> = I·R queda en fase con ella, pero ahora V<sub>C</sub> = I·X<sub>C</sub> <strong>atrasa 90°</strong>: en el diagrama de fasores, el voltaje capacitivo apunta hacia abajo, en −j.</p>','<p>El triángulo de impedancias se dibuja hacia abajo: Z = √(R² + X<sub>C</sub>²) con ángulo φ = −arctan(X<sub>C</sub>/R), <strong>negativo</strong>. Ese signo es información, no adorno: declara que el circuito es capacitivo y que la corriente total <strong>adelanta</strong> al voltaje aplicado. I = V/Z sigue valiendo, con el ángulo incluido.</p>','<p>Si R domina, el circuito es casi resistivo; si X<sub>C</sub> domina (frecuencia baja o capacitor pequeño), φ se acerca a −90° y la corriente casi solo carga y descarga el capacitor, adelantada casi un cuarto de ciclo al voltaje.</p>'],
+ formula:'Z = √(R² + X<sub>C</sub>²) ∠ −φ &nbsp;·&nbsp; φ = arctan(X<sub>C</sub>/R) &nbsp;·&nbsp; <span>I adelanta a V</span>',
+ concepts:[['Corriente de referencia','En serie, I es común: V_R en fase, V_C a −90°.'],['Ángulo negativo','φ < 0 etiqueta al circuito como capacitivo.'],['Z, misma Pitágoras','La magnitud se calcula igual que en RL; cambia el signo del ángulo.'],['X_C manda a baja f','A frecuencias bajas el capacitor domina el triángulo.']],
+ fact:'Que la corriente «adelante» no viola la causalidad: el fasor compara senoidales eternas en estado estable. En el encendido real hay un transitorio breve antes de que el baile de 90° se establezca.',
+ example:'Las fuentes conmutadas y los dimmers «de adelanto» conviven con cargas RC serie equivalentes; y un cable largo con su capacitancia a tierra se modela, tramo a tramo, como pequeños RC serie y paralelo combinados.',
+ quiz:[['En serie RC, V_C respecto a la corriente…',['Adelanta 90°','Atrasa 90°','Está en fase'],1,'El voltaje del capacitor se construye con la carga que la corriente ya entregó: atrasa.'],['El ángulo de Z en un RC serie es…',['Positivo','Negativo','Siempre 90°'],1,'Capacitivo: φ negativo, I adelanta a V.'],['Con R = 40 Ω y X_C = 30 Ω, Z vale…',['70 Ω','50 Ω','10 Ω'],1,'√(40²+30²) = 50 Ω: otro 3-4-5.'],['Si X_C → 0 (f muy alta), el ángulo tiende a…',['−90°','0°','+90°'],1,'Sin reactancia, queda solo R: todo en fase.']]},
+{t:'Paralelo RC',d:'R y C en ramas: la corriente capacitiva adelanta y la total también.',fig:'rcp',figcap:'Voltaje común como referencia; I_C sube a +90° en el diagrama de corrientes.',color:'#16a34a',sim:'rcp',phet:PHET_ACL,
+ body:['<p>En el <strong>RC en paralelo</strong> el voltaje es el fasor común. La rama resistiva toma I<sub>R</sub> = V/R en fase; la rama capacitiva toma I<sub>C</sub> = V/X<sub>C</sub> <strong>adelantada 90°</strong>. En el diagrama, I<sub>C</sub> apunta hacia arriba.</p>','<p>La corriente total es la hipotenusa: I = √(I<sub>R</sub>² + I<sub>C</sub>²), adelantada al voltaje en φ = arctan(I<sub>C</sub>/I<sub>R</sub>). La impedancia equivalente, Z = V/I, queda con ángulo negativo: el circuito, visto desde la fuente, es capacitivo.</p>','<p>Este circuito es más importante de lo que parece: es el modelo de <strong>cualquier carga con un capacitor a la entrada</strong>, y la mitad del truco de la corrección del factor de potencia consiste en que un capacitor en paralelo aporta una I<sub>C</sub> que cancela fasorialmente la I<sub>L</sub> atrasada de los motores — la veremos en acción al llegar a resonancia en paralelo.</p>'],
+ formula:'I = √(I<sub>R</sub>² + I<sub>C</sub>²) &nbsp;·&nbsp; <span>I total adelanta a V</span>',
+ concepts:[['Voltaje de referencia','V común a las dos ramas.'],['I_C a +90°','La rama capacitiva adelanta: apunta hacia arriba.'],['Z con ángulo negativo','Visto desde la fuente, el conjunto es capacitivo.'],['Anticipo de resonancia','Una I_C puede cancelar una I_L: idea central del tanque LC.']],
+ fact:'Conectar un capacitor «en vacío» a la red no consume energía neta, pero sí hace circular corriente adelantada por los cables. Esa corriente «inútil» por sí sola se vuelve utilísima cuando cancela la corriente atrasada de los motores.',
+ example:'Los bancos de capacitores de una subestación industrial son RC/RL en paralelo a gran escala: su corriente adelantada compensa la atrasada de la planta y la compañía eléctrica deja de penalizar el factor de potencia.',
+ quiz:[['En paralelo RC, la corriente de la rama capacitiva…',['Atrasa 90°','Adelanta 90° al voltaje','Es cero'],1,'En C, I adelanta 90° a V.'],['I_R = 4 A e I_C = 3 A: la corriente total es…',['7 A','5 A','1 A'],1,'√(4²+3²) = 5 A, adelantada.'],['La corriente total de un RC paralelo respecto al voltaje…',['Atrasa','Adelanta','Está en fase'],1,'Domina el signo capacitivo: adelanta.'],['La impedancia equivalente se obtiene como…',['R + X_C','V dividido entre la I total fasorial','R × X_C'],1,'Z = V/I con I = hipotenusa del triángulo de corrientes.']]},
+{t:'Comparación RC serie y paralelo',d:'Mismo R y mismo C: serie reparte voltajes, paralelo reparte corrientes.',fig:'rcp',figcap:'El espejo RC del capítulo RL: cambia qué magnitud se conserva, no el signo capacitivo.',color:'#65a30d',sim:'rccomp',phet:PHET_AC,
+ body:['<p>La comparación RC repite la lección del RL con el signo cambiado. <strong>Serie:</strong> corriente común, voltajes fasoriales con V<sub>C</sub> hacia abajo, Z = √(R² + X<sub>C</sub>²) mayor que R. <strong>Paralelo:</strong> voltaje común, corrientes fasoriales con I<sub>C</sub> hacia arriba, e I total como hipotenusa.</p>','<p>En ambos casos el circuito es <strong>capacitivo</strong>: en serie, la corriente única adelanta al voltaje total; en paralelo, la corriente total adelanta al voltaje común. Lo que cambia es dónde «vive» el adelanto y qué triángulo conviene dibujar: voltajes en serie, corrientes en paralelo.</p>','<p>La frecuencia mueve los dos circuitos en direcciones opuestas en un sentido práctico: al bajar f, X<sub>C</sub> crece; en serie eso ahoga la corriente (Z crece), y en paralelo seca la rama capacitiva (I<sub>C</sub> cae) dejando casi solo la rama resistiva. El mismo giro de perilla, dos lecturas distintas: por eso el diagnóstico siempre empieza preguntando <em>cómo está conectado</em>.</p>'],
+ formula:'Serie: triángulo de <span>V</span> · Paralelo: triángulo de <span>I</span> · Ambos: I adelanta a V',
+ concepts:[['Pregunta guía (otra vez)','¿Comparten corriente o voltaje? Eso elige el triángulo.'],['Signo constante','Capacitivo en serie y en paralelo: ángulo de Z negativo.'],['Baja f castiga distinto','Serie: Z sube. Paralelo: I_C baja.'],['Método general','Toda red se reduce combinando estos dos movimientos.']],
+ fact:'El modelo de un micrófono de condensador con su preamplificador, y el de un cable coaxial por tramos, mezclan RC serie y paralelo: dominar esta comparación es dominar media electrónica analógica.',
+ example:'Un filtro de altavoz (crossover) usa el mismo capacitor de dos maneras según la bocina: en serie con el tweeter bloquea los graves; en paralelo con el woofer los deriva a tierra. Mismo C, dos topologías, dos trabajos.',
+ quiz:[['En un RC serie, la magnitud común es…',['El voltaje','La corriente','La carga'],1,'Serie = un camino = una corriente.'],['En ambos RC (serie y paralelo) la corriente relevante frente al voltaje…',['Atrasa','Adelanta','Se anula'],1,'Signo capacitivo en las dos topologías.'],['Al bajar la frecuencia, en el RC serie la impedancia…',['Baja','Sube, porque X_C crece','No cambia'],1,'X_C = 1/(2πfC): f↓ → X_C↑ → Z↑.'],['El triángulo del RC paralelo es el de…',['Voltajes','Impedancias','Corrientes'],2,'V común: se suman corrientes fasorialmente.']]},
+{t:'Circuitos LCR',d:'Los tres elementos juntos: la reactancia neta X = X_L − X_C decide el carácter del circuito.',fig:'lcr',figcap:'L y C se enfrentan en el mismo eje: sus reactancias se restan. R queda sola en el eje real.',color:'#9333ea',sim:'lcr',phet:PHET_AC,
+ body:['<p>El circuito <strong>LCR</strong> reúne los tres comportamientos: R en el eje real, L hacia arriba (+jX<sub>L</sub>) y C hacia abajo (−jX<sub>C</sub>). Como inductancia y capacitancia viven sobre el <strong>mismo eje pero en sentidos opuestos</strong>, sus efectos se restan directamente: la <strong>reactancia neta</strong> es X = X<sub>L</sub> − X<sub>C</sub>.</p>','<p>De esa resta salen tres caracteres posibles. Si X<sub>L</sub> &gt; X<sub>C</sub>, X es positiva: el circuito es <strong>inductivo</strong> y la corriente atrasa. Si X<sub>C</sub> &gt; X<sub>L</sub>, es <strong>capacitivo</strong> y la corriente adelanta. Y si X<sub>L</sub> = X<sub>C</sub>, las reactancias se cancelan y el circuito se comporta como <strong>resistivo puro</strong>, aunque contenga bobinas y capacitores: acabas de conocer la puerta de la resonancia.</p>','<p>Como X<sub>L</sub> crece con f y X<sub>C</sub> decrece, todo circuito LCR cambia de carácter con la frecuencia: capacitivo abajo, resistivo en un punto exacto, inductivo arriba (en serie). Esa «personalidad variable» es lo que hace útiles a los circuitos sintonizados y a los filtros de los últimos capítulos.</p>'],
+ formula:'X = X<sub>L</sub> − X<sub>C</sub> &nbsp;·&nbsp; Z = √(R² + X²) &nbsp;·&nbsp; <span>el signo de X manda</span>',
+ concepts:[['Reactancia neta','L y C comparten eje: se restan, no se suman por Pitágoras entre sí.'],['Tres caracteres','Inductivo, resistivo o capacitivo según el signo de X.'],['Carácter variable','Con f, X_L sube y X_C baja: todo LCR cruza por los tres estados.'],['R siempre en su eje','La resistencia nunca se cancela: fija la parte real de Z.']],
+ fact:'Que L y C se cancelen no significa que desaparezcan: en el punto de cancelación pueden circular voltajes internos enormes entre ellos (en serie) mientras la fuente solo «ve» la R. Es el truco y el peligro de la resonancia.',
+ example:'Un receptor de radio es un LCR cuya C (o L) se ajusta hasta que X neta se anula justo a la frecuencia de una estación: todas las demás quedan fuera de ese punto mágico y se atenúan.',
+ quiz:[['La reactancia neta de un LCR es…',['X_L + X_C','X_L − X_C','√(X_L² + X_C²)'],1,'Están en el mismo eje, sentidos opuestos: se restan.'],['Si X_L > X_C, el circuito serie es…',['Capacitivo','Resistivo','Inductivo'],2,'X positiva: manda la bobina, I atrasa.'],['Si X_L = X_C, el circuito se comporta como…',['Un corto','Resistivo puro','Un abierto'],1,'Las reactancias se cancelan: queda solo R.'],['Al subir la frecuencia, un LCR serie tiende a volverse…',['Más capacitivo','Más inductivo','No cambia'],1,'X_L crece y X_C decrece con f.']]},
+{t:'Serie LC',d:'Sin resistencia: cancelación total, voltajes parciales gigantes y corriente limitada solo por lo que quede.',fig:'lc',figcap:'En serie LC, V_L y V_C son fasores opuestos: pueden ser enormes y aun así sumar un total pequeño.',color:'#a855f7',sim:'lcs',phet:PHET_AC,
+ body:['<p>Quita la R y deja solo L y C <strong>en serie</strong>. La impedancia se reduce a Z = j(X<sub>L</sub> − X<sub>C</sub>): puramente reactiva. La corriente es la misma en ambos, y los voltajes parciales quedan en <strong>oposición exacta</strong>: V<sub>L</sub> apunta hacia arriba y V<sub>C</sub> hacia abajo, con la misma corriente multiplicando reactancias distintas.</p>','<p>Cuando X<sub>L</sub> = X<sub>C</sub>, Z = 0 en el modelo ideal: la fuente vería un cortocircuito «que no disipa nada». En la práctica, la resistencia del alambre y de la fuente limita la corriente a un valor alto pero finito. Es la primera aparición formal de la <strong>resonancia serie</strong>, que el capítulo 13 estudiará con R incluida.</p>','<p>El fenómeno más llamativo: con corriente grande, V<sub>L</sub> = I·X<sub>L</sub> y V<sub>C</sub> = I·X<sub>C</sub> pueden ser <strong>mucho mayores que el voltaje de la fuente</strong>, porque se cancelan entre sí. Un voltímetro sobre la bobina puede marcar 300 V en un circuito alimentado con 50 V. No hay magia: hay suma fasorial con signos opuestos.</p>'],
+ formula:'Z = j(X<sub>L</sub> − X<sub>C</sub>) &nbsp;·&nbsp; <span>V<sub>L</sub> y V<sub>C</sub> se cancelan, no se suman</span>',
+ concepts:[['Impedancia reactiva pura','Sin R, Z vive entera sobre el eje j: ±90° exactos.'],['Voltajes que se cancelan','V_L + V_C (fasorial) puede ser cero con ambos enormes.'],['Resonancia en el límite','X_L = X_C → Z ideal = 0: la R real pone el límite.'],['Energía que oscila','La energía salta del campo magnético al eléctrico y vuelve, 2 veces por ciclo.']],
+ fact:'En resonancia, la energía almacenada en el LC puede ser Q veces la que la fuente entrega por ciclo: el circuito «recicla» energía como un columpio que solo necesita empujoncitos pequeños y bien sincronizados.',
+ example:'Los calentadores por inducción y los transmisores aprovechan voltajes LC elevados; y en redes eléctricas, una resonancia LC accidental entre capacitores de compensación y la inductancia de la red ha quemado equipos: el fenómeno es el mismo, deseado o no.',
+ quiz:[['En un serie LC ideal con X_L = X_C, la impedancia es…',['X_L + X_C','Cero','Infinita'],1,'Las reactancias se cancelan exactamente.'],['V_L y V_C en serie están desfasados entre sí…',['0°','90°','180°'],2,'Apuntan en sentidos opuestos del eje j.'],['Es posible que V_L supere al voltaje de la fuente porque…',['Se crea energía','V_L y V_C se cancelan fasorialmente','El voltímetro falla'],1,'La suma con signos opuestos da el total pequeño.'],['Sin R, el ángulo de la corriente frente al voltaje total (fuera de resonancia) es…',['0°','±90°','45°'],1,'Circuito puramente reactivo: desfase total.']]}
+];
+</script>
+<script>
+CH.push(
+{t:'Serie LCR',d:'El circuito completo en serie: Z, φ y voltajes parciales con la reactancia neta.',fig:'lcr',figcap:'El triángulo LCR serie: R horizontal, X neta vertical, Z como hipotenusa con el signo de X.',color:'#7e22ce',sim:'lcrs',phet:PHET_AC,
+ body:['<p>El <strong>LCR en serie</strong> es el circuito general de esta parte: una sola corriente atraviesa R, L y C. Los voltajes son V<sub>R</sub> en fase, V<sub>L</sub> a +90° y V<sub>C</sub> a −90°. Sumando fasores: primero se restan V<sub>L</sub> y V<sub>C</sub>, y el resultado se combina por Pitágoras con V<sub>R</sub>.</p>','<p>En impedancias: Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²), con φ = arctan((X<sub>L</sub> − X<sub>C</sub>)/R). Todo lo aprendido en RL y RC serie vive aquí como casos particulares: basta poner X<sub>C</sub> = 0 para recuperar el RL, o X<sub>L</sub> = 0 para el RC. Este capítulo es, en ese sentido, la fórmula madre de la mitad del libro.</p>','<p>El procedimiento profesional es siempre el mismo: calcula X<sub>L</sub> y X<sub>C</sub> a la frecuencia de trabajo, réstalos, obtén Z y φ, saca I = V/Z, y solo entonces reparte voltajes parciales V = I·(cada elemento). Quien reparte voltajes antes de conocer la corriente común, se equivoca.</p>'],
+ formula:'Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) &nbsp;·&nbsp; <span>I = V / Z</span>',
+ concepts:[['Fórmula madre','RL y RC serie son casos de esta con una reactancia en cero.'],['Orden de cálculo','X_L, X_C → X neta → Z, φ → I → voltajes parciales.'],['Voltajes parciales','V_L y V_C se restan antes de Pitágoras con V_R.'],['φ con signo','Positivo inductivo, negativo capacitivo, cero en resonancia.']],
+ fact:'Con los valores correctos, V_L y V_C pueden valer 10 veces el voltaje de la fuente en un LCR serie cercano a resonancia — y su suma fasorial sigue siendo modesta. Por eso los capacitores de los circuitos sintonizados se especifican con voltajes de trabajo sorprendentemente altos.',
+ example:'El sintonizador de una radio analógica es un LCR serie (o paralelo) variable: al girar la perilla cambias C, la reactancia neta se anula solo para una frecuencia y esa estación «aparece» con corriente máxima.',
+ quiz:[['El primer paso al resolver un LCR serie es…',['Sumar todos los voltajes','Calcular X_L y X_C y obtener la reactancia neta','Medir la potencia'],1,'Sin X neta no hay Z ni corriente.'],['Con R = 30, X_L = 80 y X_C = 40 (Ω), Z vale…',['150 Ω','50 Ω','90 Ω'],1,'X neta = 40; Z = √(30²+40²) = 50 Ω.'],['En ese mismo circuito, la corriente…',['Adelanta','Atrasa','Está en fase'],1,'X neta positiva → inductivo → I atrasa.'],['V_L = 100 V y V_C = 60 V (fasoriales): su efecto combinado es…',['160 V','40 V en el sentido de V_L','0 V'],1,'Se restan: 100 − 60 = 40 V inductivos.']]},
+{t:'Resonancia en serie',d:'f₀ donde X_L = X_C: impedancia mínima, corriente máxima y el factor Q.',fig:'res',figcap:'En f₀ la curva de corriente toca su pico: la fuente solo ve R, y L y C se cancelan.',color:'#dc2626',sim:'ress',phet:PHET_ACL,
+ body:['<p>La <strong>resonancia en serie</strong> ocurre a la frecuencia f<sub>0</sub> = 1 / (2π√(LC)), donde X<sub>L</sub> = X<sub>C</sub> y la reactancia neta se anula. Ahí la impedancia es mínima e igual a R, la corriente es máxima (I = V/R) y queda en fase con el voltaje: el circuito, siendo LCR, se comporta como una simple resistencia.</p>','<p>La <strong>selectividad</strong> del pico la mide el factor de calidad: Q = X<sub>L0</sub>/R = (1/R)·√(L/C). Un Q alto significa pico agudo: el circuito acepta su frecuencia y rechaza las vecinas. El <strong>ancho de banda</strong> entre los puntos de media potencia (−3 dB, I = I<sub>máx</sub>/√2) es BW = f<sub>0</sub>/Q: a mayor Q, menor ancho de banda.</p>','<p>El mismo Q es el factor de <strong>magnificación de voltaje</strong>: en resonancia, V<sub>L</sub> = V<sub>C</sub> = Q·V<sub>fuente</sub>. Un receptor con Q = 100 alimentado con microvolts de antena maneja internamente voltajes 100 veces mayores sobre su bobina: así se escucha una estación débil entre miles.</p>'],
+ formula:'f<sub>0</sub> = 1 / (2π√(LC)) &nbsp;·&nbsp; Z<sub>mín</sub> = R &nbsp;·&nbsp; Q = X<sub>L0</sub>/R &nbsp;·&nbsp; <span>BW = f₀/Q</span>',
+ concepts:[['f₀ solo depende de L y C','Ni R ni el voltaje mueven la frecuencia de resonancia.'],['Z mínima = R','En resonancia serie, la corriente es la máxima posible: V/R.'],['Q = selectividad','Q alto: pico agudo, ancho de banda estrecho.'],['Magnificación Q','V_L = V_C = Q × V de la fuente en resonancia.']],
+ fact:'La primera radio de galena no tenía amplificador ni batería: vivía solo de la resonancia. La energía llegaba únicamente de la onda misma, magnificada por el Q del circuito sintonizado hasta poder mover unos audífonos sensibles.',
+ example:'Cada estación de FM ocupa un canal de 200 kHz alrededor de su portadora: el sintonizador necesita un ancho de banda que acepte su estación y rechace las de al lado. Ese compromiso — ni tan agudo que corte la música, ni tan ancho que mezcle estaciones — es Q en acción.',
+ quiz:[['En resonancia serie, la impedancia es…',['Máxima','Mínima e igual a R','Cero siempre'],1,'X neta = 0: queda Z = R, la mínima del circuito.'],['La frecuencia de resonancia depende de…',['R y V','L y C','Solo de L'],1,'f₀ = 1/(2π√(LC)).'],['Un Q alto produce un ancho de banda…',['Mayor','Menor','Infinito'],1,'BW = f₀/Q: Q alto → banda estrecha.'],['En resonancia, V_L frente al voltaje de la fuente es…',['Igual','Q veces mayor','Cero'],1,'Magnificación de voltaje: V_L = Q·V.']]},
+{t:'Paralelo LC',d:'El circuito tanque: L y C en paralelo intercambian energía y la línea casi no pide corriente.',fig:'tank',figcap:'En el tanque, una corriente circulante grande oscila entre L y C mientras la línea externa aporta muy poca.',color:'#c026d3',sim:'lcp',phet:PHET_AC,
+ body:['<p>Conecta L y C <strong>en paralelo</strong> y obtienes el <strong>circuito tanque</strong>: el corazón de osciladores y sintonizadores. Ambas ramas reciben el mismo voltaje; la corriente de la bobina atrasa 90° y la del capacitor adelanta 90°: quedan en <strong>oposición de 180° entre sí</strong>.</p>','<p>A la frecuencia en que X<sub>L</sub> = X<sub>C</sub>, esas corrientes son iguales y opuestas: fasorialmente se cancelan en la línea. Dentro del tanque, sin embargo, circula una corriente grande que salta de la bobina al capacitor y de regreso — energía que oscila entre campo magnético y campo eléctrico — mientras la fuente externa solo repone las pérdidas.</p>','<p>Es el péndulo eléctrico perfecto: en un extremo, toda la energía está en el campo magnético de L (corriente máxima, voltaje cero); un cuarto de ciclo después, está en el campo eléctrico de C (voltaje máximo, corriente cero). La frecuencia de ese vaivén es la misma f<sub>0</sub> = 1/(2π√(LC)) de la resonancia serie: la fórmula no depende de la topología.</p>'],
+ formula:'f<sub>0</sub> = 1 / (2π√(LC)) &nbsp;·&nbsp; <span>I<sub>L</sub> = −I<sub>C</sub>: se cancelan en la línea</span>',
+ concepts:[['Corriente circulante','Dentro del tanque la corriente puede ser Q veces la de línea.'],['Energía oscilante','Magnética ↔ eléctrica, dos intercambios completos por ciclo.'],['Misma f₀','La resonancia paralelo comparte la fórmula de la serie.'],['Línea en mínimo','En el ideal, la fuente no entrega corriente neta reactiva.']],
+ fact:'El nombre «tanque» viene de su función: es un depósito (tank) de energía oscilante. Los primeros transmisores de chispa lo usaban para convertir descargas bruscas en oscilaciones senoidales sostenidas.',
+ example:'El oscilador de casi todo transmisor arranca con un tanque LC: un pequeño empujón de ruido contiene todas las frecuencias, pero solo la de f₀ encuentra el tanque «abierto» y crece hasta dominar la señal.',
+ quiz:[['En un tanque LC en resonancia, las corrientes de rama…',['Se suman en la línea','Se cancelan en la línea y circulan dentro','Son cero en ambas ramas'],1,'Iguales y opuestas: la línea ve casi nada; el tanque, mucho.'],['La energía del tanque oscila entre…',['Calor y luz','Campo magnético de L y campo eléctrico de C','La fuente y la carga'],1,'Magnética ↔ eléctrica, sin consumirse en el ideal.'],['La frecuencia del tanque es…',['Distinta a la serie','f₀ = 1/(2π√(LC)), la misma','Depende de R'],1,'f₀ solo depende de L y C en ambas topologías.'],['En resonancia paralelo ideal, la corriente de línea reactiva es…',['Máxima','Mínima (tiende a cero)','Igual a la circulante'],1,'Las ramas se cancelan: la fuente solo repone pérdidas.']]},
+{t:'Paralelo LCR',d:'El tanque con pérdidas: impedancia máxima en resonancia y corriente de línea mínima.',fig:'tank',figcap:'Con R presente, el paralelo LCR presenta su mayor impedancia justo en f₀: la fuente entrega la menor corriente.',color:'#a21caf',sim:'lcrp',phet:PHET_AC,
+ body:['<p>El <strong>LCR en paralelo</strong> real incluye la resistencia: la de la propia bobina o una carga conectada al tanque. El análisis usa el triángulo de corrientes con el voltaje común como referencia: I<sub>R</sub> en fase, I<sub>L</sub> hacia abajo e I<sub>C</sub> hacia arriba; primero se restan las reactiva y luego Pitágoras con I<sub>R</sub>.</p>','<p>Cerca de resonancia, I<sub>L</sub> e I<sub>C</sub> casi se cancelan y la corriente de línea se reduce casi a I<sub>R</sub>: la impedancia vista por la fuente, Z = V/I, alcanza su <strong>máximo</strong>. Para el tanque práctico con la R en serie con L, esa impedancia dinámica vale aproximadamente Z<sub>d</sub> = L / (C·R): un tanque bueno (R pequeña) se presenta como una resistencia enorme a su frecuencia.</p>','<p>El contraste con la serie es total y es el examen favorito de esta unidad: <strong>serie → Z mínima y corriente máxima; paralelo → Z máxima y corriente de línea mínima</strong>. Misma f<sub>0</sub>, comportamientos opuestos frente a la fuente.</p>'],
+ formula:'Z máxima en f<sub>0</sub> &nbsp;·&nbsp; Z<sub>d</sub> ≈ L / (C·R) &nbsp;·&nbsp; <span>I línea mínima</span>',
+ concepts:[['Triángulo de corrientes','Se restan I_L e I_C; el resto se combina con I_R.'],['Impedancia dinámica','Z_d = L/(CR): crece cuando las pérdidas R bajan.'],['Espejo de la serie','Paralelo: Z máxima. Serie: Z mínima. Misma f₀.'],['La R manda en el pico','Sin pérdidas no hay consumo: la línea solo alimenta a R.']],
+ fact:'Un tanque paralelo en resonancia puede presentar cientos de miles de ohmios a su frecuencia y casi un cortocircuito (la bobina) a c.c. Por eso los voltímetros antiguos de RF medían «al revés» de lo que un técnico de c.c. esperaría.',
+ example:'Las etapas de frecuencia intermedia de los radios superheterodinos usan tanques LCR paralelo: cada transformador de FI es un tanque que, a 455 kHz, presenta impedancia máxima y deja pasar con ganancia solo esa banda.',
+ quiz:[['En resonancia, el LCR paralelo presenta a la fuente una impedancia…',['Mínima','Máxima','Cero'],1,'Las corrientes reactivas se cancelan: I línea mínima → Z máxima.'],['La impedancia dinámica del tanque crece cuando…',['R de pérdidas aumenta','R de pérdidas disminuye','C se anula'],1,'Z_d = L/(CR): menos pérdidas, más Z_d.'],['El análisis del paralelo LCR usa el triángulo de…',['Voltajes','Corrientes','Potencias'],1,'V común → corrientes fasoriales.'],['Frente a la resonancia serie, la paralelo es…',['Idéntica','El espejo: Z máx en vez de mín','Sin relación'],1,'Misma f₀, comportamiento opuesto ante la fuente.']]},
+{t:'Resonancia en paralelo',d:'Antirresonancia: condiciones, frecuencia exacta con pérdidas y aplicaciones del tanque.',fig:'res',figcap:'La resonancia paralelo también tiene su curva: aquí lo que cae al mínimo en f₀ es la corriente de línea.',color:'#be185d',sim:'resp',phet:PHET_ACL,
+ body:['<p>La <strong>resonancia en paralelo</strong> — llamada también <strong>antirresonancia</strong> — es la condición en que la corriente de línea queda <strong>en fase</strong> con el voltaje y en su valor mínimo: la parte reactiva neta vista por la fuente es cero, como si el tanque fuera una resistencia pura (y grande).</p>','<p>Con la resistencia real de la bobina, la frecuencia exacta se desplaza ligeramente: f<sub>0</sub> ≈ (1/2π)·√(1/(LC) − R²/L²). Si R es pequeña frente a X<sub>L</sub> (bobina buena, Q alto), el término corrector es despreciable y vale la fórmula simple. La lección práctica: la resonancia paralelo «ideal» es una aproximación excelente para tanques de Q decente, y mala para bobinas muy pérdidas.</p>','<p>Sus aplicaciones dominan la radio: el tanque paralelo es el <strong>selector de frecuencias</strong> de receptores y transmisores, el elemento que fija la frecuencia de los osciladores LC y el filtro que separa canales. Donde veas «sintonizar», hay una antirresonancia trabajando.</p>'],
+ formula:'f<sub>0</sub> ≈ (1/2π)·√(1/(LC) − R²/L²) &nbsp;·&nbsp; <span>con Q alto → 1/(2π√(LC))</span>',
+ concepts:[['Antirresonancia','Nombre clásico de la resonancia paralelo: la línea ve resistencia pura.'],['Corrección por pérdidas','La R de la bobina baja ligeramente la f₀ real.'],['Corriente en fase','En f₀, I línea y V comparten fase: factor de potencia unitario.'],['Selector universal','Sintonía, osciladores y filtros de RF viven de este fenómeno.']],
+ fact:'«Antirresonancia» suena a lo contrario de resonar, pero el tanque sí está resonando internamente con toda su fuerza: lo que se «anti» es solo su demanda a la línea, que cae al mínimo.',
+ example:'Girar el dial de una radio antigua mueve las placas de un capacitor variable del tanque: cada posición pone la antirresonancia sobre una estación distinta, y el tanque presenta su gran impedancia solo a esa portadora.',
+ quiz:[['En resonancia paralelo, la corriente de línea está…',['Adelantada 90°','En fase con el voltaje','Atrasada 90°'],1,'La reactiva neta se anula: factor de potencia 1.'],['La R de la bobina hace que la f₀ real sea…',['Un poco menor que la ideal','Mucho mayor','Infinita'],0,'El término −R²/L² reduce ligeramente f₀.'],['Otro nombre de la resonancia paralelo es…',['Resonancia serie','Antirresonancia','Resonancia muerta'],1,'Se le llama antirresonancia clásicamente.'],['La corriente circulante del tanque frente a la de línea es…',['Menor','Aproximadamente Q veces mayor','Igual'],1,'El tanque recircula Q veces lo que la línea aporta.']]},
+{t:'Comparación de resonantes',d:'Serie contra paralelo, lado a lado: impedancia, corriente, voltaje y usos de cada uno.',fig:'res',figcap:'Dos resonancias, una fórmula de f₀ y comportamientos opuestos: esta tabla mental es la unidad entera.',color:'#e11d48',sim:'rescomp',phet:PHET_AC,
+ body:['<p>Llega el momento de la <strong>comparación sistemática</strong>. <strong>Resonancia serie:</strong> Z mínima (= R), corriente de línea máxima, voltajes V<sub>L</sub> y V<sub>C</sub> magnificados Q veces, y el circuito <em>acepta</em> su frecuencia: es un <strong>aceptador</strong>. <strong>Resonancia paralelo:</strong> Z máxima (dinámica), corriente de línea mínima, corriente circulante magnificada Q veces, y el circuito <em>rechaza</em> su frecuencia desde la línea: es un <strong>rechazador</strong> o trampa.</p>','<p>Ambos comparten f<sub>0</sub> = 1/(2π√(LC)) y el papel de Q como medidor de agudeza. Ambos tienen ancho de banda f<sub>0</sub>/Q. La diferencia no está en la matemática interna — L y C intercambian energía igual — sino en <strong>cómo se conecta el conjunto a la fuente</strong>: en el camino de la corriente (serie) o a través de ella (paralelo).</p>','<p>La regla de selección práctica: ¿quieres que a f<sub>0</sub> pase la máxima corriente por tu carga? Serie. ¿Quieres que a f<sub>0</sub> el circuito se «cierre» como una resistencia enorme y deje caer ahí el voltaje de señal? Paralelo. Cada receptor histórico combinó ambos: tanques paralelo para seleccionar y, a veces, trampas serie para eliminar una interferencia concreta.</p>'],
+ formula:'Serie: <span>Z mín, I máx, aceptador</span> · Paralelo: <span>Z máx, I línea mín, rechazador</span> · Misma f₀, mismo Q',
+ concepts:[['Aceptador vs. rechazador','Serie deja pasar su frecuencia; paralelo la bloquea desde la línea.'],['Qué se magnifica','Serie: voltajes parciales. Paralelo: corriente circulante.'],['f₀ y BW compartidos','La topología no cambia f₀ ni la fórmula del ancho de banda.'],['La conexión manda','La física interna es la misma; cambia el puerto hacia la fuente.']],
+ fact:'Las «trampas de onda» (wave traps) de los viejos receptores eran circuitos serie resonantes a la frecuencia de una estación interferente cercana: la derivaban a tierra con su Z mínima mientras el resto de la banda seguía al tanque paralelo principal.',
+ example:'Un sistema de antena colectiva usa trampas serie para eliminar un canal interferente y tanques paralelo para seleccionar los deseados: la comparación de este capítulo, convertida en caja de herramientas del instalador.',
+ quiz:[['El circuito serie resonante se conoce como…',['Rechazador','Aceptador','Aislador'],1,'A f₀ deja pasar la máxima corriente.'],['En resonancia paralelo, lo que se magnifica Q veces es…',['El voltaje de línea','La corriente circulante del tanque','La resistencia'],1,'I circulante ≈ Q × I de línea.'],['Serie y paralelo resonantes comparten…',['La impedancia en f₀','La fórmula de f₀ y de BW','La corriente de línea'],1,'f₀ = 1/(2π√LC) y BW = f₀/Q en ambos.'],['Para bloquear una frecuencia desde la línea se usa resonancia…',['Serie','Paralelo','Ninguna'],1,'El paralelo presenta Z máxima a su f₀: bloquea.']]},
+{t:'Circuitos serie y paralelo RL, RC y LCR',d:'El método general: reducir cualquier red fasorial combinando serie y paralelo paso a paso.',fig:'lcr',figcap:'Toda red lineal se resuelve igual: reduce lo evidente, redibuja, repite — ahora con fasores.',color:'#4f46e5',sim:'mixed',phet:PHET_ACL,
+ body:['<p>Este capítulo integra todo: redes donde conviven RL, RC y LCR en combinaciones <strong>serie-paralelo</strong>. El método es el de la Parte 2, con una sola diferencia: cada reducción se hace con <strong>fasores</strong>. En serie se suman impedancias como vectores (parte real con parte real, parte j con parte j); en paralelo se suman admitancias o se usa producto sobre suma fasorial.</p>','<p>El procedimiento disciplinado: <strong>1)</strong> calcula X<sub>L</sub> y X<sub>C</sub> a la frecuencia dada; <strong>2)</strong> identifica el grupo serie o paralelo más interno y reemplázalo por su equivalente (magnitud y ángulo); <strong>3)</strong> redibuja la red simplificada; <strong>4)</strong> repite hasta una sola Z total; <strong>5)</strong> halla la corriente o voltaje total y <strong>desanda</strong> el camino para repartir valores parciales.</p>','<p>Los errores clásicos se conocen: sumar impedancias en paralelo como si fueran resistencias en c.c. sin pasar por la forma rectangular, olvidar que el ángulo viaja con cada magnitud, y mezclar valores de dos frecuencias distintas en la misma red. Con la forma <strong>a + jb</strong> como «moneda común», la suma serie y la suma paralelo se vuelven aritmética ordenada.</p>'],
+ formula:'Serie: Z se suma · Paralelo: 1/Z se suma · <span>Forma rectangular a + jb = moneda común</span>',
+ concepts:[['Reducir y redibujar','Un equivalente por paso, con su ángulo incluido.'],['Rectangular para sumar','Las partes reales y las j se suman por separado, siempre.'],['Desandar el camino','Con el total, se regresa repartiendo V e I parciales.'],['Una sola frecuencia','Todos los X se calculan a la f de la fuente, sin excepciones.']],
+ fact:'Los programas modernos de análisis de circuitos (tipo SPICE) hacen exactamente este método, millones de veces por segundo y con matrices: la «moneda» a + jb se llama ahí fasor complejo y la red se reduce con álgebra lineal.',
+ example:'Una red de cruce de altavoces de dos vías con su atenuador, o la impedancia de entrada completa de un amplificador con su red de realimentación, se resuelven a mano con este método de reducciones sucesivas antes de pasar al simulador.',
+ quiz:[['Para sumar impedancias fasoriales, la forma más segura es…',['Polar, sumando magnitudes','Rectangular: reales con reales, j con j','Sumar solo los ángulos'],1,'La forma a + jb hace la suma directa por componentes.'],['El primer paso en una red mixta es…',['Hallar la corriente total','Calcular X_L y X_C a la frecuencia dada','Sumar todas las R'],1,'Sin reactancias a la f correcta, nada más procede.'],['Tras obtener la Z total y la corriente total, sigue…',['Terminar','Desandar: repartir voltajes y corrientes parciales','Cambiar la frecuencia'],1,'Se regresa por las reducciones para hallar cada rama.'],['En paralelo, lo que se suma fasorialmente es…',['La impedancia','La admitancia (1/Z)','El ángulo solo'],1,'En paralelo se suman admitancias como en c.c. se sumaban conductancias.']]},
+{t:'Circuitos sintonizados',d:'Sintonía en la práctica: acoplar el tanque a antena y carga sin matar el Q.',fig:'tank',figcap:'Sintonizar es poner f₀ sobre la señal deseada — y conservar el Q al conectar el mundo exterior.',color:'#0284c7',sim:'tuned',phet:PHET_AC,
+ body:['<p>Un <strong>circuito sintonizado</strong> es un resonante puesto a trabajar: seleccionar una frecuencia entre muchas. Su figura de mérito práctica no es solo f<sub>0</sub>, sino el <strong>Q cargado</strong>: al conectar la antena y la etapa siguiente, las resistencias externas «cargan» el tanque, bajan su Q efectivo y ensanchan su ancho de banda.</p>','<p>Por eso los tanques reales se acoplan con <strong>tomas</strong> (taps) en la bobina o con enlaces de pocas espiras: la carga se conecta a una fracción del tanque y se refleja reducida por el cuadrado de la relación de vueltas. Es acoplamiento de impedancia aplicado a la sintonía — el tema del último capítulo, asomando ya aquí.</p>','<p>También aparece el problema del <strong>seguimiento (tracking)</strong>: en un receptor con varias etapas sintonizadas que deben moverse juntas con una sola perilla, los tanques se diseñan para resonar en la misma frecuencia (o en frecuencias con diferencia constante, como la FI del superheterodino) en todo el dial. Sintonizar bien es, en gran parte, administración del Q.</p>'],
+ formula:'Q cargado &lt; Q descargado &nbsp;·&nbsp; <span>acoplar ligero = conservar selectividad</span>',
+ concepts:[['Q cargado','Toda conexión externa baja el Q: hay que presupuestarlo.'],['Acoplo por toma','Conectar a una fracción de la bobina refleja la carga reducida por n².'],['Selectividad real','La que queda tras cargar el tanque, no la del tanque solo.'],['Seguimiento','Varias etapas sintonizadas se mueven juntas con un solo mando.']],
+ fact:'Los receptores de comunicaciones profesionales especifican el ancho de banda a −6 dB y a −60 dB por separado: la diferencia entre ambos (factor de forma) revela qué tan bien administrado está el Q cargado de sus etapas sintonizadas.',
+ example:'El dial de un radio superheterodino mueve a la vez el tanque de antena y el del oscilador local, separados siempre por exactamente 455 kHz: dos circuitos sintonizados «siguiéndose» en todo el recorrido.',
+ quiz:[['Conectar una carga a un tanque hace que su Q…',['Suba','Baje (Q cargado)','No cambie'],1,'La carga añade pérdidas: Q efectivo menor.'],['Acoplar con una toma de pocas vueltas sirve para…',['Subir f₀','Cargar poco el tanque y conservar selectividad','Eliminar la bobina'],1,'La carga se refleja reducida por el cuadrado de la relación.'],['Si el Q cargado baja, el ancho de banda…',['Se estrecha','Se ensancha','Desaparece'],1,'BW = f₀/Q: menos Q, más banda.'],['El seguimiento (tracking) en un receptor es…',['Perseguir estaciones','Que las etapas sintonizadas se muevan juntas con un mando','Grabar la señal'],1,'Un solo dial mueve todos los tanques coordinados.']]},
+{t:'Circuitos de filtro',d:'Pasa bajas, pasa altas, pasa banda y rechaza banda: dejar pasar unas frecuencias y detener otras.',fig:'filter',figcap:'Cada filtro es una frontera en frecuencia: la frecuencia de corte marca dónde la señal cae a la mitad de potencia.',color:'#0891b2',sim:'filter',phet:PHET_AC,
+ body:['<p>Un <strong>filtro</strong> es un circuito que trata distinto a cada frecuencia. Los cuatro tipos básicos: <strong>pasa bajas</strong> (deja lo grave, atenúa lo agudo), <strong>pasa altas</strong> (al revés), <strong>pasa banda</strong> (solo una franja, como el tanque sintonizado) y <strong>rechaza banda</strong> (todo menos una franja). Todos se construyen con las reactancias que ya conoces: X<sub>L</sub> crece con f y X<sub>C</sub> decrece, y de esa oposición nacen todas las fronteras.</p>','<p>El punto de referencia es la <strong>frecuencia de corte</strong> f<sub>c</sub>: donde la potencia de salida cae a la mitad (−3 dB) y el voltaje a 0.707 del máximo. En un RC pasa bajas, f<sub>c</sub> = 1/(2πRC); en un RL, f<sub>c</sub> = R/(2πL). Más allá del corte, un filtro simple de un solo elemento reactivo atenúa <strong>6 dB por octava</strong> (20 dB por década): duplicar la frecuencia reduce la salida a la mitad en voltaje.</p>','<p>Cascadear secciones aumenta la pendiente; resonar una sección crea el pasa banda agudo del capítulo de sintonía. Y una advertencia de Mileaf que sigue vigente: un filtro también <strong>desfasa</strong> — cada elemento reactivo gira la fase de lo que deja pasar, y en audio, datos o control, ese giro puede importar tanto como la atenuación.</p>'],
+ formula:'f<sub>c</sub> (RC) = 1/(2πRC) &nbsp;·&nbsp; en f<sub>c</sub>: V = 0.707 V<sub>máx</sub> (−3 dB) &nbsp;·&nbsp; <span>6 dB/octava por polo</span>',
+ concepts:[['Cuatro tipos','Pasa bajas, pasa altas, pasa banda, rechaza banda.'],['Frecuencia de corte','Punto de media potencia: −3 dB, voltaje × 0.707.'],['Pendiente','Cada polo aporta 6 dB por octava de atenuación lejana.'],['Filtrar también desfasa','La fase gira cerca del corte: a veces importa más que la amplitud.']],
+ fact:'Tu oído es un banco de filtros pasa banda mecánicos: la cóclea resuena por zonas. Y el «tono» de un ecualizador gráfico no es otra cosa que filtros pasa banda ajustables, herederos directos de estos circuitos.',
+ example:'El crossover de una bocina es un filtro pasa bajas para el woofer y un pasa altas para el tweeter, con el corte en el mismo punto: cada altavoz recibe solo las frecuencias que puede reproducir sin destruirse.',
+ quiz:[['La frecuencia de corte se define como el punto donde…',['La salida es cero','La potencia cae a la mitad (−3 dB)','La fase es cero'],1,'En f_c, V_sal = 0.707 del máximo.'],['Un filtro pasa altas se construye aprovechando que…',['X_C baja al subir f','X_L baja al subir f','R cambia con f'],0,'El capacitor deja pasar lo agudo: X_C pequeña a f alta.'],['Un filtro simple de un polo atenúa lejos del corte a razón de…',['6 dB por octava','60 dB por octava','0 dB'],0,'20 dB por década = 6 dB por octava, por polo.'],['El circuito tanque sintonizado actúa como filtro…',['Pasa bajas','Pasa banda','Pasa altas'],1,'Solo deja pasar con fuerza su franja de resonancia.']]},
+{t:'Vectores de transformadores',d:'El transformador en fasores: relación de vueltas, corrientes opuestas e impedancia reflejada.',fig:'trans',figcap:'Primario y secundario se acoplan por flujo: los fasores de corriente se oponen para conservar el balance de amper-vueltas.',color:'#b45309',sim:'trans',phet:PHET_AC,
+ body:['<p>El <strong>transformador</strong> transfiere energía entre dos circuitos sin conexión eléctrica, mediante el flujo magnético común. En el análisis fasorial, la relación fundamental es de vueltas: V<sub>2</sub>/V<sub>1</sub> = N<sub>2</sub>/N<sub>1</sub> = n. Si n &gt; 1, el transformador <strong>eleva</strong> voltaje; si n &lt; 1, lo <strong>reduce</strong>.</p>','<p>La potencia (ideal) se conserva, así que la corriente hace lo contrario: I<sub>2</sub>/I<sub>1</sub> = N<sub>1</sub>/N<sub>2</sub>. Fasorialmente hay un detalle hermoso: la corriente del secundario crea un flujo que <strong>se opone</strong> al del primario (ley de Lenz), y el primario responde tomando exactamente la corriente extra que restaura el balance: los amper-vueltas se cancelan, N<sub>1</sub>I<sub>1</sub> ≈ N<sub>2</sub>I<sub>2</sub>, con sentidos opuestos en el diagrama.</p>','<p>La consecuencia más útil: la <strong>impedancia reflejada</strong>. Una carga Z<sub>L</sub> en el secundario se ve desde el primario como Z<sub>ref</sub> = Z<sub>L</sub> / n². El transformador es, así, una palanca de impedancias: convierte valores por el cuadrado de la relación de vueltas, propiedad que el último capítulo explota para acoplar fuentes y cargas.</p>'],
+ formula:'V<sub>2</sub>/V<sub>1</sub> = N<sub>2</sub>/N<sub>1</sub> &nbsp;·&nbsp; I<sub>2</sub>/I<sub>1</sub> = N<sub>1</sub>/N<sub>2</sub> &nbsp;·&nbsp; <span>Z reflejada = Z<sub>L</sub>/n²</span>',
+ concepts:[['Relación de vueltas n','El voltaje sigue a n; la corriente, a 1/n.'],['Balance de amper-vueltas','El flujo del secundario se opone al del primario (Lenz).'],['Impedancia reflejada','La carga se ve dividida (o multiplicada) por n².'],['Aislamiento','No hay conexión eléctrica: solo acoplo magnético.']],
+ fact:'La red eléctrica entera existe gracias a esta relación: se genera a miles de voltios, se eleva a cientos de miles para viajar con poca corriente (y pocas pérdidas I²R) y se reduce por etapas hasta los 120/220 V de tu casa.',
+ example:'El transformador de salida de los viejos amplificadores de bulbos reflejaba los 8 Ω del altavoz como varios miles de ohmios hacia las placas de los tubos: sin él, el tubo vería una carga ridículamente baja y entregaría casi nada.',
+ quiz:[['Si N₂/N₁ = 3, el voltaje secundario es…',['Un tercio','El triple','El mismo'],1,'V sigue a la relación de vueltas.'],['Con esa misma relación, la corriente secundaria (misma potencia) es…',['El triple','Un tercio de la primaria (referida)','Cero'],1,'Potencia constante: si V sube ×3, I baja a 1/3.'],['Una carga de 72 Ω con n = 3 se refleja al primario como…',['216 Ω','8 Ω','24 Ω'],1,'Z_ref = 72 / 3² = 8 Ω.'],['El flujo del secundario respecto al del primario…',['Lo refuerza sin límite','Se le opone (ley de Lenz)','No existe'],1,'La reacción del secundario se opone; el primario compensa.']]},
+{t:'Acoplamiento de impedancia',d:'Máxima transferencia de potencia: cuándo la carga debe igualar a la fuente y cuándo no.',fig:'match',figcap:'La curva de potencia entregada tiene su cima donde R de carga iguala a la resistencia interna de la fuente.',color:'#15803d',sim:'match',phet:PHET_ACL,
+ body:['<p>El capítulo que cierra la parte responde una pregunta de todos los días: dada una fuente con impedancia interna Z<sub>s</sub>, ¿qué carga recibe la <strong>máxima potencia</strong>? El teorema dice: la carga debe ser el <strong>conjugado</strong> de la impedancia de la fuente: misma resistencia y reactancia opuesta (Z<sub>L</sub> = R<sub>s</sub> − jX<sub>s</sub>). Si solo se puede ajustar la resistencia, el óptimo es R<sub>L</sub> = |Z<sub>s</sub>|.</p>','<p>En el óptimo resistivo clásico (R<sub>L</sub> = R<sub>s</sub>), la eficiencia es apenas <strong>50 %</strong>: la mitad de la potencia se pierde en la propia fuente. Por eso el acoplamiento perfecto es religión en <strong>señales débiles</strong> (antenas, micrófonos, instrumentos: ahí cada microwatt cuenta) y herejía en <strong>potencia</strong>: nadie quiere que la compañía eléctrica «acople» tu casa a su generador perdiendo la mitad en el intento; ahí manda impedancia de fuente mínima.</p>','<p>La herramienta práctica para acoplar sin perder energía en resistencias es lo aprendido: el <strong>transformador</strong> (refleja por n²) y las <strong>redes LCR</strong> en L, T o π, que transforman impedancias con elementos reactivos casi sin pérdidas — y de paso filtran. Con esto, la parte 4 cierra su círculo: vectores → circuitos → resonancia → aplicación.</p>'],
+ formula:'Máx. potencia: Z<sub>L</sub> = conjugado de Z<sub>s</sub> &nbsp;·&nbsp; η en el óptimo = <span>50 %</span>',
+ concepts:[['Conjugado','Igualar R y cancelar X: la reactancia de la carga anula la de la fuente.'],['50 % de eficiencia','En el máximo de potencia, la fuente disipa otro tanto internamente.'],['Señal sí, potencia no','Acoplar es para señales débiles; en potencia manda Z_s mínima.'],['Transformar sin disipar','Transformadores y redes LC acoplan casi sin pérdidas — y filtran.']],
+ fact:'Los cables de antena de 50 Ω y 75 Ω no son capricho: son impedancias normalizadas para que transmisores, cables y antenas se acoplen sin reflexiones. Un mal acoplo en RF no solo pierde potencia: la devuelve como onda estacionaria que puede dañar el transmisor.',
+ example:'Un micrófono de baja impedancia conectado a una entrada de alta impedancia con el transformador adecuado gana nivel sin ruido; y el amplificador de un celular negocia su red de acoplo a la antena millones de veces al día para no desperdiciar batería en reflexiones.',
+ quiz:[['La máxima potencia se transfiere cuando la carga es…',['Cero','El conjugado de la impedancia de la fuente','Infinita'],1,'Z_L = R_s − jX_s: igual R, X opuesta.'],['En ese óptimo, la eficiencia es…',['100 %','50 %','10 %'],1,'La fuente disipa internamente otro tanto igual.'],['¿Por qué la red eléctrica NO se acopla así a tu casa?',['Porque sí se acopla','Se perdería la mitad de la energía en la fuente','La ley lo prohíbe'],1,'En potencia se busca Z_s mínima y eficiencia alta, no máximo de transferencia.'],['Para acoplar casi sin pérdidas se usan…',['Resistencias grandes','Transformadores y redes LC','Cables más largos'],1,'Elementos reactivos y transformadores: transforman sin disipar.']]}
+);
+</script>
+<script>
+/* ================= MOTOR DEL CURSO + XP ================= */
+var TOTAL=CH.length, XP=0, doneSet={}, stepAward={}, reviewAward={}, cur=null, curStep=0;
+CH.forEach(function(c,i){c.idx=i;c.num=i+1;});
+function $(id){return document.getElementById(id);}
+function addXP(n,why){XP+=n;updStats();var t=$('xpToast');if($('view-lesson').classList.contains('active')){t.style.display='block';t.textContent='⭐ +'+n+' XP — '+why;setTimeout(function(){t.style.display='none';},2600);}updLessonXP();}
+function updStats(){$('xpTotal').textContent=XP+' XP';$('xpLevel').textContent=Math.floor(XP/100)+1;$('xpBar').style.width=(XP%100)+'%';$('xpNext').textContent=(XP%100)+' / 100';var d=Object.keys(doneSet).length;$('doneCount').textContent=d;$('bookProgressNum').textContent=d+' / '+TOTAL+' capítulos';$('bookProgressBar').style.width=(d/TOTAL*100)+'%';$('badgeBox').classList.toggle('show',d>=TOTAL);}
+function updLessonXP(){if(!cur)return;var e=0;for(var s=1;s<=3;s++)if(stepAward[cur.idx+'-'+s])e+=10;if(reviewAward[cur.idx])e+=reviewAward[cur.idx];$('lessonXP').textContent='+'+e+' XP';}
+function renderPath(){
+ var q=($('searchBox').value||'').toLowerCase(), html='';
+ CH.forEach(function(ch){ if(q && (ch.t+' '+ch.d).toLowerCase().indexOf(q)<0) return; var done=!!doneSet[ch.idx];
+  html+='<div class="node'+(done?' done':'')+'"><button class="nodebtn" style="background:'+ch.color+'" onclick="openChapter('+ch.idx+')" aria-label="Abrir capítulo '+ch.num+'">'+(done?'✓':ch.num)+'</button><button class="nodecard" onclick="openChapter('+ch.idx+')"><h3>'+ch.num+'. '+ch.t+'</h3><p>'+ch.d+'</p><div class="meta"><span class="chip xp">⭐ Hasta 70 XP</span><span class="chip">🧭 Laboratorio de fasores</span><span class="chip">🏁 Repaso final conjunto</span>'+(done?'<span class="chip done">✅ Completado</span>':'')+'</div></button></div>';});
+ $('path').innerHTML=html||'<p class="small">Ningún capítulo coincide con tu búsqueda.</p>';
+}
+function goHome(){$('view-lesson').classList.remove('active');$('view-home').classList.add('active');renderPath();updStats();window.scrollTo({top:0});}
+function openChapter(i){
+ cur=CH[i];curStep=0;
+ $('view-home').classList.remove('active');$('view-lesson').classList.add('active');
+ $('lessonKicker').textContent='Parte 4 · Capítulo '+cur.num+' de '+TOTAL+' — Electricidad, Serie 1-7 (Mileaf)';
+ $('lessonTitle').textContent=cur.t; $('lessonSub').textContent=cur.d;
+ $('learnTitle').textContent='Aprende: '+cur.t;
+ $('learnFig').innerHTML=figSVG(cur.fig); $('learnFigCap').textContent=cur.figcap;
+ $('learnBody').innerHTML=cur.body.join('');
+ $('learnFormula').innerHTML=cur.formula;
+ $('learnConcepts').innerHTML=cur.concepts.map(function(k){return '<div class="concept"><b>'+k[0]+'</b>'+k[1]+'</div>';}).join('');
+ $('factText').textContent=cur.fact; $('exampleText').textContent=cur.example;
+ $('phetHost').innerHTML='<strong>🔗 Practica también en PhET (Universidad de Colorado Boulder):</strong><br><a href="'+cur.phet[0]+'" target="_blank" rel="noopener">'+cur.phet[1]+'</a><br><span class="small">Ábrela en otra pestaña y reproduce ahí lo que hiciste en el laboratorio de arriba: cambia L, C y la frecuencia y observa los fasores.</span>';
+ renderSim(); renderReview();
+ $('scoreBox').style.display='none';
+ $('nextChapterBtn').textContent=(cur.idx===TOTAL-1)?'Terminar la Parte 4 ✓':'Siguiente capítulo →';
+ showStep(0); updLessonXP(); window.scrollTo({top:0});
+}
+function showStep(n){curStep=n;for(var s=0;s<4;s++)$('step-'+s).classList.toggle('on',s===n);
+ var labels=['1 · Aprende','2 · Dato y ejemplo','3 · Experimenta','4 · Repaso final'];
+ $('stepDots').innerHTML=labels.map(function(l,i){return '<button class="dot'+(i===n?' on':'')+'" onclick="showStep('+i+')">'+l+'</button>';}).join('');}
+function nextStep(n){if(cur&&n>curStep){var k=cur.idx+'-'+n;if(!stepAward[k]){stepAward[k]=true;addXP(10,'paso completado');}}showStep(n);window.scrollTo({top:0,behavior:'smooth'});}
+function nextChapter(){if(cur.idx<TOTAL-1)openChapter(cur.idx+1);else goHome();}
+function renderReview(){
+ $('reviewHost').innerHTML=cur.quiz.map(function(q,qi){
+  return '<div class="q" id="rq'+qi+'"><h4>'+(qi+1)+'. '+q[0]+'</h4>'+q[1].map(function(op,oi){return '<label><input type="radio" name="rq'+qi+'" value="'+oi+'"/> <span>'+op+'</span></label>';}).join('')+'<div class="expl" id="rx'+qi+'"></div></div>';}).join('');
+}
+function submitReview(){
+ var c=cur, answered=0, correct=0;
+ c.quiz.forEach(function(q,qi){if(document.querySelector('input[name="rq'+qi+'"]:checked'))answered++;});
+ var sb=$('scoreBox');
+ if(answered<c.quiz.length){sb.style.display='block';sb.style.background='#fff7e0';sb.style.border='2px solid #f3d27a';sb.innerHTML='<h3 style="font-size:22px">Te faltan '+(c.quiz.length-answered)+' preguntas</h3><p style="line-height:1.6">El repaso es una sola entrega conjunta: responde todo el cuestionario y vuelve a entregar para ver la revisión completa.</p>';sb.scrollIntoView({behavior:'smooth'});return;}
+ c.quiz.forEach(function(q,qi){var sel=document.querySelector('input[name="rq'+qi+'"]:checked');var box=$('rq'+qi);var ex=$('rx'+qi);var ok=parseInt(sel.value,10)===q[2];box.classList.remove('correct','wrong');box.classList.add(ok?'correct':'wrong');ex.innerHTML=(ok?'✅ <strong>Correcto.</strong> ':'❌ <strong>Respuesta correcta: «'+q[1][q[2]]+'».</strong> ')+q[3];if(ok)correct++;});
+ var gained=0;
+ if(!reviewAward[c.idx]){gained=correct*10;reviewAward[c.idx]=gained;}
+ var perfect=correct===c.quiz.length;
+ if(correct>=Math.ceil(c.quiz.length*0.75))doneSet[c.idx]=true;
+ sb.style.display='block';sb.style.background=perfect?'#e9f9f1':'#eef4ff';sb.style.border='2px solid '+(perfect?'#8fd8b6':'#b9ccf5');
+ sb.innerHTML='<div style="font-size:44px">'+(perfect?'🏆':'🎯')+'</div><h3 style="font-size:26px;margin:6px 0">Resultado del capítulo: '+correct+' / '+c.quiz.length+'</h3><p style="line-height:1.7">'+(perfect?'¡Perfecto! Dominas «'+c.t+'». Capítulo marcado como completado.':'Buen trabajo. Revisa arriba, en conjunto, la explicación de cada respuesta: esa revisión final es parte del aprendizaje. '+(doneSet[c.idx]?'El capítulo quedó marcado como completado (se completa con 75 % o más).':'Necesitas 75 % o más para marcar el capítulo como completado: vuelve al contenido y reintenta.'))+'</p>'+(gained?'<p style="font-weight:800">⭐ +'+gained+' XP por este repaso</p>':'<p class="small">Los XP de este repaso ya se sumaron en tu primera entrega completa.</p>');
+ if(gained)addXP(gained,'repaso final: '+correct+' aciertos');updStats();updLessonXP();renderPathSilent();sb.scrollIntoView({behavior:'smooth'});
+}
+function renderPathSilent(){var v=$('view-home').classList.contains('active');renderPath();if(!v){/* keep lesson view */}}
+renderPath(); updStats();
+</script>
+<script>
+/* ================= LABORATORIOS DE FASORES ================= */
+function fmt(n,d){if(!isFinite(n))return '∞';if(Math.abs(n)>=1000)return n.toFixed(0);if(Math.abs(n)>=100)return n.toFixed(0);if(Math.abs(n)>=10)return n.toFixed(d==null?1:d);return n.toFixed(d==null?2:d);}
+function ctl(id,label,min,max,step,val,unit){return '<div class="ctl"><label>'+label+' <output id="'+id+'V">'+val+' '+unit+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" oninput="drawLab()"/></div>';}
+function ro(b,s){return '<div class="ro"><b>'+b+'</b><span>'+s+'</span></div>';}
+function phasor(cv,parts,refLabel){
+ var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,ox=70,oy=H/2;ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='#33506f';ctx.lineWidth=1;for(var x=0;x<W;x+=34){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(var y=0;y<H;y+=34){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ ctx.strokeStyle='#8fb0d1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.moveTo(ox,8);ctx.lineTo(ox,H-8);ctx.stroke();
+ var max=0;parts.forEach(function(p){max=Math.max(max,Math.abs(p.x),Math.abs(p.y));});var tot={x:0,y:0};parts.forEach(function(p){tot.x+=p.x;tot.y+=p.y;});max=Math.max(max,Math.hypot(tot.x,tot.y),1e-9);
+ var sc=(Math.min(W-ox-60,H/2-26))/max, cx=ox, cy=oy;
+ function arrow(x,y,color,dash){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3.5;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+x*sc,cy-y*sc);ctx.stroke();ctx.setLineDash([]);var a=Math.atan2(-(y*sc),x*sc);ctx.beginPath();ctx.moveTo(cx+x*sc,cy-y*sc);ctx.lineTo(cx+x*sc-11*Math.cos(a-0.42),cy-y*sc+11*Math.sin(a-0.42));ctx.lineTo(cx+x*sc-11*Math.cos(a+0.42),cy-y*sc+11*Math.sin(a+0.42));ctx.closePath();ctx.fill();cx+=x*sc;cy-=y*sc;}
+ parts.forEach(function(p){arrow(p.x,p.y,p.color);ctx.fillStyle=p.color;ctx.font='bold 13px Manrope,sans-serif';ctx.fillText(p.label,cx+8,cy-6);cx=ox;cy=oy;});
+ /* resultante punta a cola */
+ cx=ox;cy=oy;parts.forEach(function(p){var nx=cx+p.x*sc,ny=cy-p.y*sc;ctx.strokeStyle=p.color;ctx.globalAlpha=0.45;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(nx,ny);ctx.stroke();ctx.globalAlpha=1;cx=nx;cy=ny;});
+ ctx.strokeStyle='#ffd166';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(cx,cy);ctx.stroke();
+ ctx.fillStyle='#ffd166';ctx.font='bold 14px Manrope,sans-serif';ctx.fillText(refLabel||'Resultante',cx+8,cy+4);
+ ctx.fillStyle='#a9bdd4';ctx.font='12px Manrope,sans-serif';ctx.fillText('eje real (en fase) →',W-170,oy-8);ctx.fillText('+j ↑',ox+8,20);
+}
+function wave(cv,V,I,phiDeg){
+ var ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='#33506f';ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+ function plot(color,ph,amp){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();for(var x=0;x<=W;x++){var t=x/W*Math.PI*4;var y=H/2-Math.sin(t+ph)*amp;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+ plot('#ffd166',0,H/2-14); plot('#7dd3fc',-phiDeg*Math.PI/180,H/2-30);
+ ctx.fillStyle='#ffd166';ctx.font='bold 13px Manrope';ctx.fillText('V',10,20);ctx.fillStyle='#7dd3fc';ctx.fillText('I (escala propia)',10,38);
+}
+var LAB=null;
+function renderSim(){
+ var host=$('simHost'), s=cur.sim, h='';
+ var CV='<canvas class="lab" id="labCv" width="680" height="300"></canvas>';
+ var CV2='<canvas class="lab" id="labCv2" width="680" height="190" style="margin-top:10px"></canvas>';
+ if(s==='vector'){h='<div class="sim"><h3>🧭 Suma de vectores</h3><p class="hint">Componente a (eje real) y componente b (eje j, a 90°). Observa cómo la resultante usa Pitágoras, no la suma directa.</p>'+ctl('vA','Componente a (en fase)',0,10,0.5,4,'')+ctl('vB','Componente b (a 90°)',0,10,0.5,3,'')+CV+'<div class="readouts" id="labRo"></div></div>';}
+ else if(s==='rl'||s==='rc'){var isL=s==='rl';h='<div class="sim"><h3>'+(isL?'🌀 Reactancia inductiva X_L = 2πfL':'🔋 Reactancia capacitiva X_C = 1/(2πfC)')+'</h3><p class="hint">Mueve la frecuencia y el componente. '+(isL?'La oposición de la bobina crece en línea recta con f.':'La oposición del capacitor cae como una hipérbola con f.')+'</p>'+ctl('xF','Frecuencia f',10,1000,10,60,'Hz')+(isL?ctl('xL','Inductancia L',1,200,1,50,'mH'):ctl('xC','Capacitancia C',1,100,1,10,'µF'))+CV+'<div class="readouts" id="labRo"></div></div>';}
+ else if(['rls','rcs','lcrs','lcs','lcr'].indexOf(s)>=0){h=seriesHTML(s);}
+ else if(['rlp','rcp','lcrp','lcp'].indexOf(s)>=0){h=parallelHTML(s);}
+ else if(['rlcomp','rccomp'].indexOf(s)>=0){h='<div class="sim"><h3>⚖️ Serie contra paralelo, mismos componentes</h3><p class="hint">Mismos valores, misma fuente: alterna la conexión y compara Z, la corriente y qué magnitud se reparte.</p><div class="seg"><button id="cmpS" class="on" onclick="setCmp(0)">Serie</button><button id="cmpP" onclick="setCmp(1)">Paralelo</button></div><div id="cmpHost"></div></div>';LAB={cmp:0,kind:s};}
+ else if(['ress','resp','rescomp','tuned'].indexOf(s)>=0){h=resHTML(s);}
+ else if(s==='mixed'){h='<div class="sim"><h3>🧩 Red mixta: rama RL en paralelo con rama C</h3><p class="hint">Método del capítulo: primero la rama serie RL (Z y su corriente), luego la rama C, y al final el triángulo de corrientes de la línea.</p>'+ctl('mV','Voltaje de la fuente V',10,220,5,120,'V')+ctl('mF','Frecuencia f',20,400,5,60,'Hz')+ctl('mR','R de la rama RL',5,200,5,50,'Ω')+ctl('mL','L de la rama RL',10,500,10,200,'mH')+ctl('mC','C de la otra rama',1,100,1,20,'µF')+CV+'<div class="readouts" id="labRo"></div></div>';}
+ else if(s==='filter'){h='<div class="sim"><h3>🎛️ Filtro: respuesta en frecuencia</h3><p class="hint">Elige el tipo, fija R y C, y prueba frecuencias. La curva marca el corte de −3 dB.</p><div class="seg"><button id="fPB" class="on" onclick="setFilt(0)">Pasa bajas RC</button><button id="fPA" onclick="setFilt(1)">Pasa altas RC</button></div>'+ctl('fR','Resistencia R',100,10000,100,1000,'Ω')+ctl('fC','Capacitancia C',0.01,1,0.01,0.1,'µF')+ctl('fF','Frecuencia de prueba',10,20000,10,1000,'Hz')+CV+'<div class="readouts" id="labRo"></div></div>';LAB={filt:0};}
+ else if(s==='trans'){h='<div class="sim"><h3>🔌 Transformador ideal</h3><p class="hint">Cambia las vueltas y observa el intercambio: el voltaje sigue a n, la corriente va al revés y la carga se refleja con n².</p>'+ctl('tN1','Vueltas primario N₁',50,1000,10,200,'')+ctl('tN2','Vueltas secundario N₂',50,2000,10,600,'')+ctl('tV','Voltaje primario V₁',10,440,5,120,'V')+ctl('tZ','Carga en el secundario Z_L',1,500,1,72,'Ω')+CV+'<div class="readouts" id="labRo"></div></div>';}
+ else if(s==='match'){h='<div class="sim"><h3>🎯 Acoplamiento: busca el pico de potencia</h3><p class="hint">La fuente tiene resistencia interna Rs. Desliza la carga RL hasta la cima de la curva… y comprueba la eficiencia que pagas por estar ahí.</p>'+ctl('aS','Resistencia de la fuente Rs',1,200,1,50,'Ω')+ctl('aL','Resistencia de carga RL',1,400,1,20,'Ω')+ctl('aV','Voltaje de la fuente (en vacío)',1,50,1,12,'V')+CV+'<div class="readouts" id="labRo"></div></div>';}
+ host.innerHTML=h;
+ if(['rlcomp','rccomp'].indexOf(s)>=0){renderCmp();}
+ drawLab();
+}
+function setCmp(m){LAB.cmp=m;$('cmpS').classList.toggle('on',m===0);$('cmpP').classList.toggle('on',m===1);renderCmp();drawLab();}
+function setFilt(m){LAB.filt=m;$('fPB').classList.toggle('on',m===0);$('fPA').classList.toggle('on',m===1);drawLab();}
+function seriesHTML(s){
+ var hasR=s!=='lcs',hasL=['rls','lcrs','lcs','lcr'].indexOf(s)>=0,hasC=['rcs','lcrs','lcs','lcr'].indexOf(s)>=0;
+ return '<div class="sim"><h3>🔺 Circuito en serie — diagrama de fasores en vivo</h3><p class="hint">La corriente es la referencia (eje real). V_R va con ella, V_L sube a +90° y V_C baja a −90°. La resultante amarilla es el voltaje total.</p>'
+ +ctl('sV','Voltaje de la fuente V',10,220,5,120,'V')+ctl('sF','Frecuencia f',20,400,5,60,'Hz')
+ +(hasR?ctl('sR','Resistencia R',5,200,5,30,'Ω'):'')+(hasL?ctl('sL','Inductancia L',10,600,10,160,'mH'):'')+(hasC?ctl('sC','Capacitancia C',1,100,1,47,'µF'):'')
+ +'<canvas class="lab" id="labCv" width="680" height="300"></canvas><canvas class="lab" id="labCv2" width="680" height="190" style="margin-top:10px"></canvas><div class="readouts" id="labRo"></div></div>';
+}
+function parallelHTML(s){
+ var hasL=['rlp','lcrp','lcp'].indexOf(s)>=0,hasC=['rcp','lcrp','lcp'].indexOf(s)>=0,hasR=s!=='lcp';
+ return '<div class="sim"><h3>🔻 Circuito en paralelo — triángulo de corrientes</h3><p class="hint">El voltaje es la referencia. I_R va con él, I_L baja a −90° e I_C sube a +90°. La resultante amarilla es la corriente de línea.</p>'
+ +ctl('pV','Voltaje aplicado V',10,220,5,120,'V')+ctl('pF','Frecuencia f',20,400,5,60,'Hz')
+ +(hasR?ctl('pR','Resistencia R',5,200,5,40,'Ω'):'')+(hasL?ctl('pL','Inductancia L',10,600,10,200,'mH'):'')+(hasC?ctl('pC','Capacitancia C',1,100,1,40,'µF'):'')
+ +'<canvas class="lab" id="labCv" width="680" height="300"></canvas><div class="readouts" id="labRo"></div></div>';
+}
+function renderCmp(){
+ var isL=LAB.kind==='rlcomp';
+ $('cmpHost').innerHTML=(LAB.cmp===0?seriesHTML(isL?'rls':'rcs'):parallelHTML(isL?'rlp':'rcp')).replace('labCv','cmpCv').replace('labCv2','cmpCv2').replace('labRo','cmpRo');
+}
+function resHTML(s){
+ var t=s==='ress'?'📈 Resonancia en serie: cacería de f₀':s==='resp'?'📉 Resonancia en paralelo: cacería de f₀':s==='tuned'?'📻 Sintoniza la estación':'⚖️ Resonancia serie vs. paralelo';
+ return '<div class="sim"><h3>'+t+'</h3><p class="hint">Fija L y C: la línea punteada es f₀. Mueve la frecuencia de prueba y observa cómo la respuesta se dispara (serie) o se hunde (paralelo) justo ahí. '+(s==='tuned'?'La «estación» está en 200 Hz: sintoniza moviendo C hasta que f₀ caiga sobre ella y la intensidad se dispare.':'')+'</p>'
+ +ctl('rL','Inductancia L',10,600,10,160,'mH')+ctl('rC','Capacitancia C',1,100,1,40,'µF')+ctl('rR','Resistencia (pérdidas) R',2,100,1,15,'Ω')+ctl('rF','Frecuencia de prueba',20,600,2,100,'Hz')
+ +'<canvas class="lab" id="labCv" width="680" height="300"></canvas><div class="readouts" id="labRo"></div></div>';
+}
+function val(id){var e=$(id);return e?parseFloat(e.value):0;}
+function out(id,v){var e=$(id+'V');if(e)e.textContent=v;}
+function drawLab(){
+ if(!cur)return;var s=cur.sim;
+ try{
+ if(s==='vector'){var a=val('vA'),b=val('vB');out('vA',fmt(a,1));out('vB',fmt(b,1));var M=Math.hypot(a,b),th=Math.atan2(b,a)*180/Math.PI;
+  phasor($('labCv'),[{x:a,y:0,color:'#60a5fa',label:'a'},{x:0,y:b,color:'#c084fc',label:'b'}],'Resultante '+fmt(M,1)+' ∠ '+fmt(th,1)+'°');
+  $('labRo').innerHTML=ro(fmt(M,1),'Magnitud √(a²+b²)')+ro(fmt(th,1)+'°','Ángulo arctan(b/a)')+ro(fmt(a+b,1),'Suma directa (¡incorrecta!)')+ro(fmt(M,1)+' ∠ '+fmt(th,1)+'°','Forma polar');}
+ else if(s==='rl'||s==='rc'){var f=val('xF');out('xF',fmt(f,0)+' Hz');var cv=$('labCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+  var X,lab;if(s==='rl'){var L=val('xL');out('xL',fmt(L,0)+' mH');X=function(ff){return 2*Math.PI*ff*L/1000;};lab='X_L (Ω)';}else{var C=val('xC');out('xC',fmt(C,0)+' µF');X=function(ff){return 1/(2*Math.PI*ff*C/1e6);};lab='X_C (Ω)';}
+  var mx=0;for(var ff=10;ff<=1000;ff+=10)mx=Math.max(mx,Math.min(X(ff),2000));
+  ctx.strokeStyle='#8fb0d1';ctx.beginPath();ctx.moveTo(50,260);ctx.lineTo(660,260);ctx.moveTo(50,260);ctx.lineTo(50,20);ctx.stroke();
+  ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();for(var px=0;px<=610;px++){var f2=10+px/610*990;var yv=Math.min(X(f2),2000)/2000*230;var Xp=50+px,Yp=260-yv*(2000/(mx*1.15))/230*230/ (2000/(mx*1.15)) ;var yy=260-(Math.min(X(f2),mx*1.15)/(mx*1.15))*230;if(px===0)ctx.moveTo(Xp,yy);else ctx.lineTo(Xp,yy);}ctx.stroke();
+  var fx=50+(f-10)/990*610, fy=260-(Math.min(X(f),mx*1.15)/(mx*1.15))*230;ctx.fillStyle='#f87171';ctx.beginPath();ctx.arc(fx,fy,6,0,7);ctx.fill();
+  ctx.fillStyle='#a9bdd4';ctx.font='13px Manrope';ctx.fillText('f →',620,282);ctx.fillText(lab,58,36);
+  $('labRo').innerHTML=ro(fmt(X(f))+' Ω',lab+' a '+fmt(f,0)+' Hz')+ro(fmt(X(60))+' Ω',lab+' a 60 Hz')+ro(fmt(X(120))+' Ω',lab+' al doble de f (120 Hz)')+ro(s==='rl'?'Crece con f':'Decrece con f','Comportamiento');}
+ else if(['rls','rcs','lcrs','lcs','lcr'].indexOf(s)>=0)drawSeries($('labCv'),$('labCv2'),$('labRo'),s);
+ else if(['rlp','rcp','lcrp','lcp'].indexOf(s)>=0)drawParallel($('labCv'),$('labRo'),s);
+ else if(['rlcomp','rccomp'].indexOf(s)>=0){if(LAB&&LAB.cmp===0)drawSeries($('cmpCv'),$('cmpCv2'),$('cmpRo'),LAB.kind==='rlcomp'?'rls':'rcs',true);else drawParallel($('cmpCv'),$('cmpRo'),LAB.kind==='rlcomp'?'rlp':'rcp',true);}
+ else if(['ress','resp','rescomp','tuned'].indexOf(s)>=0)drawRes(s);
+ else if(s==='mixed'){var V=val('mV'),f=val('mF'),R=val('mR'),L=val('mL'),C=val('mC');out('mV',fmt(V,0)+' V');out('mF',fmt(f,0)+' Hz');out('mR',fmt(R,0)+' Ω');out('mL',fmt(L,0)+' mH');out('mC',fmt(C,0)+' µF');
+  var XL=2*Math.PI*f*L/1000,XC=1/(2*Math.PI*f*C/1e6),Z1=Math.hypot(R,XL),I1=V/Z1,phi1=Math.atan2(XL,R),IRLx=I1*Math.cos(phi1),IRLy=-I1*Math.sin(phi1),IC=V/XC;
+  phasor($('labCv'),[{x:IRLx,y:IRLy,color:'#c084fc',label:'I rama RL'},{x:0,y:IC,color:'#4ade80',label:'I rama C'}],'I línea');
+  var It=Math.hypot(IRLx,IRLy+IC),Zt=V/It,ph=Math.atan2(IRLy+IC,IRLx)*180/Math.PI;
+  $('labRo').innerHTML=ro(fmt(XL,1)+' Ω','X_L de la rama')+ro(fmt(Z1,1)+' Ω','Z rama RL serie')+ro(fmt(I1)+' A','I rama RL')+ro(fmt(IC)+' A','I rama C')+ro(fmt(It)+' A','I total de línea')+ro(fmt(Zt,1)+' Ω','Z total vista por la fuente')+ro(fmt(ph,1)+'°','Ángulo de la I total (+ adelanta)');}
+ else if(s==='filter'){var R=val('fR'),C=val('fC'),f=val('fF');out('fR',fmt(R,0)+' Ω');out('fC',C.toFixed(2)+' µF');out('fF',fmt(f,0)+' Hz');
+  var fc=1/(2*Math.PI*R*C/1e6),XC=function(ff){return 1/(2*Math.PI*ff*C/1e6);},gain=function(ff){return LAB.filt===0?R/Math.hypot(R,XC(ff)):XC(ff)/Math.hypot(R,XC(ff));};
+  var cv=$('labCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#8fb0d1';ctx.beginPath();ctx.moveTo(50,260);ctx.lineTo(660,260);ctx.moveTo(50,260);ctx.lineTo(50,20);ctx.stroke();
+  ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();for(var px=0;px<=610;px++){var ff=Math.pow(10,1+px/610*3.3);var g=gain(ff);var Xp=50+px,Yp=260-g*230;if(px===0)ctx.moveTo(Xp,Yp);else ctx.lineTo(Xp,Yp);}ctx.stroke();
+  var fx=50+(Math.log10(f)-1)/3.3*610;ctx.strokeStyle='#f87171';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(fx,20);ctx.lineTo(fx,260);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#a9bdd4';ctx.font='13px Manrope';ctx.fillText('f (log) →',580,282);ctx.fillText('Ganancia',58,36);
+  var g=gain(f),db=20*Math.log10(Math.max(g,1e-4));
+  $('labRo').innerHTML=ro(fmt(fc,0)+' Hz','Frecuencia de corte f_c')+ro(fmt(g,3),'Ganancia a '+fmt(f,0)+' Hz')+ro(fmt(db,1)+' dB','Salida en decibeles')+ro(LAB.filt===0?'Pasa bajas':'Pasa altas','Tipo de filtro');}
+ else if(s==='trans'){var N1=val('tN1'),N2=val('tN2'),V1=val('tV'),ZL=val('tZ');out('tN1',fmt(N1,0));out('tN2',fmt(N2,0));out('tV',fmt(V1,0)+' V');out('tZ',fmt(ZL,0)+' Ω');
+  var n=N2/N1,V2=V1*n,I2=V2/ZL,I1=I2*n,Zr=ZL/(n*n);
+  var cv=$('labCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+  function bar(x,v,mx,color,lab){var hgt=Math.min(v/mx,1)*200;ctx.fillStyle=color;ctx.fillRect(x,260-hgt,90,hgt);ctx.fillStyle='#e8eef7';ctx.font='bold 14px Manrope';ctx.fillText(lab,x,282);ctx.fillText(fmt(v),x,248-hgt);}
+  bar(90,V1,Math.max(V1,V2)*1.15,'#60a5fa','V₁');bar(260,V2,Math.max(V1,V2)*1.15,'#c084fc','V₂');bar(430,I1,Math.max(I1,I2)*1.15,'#fbbf24','I₁');bar(560,I2,Math.max(I1,I2)*1.15,'#4ade80','I₂');
+  $('labRo').innerHTML=ro(fmt(n,2),'Relación n = N₂/N₁')+ro(fmt(V2,1)+' V','Voltaje secundario')+ro(fmt(I2)+' A','Corriente secundaria')+ro(fmt(I1)+' A','Corriente primaria')+ro(fmt(Zr,1)+' Ω','Impedancia reflejada Z_L/n²')+ro(n>1?'Elevador':'Reductor','Tipo');}
+ else if(s==='match'){var Rs=val('aS'),RL=val('aL'),Vs=val('aV');out('aS',fmt(Rs,0)+' Ω');out('aL',fmt(RL,0)+' Ω');out('aV',fmt(Vs,0)+' V');
+  var P=function(r){var I=Vs/(Rs+r);return I*I*r;},Pmax=P(Rs);
+  var cv=$('labCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#8fb0d1';ctx.beginPath();ctx.moveTo(50,260);ctx.lineTo(660,260);ctx.moveTo(50,260);ctx.lineTo(50,20);ctx.stroke();
+  ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();for(var px=0;px<=610;px++){var r=1+px/610*399;var Xp=50+px,Yp=260-(P(r)/(Pmax*1.15))*230;if(px===0)ctx.moveTo(Xp,Yp);else ctx.lineTo(Xp,Yp);}ctx.stroke();
+  var fx=50+(RL-1)/399*610;ctx.strokeStyle='#f87171';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(fx,20);ctx.lineTo(fx,260);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#a9bdd4';ctx.font='13px Manrope';ctx.fillText('R carga →',590,282);ctx.fillText('P entregada',58,36);
+  var Pc=P(RL),eff=RL/(Rs+RL)*100;
+  $('labRo').innerHTML=ro(fmt(Pc,3)+' W','Potencia en la carga')+ro(fmt(Pmax,3)+' W','Máxima posible (RL = Rs)')+ro(fmt(eff,1)+' %','Eficiencia')+ro(RL===Rs?'¡Acoplado!':'RL '+(RL<Rs?'menor':'mayor')+' que Rs','Estado');}
+ }catch(e){}
+}
+function drawSeries(cv,cv2,roEl,s,pfx){
+ var V=val(pfx?'sV':'sV'),f=val('sF'),R=$( 'sR')?val('sR'):0,L=$('sL')?val('sL'):0,C=$('sC')?val('sC'):0;
+ out('sV',fmt(V,0)+' V');out('sF',fmt(f,0)+' Hz');if($('sR'))out('sR',fmt(R,0)+' Ω');if($('sL'))out('sL',fmt(L,0)+' mH');if($('sC'))out('sC',fmt(C,0)+' µF');
+ var XL=L?2*Math.PI*f*L/1000:0,XC=C?1/(2*Math.PI*f*C/1e6):0,X=XL-XC,Z=Math.hypot(R,X),I=V/Z,phi=Math.atan2(X,R)*180/Math.PI;
+ var parts=[{x:I*R,y:0,color:'#60a5fa',label:'V_R'}];if(L)parts.push({x:0,y:I*XL,color:'#c084fc',label:'V_L'});if(C)parts.push({x:0,y:-I*XC,color:'#4ade80',label:'V_C'});
+ if(cv)phasor(cv,parts,'V total = '+fmt(V,0)+' V');
+ if(cv2)wave(cv2,V,I,phi);
+ roEl.innerHTML=ro(fmt(XL,1)+' Ω','Reactancia X_L')+ro(fmt(XC,1)+' Ω','Reactancia X_C')+ro(fmt(X,1)+' Ω','Reactancia neta X')+ro(fmt(Z,1)+' Ω','Impedancia Z')+ro(fmt(I)+' A','Corriente I = V/Z')+ro(fmt(phi,1)+'°','Ángulo φ (I atrasa si + en X… signo de X)')+ro(fmt(I*R,1)+' V','V_R')+(L?ro(fmt(I*XL,1)+' V','V_L'):'')+(C?ro(fmt(I*XC,1)+' V','V_C'):'')+ro(X>0.01?'Inductivo':X<-0.01?'Capacitivo':'Resistivo / resonancia','Carácter del circuito');
+}
+function drawParallel(cv,roEl,s,pfx){
+ var V=val('pV'),f=val('pF'),R=$('pR')?val('pR'):0,L=$('pL')?val('pL'):0,C=$('pC')?val('pC'):0;
+ out('pV',fmt(V,0)+' V');out('pF',fmt(f,0)+' Hz');if($('pR'))out('pR',fmt(R,0)+' Ω');if($('pL'))out('pL',fmt(L,0)+' mH');if($('pC'))out('pC',fmt(C,0)+' µF');
+ var XL=L?2*Math.PI*f*L/1000:Infinity,XC=C?1/(2*Math.PI*f*C/1e6):Infinity;
+ var IR=R?V/R:0,IL=L?V/XL:0,IC=C?V/XC:0,Inet=IC-IL,It=Math.hypot(IR,Inet),Z=V/It,phi=Math.atan2(Inet,IR)*180/Math.PI;
+ var parts=[];if(R)parts.push({x:IR,y:0,color:'#60a5fa',label:'I_R'});if(L)parts.push({x:0,y:-IL,color:'#c084fc',label:'I_L'});if(C)parts.push({x:0,y:IC,color:'#4ade80',label:'I_C'});
+ if(cv)phasor(cv,parts,'I línea = '+fmt(It)+' A');
+ roEl.innerHTML=ro(fmt(XL,1)+' Ω','Reactancia X_L')+ro(fmt(XC,1)+' Ω','Reactancia X_C')+ro(fmt(IR)+' A','I_R (en fase)')+(L?ro(fmt(IL)+' A','I_L (atrasa 90°)'):'')+(C?ro(fmt(IC)+' A','I_C (adelanta 90°)'):'')+ro(fmt(It)+' A','I total de línea')+ro(fmt(Z,1)+' Ω','Z = V / I total')+ro(fmt(phi,1)+'°','Ángulo de I total (+ adelanta)');
+}
+function drawRes(s){
+ var L=val('rL'),C=val('rC'),R=val('rR'),f=val('rF');out('rL',fmt(L,0)+' mH');out('rC',fmt(C,0)+' µF');out('rR',fmt(R,0)+' Ω');out('rF',fmt(f,0)+' Hz');
+ var Lh=L/1000,Cf=C/1e6,f0=1/(2*Math.PI*Math.sqrt(Lh*Cf)),XL0=2*Math.PI*f0*Lh,Q=XL0/R,BW=f0/Q;
+ var cv=$('labCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#8fb0d1';ctx.beginPath();ctx.moveTo(50,260);ctx.lineTo(660,260);ctx.moveTo(50,260);ctx.lineTo(50,20);ctx.stroke();
+ function resp(ff,parallel){var XL=2*Math.PI*ff*Lh,XC=1/(2*Math.PI*ff*Cf),X=XL-XC,Z=Math.hypot(R,X);return parallel?Z:1/Z;}
+ var parallel=(s==='resp'||s==='tuned');var mx=0;for(var ff=20;ff<=600;ff+=5)mx=Math.max(mx,resp(ff,parallel));
+ if(s==='rescomp'){ /* dibuja ambas normalizadas */ }
+ ctx.lineWidth=3;
+ function curve(par,color){ctx.strokeStyle=color;ctx.beginPath();for(var px=0;px<=610;px++){var ff=20+px/610*580;var v=resp(ff,par)/ (par?mx:mx);var Xp=50+px,Yp=260-(resp(ff,par)/mx)*230;if(px===0)ctx.moveTo(Xp,Yp);else ctx.lineTo(Xp,Yp);}ctx.stroke();}
+ if(s==='rescomp'){var mxS=0,mxP=0;for(var ff2=20;ff2<=600;ff2+=5){mxS=Math.max(mxS,resp(ff2,false));mxP=Math.max(mxP,resp(ff2,true));}
+  ctx.strokeStyle='#f87171';ctx.beginPath();for(var px=0;px<=610;px++){var ff3=20+px/610*580;var Xp=50+px,Yp=260-(resp(ff3,false)/mxS)*230;if(px===0)ctx.moveTo(Xp,Yp);else ctx.lineTo(Xp,Yp);}ctx.stroke();
+  ctx.strokeStyle='#7dd3fc';ctx.beginPath();for(var px=0;px<=610;px++){var ff4=20+px/610*580;var Xp2=50+px,Yp2=260-(resp(ff4,true)/mxP)*230;if(px===0)ctx.moveTo(Xp2,Yp2);else ctx.lineTo(Xp2,Yp2);}ctx.stroke();
+  ctx.fillStyle='#f87171';ctx.font='bold 13px Manrope';ctx.fillText('Serie: corriente (pico en f₀)',360,36);ctx.fillStyle='#7dd3fc';ctx.fillText('Paralelo: impedancia (pico en f₀)',360,56);
+ } else curve(parallel, parallel?'#7dd3fc':'#f87171');
+ var fx=50+(f0-20)/580*610;ctx.strokeStyle='#ffd166';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(fx,20);ctx.lineTo(fx,260);ctx.stroke();ctx.setLineDash([]);
+ var tx=50+(f-20)/580*610;ctx.strokeStyle='#f87171';ctx.beginPath();ctx.moveTo(tx,20);ctx.lineTo(tx,260);ctx.stroke();
+ ctx.fillStyle='#ffd166';ctx.font='bold 13px Manrope';ctx.fillText('f₀ = '+fmt(f0,0)+' Hz',Math.min(fx+8,520),36);ctx.fillStyle='#a9bdd4';ctx.font='12px Manrope';ctx.fillText('f prueba (rojo) · f →',470,282);
+ var XL=2*Math.PI*f*Lh,XC=1/(2*Math.PI*f*Cf),Z=Math.hypot(R,XL-XC);
+ var extra='';
+ if(s==='tuned'){var sig=1/Math.pow((f0-200)/40,2);var inten=Math.max(0,100-Math.abs(f0-200)*1.2);extra=ro(fmt(Math.max(0,inten),0)+' %','Intensidad de la estación (200 Hz) — sintoniza C');}
+ $('labRo').innerHTML=ro(fmt(f0,1)+' Hz','Frecuencia de resonancia f₀')+ro(fmt(XL0,1)+' Ω','X_L = X_C en f₀')+ro(fmt(Q,1),'Factor Q = X_L0/R')+ro(fmt(BW,1)+' Hz','Ancho de banda f₀/Q')+ro(fmt(Z,1)+' Ω','Z a la frecuencia de prueba')+ro(s==='resp'||s==='tuned'?'Z máxima en f₀':'Z mínima = R en f₀',s==='rescomp'?'Serie: I máx · Paralelo: Z máx':'En resonancia')+extra;
+}
+</script>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+
+
+(function(){
+  var btn = document.getElementById('sidenavToggle');
+  var bar = document.getElementById('sidenav');
+  if(!btn || !bar) return;
+  btn.addEventListener('click', function(){
+    var open = bar.classList.toggle('sidenav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
+</script>
+</body>
+</html>
