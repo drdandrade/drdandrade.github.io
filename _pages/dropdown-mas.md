@@ -25,4 +25,6 @@ children:
     permalink: /recomendaciones/hallmarks-del-cancer/
   - title: guías EUBL 2027
     permalink: /guias-eubl/
+  - title: electricidad y electrónica
+    permalink: /electricidad-y-electronica/
 ---

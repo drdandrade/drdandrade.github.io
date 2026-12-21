@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Electricidad · Parte 2 — El circuito eléctrico | Serie 1-7, Mileaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f4f6f8;--navy:#101c2c;--navy2:#162a42;--yellow:#ffd166;--yellow-d:#e5a100;--ink:#101c2c;--muted:#5b6b7f;--line:#dde4ec;--green:#059669;--green-d:#047857;--blue:#2563eb;--red:#dc2626;--card:#fff;--teal:#0e7490}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+.accent{font-family:Lora,serif;font-style:italic;color:var(--yellow);font-weight:600;text-transform:none;letter-spacing:0}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Archivo;font-weight:900;font-size:17px;background:none;border:none;color:var(--navy);text-align:left;padding:6px 0}
+.logo span{color:var(--teal)}
+.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.stat b{font-family:Archivo}
+.xpbar{width:110px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--yellow);transition:width .4s}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0a141f;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a141f}
+.btn.yellow{background:var(--yellow);color:var(--navy);box-shadow:0 4px 0 var(--yellow-d)}
+.btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+.btn.green:active{box-shadow:0 1px 0 var(--green-d)}
+.btn.light{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.light:active{box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(32px,6.4vw,60px);text-transform:uppercase;max-width:860px}
+.hero p{font-size:16.5px;line-height:1.65;color:#dbe6f3;max-width:760px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--yellow-d)}
+.hero .kicker{color:var(--yellow)}
+.herofig{margin-top:22px;background:#0f1e33;border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:10px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.searchrow input{flex:1;min-width:220px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:600;font-size:15px}
+.parthead{display:flex;align-items:center;gap:12px;margin:30px 0 4px}
+.parthead .pnum{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:Archivo;font-weight:900;font-size:19px;flex:none}
+.parthead h2{font-size:clamp(21px,3.4vw,28px)}
+.parthead p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.path{position:relative;margin:14px 0 6px;padding-left:8px}
+.path:before{content:"";position:absolute;left:39px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(#e2e8f0 0 10px,transparent 10px 20px)}
+.node{display:flex;gap:14px;align-items:flex-start;position:relative;padding:9px 0}
+.node:nth-child(even){margin-left:34px}
+.nodebtn{width:64px;height:64px;flex:none;border-radius:50%;border:none;color:#fff;font-family:Archivo;font-weight:900;font-size:21px;box-shadow:0 5px 0 rgba(16,28,44,.28);display:grid;place-items:center;position:relative;z-index:1}
+.nodebtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(16,28,44,.28)}
+.node.done .nodebtn{background:var(--green)!important}
+.nodecard{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 15px;text-align:left;width:100%;font-family:inherit;cursor:pointer}
+.nodecard h3{font-size:17.5px}
+.nodecard p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.nodecard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.xp{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.chip.done{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+@media(max-width:640px){.node:nth-child(even){margin-left:0}.nodebtn{width:54px;height:54px;font-size:18px}.path:before{left:34px}}
+.lessonbar{position:sticky;top:0;z-index:55;background:#fff;border-bottom:2px solid var(--line);padding:12px 16px}
+.lessonbar .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.xclose{background:none;border:none;font-size:24px;font-weight:900;color:var(--muted);min-height:44px;min-width:44px}
+.lprogress{flex:1;height:16px;background:#e6ecf2;border-radius:999px;overflow:hidden}
+.lprogress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
+.lessonwrap{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+.stepdots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stepdots span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--soft);border:2px solid var(--line);color:var(--muted)}
+.stepdots span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepdots span.ok{background:#e7f7f0;color:var(--green-d);border-color:#9fd8bf}
+.step{display:none}.step.active{display:block}
+.step h2{font-size:clamp(25px,4.6vw,36px);margin:6px 0 12px}
+.step p{line-height:1.75;font-size:16px;color:#243447}
+.step p strong{color:var(--navy)}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.concept{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px}
+.concept b{font-family:Archivo;display:block;margin-bottom:5px;font-size:15px}
+.concept span{font-size:14px;line-height:1.6;color:#33475e}
+.fig{background:#0f1e33;border-radius:20px;padding:16px;margin:16px 0;color:#fff}
+.fig figcaption{font-size:13.5px;color:#c7d5e6;line-height:1.6;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.fact{background:#fff7e0;border:2px solid #f3d27a;border-radius:18px;padding:16px;margin:16px 0}
+.fact b{font-family:Archivo}
+.fact p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.example{background:#eef4ff;border:2px solid #c3d6fb;border-radius:18px;padding:16px;margin:16px 0}
+.example p{margin:6px 0 0;line-height:1.7;font-size:15px}
+.lab{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.lab h3{font-size:20px;margin-bottom:6px}
+.lab p{color:var(--muted);line-height:1.65;font-size:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.ctrl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;flex:1;min-width:150px}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 10px;background:#fff;font-weight:700;font-family:inherit;width:100%}
+input[type=range]{accent-color:var(--navy);height:44px;width:100%}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:15px;line-height:1.65;font-size:15px}
+.result b{color:var(--yellow)}
+canvas.sim{width:100%;height:auto;display:block;background:#0f1e33;border-radius:16px}
+.meter{height:12px;background:#e6ecf2;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.wire{height:52px;border-radius:14px;background:#1e293b;position:relative;overflow:hidden}
+.flowdot{position:absolute;width:12px;height:12px;border-radius:50%;background:#38bdf8}
+.bulb{font-size:52px;text-align:center;padding:8px}
+.controw{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.controw .btn{flex:1}
+.toast{background:var(--green);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;margin:14px 0;display:none;text-align:center}
+.reviewQ{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:#fff}
+.reviewQ h3{font-size:16.5px;line-height:1.45}
+.opts{margin-top:10px;display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer}
+.opts input{margin-top:3px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.reviewQ.correct{border-color:#9fd8bf;background:#f2fbf6}
+.reviewQ.wrong{border-color:#f3b1b1;background:#fdf3f3}
+.explain{font-size:14px;line-height:1.6;margin-top:10px;display:none}
+.reviewQ.correct .explain,.reviewQ.wrong .explain{display:block}
+.scorebox{display:none;border-radius:20px;padding:20px;margin-top:18px;text-align:center}
+.scorebox.show{display:block}
+a.phet{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;color:var(--navy);text-decoration:none;margin:6px 6px 0 0;box-shadow:0 3px 0 var(--line)}
+.footer{background:var(--navy);color:#cbd8e6;padding:26px 0 36px;margin-top:36px;border-radius:28px 28px 0 0;line-height:1.7;font-size:14px}
+.footer a{color:var(--yellow)}
+.small{font-size:13.5px;color:var(--muted);line-height:1.65}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 6px}
+.plancard{border:2px solid var(--line);border-radius:18px;padding:15px;background:var(--card)}
+.plancard.on{border-color:#9fd8bf;background:#f2fbf6}
+.plancard.portal{border-color:#f3d27a;background:#fffaf0}
+.plancard h3{font-size:16.5px}
+.plancard p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.plancard .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:8px}
+.plancard.on .tag{background:#e7f7f0;border-color:#9fd8bf;color:var(--green-d)}
+.plancard.portal .tag{background:#fff7e0;border-color:#f3d27a;color:#8a6100}
+.badgebox{display:none;background:var(--navy);color:#fff;border-radius:22px;padding:26px 20px;margin:24px 0 6px;text-align:center}
+.badgebox.show{display:block}
+.badgebox h2{color:#fff;font-size:clamp(24px,4.4vw,34px)}
+.badgebox p{color:#dbe6f3;line-height:1.7;max-width:640px;margin:10px auto 0}
+.bulbrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.bulbcell{text-align:center;min-width:86px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px}
+.bulbcell .bico{font-size:34px}
+.bulbcell .blab{font-size:12px;font-weight:800;color:var(--muted)}
+.formula{background:#0f1e33;color:#fff;border-radius:16px;padding:16px;text-align:center;font-family:Archivo;font-weight:900;font-size:clamp(22px,5vw,34px);letter-spacing:.02em;margin:12px 0}
+.formula small{display:block;font-family:Manrope;font-weight:700;font-size:13px;color:#c7d5e6;margin-top:6px;letter-spacing:0}
+</style>
+<style>
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+body{padding-top:57px}
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+
+/* ===== Menú lateral izquierdo (sección Electricidad y Electrónica) ===== */
+.sidenav{position:fixed;top:57px;left:0;bottom:0;width:232px;z-index:1020;overflow-y:auto;
+  background:rgba(255,255,255,.97);border-right:1px solid rgba(0,0,0,.1);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.45;color:#111;
+  padding:14px 0 20px;transform:translateX(-105%);transition:transform .22s ease}
+@media (prefers-color-scheme: dark){.sidenav{background:rgba(24,24,25,.97);color:#e8e8e8;border-right-color:#424246}}
+.sidenav *{box-sizing:border-box}
+.sidenav h3{margin:16px 18px 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8e;font-weight:700}
+.sidenav h3:first-child{margin-top:2px}
+.sidenav a{display:block;padding:.32rem 18px;color:inherit;text-decoration:none}
+.sidenav a:hover{color:#b509ac;text-decoration:none}
+@media (prefers-color-scheme: dark){.sidenav a:hover{color:#2698ba}}
+.sidenav a.sidenav-current{font-weight:700;color:#b509ac;border-left:3px solid #b509ac;padding-left:15px}
+@media (prefers-color-scheme: dark){.sidenav a.sidenav-current{color:#2698ba;border-left-color:#2698ba}}
+.sidenav-course{background:rgba(181,9,172,.06);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:8px 0 10px;margin-top:10px}
+@media (prefers-color-scheme: dark){.sidenav-course{background:rgba(38,152,186,.10);border-color:#424246}}
+.sidenav-toggle{display:none;position:fixed;left:12px;bottom:84px;z-index:1021;background:#14212b;color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1rem;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:1200px){
+  .sidenav{transform:none}
+  body{padding-left:232px}
+}
+@media (max-width:1199.98px){
+  .sidenav.sidenav-open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.25)}
+  .sidenav-toggle{display:block}
+}
+
+</style>
+</head>
+<body>
+<header class="sitenav-header">
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
+  <div class="sitenav-inner">
+    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
+    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
+      <span class="sitenav-sr">Toggle navigation</span>
+      <span class="sitenav-bar sitenav-tb1"></span>
+      <span class="sitenav-bar sitenav-tb2"></span>
+      <span class="sitenav-bar sitenav-tb3"></span>
+    </button>
+    <div class="sitenav-collapse" id="sitenavMenu">
+      <ul class="sitenav-list">
+        <li><a class="sitenav-link" href="/">about</a></li>
+        <li><a class="sitenav-link" href="/blog/">blog</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
+            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
+            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
+            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
+            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
+            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
+            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
+            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
+          </div>
+        </li>
+        <li><a class="sitenav-link" href="/projects/">projects</a></li>
+        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
+        <li><a class="sitenav-link" href="/news/">news</a></li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/publications/">publications</a>
+            <a class="sitenav-item" href="/teaching/">teaching</a>
+            <a class="sitenav-item" href="/people/">people</a>
+            <a class="sitenav-item" href="/cv/">CV</a>
+            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
+            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
+          </div>
+        </li>
+        <li class="sitenav-dropdown">
+          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
+          <div class="sitenav-menu">
+            <a class="sitenav-item" href="/english/">english</a>
+            <a class="sitenav-item" href="/faqs/">faqs</a>
+            <a class="sitenav-item" href="/media/">media</a>
+            <a class="sitenav-item" href="/social/">social</a>
+            <a class="sitenav-item" href="/consultas/">consultas</a>
+            <a class="sitenav-item" href="/eventos/">eventos</a>
+            <a class="sitenav-item" href="/cursos/">cursos</a>
+            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
+            <a class="sitenav-item" href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a>
+            <a class="sitenav-item" href="/guias-eubl/">guías EUBL 2027</a>
+            <a class="sitenav-item sitenav-current" href="/electricidad-y-electronica/">electricidad y electrónica</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
+  <div class="sidenav-course">
+    <h3>Electricidad y Electrónica</h3>
+    <a href="/electricidad-y-electronica/">Portal — inicio del curso</a>
+    <a href="/electricidad-y-electronica/parte-1-fundamentos/">Parte 1 · Fundamentos</a>
+    <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/" class="sidenav-current" aria-current="page">Parte 2 · El circuito eléctrico</a>
+    <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
+    <a href="/electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr/">Parte 4 · Vectores y circuitos LCR</a>
+    <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
+    <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/">Parte 6 · Fuentes de energía</a>
+    <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+  </div>
+  <h3>Sitio</h3>
+    <a href="/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/projects/">projects</a>
+    <a href="/repositories/">repositories</a>
+    <a href="/news/">news</a>
+  <h3>Académico</h3>
+    <a href="/publications/">publications</a>
+    <a href="/teaching/">teaching</a>
+    <a href="/people/">people</a>
+    <a href="/cv/">CV</a>
+  <h3>My academy</h3>
+    <a href="/omicademy/inicio/">Omicademy — inicio</a>
+    <a href="/omicademy/connect/">Omicademy Connect</a>
+    <a href="/omicademy/research/">Omicademy Research</a>
+    <a href="/omicademy/edu/">Omicademy Edu</a>
+    <a href="/omicademy/omicademip/">OmicadeMIP</a>
+    <a href="/omicademy/stem/">Omicademy STEM</a>
+    <a href="/omicademy/sociolex/">Omicademy SocioLex</a>
+    <a href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+    <a href="/omicademy/campus/">Campus Omicademy</a>
+  <h3>Más</h3>
+    <a href="/english/">english</a>
+    <a href="/faqs/">faqs</a>
+    <a href="/media/">media</a>
+    <a href="/social/">social</a>
+    <a href="/consultas/">consultas</a>
+    <a href="/eventos/">eventos</a>
+    <a href="/cursos/">cursos</a>
+    <a href="/recomendaciones/">recomendaciones</a>
+    <a href="/guias-eubl/">guías EUBL 2027</a>
+</aside>
+<button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+<header class="topbar" id="mainTopbar">
+<button class="logo" onclick="goHome()">⚡ ELECTRICIDAD · PARTE 2 <span>— EL CIRCUITO ELÉCTRICO</span></button>
+<div class="stats">
+<div class="stat" title="Puntos de experiencia de esta sesión">⭐ <b id="xpTotal">0 XP</b></div>
+<div class="stat">🏅 Nivel <b id="xpLevel">1</b></div>
+<div class="stat"><div class="xpbar"><i id="xpBar" style="width:0%"></i></div><span id="xpNext" style="font-size:12px">0 / 100</span></div>
+<div class="stat">✅ <b id="doneCount">0</b>&nbsp;capítulos</div>
+</div>
+</header>
+
+<main id="view-home" class="view active">
+<div class="hero"><div class="wrap">
+<div class="kicker">Libro 1 · Electricidad — Serie 1-7 · Harry Mileaf · Editorial Limusa · Espacio 2 de 7</div>
+<h1>Parte 2 · El circuito eléctrico: <span class="accent">donde la electricidad</span> se vuelve útil</h1>
+<p>En la Parte 1 viste qué es la electricidad. Aquí la pones a <strong style="color:#fff">trabajar en un circuito</strong>: qué lo forma, qué se opone a la corriente (<strong style="color:#fff">resistencia</strong>), la ley que gobierna todo (<strong style="color:#fff">ley de Ohm</strong>), cómo se calcula la <strong style="color:#fff">potencia</strong>, y cómo se comportan los circuitos <strong style="color:#fff">en serie, en paralelo y en serie-paralelo</strong>, hasta llegar a las <strong style="color:#fff">leyes de Kirchhoff</strong>, el <strong style="color:#fff">principio de superposición</strong>, la <strong style="color:#fff">resistencia interna</strong> de las fuentes y las <strong style="color:#fff">fallas en c.c.</strong>. Formato Brilliant: contenido amplio, ilustración en cada capítulo, dato curioso, ejemplo real, un laboratorio que mueves tú y — solo al final — el <strong style="color:#fff">repaso conjunto</strong> del capítulo. Cada paso suma <strong style="color:#fff">XP</strong>; al completar los 13 capítulos desbloqueas la <strong style="color:#fff">insignia de la Parte 2</strong>.</p>
+<div style="margin-top:18px;display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>Avance de la Parte 2</span><span id="bookProgressNum">0 / 13 capítulos</span></div>
+<div class="xpbar" style="width:100%;height:14px;margin-top:6px;background:rgba(255,255,255,.18)"><i id="bookProgressBar" style="width:0%;background:var(--green)"></i></div>
+<div class="herofig"><svg viewBox="0 0 900 200" role="img" aria-label="Ilustración: un circuito completo con batería, interruptor, resistencia y foco, y la fórmula V igual a I por R"><rect x="30" y="60" width="86" height="80" rx="10" fill="#ffd166"/><text x="73" y="96" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="24" fill="#101c2c">9 V</text><text x="73" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#101c2c">+ −</text><path d="M116 80 H330" stroke="#38bdf8" stroke-width="5"/><circle cx="190" cy="80" r="7" fill="#38bdf8"/><circle cx="250" cy="80" r="7" fill="#38bdf8"/><path d="M330 80 l14-22" stroke="#ffd166" stroke-width="6"/><circle cx="330" cy="80" r="7" fill="#ffd166"/><path d="M344 58 H470 V52" stroke="#38bdf8" stroke-width="5" fill="none"/><path d="M470 62 l14-14 14 14 14-14 14 14 14-14 14 14" fill="none" stroke="#f472b6" stroke-width="5"/><path d="M554 62 H640 V140 H116" stroke="#38bdf8" stroke-width="5" fill="none"/><circle cx="380" cy="140" r="30" fill="#fff7e0" stroke="#ffd166" stroke-width="5"/><text x="380" y="152" text-anchor="middle" font-size="26">💡</text><text x="73" y="168" text-anchor="middle" font-size="14" fill="#c7d5e6">Fuente</text><text x="337" y="40" text-anchor="middle" font-size="14" fill="#c7d5e6">Interruptor</text><text x="512" y="40" text-anchor="middle" font-size="14" fill="#c7d5e6">Resistencia</text><text x="380" y="190" text-anchor="middle" font-size="14" fill="#c7d5e6">Carga</text><text x="770" y="92" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="30" fill="#fff">V = I × R</text><text x="770" y="122" text-anchor="middle" font-size="14" fill="#c7d5e6">La ley de Ohm gobierna todo el circuito</text></svg></div>
+</div></div>
+
+<div class="wrap">
+<div class="searchrow"><input id="searchBox" type="search" placeholder="🔎 Busca un capítulo: Ohm, serie, paralelo, Kirchhoff, potencia…" oninput="renderPath()"><button class="btn light" onclick="document.getElementById('searchBox').value='';renderPath()">Ver toda la ruta</button></div>
+<p class="small">Cómo funciona cada capítulo: <strong>1 · Aprende</strong> (contenido amplio + ilustración) → <strong>2 · Dato curioso y ejemplo real</strong> → <strong>3 · Experimenta</strong> (laboratorio manipulable + simulación de PhET relacionada) → <strong>4 · Repaso final conjunto</strong>: respondes todo el cuestionario de una vez y solo al entregarlo ves tu resultado completo, como la revisión al cierre de capítulo en Brilliant. Avanzar de paso suma +10 XP; cada acierto del repaso, +10 XP. Un capítulo se marca completado con 75 % o más en su repaso, y los 13 completados desbloquean la insignia de la Parte 2. El XP vive en esta sesión de la página y se reinicia al recargar.</p>
+<div id="path"></div>
+
+<div class="badgebox" id="badgeBox">
+<div style="font-size:56px">🏅</div>
+<h2>¡Parte 2 completada!</h2>
+<p>Terminaste los 13 capítulos de <strong style="color:#fff">El circuito eléctrico</strong>: el circuito eléctrico, resistencia, resistores, ley de Ohm, potencia, serie, paralelo, su comparación, serie-paralelo, Kirchhoff, superposición, resistencia interna y fallas en c.c.. Desbloqueaste la insignia <strong style="color:#ffd166">🏅 Maestro de Circuitos</strong>. El siguiente paso del plan es la Parte 3 · Corriente alterna, en su propio espacio vinculado desde el portal.</p>
+</div>
+
+<div class="parthead"><div class="pnum" style="background:var(--navy)">🗺️</div><div><h2>El plan completo del curso</h2><p>Un espacio por parte, todos vinculados desde una homepage-portal. Esta etapa: solo Electricidad.</p></div></div>
+<div class="plan">
+<div class="plancard portal"><span class="tag">ESPACIO ADICIONAL · LA ENTRADA</span><h3>🏠 Homepage-portal</h3><p>“Aprende Electricidad y Electrónica 100% desde tu casa, de manera interactiva”. Un espacio propio — el 8.º de esta etapa — sin capítulos: desde ahí se entra a cada parte y se ve el avance total. Al final del proyecto serán 14 espacios de partes + este portal = 15.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · PARTE ANTERIOR</span><h3>📘 Parte 1 · Fundamentos</h3><p>11 capítulos: materia, átomo, cargas, producción de electricidad, corriente, efectos, magnetismo y electromagnetismo. Es la base de todo lo que se calcula aquí.</p></div>
+<div class="plancard on"><span class="tag">ESTE ESPACIO · YA LO ESTÁS CURSANDO</span><h3>🔌 Parte 2 · El circuito eléctrico</h3><p>13 capítulos, los del índice de Mileaf: del circuito eléctrico y la ley de Ohm a Kirchhoff, el principio de superposición, la resistencia interna y las fallas en c.c.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 3 · Corriente alterna</h3><p>Onda senoidal, valores pico y eficaz, reactancias, impedancia y potencia en c-a.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 4 · Vectores y circuitos LCR</h3><p>Fasores, circuitos con inductancia, capacitancia y resistencia, y resonancia.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 5 · Equipo de prueba y medición</h3><p>Multímetro, osciloscopio y técnica de medición segura sobre circuitos reales.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 6 · Fuentes de energía</h3><p>Pilas, baterías, fuentes reguladas y sistemas de alimentación.</p></div>
+<div class="plancard"><span class="tag">ESPACIO PROPIO · EN PREPARACIÓN</span><h3>Parte 7 · Motores eléctricos</h3><p>Motores de c-c y de c-a, arranque, control y aplicaciones.</p></div>
+<div class="plancard"><span class="tag">DESPUÉS · AL TERMINAR ELECTRICIDAD</span><h3>📗 Electrónica · 7 partes</h3><p>Señales, circuitos y receptores, tubos, semiconductores, fuentes y amplificadores, osciladores y moduladores, circuitos auxiliares y antenas. Cada parte, en su propio espacio vinculado desde el mismo portal.</p></div>
+</div>
+<p class="small">Orden de publicación acordado: primero se muestra y revisa aquí cada espacio; ya aprobados, se publican en <strong>danielsanchezandrade.me</strong>, en el apartado nuevo de la lista desplegable, con el portal como página principal de ese apartado y cada parte como su página enlazada desde ahí.</p>
+</div>
+</main>
+
+<main id="view-lesson" class="view">
+<div class="lessonbar"><div class="row">
+<button class="xclose" onclick="goHome()" aria-label="Salir de la lección">✕</button>
+<div class="lprogress"><i id="lessonProgress" style="width:0%"></i></div>
+<div class="stat">⭐ <b id="lessonXP">+0 XP</b></div>
+</div></div>
+<div class="lessonwrap">
+<div class="kicker" id="lessonKicker"></div>
+<div class="stepdots" id="stepDots"></div>
+
+<section class="step" id="step-0">
+<h2 id="learnTitle"></h2>
+<figure class="fig" style="margin-top:0"><div id="learnFig"></div><figcaption id="learnFigCap"></figcaption></figure>
+<div id="learnBody"></div>
+<div class="concepts" id="learnConcepts"></div>
+<div class="controw"><button class="btn yellow" onclick="nextStep(1)">Continuar · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-1">
+<h2>💡 Dato curioso y ejemplo real</h2>
+<div class="fact"><b>🔍 Dato curioso</b><p id="factText"></p></div>
+<div class="example"><b style="font-family:Archivo">🌍 Ejemplo del mundo real</b><p id="exampleText"></p></div>
+<p class="small">Los datos curiosos no son relleno: casi siempre esconden la razón histórica o física de por qué el tema se estudia así. Léelo pensando “¿dónde he visto esto en mi casa, en el hospital o en la calle?”.</p>
+<div class="controw"><button class="btn light" onclick="nextStep(0)">← Volver</button><button class="btn yellow" onclick="nextStep(2)">A experimentar · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-2">
+<h2>🧪 Experimenta</h2>
+<div id="simHost"></div>
+<div id="phetHost"></div>
+<div class="controw"><button class="btn light" onclick="nextStep(1)">← Volver</button><button class="btn yellow" onclick="nextStep(3)">Ir al repaso final · +10 XP →</button></div>
+</section>
+
+<section class="step" id="step-3">
+<h2>🏁 Repaso final del capítulo</h2>
+<p style="line-height:1.7;color:#243447">Responde <strong>todo el cuestionario junto</strong>, como una sola entrega. No verás aciertos ni errores pregunta por pregunta mientras respondes: la revisión completa — puntaje, explicación de cada respuesta y tus XP — aparece únicamente al entregar, al final del capítulo.</p>
+<div id="reviewHost"></div>
+<div class="scorebox" id="scoreBox"></div>
+<div class="controw"><button class="btn light" onclick="nextStep(2)">← Volver al laboratorio</button><button class="btn green" id="submitReviewBtn" onclick="submitReview()">Entregar repaso completo</button></div>
+<div class="controw"><button class="btn light" onclick="goHome()">← Volver a la ruta</button><button class="btn yellow" id="nextChapterBtn" onclick="goNextChapter()">Siguiente capítulo →</button></div>
+</section>
+<div class="toast" id="xpToast"></div>
+</div>
+</main>
+
+<footer class="footer"><div class="wrap"><strong style="color:#fff;font-family:Archivo">Electricidad y Electrónica · Serie 1-7 — Harry Mileaf, Editorial Limusa</strong><br>Este espacio: Parte 2 · El circuito eléctrico del Libro de Electricidad, 13 capítulos completos. Es 1 de los 7 espacios de Electricidad; cada parte tendrá el suyo, todos enlazados desde un espacio adicional: la homepage-portal “Aprende Electricidad y Electrónica 100% desde tu casa, de manera interactiva”. Las 7 partes de Electrónica vendrán después, al terminar Electricidad. Simulaciones externas: PhET Interactive Simulations, Universidad de Colorado Boulder (phet.colorado.edu), enlazadas con fines educativos.<br><span style="color:#ffd166;font-family:Lora;font-style:italic">Un circuito no se memoriza: se predice, se mueve y se comprueba.</span></div></footer>
+<script>
+/* ================= DATOS — PARTE 2 · EL CIRCUITO ELÉCTRICO (10 capítulos) ================= */
+var COLORS=['#0e7490','#2563eb','#059669','#7c3aed','#db2777','#ea580c','#0891b2','#b45309','#4d7c0f','#be185d'];
+var CUSTOM={
+"El circuito eléctrico":{d:"Las cuatro piezas de todo circuito y la regla de oro: sin camino cerrado no hay corriente.",sim:"bulb",fig:"circuito",phet:"kit",
+learn:["Todo circuito eléctrico, del foco de tu cuarto a la computadora de un hospital, tiene <strong>cuatro piezas obligatorias</strong>: una <strong>fuente</strong> que entrega energía (pila, batería, contacto de la pared), unos <strong>conductores</strong> que la transportan (cables), una <strong>carga</strong> que la convierte en algo útil (foco, motor, bocina) y un <strong>control</strong> que abre y cierra el paso (interruptor). Si falta una pieza, no hay circuito: hay un adorno.","La regla de oro es geométrica: la corriente necesita un <strong>camino cerrado que salga de un terminal de la fuente y regrese al otro</strong>. Los electrones no “se gastan” en el foco: salen de la fuente, entregan energía en la carga y vuelven. Lo que se consume es la <strong>energía</strong>, no los electrones. Por eso un solo cable nunca basta para encender nada de forma permanente: hace falta ida y vuelta.","Leer un circuito es seguir ese camino con el dedo: fuente → control → carga → fuente. En los esquemas, la fuente se dibuja como dos líneas de distinto largo (la larga es el positivo), la carga como su símbolo (foco, resistencia, motor) y el interruptor como una línea que se levanta. Aprender a “recorrer” esquemas así es la habilidad que usarás en los otros nueve capítulos de esta parte."],
+concepts:[["Fuente","Entrega la energía y mantiene el voltaje entre sus terminales. Sin fuente no hay empuje."],["Carga","El elemento que convierte la energía eléctrica en luz, calor, movimiento o sonido. Es la razón de ser del circuito."],["Circuito cerrado / abierto","Cerrado: camino completo, hay corriente. Abierto: camino interrumpido en cualquier punto, corriente cero en todo el circuito."]],
+fact:"El primer circuito eléctrico útil de la historia fue también el más simple: en 1800, Alessandro Volta apiló discos de zinc y cobre separados por cartón con salmuera — la pila voltaica — y por primera vez hubo una fuente capaz de mantener corriente continua en un circuito cerrado. Antes de Volta solo existían descargas instantáneas de electricidad estática.",
+ex:"La linterna de tu celular es este capítulo en miniatura: batería (fuente), pistas de cobre en la tarjeta (conductores), LED (carga) y el botón en pantalla que ordena cerrar el circuito (control). Cuando la linterna “no enciende”, el técnico descarta por piezas: ¿hay voltaje en la fuente?, ¿el camino está completo?, ¿la carga funciona?",
+quiz:[["¿Cuáles son las cuatro piezas obligatorias de todo circuito?",["Fuente, conductores, carga y control","Solo batería y foco","Voltaje, corriente, resistencia y potencia"],0,"Fuente + conductores + carga + control: sin una, no hay circuito."],["En un circuito cerrado, los electrones…",["Se consumen en el foco","Salen de la fuente, entregan energía y regresan a ella","Desaparecen en el interruptor"],1,"Se conserva la carga; lo que se entrega es energía."],["Si se corta el cable en cualquier punto del circuito, la corriente…",["Sigue por el resto del circuito","Es cero en todo el circuito","Se duplica"],1,"Un solo corte abre todo el camino."],["El interruptor cumple la función de…",["Fuente de energía","Control que abre y cierra el camino","Carga principal"],1,"Controlar es abrir o cerrar el camino a voluntad."]]},
+"Resistencia":{d:"El ohmio, los cuatro factores de la resistencia y el código de colores de los resistores.",sim:"resistor",fig:"resistencia",phet:"wire",
+learn:["La <strong>resistencia (R)</strong> es la oposición que un material ofrece al paso de la corriente. Se mide en <strong>ohmios (Ω)</strong>. Todo conductor tiene algo de resistencia — incluso el cobre — y toda carga útil es, en el fondo, una resistencia controlada: el filamento de un foco y la resistencia de una plancha convierten en calor y luz justo esa oposición al paso de los electrones.","La resistencia de un alambre depende de <strong>cuatro factores</strong>: el <strong>material</strong> (su resistividad ρ: la plata y el cobre oponen poco; el nicromo, mucho), la <strong>longitud</strong> (al doble de largo, doble de resistencia: más camino, más choques), el <strong>grosor</strong> o área de la sección (al doble de grueso, la mitad de resistencia: más carriles para los electrones) y la <strong>temperatura</strong> (en los metales, al calentarse aumenta la agitación atómica y la resistencia sube). La fórmula que lo resume es <strong>R = ρ · L / A</strong>.","En la práctica no siempre quieres poca resistencia: los <strong>resistores</strong> son componentes fabricados con un valor exacto para limitar corriente y repartir voltajes. Su valor se lee con el <strong>código de colores</strong>: dos bandas dan las cifras, la tercera el multiplicador y la cuarta la tolerancia. Un resistor de 470 Ω protege a un LED; sin él, el LED recibiría corriente de más y se quemaría en segundos."],
+concepts:[["Ohmio (Ω)","Unidad de resistencia: 1 Ω permite 1 A cuando se aplica 1 V (lo formaliza la ley de Ohm)."],["R = ρ · L / A","La resistencia crece con la resistividad y la longitud, y disminuye con el grosor del conductor."],["Resistor y código de colores","Componente de valor fijo o variable (potenciómetro) que limita corriente y divide voltaje."]],
+fact:"El material de los filamentos de los focos incandescentes, el tungsteno, se eligió por dos razones opuestas: tiene resistencia suficiente para calentarse al blanco (unos 2 700 °C) y el punto de fusión más alto de todos los metales (3 422 °C), así que se calienta muchísimo… sin fundirse. Aun así, el 90 % de su energía se va en calor y solo el 10 % en luz: por eso los LED lo están jubilando.",
+ex:"La extensión eléctrica barata y delgada es una lección de resistencia: su cable fino tiene más resistencia que el cable grueso de la instalación, así que al conectar una plancha o un calentador, la extensión misma se calienta (efecto Joule) y puede fundir su plástico. Grosor no es estética: es seguridad.",
+quiz:[["La resistencia eléctrica se mide en…",["Voltios","Amperios","Ohmios (Ω)"],2,"R se mide en ohmios."],["Si un cable se hace el doble de largo, su resistencia…",["Se reduce a la mitad","Se duplica","No cambia"],1,"R crece con la longitud L."],["Si un cable se hace el doble de grueso (doble área), su resistencia…",["Se duplica","Se reduce a la mitad","Se cuadruplica"],1,"R disminuye al crecer el área A."],["En los metales, al aumentar la temperatura, la resistencia normalmente…",["Disminuye","Aumenta","Desaparece"],1,"Más agitación atómica = más choques para los electrones."]]},
+"Resistores":{d:"El componente en persona: tipos, código de colores, tolerancia y potencia nominal.",sim:"code",fig:"resistencia",phet:"kit",
+learn:["La <strong>resistencia</strong> es el fenómeno; el <strong>resistor</strong> es el componente fabricado para tener un valor exacto de ella. Los hay de <strong>composición de carbón</strong> (baratos, de uso general), de <strong>película metálica</strong> (precisos y estables, los de los instrumentos), <strong>bobinados</strong> (alambre de nicromo enrollado: aguantan mucha potencia y se usan como calentadores y cargas de prueba) y <strong>variables</strong>: el <strong>potenciómetro</strong>, cuyo valor se ajusta girando un eje — el control de volumen clásico es un potenciómetro trabajando como divisor.","Como el cuerpo de un resistor es demasiado pequeño para imprimir números, su valor se lee con el <strong>código de colores</strong>: la primera banda es la primera cifra, la segunda banda la segunda cifra, la tercera el <strong>multiplicador</strong> (los ceros que se agregan) y la cuarta la <strong>tolerancia</strong> (dorado ±5 %, plateado ±10 %, rojo ±2 %). Ejemplo: amarillo-violeta-rojo-dorado = 4, 7, ×100 = <strong>4 700 Ω ±5 %</strong>, es decir, 4.7 kΩ. Se lee desde el extremo contrario a la banda de tolerancia.","Hay una tercera especificación que los principiantes olvidan y los técnicos jamás: la <strong>potencia nominal</strong> (¼ W, ½ W, 1 W, 5 W…). Un resistor convierte en calor la potencia P = V × I que se le aplica; si esa potencia supera su nominal, el resistor se sobrecalienta, cambia de valor, huele a quemado y termina abriéndose. Por eso un resistor de 10 Ω puede ser una miniatura de ¼ W en una tarjeta o un bloque cerámico de 50 W en una carga electrónica: mismo valor óhmico, mundos de potencia distintos."],
+concepts:[["Código de colores","Cifra, cifra, multiplicador y tolerancia: el valor completo de un resistor en cuatro bandas."],["Tolerancia","El margen de error de fábrica: un resistor de 100 Ω ±5 % puede medir entre 95 Ω y 105 Ω y estar perfecto."],["Potencia nominal","El calor máximo que el resistor puede disipar sin dañarse. Se elige con margen: el doble de lo calculado es buena práctica."]],
+fact:"El código de colores nació en los años 20 del siglo XX en la industria de la radio: los componentes eran tan pequeños y se montaban en posiciones tan incómodas que imprimir números resultaba inútil — los números se borraban o quedaban boca abajo. Las bandas de color se leen desde cualquier ángulo y no se borran con el calor. Un siglo después, el código sigue impreso en millones de resistores.",
+ex:"El LED de un indicador parece inofensivo, pero conectado directo a 9 V se quemaría al instante: trabaja a ~2 V y 20 mA. El resistor en serie con él — típicamente unos 330 Ω — se queda con el voltaje sobrante y limita la corriente a su valor seguro. Ese cálculo (ley de Ohm pura) es probablemente el uso de resistores más repetido en toda la electrónica.",
+quiz:[["En el código de colores, la tercera banda indica…",["La tolerancia","El multiplicador (los ceros que se agregan)","La potencia"],1,"Cifra, cifra, multiplicador, tolerancia."],["Un resistor amarillo-violeta-rojo-dorado vale…",["470 Ω","4 700 Ω (4.7 kΩ)","47 Ω"],1,"4 y 7, con dos ceros: 4 700 Ω, ±5 % por el dorado."],["La banda dorada de tolerancia significa…",["±5 %","±10 %","±20 %"],0,"Dorado ±5 %; plateado ±10 %."],["Si un resistor disipará 0.4 W, su potencia nominal prudente es…",["¼ W","½ W justo","1 W o más, con margen"],2,"Se elige con margen — el doble es buena práctica — para que no se sobrecaliente."]]},
+"Ley de Ohm":{d:"La relación que gobierna todos los circuitos: voltaje, corriente y resistencia en un triángulo.",sim:"ohm",fig:"ohm",phet:"ohm",
+learn:["La <strong>ley de Ohm</strong> dice que, en un conductor a temperatura constante, la corriente es <strong>directamente proporcional al voltaje</strong> e <strong>inversamente proporcional a la resistencia</strong>: <strong>I = V / R</strong>. Reordenada da las tres formas que usarás toda la vida: <strong>V = I × R</strong>, <strong>I = V / R</strong> y <strong>R = V / I</strong>. El <strong>triángulo de Ohm</strong> las resume: tapa la magnitud que buscas y la posición de las otras dos te dice la operación.","Léela como causa y efecto: el <strong>voltaje es la causa</strong> (el empuje), la <strong>resistencia es la oposición</strong> y la <strong>corriente es el efecto</strong> resultante. Si duplicas el voltaje con la misma resistencia, la corriente se duplica. Si duplicas la resistencia con el mismo voltaje, la corriente cae a la mitad. No hay excepciones “misteriosas”: hay valores que aún no mediste.","Un ejemplo completo: un foco de 60 Ω conectado a 120 V toma I = 120 / 60 = <strong>2 A</strong>. Si ese mismo foco se conecta a 60 V, toma 1 A y brilla mucho menos. Y un cortocircuito es el caso extremo de la ley: si R tiende a cero, I = V / R tiende a valores enormes — por eso se funde el fusible. La ley de Ohm no es un tema de examen: es la herramienta de diagnóstico número uno del técnico: con dos valores medidos, calculas el tercero y detectas la falla."],
+concepts:[["V = I × R","Las tres formas de la ley: despeja la incógnita que necesites tapándola en el triángulo."],["Proporcionalidad","I crece con V y decrece con R. Predecir “qué pasa si…” es aplicar esto sin calculadora."],["Materiales óhmicos y no óhmicos","Metales a temperatura constante obedecen la ley; un LED o un filamento caliente se apartan de ella y exigen más cuidado."]],
+fact:"Georg Simon Ohm publicó su ley en 1827 y fue ridiculizado: un ministro de educación alemán llegó a decir que un profesor que predicara “semejantes herejías” no era digno de enseñar ciencia. Ohm renunció a su puesto. Años después la ley se verificó por completo, recibió la medalla Copley y hoy su apellido es la unidad de resistencia en todo el planeta.",
+ex:"El cargador “rápido” de un celular negocia voltaje con el teléfono usando la ley de Ohm en tiempo real: sube de 5 V a 9 V o 12 V para entregar más potencia sin aumentar tanto la corriente (que calentaría el cable). Cada vez que ves “carga rápida”, hay un circuito calculando V, I y R varias veces por segundo.",
+quiz:[["Con V = 12 V y R = 4 Ω, la corriente es…",["48 A","3 A","0.33 A"],1,"I = V / R = 12 / 4 = 3 A."],["Si el voltaje se duplica y R no cambia, la corriente…",["Se reduce a la mitad","No cambia","Se duplica"],2,"I es directamente proporcional a V."],["La fórmula para calcular R conociendo V e I es…",["R = V × I","R = V / I","R = I / V"],1,"R = V / I: tapa la R en el triángulo."],["Un cortocircuito es peligroso porque, al tender R a cero…",["La corriente tiende a valores enormes","El voltaje desaparece","La corriente se vuelve cero"],0,"I = V / R explota cuando R → 0."]]},
+"Potencia":{d:"Cuánta energía por segundo entrega un circuito, y cómo se cobra: el kilowatt-hora.",sim:"power",fig:"potencia",phet:"kit",
+learn:["La <strong>potencia eléctrica (P)</strong> es la rapidez con la que la energía eléctrica se convierte en otro tipo de energía. Se mide en <strong>watts (W)</strong> y se calcula como <strong>P = V × I</strong>. Combinándola con la ley de Ohm obtienes dos formas gemelas muy útiles: <strong>P = I² × R</strong> (la que explica el calentamiento de cables y resistores) y <strong>P = V² / R</strong> (la que explica por qué un aparato de 220 V no debe conectarse “a ver qué pasa” a otro voltaje).","La <strong>energía</strong> es potencia por tiempo: <strong>E = P × t</strong>. En el recibo de luz no te cobran watts, te cobran <strong>kilowatt-hora (kWh)</strong>: la energía de usar 1 000 W durante una hora. Un foco LED de 10 W encendido 10 horas consume 0.1 kWh; una plancha de 1 200 W consume eso mismo en solo 5 minutos. Potencia alta por poco tiempo y potencia baja por mucho tiempo pueden costar lo mismo.","Este capítulo es el puente entre la física y tu bolsillo — y entre la física y la seguridad: un circuito de casa de 127 V con breaker de 15 A puede entregar como máximo unos <strong>1 900 W</strong> seguros. Plancha (1 200 W) + microondas (1 000 W) en el mismo circuito ya superan esa cifra: el breaker no “falla”, está cumpliendo exactamente el cálculo de este capítulo."],
+concepts:[["Watt (W)","Unidad de potencia: 1 W = 1 joule por segundo. P = V × I."],["Kilowatt-hora (kWh)","Unidad de energía del recibo: usar 1 kW durante 1 hora. E = P × t."],["P = I² · R","La potencia convertida en calor en una resistencia crece con el cuadrado de la corriente."]],
+fact:"James Watt no inventó la máquina de vapor, la perfeccionó — y para venderla comparaba su fuerza con la de los caballos: de ahí el “caballo de fuerza” (1 hp ≈ 746 W). Cuando hoy un motor dice “1 hp”, está hablando el idioma publicitario de Watt del siglo XVIII, traducido a watts.",
+ex:"Revisa la etiqueta de cualquier aparato: un refrigerador moderno consume ~150 W pero trabaja 24 horas (con ciclos), una secadora de pelo marca 1 600 W pero se usa 10 minutos. Al mes, el “pequeño” refrigerador puede costar más que la secadora. El recibo de luz es E = P × t aplicado sin piedad.",
+quiz:[["La potencia eléctrica se calcula como…",["P = V / I","P = V × I","P = I / R"],1,"P = V × I, en watts."],["Un aparato de 100 W encendido 10 horas consume…",["10 kWh","1 kWh","0.1 kWh"],1,"E = 0.1 kW × 10 h = 1 kWh."],["Si la corriente en una resistencia se duplica, el calor generado…",["Se duplica","Se cuadruplica","No cambia"],1,"P = I²R: el calor va con el cuadrado."],["Lo que cobra la compañía de luz es…",["La potencia instantánea","La energía consumida (kWh)","El voltaje"],1,"Se factura energía: kWh acumulados."]]},
+"Circuitos en serie":{d:"La misma corriente para todos, voltajes que se reparten y resistencias que se suman.",sim:"series",fig:"serie",phet:"kit",
+learn:["En un circuito <strong>en serie</strong> todos los elementos están en <strong>un solo camino</strong>: la corriente no tiene por dónde más ir. De ahí salen sus tres reglas de oro: la <strong>corriente es la misma en todos los elementos</strong> (I total = I₁ = I₂ = I₃), el <strong>voltaje de la fuente se reparte</strong> entre las cargas (V = V₁ + V₂ + V₃) y las <strong>resistencias se suman</strong> directamente (R total = R₁ + R₂ + R₃).","El reparto de voltaje no es a partes iguales: cada resistencia se queda con una <strong>caída de voltaje proporcional a su valor</strong> (V = I × R en cada una). La resistencia mayor “agarra” más voltaje. Y la consecuencia práctica más famosa: si <strong>un elemento se abre, todo el circuito muere</strong>, porque el único camino se interrumpe — las series de focos navideños antiguos eran el ejemplo clásico: un foco fundido apagaba toda la serie.","Resolver un circuito en serie es siempre el mismo baile de tres pasos: 1) suma las resistencias, 2) calcula la corriente con Ohm (I = V / R total), 3) usa esa corriente para hallar la caída y la potencia de cada elemento. Ejemplo: 9 V con resistencias de 2 Ω, 3 Ω y 4 Ω en serie → R = 9 Ω, I = 1 A, caídas de 2 V, 3 V y 4 V. Suma de caídas: 9 V, exactamente el voltaje de la fuente. La contabilidad siempre cuadra: eso lo formalizará Kirchhoff."],
+concepts:[["Corriente única","En serie hay un solo camino: la misma corriente atraviesa todos los elementos."],["R total = R₁ + R₂ + …","En serie, las resistencias se suman; el total siempre es mayor que la mayor de ellas."],["Caída de voltaje","Voltaje que “gasta” cada elemento: V = I × R, proporcional a su resistencia."]],
+fact:"Las primeras series navideñas eran 100 % serie: 40 foquitos repartiéndose los 120 V (3 V cada uno). Cuando uno se fundía, la serie entera se apagaba y había que probar foco por foco. Las series modernas incluyen un derivador (shunt) dentro de cada foco que cierra el camino cuando el filamento se rompe — un parche ingenioso a la gran debilidad del circuito en serie.",
+ex:"El fusible y el interruptor termomagnético se conectan deliberadamente en serie con el circuito que protegen: así, toda la corriente pasa por ellos y, al abrirse, cortan el único camino. También las baterías se ponen en serie para sumar voltaje: dos pilas AA de 1.5 V en serie dan 3 V en el control remoto.",
+quiz:[["En un circuito en serie, la corriente…",["Se reparte entre las ramas","Es la misma en todos los elementos","Es cero"],1,"Un solo camino = una sola corriente."],["Tres resistencias de 2 Ω, 5 Ω y 3 Ω en serie suman…",["10 Ω","0.97 Ω","30 Ω"],0,"En serie se suman: 2 + 5 + 3 = 10 Ω."],["En serie, el voltaje de la fuente…",["Aparece completo en cada elemento","Se reparte entre los elementos","Desaparece"],1,"V total = V₁ + V₂ + V₃."],["Si un foco en serie se funde y abre el circuito…",["Los demás brillan más","Todo el circuito se apaga","No pasa nada"],1,"Al cortarse el único camino, I = 0 en todo."]]},
+"Circuitos en paralelo":{d:"El mismo voltaje para todos, corrientes que se reparten y por qué tu casa está cableada así.",sim:"parallel",fig:"paralelo",phet:"kit",
+learn:["En un circuito <strong>en paralelo</strong> cada carga se conecta <strong>directamente entre los dos conductores de la fuente</strong>, en su propia rama. Sus tres reglas son el espejo de las del circuito en serie: el <strong>voltaje es el mismo en todas las ramas</strong> (V = V₁ = V₂ = V₃), la <strong>corriente total es la suma de las corrientes de cada rama</strong> (I = I₁ + I₂ + I₃) y la <strong>resistencia total disminuye</strong> al agregar ramas, porque cada rama nueva es un camino adicional para la corriente.","La resistencia equivalente se calcula con la fórmula de los recíprocos: <strong>1/R total = 1/R₁ + 1/R₂ + 1/R₃</strong>. Para solo dos resistencias hay atajo: <strong>R = (R₁ × R₂) / (R₁ + R₂)</strong>, “producto sobre suma”. Resultado clave: el total en paralelo siempre es <strong>menor que la resistencia más pequeña</strong>. Dos resistencias de 6 Ω en paralelo equivalen a 3 Ω; tres, a 2 Ω.","¿Por qué tu casa está cableada en paralelo y no en serie? Por tres razones que salen de las reglas: cada aparato recibe el <strong>voltaje completo</strong> de la red (127 V), cada uno se <strong>enciende y apaga sin afectar a los demás</strong>, y si uno se descompone <strong>los otros siguen trabajando</strong>. El precio a pagar: cada aparato que enciendes suma su corriente a la total — y esa suma es la que vigila el breaker."],
+concepts:[["Voltaje único","En paralelo todas las ramas comparten el mismo voltaje: el de la fuente."],["1/R total = Σ 1/R","Agregar ramas baja la resistencia total: más caminos, más corriente total."],["Independencia de ramas","Cada rama se controla y falla por su cuenta: la base del cableado doméstico."]],
+fact:"La Gran Manzana lo aprendió a la mala: la red original de Edison en Nueva York (1882) era de corriente continua a 110 V y ya usaba conexión en paralelo para que cada cliente encendiera sus focos sin atenuar los del vecino. El principio de “voltaje igual para todos” es tan viejo como la primera red eléctrica comercial.",
+ex:"Conecta la televisión, el refrigerador y un foco en tu casa: los tres reciben 127 V completos, los tres funcionan a la vez y apagar uno no toca a los demás: paralelo perfecto. Pero suma sus corrientes (1 A + 2 A + 0.5 A…) y entiende por qué el breaker de 15 A se dispara cuando agregas la plancha y el microondas: el paralelo suma corrientes sin piedad.",
+quiz:[["En paralelo, el voltaje en cada rama es…",["Distinto en cada una","Igual al de la fuente","La suma de todas"],1,"Todas las ramas cuelgan de los mismos dos conductores."],["Dos resistencias de 6 Ω en paralelo equivalen a…",["12 Ω","3 Ω","6 Ω"],1,"Producto sobre suma: (6×6)/(6+6) = 3 Ω."],["Al agregar una rama más en paralelo, la corriente total…",["Disminuye","Aumenta","No cambia"],1,"Cada rama suma su corriente a la total."],["Al agregar ramas en paralelo, la resistencia total…",["Aumenta","Disminuye","Se duplica"],1,"Más caminos en paralelo = menor resistencia equivalente."]]},
+"Comparación de circuitos en serie y en paralelo":{d:"Frente a frente: la misma fuente y las mismas cargas, dos filosofías opuestas de conexión.",sim:"comparison",fig:"paralelo",phet:"kit",
+learn:["Ya conoces las dos conexiones por separado; este capítulo las pone <strong>frente a frente con los mismos componentes</strong> para que las diferencias queden grabadas. Dos focos de 6 Ω con una fuente de 12 V: <strong>en serie</strong> suman 12 Ω, circula 1 A, cada foco recibe 6 V y brilla a media potencia. <strong>En paralelo</strong> cada foco recibe los 12 V completos, toma 2 A, brilla al máximo, y la fuente entrega 4 A en total. Mismos focos, misma fuente: comportamientos opuestos.","La tabla mental que debes dominar: en <strong>serie</strong> se comparte la <strong>corriente</strong> y se reparte el <strong>voltaje</strong>; la resistencia total <strong>crece</strong> al agregar elementos y es mayor que la mayor. En <strong>paralelo</strong> se comparte el <strong>voltaje</strong> y se reparte la <strong>corriente</strong>; la resistencia total <strong>decrece</strong> al agregar ramas y es menor que la menor. Y la prueba de fuego: si un elemento se abre, en serie <strong>muere todo el circuito</strong>; en paralelo, <strong>las demás ramas ni se enteran</strong>.","¿Cómo elegir? En serie cuando quieres <strong>repartir voltaje</strong> o que la misma corriente atraviese todo (fusibles, amperímetros, resistencias limitadoras). En paralelo cuando quieres que cada carga reciba el <strong>voltaje completo</strong> y funcione con independencia (toda la instalación de una casa, las lámparas de un tablero, las baterías de respaldo en algunos sistemas). Casi ningún equipo real es purista: combina ambas, y eso es exactamente el siguiente capítulo."],
+concepts:[["En serie: I común, V repartido","R total mayor que la mayor; un abierto apaga todo."],["En paralelo: V común, I repartida","R total menor que la menor; cada rama es independiente."],["Criterio de elección","¿Repartir voltaje y compartir corriente? Serie. ¿Voltaje completo e independencia? Paralelo."]],
+fact:"El debate serie contra paralelo se decidió en las calles antes que en los libros: las primeras lámparas de arco para alumbrado público se conectaban en serie (una sola corriente para decenas de lámparas, con voltajes altísimos y el problema de que una falla apagaba la calle entera), mientras que la iluminación doméstica de Edison impuso el paralelo a voltaje constante. Ganó el paralelo en las casas; la serie sobrevivió donde su lógica manda: protecciones y medición.",
+ex:"Un automóvil usa las dos filosofías a la vista: las celdas de su batería van en serie para sumar voltaje (6 celdas de 2 V = 12 V), pero todas las cargas del auto — faros, radio, limpiaparabrisas — van en paralelo a esos 12 V, para que encender las luces no apague el radio. Cada vez que giras la llave, estás usando este capítulo dos veces.",
+quiz:[["Dos focos de 6 Ω en serie con 12 V: cada foco recibe…",["12 V","6 V","3 V"],1,"En serie el voltaje se reparte: 6 V y 6 V."],["Los mismos dos focos en paralelo: la corriente total que entrega la fuente es…",["1 A","2 A","4 A"],2,"Cada rama toma 12/6 = 2 A; total 4 A."],["Si un foco se abre, ¿en qué conexión siguen encendidos los demás?",["En serie","En paralelo","En ninguna"],1,"En paralelo cada rama es independiente."],["La resistencia total en paralelo siempre es…",["Mayor que la mayor","Menor que la menor","Igual a la suma"],1,"Más caminos = menos resistencia equivalente."]]},
+"Circuitos en serie-paralelo":{d:"El método paso a paso para reducir cualquier red de resistencias a una sola equivalente.",sim:"mixed",fig:"mixto",phet:"kit",
+learn:["Los circuitos reales casi nunca son serie puros ni paralelo puros: son <strong>mixtos</strong>. Una resistencia en serie con un banco de dos en paralelo, protecciones en serie con ramas en paralelo… La buena noticia: no necesitas fórmulas nuevas, necesitas un <strong>método</strong>: reducir el circuito por partes hasta dejarlo en una sola resistencia equivalente, calcular la corriente total, y luego “regresar” distribuyendo corrientes y voltajes.","El método, en orden: 1) <strong>Identifica el grupo más interno</strong> (dos resistencias claramente en serie o claramente en paralelo) y reemplázalo por su equivalente. 2) Redibuja el circuito simplificado. 3) Repite hasta que quede una sola resistencia: esa es la <strong>R equivalente</strong> y con Ohm obtienes la corriente total. 4) Ahora desanda el camino: en los tramos en serie la corriente es la de ese tramo; en los grupos en paralelo el voltaje es común y cada rama toma I = V / R.","El error clásico es querer calcularlo todo de una vez, sin redibujar. Los técnicos redibujan sin vergüenza: cada simplificación es un circuito nuevo y más fácil. Ejemplo rápido: 12 V alimentan una resistencia de 2 Ω en serie con dos de 6 Ω en paralelo. El paralelo equivale a 3 Ω; total: 2 + 3 = 5 Ω; corriente total: 12 / 5 = 2.4 A. La de 2 Ω se queda con 4.8 V; al banco paralelo le quedan 7.2 V, y cada rama de 6 Ω toma 7.2 / 6 = 1.2 A (1.2 + 1.2 = 2.4 A ✔). Todo cuadra cuando el método se sigue en orden."],
+concepts:[["Resistencia equivalente","El valor único que, conectado a la fuente, tomaría exactamente la misma corriente total."],["Reducir y redibujar","Simplifica el grupo más claro, redibuja y repite: nunca calcules sobre el circuito completo de una vez."],["Expandir de regreso","Con la corriente total conocida, reparte voltajes en serie y corrientes en paralelo hasta llegar a cada elemento."]],
+fact:"Las redes eléctricas de una ciudad entera se analizan con este mismo método llevado a gran escala: los ingenieros reducen barrios enteros a “cargas equivalentes” para calcular la corriente de un alimentador. Tu circuito mixto de tres resistencias y la planeación de una subestación comparten el mismo algoritmo mental.",
+ex:"Dentro de una fuente de poder de computadora hay de todo: resistencias en serie que limitan la corriente de arranque, bancos en paralelo que reparten la carga entre varios transistores para que ninguno se caliente de más, y divisores que fijan los voltajes de referencia. Nada de eso se calcula “de golpe”: se reduce por bloques.",
+quiz:[["El primer paso para resolver un circuito mixto es…",["Calcular todas las corrientes a la vez","Identificar el grupo serie o paralelo más claro y reemplazarlo por su equivalente","Medir el voltaje total"],1,"Reducir por partes, redibujando en cada paso."],["Dos resistencias de 6 Ω en paralelo, en serie con una de 2 Ω, equivalen a…",["14 Ω","5 Ω","8 Ω"],1,"Paralelo: 3 Ω; serie: 3 + 2 = 5 Ω."],["Con 12 V sobre esa red de 5 Ω, la corriente total es…",["2.4 A","60 A","0.42 A"],0,"I = 12 / 5 = 2.4 A."],["En el tramo en serie de un circuito mixto, la corriente…",["Se reparte entre las ramas","Es la misma que atraviesa ese tramo completo","Es cero"],1,"El tramo en serie se comporta como un circuito en serie: una sola corriente."]]},
+"Leyes de Kirchhoff":{d:"Lo que entra sale; lo que sube baja. Las dos leyes que auditan cualquier circuito.",sim:"kirchhoff",fig:"kirchhoff",phet:"kit",
+learn:["Gustav Kirchhoff formalizó en 1845 las dos reglas de contabilidad que ningún circuito puede violar. La <strong>ley de corrientes (LCK)</strong>: en cualquier nodo (punto donde se unen conductores), la suma de las corrientes que <strong>entran</strong> es igual a la suma de las que <strong>salen</strong>. No es una convención: es la conservación de la carga. Los electrones no se acumulan en un nodo ni nacen de él.","La <strong>ley de voltajes (LVK)</strong>: al recorrer cualquier lazo cerrado del circuito, la suma algebraica de voltajes es <strong>cero</strong>: todo el voltaje que la fuente “sube” se “baja” exactamente en las caídas de las cargas del lazo. Es la conservación de la energía aplicada a una carga que da la vuelta completa y regresa al punto de partida con la misma energía potencial con la que salió.","Con estas dos leyes ya no hay circuito — por enredado que sea — que no puedas plantear: escribes una ecuación LCK por nodo y una LVK por lazo, y el sistema se resuelve. Son también tu herramienta de auditoría: si tus cálculos de serie y paralelo no cumplen Kirchhoff, hay un error, y está en tus números, no en el circuito. La naturaleza nunca se equivoca de suma."],
+concepts:[["Nodo y LCK","Σ corrientes que entran = Σ corrientes que salen. Conservación de la carga."],["Lazo y LVK","Σ voltajes en un lazo cerrado = 0: las subidas igualan a las caídas. Conservación de la energía."],["Sistema de ecuaciones","LCK + LVK + Ohm permiten resolver cualquier red, incluidas las que no se reducen a serie-paralelo."]],
+fact:"Kirchhoff enunció sus leyes a los 21 años, como estudiante, en 1845. Una década después, con Robert Bunsen, usó el análisis espectral para descubrir dos elementos nuevos (cesio y rubidio) y explicar las líneas oscuras del espectro del Sol: el mismo rigor contable aplicado a circuitos y a la luz de las estrellas.",
+ex:"Cuando un electricista mide con la pinza amperimétrica la corriente del cable de un contacto doble y luego la de cada aparato conectado, está verificando la LCK sin escribirla: 6 A que entran deben ser 4 A de un aparato + 2 A del otro. Si no cuadra, hay una fuga — y así trabajan los interruptores diferenciales que protegen los baños: comparan la corriente que va con la que vuelve, y si difieren más de unos miliamperios, cortan todo.",
+quiz:[["La ley de corrientes de Kirchhoff afirma que en un nodo…",["La corriente se acumula","Lo que entra es igual a lo que sale","El voltaje es cero"],1,"Conservación de la carga: nada se queda en el nodo."],["La ley de voltajes dice que en un lazo cerrado la suma de voltajes es…",["Igual al voltaje de la fuente dos veces","Cero","Infinita"],1,"Subidas = caídas: la vuelta completa suma cero."],["Entran 5 A a un nodo y salen 2 A por una rama. Por la otra rama salen…",["7 A","3 A","5 A"],1,"LCK: 5 = 2 + I → I = 3 A."],["Un lazo tiene una fuente de 12 V y dos caídas de 5 V y…",["7 V, para que el lazo sume cero","12 V","5 V"],0,"12 − 5 − 7 = 0 ✔."]]},
+"Principio de superposición":{d:"Con dos fuentes a la vez: apaga una, calcula, apaga la otra, y suma los efectos.",sim:"superposition",fig:"kirchhoff",phet:"kit",
+learn:["¿Qué pasa cuando un circuito tiene <strong>dos fuentes</strong> que empujan a la vez — una batería y un cargador, dos alimentadores, una celda solar y la red? Reducir a serie-paralelo ya no basta, porque las corrientes no tienen una sola “dirección obvia”. El <strong>principio de superposición</strong> resuelve el problema con una idea elegante: en un circuito de elementos lineales, el efecto de todas las fuentes juntas es la <strong>suma de los efectos de cada fuente actuando sola</strong>.","El procedimiento es mecánico: 1) Deja <strong>una sola fuente activa</strong> y “apaga” las demás: una fuente de voltaje apagada se reemplaza por un <strong>cortocircuito</strong> (su resistencia interna ideal es cero) y una fuente de corriente apagada por un <strong>circuito abierto</strong>. 2) Resuelve ese circuito sencillo y anota la corriente o voltaje parcial en el elemento que te interesa, <strong>con su signo</strong> según la dirección elegida. 3) Repite con cada fuente. 4) <strong>Suma algebraicamente</strong> los efectos parciales: si dos efectos van en el mismo sentido se refuerzan; si van opuestos, se restan.","Superposición solo funciona en circuitos <strong>lineales</strong> (resistencias que obedecen la ley de Ohm): por eso se puede “sumar” causas y efectos. Y ojo con la potencia: la potencia <strong>no</strong> se superpone directamente, porque depende del cuadrado de la corriente o el voltaje — primero se suman corrientes y voltajes, y con el resultado total se calcula la potencia. Este principio es, además, la semilla de cómo se analizan las señales complejas: una señal complicada se descompone en piezas simples, se estudia cada pieza y se suma todo al final."],
+concepts:[["Fuente apagada","Fuente de voltaje → cortocircuito. Fuente de corriente → circuito abierto. Solo se apaga de una en una."],["Suma algebraica","Los efectos parciales se suman con signo: el sentido de referencia manda."],["Solo circuitos lineales","La superposición exige elementos óhmicos; la potencia se calcula al final, con los totales, nunca superponiendo potencias."]],
+fact:"El principio de superposición en circuitos lo formuló en el siglo XIX la misma generación que creó el análisis eléctrico moderno (Kirchhoff, Helmholtz, Thévenin). Thévenin llevó la idea a su extremo famoso en 1883: cualquier red, por enredada que sea, vista desde dos terminales equivale a una sola fuente con una sola resistencia. Ese teorema nace directamente de la superposición que practicas aquí.",
+ex:"Un sistema de iluminación de emergencia es superposición en servicio: la red eléctrica y la batería alimentan las mismas lámparas. Cuando la red está presente, su efecto domina; cuando falta, el análisis “solo batería” describe el circuito. Los ingenieros que diseñan sistemas con respaldo — hospitales, centros de datos — calculan cada fuente por separado y suman, exactamente como en este capítulo.",
+quiz:[["El principio de superposición dice que el efecto total es…",["El efecto de la fuente más grande","La suma de los efectos de cada fuente actuando sola","El promedio de las fuentes"],1,"Causas que se suman en circuitos lineales."],["Para “apagar” una fuente de voltaje en el análisis, se reemplaza por…",["Un circuito abierto","Un cortocircuito","Una resistencia infinita"],1,"Su resistencia interna ideal es cero: un corto."],["Los efectos parciales se suman…",["Sin importar el signo","Algebraicamente, respetando el sentido de referencia","Solo si son iguales"],1,"Mismo sentido suma; sentido opuesto resta."],["La potencia en el elemento se obtiene…",["Sumando las potencias parciales","Calculándola al final, con la corriente o voltaje total ya sumados","Multiplicando las fuentes"],1,"P depende del cuadrado: no se superpone."]]},
+"Resistencia interna de las fuentes de energía":{d:"Ninguna fuente real es perfecta: toda batería esconde una resistencia en serie con su voltaje.",sim:"internal",fig:"circuito",phet:"kit",
+learn:["Hasta ahora la fuente era ideal: entregaba su voltaje completo pasara lo que pasara. Las fuentes reales no pueden: toda pila, batería o fuente de poder se modela como una <strong>fuerza electromotriz (fem, E)</strong> ideal en serie con una <strong>resistencia interna (r)</strong>, propia de sus materiales y su química. El circuito completo obedece Ohm con la suma de ambas resistencias: <strong>I = E / (R + r)</strong>, donde R es la carga externa.","La consecuencia práctica se mide en los terminales: el <strong>voltaje en terminales</strong> es <strong>V = E − I·r</strong>. Sin carga (circuito abierto) no circula corriente, no hay caída interna y un voltímetro lee la fem completa. Al conectar la carga, la corriente “gasta” un poco de voltaje dentro de la propia fuente, y el voltaje útil <strong>baja</strong>: cuanto mayor la corriente, mayor la caída interna. Por eso las luces de un auto se atenúan un instante al dar marcha: el motor de arranque pide una corriente enorme y la caída I·r dentro de la batería roba voltaje a todo el sistema.","La resistencia interna explica tres fenómenos cotidianos: una batería <strong>vieja</strong> “ya no sirve” porque su r creció (marca buen voltaje en vacío, pero se desploma con carga); el <strong>cortocircuito</strong> de una fuente es tan violento porque la única resistencia que limita la corriente es r (I = E / r); y las fuentes se conectan <strong>en paralelo</strong> para repartir corriente cuando una sola no basta, justo porque cada una tiene su r. Medir una fuente solo en vacío es engañoso: el técnico la mide <strong>bajo carga</strong>."],
+concepts:[["fem (E) y resistencia interna (r)","El modelo real de toda fuente: una fuente ideal escondida tras su propia resistencia."],["V terminales = E − I·r","El voltaje útil cae al aumentar la corriente: la caída interna se queda dentro de la fuente."],["Corriente de cortocircuito I = E/r","Con R = 0, solo r limita la corriente: por eso un corto en una batería es tan destructivo."]],
+fact:"Una batería de auto nueva tiene una resistencia interna de apenas unos 0.02 Ω, pero al dar marcha el motor de arranque pide unos 200 A: la caída interna es de unos 4 V y el voltaje del sistema cae de 12.6 V a cerca de 9–10 V durante esos segundos. Cuando la batería envejece y su r se multiplica, esa caída se vuelve tan grande que ya no alcanza para arrancar — aunque el voltímetro en vacío siga marcando “12 V”.",
+ex:"Las pilas AA de un control remoto “mueren” mucho antes en una cámara con flash que en el control: el flash pide pulsos de corriente altos y la caída I·r de la pila, ya crecida por el uso, hunde el voltaje útil por debajo del mínimo del equipo. La misma pila, de vuelta en el control (corriente mínima), aún funciona semanas. No revivió: solo cambió la carga.",
+quiz:[["El modelo real de una fuente es…",["Solo un voltaje ideal","Una fem E en serie con una resistencia interna r","Una resistencia sin voltaje"],1,"E + r en serie: el modelo de toda fuente real."],["Al aumentar la corriente que entrega una batería, su voltaje en terminales…",["Aumenta","Disminuye por la caída I·r","No cambia nunca"],1,"V = E − I·r: más corriente, menos voltaje útil."],["Una batería vieja marca 12 V en vacío pero no arranca el auto porque…",["Perdió su fem por completo","Su resistencia interna creció y el voltaje se desploma bajo carga","El voltímetro miente"],1,"En vacío no hay caída interna; con carga, r se hace evidente."],["La corriente de cortocircuito de una fuente vale…",["Cero","E / r","Infinita siempre"],1,"Solo la resistencia interna la limita."]]},
+"Fallas en los circuitos de c.c.":{d:"Qué pasa cuando el circuito se rompe o se desboca, y los guardianes que lo protegen.",sim:"safety",fig:"fusible",phet:"kit",
+learn:["Las dos fallas básicas de un circuito son opuestas. El <strong>circuito abierto</strong>: el camino se interrumpe (cable roto, foco fundido, contacto flojo) y la corriente cae a <strong>cero</strong> — hay voltaje completo disponible en los extremos del corte, pero nada fluye. El <strong>cortocircuito</strong>: la corriente encuentra un camino de resistencia casi <strong>cero</strong> que se salta a la carga; por Ohm (I = V / R), la corriente se dispara a valores enormes, los cables se calientan con I²R y el riesgo es incendio.","Contra el cortocircuito y la sobrecarga existen guardianes deliberadamente “débiles”. El <strong>fusible</strong>: un alambre calibrado en serie que se funde cuando la corriente supera su valor, abriendo el circuito una sola vez (hay que reemplazarlo). El <strong>interruptor termomagnético (breaker)</strong>: hace lo mismo pero se puede reactivar, y protege por calor (sobrecarga lenta) y por magnetismo (cortocircuito instantáneo). Ambos se conectan <strong>en serie</strong> y se eligen por la corriente máxima segura del cable que protegen, no por el aparato.","Diagnosticar fallas es aplicar la parte entera con método: circuito que no enciende → busca el <strong>abierto</strong> midiendo voltaje por tramos (donde aparece el voltaje completo de la fuente, ahí está el corte). Circuito que funde fusibles → busca el <strong>corto</strong> midiendo resistencia con el equipo apagado y desconectado. Y la regla que manda sobre todas: <strong>nunca reemplaces un fusible por uno de mayor valor ni con un alambre</strong>: estarías borrando la protección y dejando que el cable de la pared se convierta en el fusible."],
+concepts:[["Circuito abierto","Camino interrumpido: I = 0, pero el voltaje de la fuente aparece completo en el corte."],["Cortocircuito","Camino de R ≈ 0 que se salta la carga: I enorme, calentamiento con I²R, riesgo de incendio."],["Fusible y breaker","Eslabones débiles calibrados, en serie: se sacrifican para abrir el circuito antes de que el cable sufra."]],
+fact:"Los primeros fusibles de la era de Edison eran simples alambres de plomo-estaño en las lámparas. El principio no ha cambiado en 140 años porque es física pura: un conductor delgado y de bajo punto de fusión siempre perderá la carrera contra una sobrecorriente antes que el cable grueso de la instalación. El breaker moderno solo agregó comodidad: se reactiva con una palanca en vez de cambiar el alambre.",
+ex:"El diferencial (interruptor de falla a tierra) de los baños modernos compara, vía Kirchhoff, la corriente que sale con la que regresa por el circuito: si difieren más de 30 mA — porque parte se está fugando por el agua o por una persona — abre todo en milisegundos. Es la LCK convertida en salvavidas.",
+quiz:[["En un circuito abierto, la corriente vale…",["El máximo posible","Cero","La mitad"],1,"Sin camino completo no hay flujo, aunque haya voltaje."],["Un cortocircuito es peligroso porque la corriente…",["Se vuelve cero","Se dispara al tender R a cero","Se vuelve negativa"],1,"I = V / R con R ≈ 0: corriente destructiva."],["El fusible se conecta…",["En paralelo con la carga","En serie con el circuito","Solo en la fuente, sin pasar corriente"],1,"Toda la corriente debe pasar por él para que pueda abrir el camino."],["Si un fusible de 5 A se funde repetidamente, lo correcto es…",["Poner uno de 20 A","Poner un alambre en su lugar","Buscar y corregir la falla que causa la sobrecorriente"],2,"El fusible es el mensajero, no el problema: nunca se “refuerza”."]]}
+};
+</script>
+<script>
+/* ================= ESTRUCTURA DE LA PARTE 2 ================= */
+var CHAPTER_TITLES=["El circuito eléctrico","Resistencia","Resistores","Ley de Ohm","Potencia","Circuitos en serie","Circuitos en paralelo","Comparación de circuitos en serie y en paralelo","Circuitos en serie-paralelo","Leyes de Kirchhoff","Principio de superposición","Resistencia interna de las fuentes de energía","Fallas en los circuitos de c.c."];
+var ALL=CHAPTER_TITLES.map(function(t,i){return{t:t,idx:i,num:i+1,color:COLORS[i%COLORS.length]};});
+var TOTAL=ALL.length;
+function contentOf(ch){return CUSTOM[ch.t];}
+
+/* ===== Ilustraciones SVG por capítulo ===== */
+function figSVG(kind){
+ var head='<svg viewBox="0 0 700 220" role="img" aria-label="Ilustración del capítulo">';
+ var tail='</svg>';
+ var s={
+ circuito:head+'<rect x="40" y="70" width="70" height="80" rx="8" fill="#ffd166"/><text x="75" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="18" fill="#101c2c">FUENTE</text><path d="M110 85 H290" stroke="#38bdf8" stroke-width="5"/><path d="M290 85 l16-24" stroke="#ffd166" stroke-width="6"/><circle cx="290" cy="85" r="7" fill="#ffd166"/><path d="M306 61 H470 V70" stroke="#38bdf8" stroke-width="5" fill="none"/><rect x="470" y="50" width="120" height="42" rx="8" fill="#162a42" stroke="#f472b6" stroke-width="3"/><text x="530" y="77" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">CARGA · R</text><path d="M590 71 H650 V155 H110 V150" stroke="#38bdf8" stroke-width="5" fill="none"/><circle cx="200" cy="85" r="6" fill="#38bdf8"/><circle cx="255" cy="85" r="6" fill="#38bdf8"/><text x="75" y="180" text-anchor="middle" font-size="14" fill="#c7d5e6">Energía</text><text x="298" y="38" text-anchor="middle" font-size="14" fill="#c7d5e6">Control</text><text x="380" y="185" text-anchor="middle" font-size="14" fill="#c7d5e6">Conductores: ida y vuelta, siempre un camino cerrado</text>'+tail,
+ resistencia:head+'<text x="350" y="34" text-anchor="middle" font-size="16" fill="#fff" font-weight="800">R = ρ · L / A — material, longitud y grosor</text><path d="M60 90 H300" stroke="#b45309" stroke-width="16"/><text x="180" y="130" text-anchor="middle" font-size="14" fill="#c7d5e6">Corto y grueso: poca R</text><path d="M400 80 H640" stroke="#b45309" stroke-width="6"/><path d="M400 108 H640" stroke="#d97706" stroke-width="6"/><text x="520" y="150" text-anchor="middle" font-size="14" fill="#c7d5e6">Largo y fino: mucha R</text><path d="M60 175 l18-16 18 16 18-16 18 16 18-16 18 16 18-16 18 16" fill="none" stroke="#f472b6" stroke-width="5"/><text x="300" y="182" font-size="14" fill="#fff" font-weight="700">Símbolo del resistor</text><text x="520" y="195" text-anchor="middle" font-size="14" fill="#ffd166" font-weight="700">Ω · ohmio</text>'+tail,
+ ohm:head+'<path d="M350 28 L460 178 H240 Z" fill="#162a42" stroke="#ffd166" stroke-width="4"/><path d="M298 118 H402" stroke="#38bdf8" stroke-width="3"/><text x="350" y="88" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="34" fill="#fff">V</text><text x="312" y="162" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#38bdf8">I</text><text x="388" y="162" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#f472b6">R</text><text x="120" y="80" font-size="15" fill="#fff" font-weight="700">V = I × R</text><text x="120" y="112" font-size="15" fill="#c7d5e6">I = V ÷ R</text><text x="120" y="144" font-size="15" fill="#c7d5e6">R = V ÷ I</text><text x="560" y="80" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Tapa la incógnita</text><text x="560" y="112" text-anchor="middle" font-size="14" fill="#c7d5e6">y el triángulo te da</text><text x="560" y="134" text-anchor="middle" font-size="14" fill="#c7d5e6">la operación</text><text x="350" y="208" text-anchor="middle" font-size="14" fill="#c7d5e6">Voltaje: la causa · Resistencia: la oposición · Corriente: el efecto</text>'+tail,
+ potencia:head+'<text x="350" y="38" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#fff">P = V × I</text><rect x="80" y="70" width="150" height="90" rx="12" fill="#162a42" stroke="#38bdf8" stroke-width="3"/><text x="155" y="108" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Foco LED</text><text x="155" y="134" text-anchor="middle" font-size="15" fill="#ffd166" font-weight="800">10 W</text><rect x="275" y="70" width="150" height="90" rx="12" fill="#162a42" stroke="#f472b6" stroke-width="3"/><text x="350" y="108" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Plancha</text><text x="350" y="134" text-anchor="middle" font-size="15" fill="#ffd166" font-weight="800">1 200 W</text><rect x="470" y="70" width="150" height="90" rx="12" fill="#162a42" stroke="#7dd3fc" stroke-width="3"/><text x="545" y="108" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Recibo</text><text x="545" y="134" text-anchor="middle" font-size="15" fill="#ffd166" font-weight="800">kWh = P × t</text><text x="350" y="195" text-anchor="middle" font-size="14" fill="#c7d5e6">Potencia: qué tan rápido · Energía: cuánto en total — y eso es lo que se cobra</text>'+tail,
+ serie:head+'<rect x="30" y="75" width="64" height="70" rx="8" fill="#ffd166"/><text x="62" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="17" fill="#101c2c">12 V</text><path d="M94 90 H180" stroke="#38bdf8" stroke-width="5"/><path d="M180 90 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#f472b6" stroke-width="5"/><text x="219" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R₁ 2 Ω · 2 V</text><path d="M258 90 H330" stroke="#38bdf8" stroke-width="5"/><path d="M330 90 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#f472b6" stroke-width="5"/><text x="369" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R₂ 3 Ω · 3 V</text><path d="M408 90 H470" stroke="#38bdf8" stroke-width="5"/><path d="M470 90 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#f472b6" stroke-width="5"/><text x="519" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R₃ 4 Ω · 4 V…</text><path d="M556 90 H640 V160 H94 V145" stroke="#38bdf8" stroke-width="5" fill="none"/><circle cx="200" cy="90" r="6" fill="#38bdf8"/><circle cx="345" cy="160" r="6" fill="#38bdf8"/><text x="350" y="200" text-anchor="middle" font-size="14" fill="#c7d5e6">Un solo camino: I = 1 A en todos · R total = 9 Ω · 2 + 3 + 4 + … = el voltaje de la fuente</text>'+tail,
+ paralelo:head+'<rect x="30" y="75" width="64" height="70" rx="8" fill="#ffd166"/><text x="62" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="17" fill="#101c2c">12 V</text><path d="M94 82 H600 M94 152 H600" stroke="#38bdf8" stroke-width="5"/><path d="M220 82 V102 M220 132 V152 M400 82 V102 M400 132 V152 M560 82 V102 M560 132 V152" stroke="#38bdf8" stroke-width="5"/><path d="M205 117 h30 M212 108 v18 M228 108 v18" stroke="#f472b6" stroke-width="0"/><circle cx="220" cy="117" r="17" fill="#fff7e0" stroke="#ffd166" stroke-width="4"/><circle cx="400" cy="117" r="17" fill="#fff7e0" stroke="#ffd166" stroke-width="4"/><circle cx="560" cy="117" r="17" fill="#fff7e0" stroke="#ffd166" stroke-width="4"/><text x="220" y="124" text-anchor="middle" font-size="15">💡</text><text x="400" y="124" text-anchor="middle" font-size="15">💡</text><text x="560" y="124" text-anchor="middle" font-size="15">💡</text><text x="220" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">12 V</text><text x="400" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">12 V</text><text x="560" y="60" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">12 V</text><text x="350" y="198" text-anchor="middle" font-size="14" fill="#c7d5e6">Muchos caminos: el mismo voltaje en cada rama · las corrientes se suman · R total baja</text>'+tail,
+ mixto:head+'<rect x="30" y="75" width="64" height="70" rx="8" fill="#ffd166"/><text x="62" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="17" fill="#101c2c">12 V</text><path d="M94 110 H180" stroke="#38bdf8" stroke-width="5"/><path d="M180 110 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#f472b6" stroke-width="5"/><text x="219" y="80" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Serie · 2 Ω</text><path d="M258 110 H330" stroke="#38bdf8" stroke-width="5"/><path d="M330 78 H560 M330 142 H560 M330 78 V142" stroke="#38bdf8" stroke-width="5" fill="none"/><path d="M400 78 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#7dd3fc" stroke-width="5"/><path d="M400 142 l13 13 13-13 13 13 13-13 13 13 13-13" fill="none" stroke="#7dd3fc" stroke-width="5"/><text x="479" y="52" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Paralelo · 6 Ω y 6 Ω = 3 Ω</text><path d="M560 78 V110 M560 142 V110 M560 110 H640" stroke="#38bdf8" stroke-width="5" fill="none"/><text x="350" y="200" text-anchor="middle" font-size="14" fill="#c7d5e6">Reduce el paralelo (3 Ω) → suma la serie (2 Ω) → R equivalente = 5 Ω → I total = 2.4 A</text>'+tail,
+ kirchhoff:head+'<circle cx="350" cy="110" r="13" fill="#ffd166" stroke="#fff" stroke-width="3"/><text x="350" y="70" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">NODO</text><path d="M120 110 H337" stroke="#38bdf8" stroke-width="6"/><path d="M300 96 l22 14 -22 14 z" fill="#38bdf8"/><text x="150" y="88" font-size="15" fill="#fff" font-weight="700">Entran 5 A</text><path d="M363 100 L560 45" stroke="#7dd3fc" stroke-width="5"/><path d="M505 52 l30 -10 -8 26 z" fill="#7dd3fc"/><text x="500" y="30" font-size="15" fill="#fff" font-weight="700">Salen 2 A</text><path d="M363 120 L560 175" stroke="#f472b6" stroke-width="5"/><path d="M505 168 l30 10 -8 -26 z" fill="#f472b6"/><text x="500" y="205" font-size="15" fill="#fff" font-weight="700">Salen 3 A</text><text x="350" y="160" text-anchor="middle" font-size="14" fill="#c7d5e6">LCK: 5 = 2 + 3 ✔ · LVK: en todo lazo, subidas = caídas</text>'+tail,
+ divisor:head+'<rect x="60" y="60" width="60" height="100" rx="8" fill="#ffd166"/><text x="90" y="116" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="16" fill="#101c2c">10 V</text><path d="M120 75 H280" stroke="#38bdf8" stroke-width="5"/><path d="M280 75 l0 0" stroke="#38bdf8" stroke-width="5"/><path d="M280 60 v30" stroke="#f472b6" stroke-width="0"/><path d="M262 90 l13-13 13 13 13-13 13 13 13-13 13 13" fill="none" stroke="#f472b6" stroke-width="5" transform="rotate(90 300 90)"/><rect x="288" y="52" width="26" height="76" rx="6" fill="#162a42" stroke="#f472b6" stroke-width="3"/><text x="301" y="42" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R₁</text><rect x="288" y="132" width="26" height="62" rx="6" fill="#162a42" stroke="#7dd3fc" stroke-width="3"/><text x="301" y="212" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">R₂</text><path d="M301 128 V132 M120 160 H288" stroke="#38bdf8" stroke-width="5"/><path d="M314 163 H480" stroke="#ffd166" stroke-width="5"/><circle cx="314" cy="163" r="7" fill="#ffd166"/><text x="500" y="150" font-size="16" fill="#fff" font-weight="800">Salida = V × R₂/(R₁+R₂)</text><text x="500" y="178" font-size="14" fill="#c7d5e6">R₁ = R₂ → la mitad: 5 V</text><text x="180" y="205" text-anchor="middle" font-size="14" fill="#c7d5e6">Dos resistencias en serie reparten el voltaje en proporción exacta</text>'+tail,
+ fusible:head+'<path d="M60 110 H240" stroke="#38bdf8" stroke-width="6"/><rect x="240" y="88" width="150" height="44" rx="22" fill="#162a42" stroke="#e5e7eb" stroke-width="3"/><path d="M258 110 H372" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 6"/><text x="315" y="72" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">FUSIBLE · 5 A</text><path d="M390 110 H470" stroke="#38bdf8" stroke-width="6"/><circle cx="540" cy="110" r="30" fill="#fff7e0" stroke="#ffd166" stroke-width="5"/><text x="540" y="119" text-anchor="middle" font-size="24">💡</text><path d="M570 110 H640" stroke="#38bdf8" stroke-width="6"/><text x="150" y="160" text-anchor="middle" font-size="14" fill="#7dd3fc" font-weight="700">Abierto: I = 0</text><text x="350" y="185" text-anchor="middle" font-size="14" fill="#c7d5e6">El eslabón débil calibrado se funde primero y abre el circuito</text><text x="560" y="160" text-anchor="middle" font-size="14" fill="#f472b6" font-weight="700">Corto: I enorme</text>'+tail
+ };
+ return s[kind]||s.circuito;
+}
+var PHET={
+ kit:['https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc','Kit de Construcción de Circuitos: CD'],
+ ohm:['https://phet.colorado.edu/es/simulations/ohms-law','Ley de Ohm'],
+ wire:['https://phet.colorado.edu/es/simulations/resistance-in-a-wire','Resistencia en un cable']};
+</script>
+<script>
+/* ================= MOTOR DEL CURSO + XP ================= */
+var XP=0,doneSet={},stepAward={},reviewAward={},cur=null,curStep=0,timers=[];
+function clearTimers(){timers.forEach(clearInterval);timers=[];}
+function addXP(n,why){XP+=n;updStats();var t=document.getElementById('xpToast');if(t&&document.getElementById('view-lesson').classList.contains('active')){t.style.display='block';t.textContent='⭐ +'+n+' XP — '+why;t.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){t.style.display='none';},2600);}updLessonXP();}
+function updStats(){document.getElementById('xpTotal').textContent=XP+' XP';var lvl=Math.floor(XP/100)+1;document.getElementById('xpLevel').textContent=lvl;document.getElementById('xpBar').style.width=(XP%100)+'%';document.getElementById('xpNext').textContent=(XP%100)+' / 100';var d=Object.keys(doneSet).length;document.getElementById('doneCount').textContent=d;document.getElementById('bookProgressNum').textContent=d+' / '+TOTAL+' capítulos';document.getElementById('bookProgressBar').style.width=(d/TOTAL*100)+'%';var bb=document.getElementById('badgeBox');if(bb)bb.classList.toggle('show',TOTAL>0&&d>=TOTAL);}
+function updLessonXP(){if(!cur)return;var e=0;for(var s=1;s<=3;s++)if(stepAward[cur.idx+'-'+s])e+=10;if(reviewAward[cur.idx])e+=reviewAward[cur.idx];document.getElementById('lessonXP').textContent='+'+e+' XP';}
+function renderPath(){
+ var q=(document.getElementById('searchBox').value||'').toLowerCase();var host=document.getElementById('path');var html='';
+ var chs=ALL.filter(function(ch){return !q||ch.t.toLowerCase().indexOf(q)>-1;});
+ if(chs.length){html+='<div class="parthead"><div class="pnum" style="background:var(--teal)">2</div><div><h2>Parte 2 · El circuito eléctrico</h2><p>Corriente continua: los 13 capítulos del índice, del circuito eléctrico a las fallas en c.c.</p></div></div><div class="path">';
+  chs.forEach(function(ch){var c=contentOf(ch);var done=doneSet[ch.idx];
+   html+='<div class="node'+(done?' done':'')+'"><button class="nodebtn" style="background:'+ch.color+'" onclick="openChapter('+ch.idx+')" aria-label="Abrir capítulo '+ch.num+'">'+(done?'✓':ch.num)+'</button><button class="nodecard" onclick="openChapter('+ch.idx+')"><h3>'+ch.t+'</h3><p>'+c.d+'</p><div class="meta"><span class="chip xp">⭐ Hasta 70 XP</span><span class="chip">🧪 Laboratorio</span><span class="chip">🏁 Repaso final conjunto</span>'+(done?'<span class="chip done">✅ Completado</span>':'')+'</div></button></div>';});
+  html+='</div>';}
+ host.innerHTML=html||'<p class="small" style="margin-top:20px">Ningún capítulo de la Parte 2 coincide con tu búsqueda. Prueba con “Ohm”, “serie”, “paralelo”, “Kirchhoff” o “potencia”.</p>';
+}
+function goHome(){clearTimers();document.getElementById('view-lesson').classList.remove('active');document.getElementById('view-home').classList.add('active');document.getElementById('mainTopbar').style.display='flex';renderPath();updStats();window.scrollTo({top:0,behavior:'smooth'});}
+function openChapter(idx){
+ clearTimers();cur=ALL[idx];curStep=0;var c=contentOf(cur);
+ document.getElementById('view-home').classList.remove('active');document.getElementById('view-lesson').classList.add('active');document.getElementById('mainTopbar').style.display='none';
+ document.getElementById('lessonKicker').textContent='Libro 1 · Electricidad — Parte 2 · El circuito eléctrico · Capítulo '+cur.num+' de '+TOTAL;
+ document.getElementById('learnTitle').textContent=cur.t.toUpperCase();
+ document.getElementById('learnFig').innerHTML=figSVG(c.fig);
+ document.getElementById('learnFigCap').textContent='Ilustración del capítulo: '+cur.t+'. Observa la figura antes de leer: casi todo el contenido es una explicación de lo que pasa en ella.';
+ document.getElementById('learnBody').innerHTML=c.learn.map(function(p){return '<p>'+p+'</p>';}).join('');
+ document.getElementById('learnConcepts').innerHTML=c.concepts.map(function(x){return '<div class="concept"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+ document.getElementById('factText').textContent=c.fact;
+ document.getElementById('exampleText').textContent=c.ex;
+ buildSim(c);buildReview(c);
+ document.getElementById('scoreBox').className='scorebox';document.getElementById('scoreBox').innerHTML='';
+ document.getElementById('submitReviewBtn').disabled=false;
+ document.getElementById('nextChapterBtn').textContent=(cur.idx===TOTAL-1)?'Terminar la Parte 2 ✓':'Siguiente capítulo →';showStep(0);updLessonXP();window.scrollTo({top:0});
+}
+function showStep(n){curStep=n;for(var i=0;i<4;i++)document.getElementById('step-'+i).classList.toggle('active',i===n);
+ var names=['1 · Aprende','2 · Dato curioso','3 · Experimenta','4 · Repaso final'];
+ document.getElementById('stepDots').innerHTML=names.map(function(x,i){return '<span class="'+(i===n?'on':(i<n?'ok':''))+'">'+(i<n?'✓ ':'')+x+'</span>';}).join('');
+ document.getElementById('lessonProgress').style.width=(n/3*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function nextStep(n){if(cur&&n>curStep){var k=cur.idx+'-'+n;if(!stepAward[k]){stepAward[k]=true;addXP(10,'paso completado');}}showStep(n);}
+function goNextChapter(){if(cur&&cur.idx<TOTAL-1){openChapter(cur.idx+1);}else{goHome();}}
+
+/* ================= REPASO FINAL CONJUNTO ================= */
+function buildReview(c){
+ document.getElementById('reviewHost').innerHTML=c.quiz.map(function(q,qi){
+  return '<div class="reviewQ" id="rq'+qi+'"><h3>'+(qi+1)+'. '+q[0]+'</h3><div class="opts">'+q[1].map(function(o,oi){return '<label><input type="radio" name="rq'+qi+'" value="'+oi+'"><span>'+o+'</span></label>';}).join('')+'</div><div class="explain" id="rx'+qi+'"></div></div>';}).join('');
+}
+function submitReview(){
+ var c=contentOf(cur);var correct=0,answered=0;
+ c.quiz.forEach(function(q,qi){var sel=document.querySelector('input[name="rq'+qi+'"]:checked');var box=document.getElementById('rq'+qi);var ex=document.getElementById('rx'+qi);box.classList.remove('correct','wrong');
+  if(sel){answered++;var ok=+sel.value===q[2];if(ok)correct++;box.classList.add(ok?'correct':'wrong');ex.innerHTML=(ok?'✔ <strong>Correcta.</strong> ':'✘ <strong>Incorrecta.</strong> La respuesta correcta es: <strong>'+q[1][q[2]]+'</strong>. ')+q[3];}});
+ var sb=document.getElementById('scoreBox');sb.classList.add('show');
+ if(answered<c.quiz.length){sb.style.background='#fff7e0';sb.style.border='2px solid #f3d27a';sb.innerHTML='<h3 style="font-size:22px">Te faltan '+(c.quiz.length-answered)+' preguntas</h3><p style="line-height:1.6">El repaso es una sola entrega conjunta: responde todo el cuestionario y vuelve a entregar para ver la revisión completa.</p>';sb.scrollIntoView({behavior:'smooth'});return;}
+ var gained=0;if(!reviewAward[cur.idx]){gained=correct*10;reviewAward[cur.idx]=gained;}
+ var perfect=correct===c.quiz.length;
+ if(correct>=Math.ceil(c.quiz.length*0.75)&&!doneSet[cur.idx]){doneSet[cur.idx]=true;}
+ sb.style.background=perfect?'#e7f7f0':'#eef4ff';sb.style.border='2px solid '+(perfect?'#9fd8bf':'#c3d6fb');
+ sb.innerHTML='<div style="font-size:44px">'+(perfect?'🏆':'🎯')+'</div><h3 style="font-size:26px;margin:6px 0">Resultado del capítulo: '+correct+' / '+c.quiz.length+'</h3><p style="line-height:1.7">'+(perfect?'¡Perfecto! Dominas “'+cur.t+'”. Capítulo marcado como completado.':'Buen trabajo. Revisa arriba, en conjunto, la explicación de cada respuesta: esa revisión final es parte del aprendizaje. '+(doneSet[cur.idx]?'El capítulo quedó marcado como completado (se completa con 75 % o más).':'Necesitas 75 % o más para marcar el capítulo como completado: vuelve al contenido y reintenta.'))+'</p>'+(gained?'<p style="font-weight:800">⭐ +'+gained+' XP por este repaso</p>':'<p class="small">Los XP de este repaso ya se sumaron en tu primera entrega completa.</p>');
+ document.getElementById('lessonProgress').style.width='100%';
+ if(gained)addXP(gained,'repaso final: '+correct+' aciertos');updStats();updLessonXP();sb.scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= LABORATORIOS ================= */
+function buildSim(c){
+ var host=document.getElementById('simHost');
+ var ph=PHET[c.phet]||PHET.kit;
+ document.getElementById('phetHost').innerHTML='<p class="small" style="margin-top:12px">Simulación externa relacionada (PhET · Universidad de Colorado Boulder):</p><a class="phet" href="'+ph[0]+'" target="_blank" rel="noopener">↗ PhET: '+ph[1]+'</a>';
+ ({bulb:bulbSim,resistor:resistorSim,code:codeSim,ohm:ohmSim,power:powerSim,series:seriesSim,parallel:parallelSim,comparison:comparisonSim,mixed:mixedSim,kirchhoff:kirchhoffSim,superposition:superpositionSim,internal:internalSim,safety:safetySim}[c.sim]||bulbSim)(host);
+}
+function flowWire(id,count){var box=document.getElementById(id);if(!box)return null;var dots=[];for(var i=0;i<(count||20);i++){var d=document.createElement('div');d.className='flowdot';d.style.top=(8+Math.random()*28)+'px';box.appendChild(d);dots.push({el:d,x:Math.random()*100});}return dots;}
+function animateFlow(dots,speedFn){timers.push(setInterval(function(){if(!dots)return;var sp=speedFn();dots.forEach(function(d){d.x+=sp;if(d.x>100)d.x=0;if(d.x<0)d.x=100;d.el.style.left=d.x+'%';d.el.style.opacity=sp<0.02?0.15:1;});},40));}
+
+function bulbSim(h){h.innerHTML='<div class="lab"><h3>💡 Arma y enciende el circuito</h3><p>Toca el interruptor y cambia el voltaje. Sin circuito cerrado no hay corriente, por más batería que haya.</p><div class="bulb" id="sBulb">💡<div style="font-size:14px;font-weight:800" id="sBulbL">Apagado — circuito abierto</div></div><div class="controls"><label class="ctrl">Voltaje: <span id="sVv">6 V</span><input type="range" id="sV" min="0" max="12" value="6" oninput="sBulbUpd()"></label><button class="btn" id="sSw" onclick="sBulbTog()">Cerrar el interruptor</button></div><div class="result" id="sBulbR"></div></div>';window._sw=false;sBulbUpd();}
+function sBulbTog(){window._sw=!window._sw;document.getElementById('sSw').textContent=window._sw?'Abrir el interruptor':'Cerrar el interruptor';sBulbUpd();}
+function sBulbUpd(){var v=+document.getElementById('sV').value;document.getElementById('sVv').textContent=v+' V';var b=document.getElementById('sBulb'),l=document.getElementById('sBulbL'),r=document.getElementById('sBulbR');if(!window._sw){b.style.opacity=.35;b.style.filter='none';l.textContent='Apagado — circuito abierto';r.innerHTML='Interruptor abierto = camino interrumpido. Corriente: <b>0 A</b> aunque la batería tenga '+v+' V. Las cuatro piezas están, pero el camino no está cerrado.';return;}b.style.opacity=1;b.style.filter='drop-shadow(0 0 '+(v*3)+'px #ffd166)';l.textContent=v===0?'Circuito cerrado, pero sin voltaje':'¡Encendido! Camino cerrado completo';r.innerHTML='Circuito cerrado ✔ Fuente → control → carga → fuente. Con <b>'+v+' V</b> y un foco de 12 Ω, I = '+(v/12).toFixed(2)+' A.';}
+
+function resistorSim(h){h.innerHTML='<div class="lab"><h3>🧵 Laboratorio R = ρ · L / A</h3><p>Estira el alambre, hazlo más fino o cambia el material, y mira cómo responde la resistencia. Valores relativos con fines didácticos.</p><canvas class="sim" id="sResC" width="700" height="170"></canvas><div class="controls"><label class="ctrl">Material<select id="sResM" onchange="sResUpd()"><option value="0.2">Cobre (ρ muy baja)</option><option value="0.35">Aluminio (ρ baja)</option><option value="1">Hierro (ρ media)</option><option value="6">Nicromo (ρ alta · para calentar)</option></select></label><label class="ctrl">Longitud L: <span id="sResLv">2 m</span><input type="range" id="sResL" min="1" max="10" value="2" oninput="sResUpd()"></label><label class="ctrl">Grosor (área A): <span id="sResAv">Grueso</span><input type="range" id="sResA" min="1" max="5" value="4" oninput="sResUpd()"></label></div><div class="meter"><i id="sResMeter" style="width:10%"></i></div><div class="result" id="sResR" style="margin-top:12px"></div></div>';sResUpd();}
+function sResUpd(){var rho=+document.getElementById('sResM').value,L=+document.getElementById('sResL').value,A=+document.getElementById('sResA').value;document.getElementById('sResLv').textContent=L+' m';document.getElementById('sResAv').textContent=['Muy fino','Fino','Medio','Grueso','Muy grueso'][A-1];var R=rho*L/A*10;var cv=document.getElementById('sResC');if(cv){var ctx=cv.getContext('2d');ctx.clearRect(0,0,700,170);ctx.strokeStyle='#5b6b7f';ctx.lineWidth=2;ctx.strokeRect(20,20,660,130);var th=4+A*7;ctx.fillStyle='#d97706';ctx.fillRect(40,85-th/2,60+L*56,th);ctx.fillStyle='#fff';ctx.font='700 15px Manrope';ctx.fillText('Alambre: L = '+L+' m',40,45);}document.getElementById('sResMeter').style.width=Math.min(100,R)+'%';document.getElementById('sResR').innerHTML='R = ρ · L / A = <b>'+R.toFixed(1)+' Ω (relativos)</b>. '+(R>25?'Resistencia alta: ideal para un calentador de nicromo, pésima para un cable de alimentación.':(R<4?'Resistencia muy baja: así debe ser un buen conductor.':'Resistencia intermedia.'))+' Con 12 V, este alambre dejaría pasar I = '+(12/Math.max(R,0.1)).toFixed(2)+' A.';}
+
+function ohmSim(h){h.innerHTML='<div class="lab"><h3>△ El triángulo de Ohm, vivo</h3><p>Ajusta V y R: la corriente responde al instante. Después invierte el juego: fija una corriente meta y trata de alcanzarla solo con los controles.</p><div class="formula">V = I × R<small>Tapa la incógnita en el triángulo y la posición de las otras dos te dice la operación</small></div><div class="wire" id="sOhmWire"></div><div class="controls"><label class="ctrl">Voltaje V: <span id="sOVv">12 V</span><input type="range" id="sOV" min="0" max="48" value="12" oninput="sOhmUpd()"></label><label class="ctrl">Resistencia R: <span id="sORv">12 Ω</span><input type="range" id="sOR" min="1" max="48" value="12" oninput="sOhmUpd()"></label></div><div class="meter"><i id="sOhmM" style="width:25%"></i></div><div class="result" id="sOhmR" style="margin-top:12px"></div></div>';var dots=flowWire('sOhmWire',20);animateFlow(dots,function(){var v=+document.getElementById('sOV').value,r=+document.getElementById('sOR').value;return (v/r)/4*1.8;});sOhmUpd();}
+function sOhmUpd(){var v=+document.getElementById('sOV').value,r=+document.getElementById('sOR').value;document.getElementById('sOVv').textContent=v+' V';document.getElementById('sORv').textContent=r+' Ω';var I=v/r;document.getElementById('sOhmM').style.width=Math.min(100,I/4*100)+'%';document.getElementById('sOhmR').innerHTML='I = V ÷ R = '+v+' ÷ '+r+' = <b>'+I.toFixed(2)+' A</b> · P = V × I = <b>'+(v*I).toFixed(1)+' W</b>. '+(I>=3.9?'⚠️ Te acercas al límite del laboratorio (4 A): en un circuito real revisarías el calibre del cable y el fusible.':'Duplica V y observa: I se duplica. Duplica R: I cae a la mitad. Eso es la ley de Ohm.');}
+
+function powerSim(h){h.innerHTML='<div class="lab"><h3>🧾 Del watt al recibo de luz</h3><p>Elige un aparato, ajusta las horas de uso al día y descubre su costo mensual estimado (tarifa didáctica: $2.50 MXN por kWh).</p><div class="controls"><label class="ctrl">Aparato<select id="sPowA" onchange="sPowUpd()"><option value="10">Foco LED · 10 W</option><option value="60">Foco incandescente · 60 W</option><option value="150">Refrigerador (promedio) · 150 W</option><option value="1000">Microondas · 1 000 W</option><option value="1200">Plancha · 1 200 W</option><option value="1600">Secadora de pelo · 1 600 W</option></select></label><label class="ctrl">Horas de uso al día: <span id="sPowHv">5 h</span><input type="range" id="sPowH" min="0" max="24" value="5" oninput="sPowUpd()"></label></div><div class="result" id="sPowR"></div></div>';sPowUpd();}
+function sPowUpd(){var w=+document.getElementById('sPowA').value,hh=+document.getElementById('sPowH').value;document.getElementById('sPowHv').textContent=hh+' h';var kwhMes=w/1000*hh*30;var I=(w/127);document.getElementById('sPowR').innerHTML='Potencia: <b>'+w+' W</b> · Corriente a 127 V: <b>'+I.toFixed(2)+' A</b> · Energía al mes: <b>'+kwhMes.toFixed(1)+' kWh</b> · Costo estimado: <b>$'+(kwhMes*2.5).toFixed(2)+' MXN</b>.<br>Lección: el costo es P × t. Un aparato “pequeño” encendido todo el día puede costar más que uno potente usado minutos.';}
+
+function seriesSim(h){h.innerHTML='<div class="lab"><h3>🔗 Serie: agrega resistencias al único camino</h3><p>Tres focos-resistencia en un solo camino con una fuente de 12 V. Suma resistencia y observa: la corriente es una sola y los focos se atenúan juntos.</p><div class="bulbrow" id="sSerBulbs"></div><div class="controls"><label class="ctrl">R₁: <span id="sS1v">2 Ω</span><input type="range" id="sS1" min="1" max="12" value="2" oninput="sSerUpd()"></label><label class="ctrl">R₂: <span id="sS2v">3 Ω</span><input type="range" id="sS2" min="1" max="12" value="3" oninput="sSerUpd()"></label><label class="ctrl">R₃: <span id="sS3v">4 Ω</span><input type="range" id="sS3" min="1" max="12" value="4" oninput="sSerUpd()"></label></div><label style="display:flex;gap:10px;align-items:center;font-weight:700;padding:10px 4px"><input type="checkbox" id="sSerOpen" onchange="sSerUpd()" style="width:20px;height:20px;accent-color:#dc2626"> Simular foco fundido (circuito abierto)</label><div class="result" id="sSerR"></div></div>';sSerUpd();}
+function sSerUpd(){var r1=+document.getElementById('sS1').value,r2=+document.getElementById('sS2').value,r3=+document.getElementById('sS3').value;['sS1','sS2','sS3'].forEach(function(id,i){document.getElementById(id+'v').textContent=[r1,r2,r3][i]+' Ω';});var open=document.getElementById('sSerOpen').checked;var Rt=r1+r2+r3,I=open?0:12/Rt;var vs=[I*r1,I*r2,I*r3];document.getElementById('sSerBulbs').innerHTML=[r1,r2,r3].map(function(r,i){var br=open?0.25:Math.min(1,0.25+vs[i]/6);return '<div class="bulbcell"><div class="bico" style="opacity:'+br+';filter:drop-shadow(0 0 '+(vs[i]*4)+'px #ffd166)">💡</div><div class="blab">R'+(i+1)+' · '+r+' Ω<br>'+(open?'0 V':vs[i].toFixed(1)+' V')+'</div></div>';}).join('');document.getElementById('sSerR').innerHTML=open?'<b>Circuito abierto:</b> un elemento se fundió y el único camino se cortó. I = <b>0 A</b> en TODO el circuito, aunque la fuente tenga 12 V.':'R total = '+r1+' + '+r2+' + '+r3+' = <b>'+Rt+' Ω</b> · I = 12 ÷ '+Rt+' = <b>'+I.toFixed(2)+' A</b> (la misma en los tres) · Caídas: <b>'+vs.map(function(v){return v.toFixed(1)+' V';}).join(' + ')+' = 12 V</b> ✔. La resistencia mayor se queda con la mayor caída.';}
+
+function parallelSim(h){window._parOn={1:true,2:true,3:false};h.innerHTML='<div class="lab"><h3>🔀 Paralelo: enciende y apaga ramas</h3><p>Cada foco está en su propia rama, directo a la fuente de 12 V. Enciende ramas y observa qué pasa con el voltaje de cada una y con la corriente total.</p><div class="bulbrow" id="sParBulbs"></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn light" onclick="sParTog(1)">Rama 1 · 6 Ω</button><button class="btn light" onclick="sParTog(2)">Rama 2 · 6 Ω</button><button class="btn light" onclick="sParTog(3)">Rama 3 · 4 Ω</button></div><div class="result" id="sParR" style="margin-top:12px"></div></div>';sParUpd();}
+function sParTog(n){window._parOn[n]=!window._parOn[n];sParUpd();}
+function sParUpd(){var R={1:6,2:6,3:4};var It=0,inv=0,on=0;Object.keys(R).forEach(function(k){if(window._parOn[k]){on++;It+=12/R[k];inv+=1/R[k];}});var Req=on?1/inv:Infinity;document.getElementById('sParBulbs').innerHTML=Object.keys(R).map(function(k){var en=window._parOn[k];return '<div class="bulbcell"><div class="bico" style="opacity:'+(en?1:0.25)+'">💡</div><div class="blab">Rama '+k+' · '+R[k]+' Ω<br>'+(en?'12 V · '+(12/R[k]).toFixed(1)+' A':'Apagada')+'</div></div>';}).join('');document.getElementById('sParR').innerHTML=on?('Ramas encendidas: <b>'+on+'</b> · Cada rama recibe los <b>12 V completos</b> · Corriente total: <b>'+It.toFixed(1)+' A</b> (suma de ramas) · R equivalente: <b>'+Req.toFixed(2)+' Ω</b>, menor que la rama más pequeña. Así se cablea una casa: independencia por rama, suma de corrientes en la fuente.'):'Todas las ramas están apagadas: I total = <b>0 A</b>. Enciende una rama para empezar.';}
+
+function mixedSim(h){h.innerHTML='<div class="lab"><h3>🧩 Mixto: reduce paso a paso</h3><p>Red de examen: una resistencia en serie con un banco en paralelo, alimentada con 12 V. Cambia los valores y sigue la reducción completa, con comprobación incluida.</p><div class="controls"><label class="ctrl">Serie Rs: <span id="sMsv">2 Ω</span><input type="range" id="sMs" min="1" max="10" value="2" oninput="sMixUpd()"></label><label class="ctrl">Paralelo Ra: <span id="sMav">6 Ω</span><input type="range" id="sMa" min="2" max="24" value="6" oninput="sMixUpd()"></label><label class="ctrl">Paralelo Rb: <span id="sMbv">6 Ω</span><input type="range" id="sMb" min="2" max="24" value="6" oninput="sMixUpd()"></label></div><div class="result" id="sMixR"></div></div>';sMixUpd();}
+function sMixUpd(){var rs=+document.getElementById('sMs').value,ra=+document.getElementById('sMa').value,rb=+document.getElementById('sMb').value;document.getElementById('sMsv').textContent=rs+' Ω';document.getElementById('sMav').textContent=ra+' Ω';document.getElementById('sMbv').textContent=rb+' Ω';var rp=(ra*rb)/(ra+rb),rt=rs+rp,it=12/rt,vs=it*rs,vp=it*rp,ia=vp/ra,ib=vp/rb;document.getElementById('sMixR').innerHTML='Paso 1 · Paralelo: ('+ra+' × '+rb+') ÷ ('+ra+' + '+rb+') = <b>'+rp.toFixed(2)+' Ω</b>.<br>Paso 2 · Total: '+rs+' + '+rp.toFixed(2)+' = <b>'+rt.toFixed(2)+' Ω</b> → I total = 12 ÷ '+rt.toFixed(2)+' = <b>'+it.toFixed(2)+' A</b>.<br>Paso 3 · De regreso: la serie se queda con <b>'+vs.toFixed(2)+' V</b>; el banco paralelo con <b>'+vp.toFixed(2)+' V</b> ('+vs.toFixed(2)+' + '+vp.toFixed(2)+' = 12 ✔).<br>Cada rama: Ia = '+ia.toFixed(2)+' A, Ib = '+ib.toFixed(2)+' A → '+ia.toFixed(2)+' + '+ib.toFixed(2)+' = '+it.toFixed(2)+' A ✔ (Kirchhoff aprueba).';}
+
+function kirchhoffSim(h){h.innerHTML='<div class="lab"><h3>⚖️ El nodo de Kirchhoff: haz que cuadre</h3><p>A un nodo llegan 8 A. Mueve la corriente de la rama A y calcula mentalmente la de la rama B: la LCK no permite fugas ni inventos.</p><canvas class="sim" id="sKirC" width="700" height="220"></canvas><div class="controls"><label class="ctrl">Corriente entrante: <span id="sKirInv">8 A</span><input type="range" id="sKirIn" min="2" max="12" value="8" oninput="sKirUpd()"></label><label class="ctrl">Rama A (sale): <span id="sKirAv">3 A</span><input type="range" id="sKirA" min="0" max="12" value="3" oninput="sKirUpd()"></label></div><div class="result" id="sKirR"></div></div>';sKirUpd();}
+function sKirUpd(){var ein=+document.getElementById('sKirIn').value,a=+document.getElementById('sKirA').value;document.getElementById('sKirInv').textContent=ein+' A';document.getElementById('sKirA').textContent=a+' A';var b=ein-a;var cv=document.getElementById('sKirC');if(cv){var ctx=cv.getContext('2d');ctx.clearRect(0,0,700,220);ctx.strokeStyle='#38bdf8';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(60,110);ctx.lineTo(330,110);ctx.stroke();ctx.strokeStyle='#7dd3fc';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(370,100);ctx.lineTo(600,45);ctx.stroke();ctx.strokeStyle=b<0?'#ef4444':'#f472b6';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(370,120);ctx.lineTo(600,175);ctx.stroke();ctx.beginPath();ctx.arc(350,110,14,0,7);ctx.fillStyle='#ffd166';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 16px Manrope';ctx.fillText('Entran '+ein+' A',70,85);ctx.fillText('Sale A: '+a+' A',480,32);ctx.fillText('Sale B: '+(b<0?'¡imposible!':b+' A'),480,205);}document.getElementById('sKirR').innerHTML=b<0?'<b>⚠️ Imposible físicamente:</b> la rama A no puede llevarse más corriente de la que entra al nodo ('+ein+' A). La LCK lo prohíbe: la carga no se crea en el nodo. Baja la rama A.':'LCK: '+ein+' = '+a+' + <b>'+b+' A</b> ✔ · Por la rama B salen exactamente <b>'+b+' A</b>. Ni uno más, ni uno menos: la contabilidad de la carga siempre cuadra.';}
+
+function dividerSim(h){h.innerHTML='<div class="lab"><h3>🎚️ Divisor de voltaje: gira el potenciómetro</h3><p>Dos resistencias en serie reparten 10 V. Cambia R₁ y R₂ y lee el voltaje del punto medio: esa es la salida de tu divisor.</p><div class="controls"><label class="ctrl">R₁ (arriba): <span id="sD1v">1 kΩ</span><input type="range" id="sD1" min="1" max="10" value="1" oninput="sDivUpd()"></label><label class="ctrl">R₂ (abajo): <span id="sD2v">1 kΩ</span><input type="range" id="sD2" min="1" max="10" value="1" oninput="sDivUpd()"></label></div><div class="meter"><i id="sDivM" style="width:50%"></i></div><div class="result" id="sDivR" style="margin-top:12px"></div></div>';sDivUpd();}
+function sDivUpd(){var r1=+document.getElementById('sD1').value,r2=+document.getElementById('sD2').value;document.getElementById('sD1v').textContent=r1+' kΩ';document.getElementById('sD2v').textContent=r2+' kΩ';var out=10*r2/(r1+r2);document.getElementById('sDivM').style.width=(out*10)+'%';document.getElementById('sDivR').innerHTML='V salida = 10 × '+r2+' ÷ ('+r1+' + '+r2+') = <b>'+out.toFixed(2)+' V</b> ('+Math.round(out*10)+' % de la entrada).<br>Reto: logra exactamente 7.5 V (pista: R₂ debe ser el triple de R₁). Y recuerda: si conectas una carga pesada a la salida, el divisor se desbalancea.';}
+
+function safetySim(h){window._safeMode='normal';h.innerHTML='<div class="lab"><h3>🛡️ Simulador de fallas y protecciones</h3><p>Fuente de 120 V, foco de 60 Ω y fusible de 5 A en serie. Provoca cada escenario y observa qué miden los instrumentos y qué hace el fusible.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" onclick="sSafeSet(\'normal\')">✅ Normal</button><button class="btn light" onclick="sSafeSet(\'abierto\')">✂️ Circuito abierto</button><button class="btn light" onclick="sSafeSet(\'corto\')">💥 Cortocircuito</button><button class="btn light" onclick="sSafeSet(\'sobrecarga\')">🔥 Sobrecarga (3 focos)</button></div><div class="bulb" id="sSafeBulb" style="margin-top:8px">💡</div><div class="result" id="sSafeR"></div></div>';sSafeUpd();}
+function sSafeSet(m){window._safeMode=m;sSafeUpd();}
+function sSafeUpd(){var m=window._safeMode;var b=document.getElementById('sSafeBulb');var r=document.getElementById('sSafeR');var data={normal:{o:1,t:'<b>Normal:</b> R = 60 Ω → I = 120 ÷ 60 = <b>2 A</b>. El fusible de 5 A ni se entera. Voltaje completo en el foco: 120 V. Todo sano.'},abierto:{o:.2,t:'<b>Circuito abierto:</b> el camino se cortó. I = <b>0 A</b>, el foco se apaga… pero en los extremos del corte hay <b>120 V completos</b> esperando. Por eso “apagado” no significa “sin voltaje”: se mide antes de tocar.'},corto:{o:.1,t:'<b>¡Cortocircuito!</b> R ≈ 0.5 Ω → I = 120 ÷ 0.5 = <b>240 A</b>. El fusible de 5 A se funde en milisegundos y abre el circuito. Sin fusible, ese papel lo haría el cable de la pared, calentándose hasta el incendio.'},sobrecarga:{o:.9,t:'<b>Sobrecarga:</b> tres focos en paralelo bajan R a 20 Ω → I = <b>6 A</b> &gt; 5 A del fusible. No hay corto, pero hay demasiada carga: el fusible (o el breaker) abre por calor en segundos. Diagnóstico correcto: repartir la carga, jamás “reforzar” el fusible.'}};b.style.opacity=data[m].o;b.style.filter=m==='normal'?'drop-shadow(0 0 26px #ffd166)':'none';r.innerHTML=data[m].t;}
+
+function codeSim(h){var bands=[['Negro',0,'#111827'],['Café',1,'#92400e'],['Rojo',2,'#dc2626'],['Naranja',3,'#ea580c'],['Amarillo',4,'#facc15'],['Verde',5,'#16a34a'],['Azul',6,'#2563eb'],['Violeta',7,'#7c3aed'],['Gris',8,'#6b7280'],['Blanco',9,'#f8fafc']];
+ function opts(sel){return bands.map(function(b,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+' style="background:'+b[2]+'">'+b[0]+' · '+b[1]+'</option>';}).join('');}
+ h.innerHTML='<div class="lab"><h3>🌈 Lee un resistor por sus colores</h3><p>Elige el color de cada banda y decodifica el valor como lo harías con el componente en la mano. Reto: forma un resistor de 4 700 Ω ±5 %.</p><div style="display:flex;align-items:center;gap:6px;background:#0f1e33;border-radius:14px;padding:16px 12px;justify-content:center"><div style="width:34px;height:6px;background:#9ca3af"></div><div style="background:#d6b98c;border-radius:12px;padding:10px 14px;display:flex;gap:5px"><span id="cb1" style="width:14px;height:44px;border-radius:3px;background:#facc15"></span><span id="cb2" style="width:14px;height:44px;border-radius:3px;background:#7c3aed"></span><span id="cb3" style="width:14px;height:44px;border-radius:3px;background:#dc2626"></span><span style="width:10px"></span><span id="cb4" style="width:14px;height:44px;border-radius:3px;background:#d4af37"></span></div><div style="width:34px;height:6px;background:#9ca3af"></div></div><div class="controls"><label class="ctrl">Banda 1 · cifra<select id="sC1" onchange="sCodeUpd()">'+opts(4)+'</select></label><label class="ctrl">Banda 2 · cifra<select id="sC2" onchange="sCodeUpd()">'+opts(7)+'</select></label><label class="ctrl">Banda 3 · multiplicador<select id="sC3" onchange="sCodeUpd()">'+opts(2)+'</select></label><label class="ctrl">Banda 4 · tolerancia<select id="sC4" onchange="sCodeUpd()"><option value="5" selected>Dorado · ±5 %</option><option value="10">Plateado · ±10 %</option><option value="2">Rojo · ±2 %</option></select></label></div><div class="result" id="sCodeR"></div></div>';window._bands=bands;sCodeUpd();}
+function sCodeUpd(){var b=window._bands;var i1=+document.getElementById('sC1').value,i2=+document.getElementById('sC2').value,i3=+document.getElementById('sC3').value,tol=document.getElementById('sC4').value;['cb1','cb2','cb3'].forEach(function(id,i){document.getElementById(id).style.background=[b[i1],b[i2],b[i3]][i][2];});document.getElementById('cb4').style.background=tol==='5'?'#d4af37':(tol==='10'?'#c0c0c0':'#dc2626');var val=(b[i1][1]*10+b[i2][1])*Math.pow(10,b[i3][1]);var disp=val>=1000?(val/1000)+' kΩ':val+' Ω';var lo=(val*(1-tol/100)).toFixed(0),hi=(val*(1+tol/100)).toFixed(0);document.getElementById('sCodeR').innerHTML='Valor: <b>'+disp+'</b> ±'+tol+' % → el resistor real puede medir entre <b>'+lo+' Ω</b> y <b>'+hi+' Ω</b> y estar dentro de especificación.'+((b[i1][1]===4&&b[i2][1]===7&&b[i3][1]===2&&tol==='5')?' 🎉 ¡Reto logrado: 4 700 Ω ±5 %, el clásico 4.7 kΩ!':'');}
+
+function comparisonSim(h){window._cmpMode='serie';h.innerHTML='<div class="lab"><h3>⚔️ Serie contra paralelo, mismos focos</h3><p>Dos focos idénticos de 6 Ω y la misma fuente de 12 V. Cambia la conexión y compara brillo, corriente total y qué pasa si un foco se abre.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" onclick="sCmpSet(\'serie\')">🔗 En serie</button><button class="btn" onclick="sCmpSet(\'paralelo\')">🔀 En paralelo</button><button class="btn light" onclick="sCmpOpen()">✂️ Abrir un foco</button></div><div class="bulbrow" id="sCmpBulbs" style="margin-top:12px"></div><div class="result" id="sCmpR"></div></div>';window._cmpOpen=false;sCmpUpd();}
+function sCmpSet(m){window._cmpMode=m;window._cmpOpen=false;sCmpUpd();}
+function sCmpOpen(){window._cmpOpen=true;sCmpUpd();}
+function sCmpUpd(){var serie=window._cmpMode==='serie',open=window._cmpOpen;var vEach,itot;if(serie){vEach=open?0:6;itot=open?0:1;}else{vEach=open?12:12;itot=open?2:4;}
+ var b1,b2;if(serie){b1=open?0.2:0.55;b2=open?0.2:0.55;}else{b1=open?0.2:1;b2=1;}
+ document.getElementById('sCmpBulbs').innerHTML='<div class="bulbcell"><div class="bico" style="opacity:'+b1+'">💡</div><div class="blab">Foco A<br>'+(open&&serie?'0 V · abierto':(vEach+' V'))+'</div></div><div class="bulbcell"><div class="bico" style="opacity:'+b2+'">💡</div><div class="blab">Foco B<br>'+(serie?(open?'0 V':'6 V'):'12 V')+'</div></div>';
+ document.getElementById('sCmpR').innerHTML=serie?(open?'<b>Serie + un foco abierto:</b> el único camino se cortó → <b>ambos se apagan</b>, I total = 0 A. La gran debilidad de la serie.':'<b>Serie:</b> R total = 12 Ω · I = <b>1 A</b> (la misma en ambos) · Cada foco recibe <b>6 V</b>: brillo a media potencia.'):(open?'<b>Paralelo + un foco abierto:</b> su rama muere, pero el otro foco <b>sigue a 12 V completos</b>. I total baja de 4 A a <b>2 A</b>. La gran fortaleza del paralelo.':'<b>Paralelo:</b> cada foco recibe <b>12 V</b> y toma 2 A · I total = <b>4 A</b> · R equivalente = 3 Ω. Brillo completo, al precio de más corriente total.');}
+
+function superpositionSim(h){h.innerHTML='<div class="lab"><h3>➕ Superposición: dos fuentes, un nodo</h3><p>Dos fuentes alimentan una misma carga de 6 Ω por ramas de 3 Ω. Activa una fuente a la vez (la otra se reemplaza por un cortocircuito) y luego ambas: el efecto total es la suma de los parciales.</p><div class="controls"><label class="ctrl">Fuente A: <span id="sSupAv">12 V</span><input type="range" id="sSupA" min="6" max="24" step="3" value="12" oninput="sSupUpd()"></label><label class="ctrl">Fuente B: <span id="sSupBv">6 V</span><input type="range" id="sSupB" min="3" max="12" step="3" value="6" oninput="sSupUpd()"></label><label class="ctrl">Modo<select id="sSupM" onchange="sSupUpd()"><option value="a">Solo A (B en cortocircuito)</option><option value="b">Solo B (A en cortocircuito)</option><option value="ab" selected>Ambas fuentes a la vez</option></select></label></div><div class="result" id="sSupR"></div></div>';sSupUpd();}
+function sSupUpd(){var E1=+document.getElementById('sSupA').value,E2=+document.getElementById('sSupB').value,m=document.getElementById('sSupM').value;document.getElementById('sSupAv').textContent=E1+' V';document.getElementById('sSupBv').textContent=E2+' V';var Ra=3,Rb=3,RL=6,par=1/(1/RL+1/Rb);
+ var iA=(E1/(Ra+par))*par/RL, iB=(E2/(Rb+1/(1/RL+1/Ra)))*(1/(1/RL+1/Ra))/RL;
+ var vBoth=(E1/Ra+E2/Rb)/(1/Ra+1/Rb+1/RL), iBoth=vBoth/RL;
+ var show=m==='a'?iA:(m==='b'?iB:iBoth);
+ document.getElementById('sSupR').innerHTML='Efecto de A sola sobre la carga: <b>'+iA.toFixed(2)+' A</b> · Efecto de B sola: <b>'+iB.toFixed(2)+' A</b>.<br>Modo actual: corriente en la carga = <b>'+show.toFixed(2)+' A</b>.'+(m==='ab'?'<br>Comprobación: '+iA.toFixed(2)+' + '+iB.toFixed(2)+' = <b>'+(iA+iB).toFixed(2)+' A</b> = el efecto con ambas ✔. Eso es la superposición: causas separadas, efectos que se suman.':'<br>Ahora cambia a “Ambas fuentes” y comprueba que el total es la suma de los dos parciales.');}
+
+function internalSim(h){h.innerHTML='<div class="lab"><h3>🔋 La fuente real: fem contra resistencia interna</h3><p>Ajusta la fem, la resistencia interna y la carga. Observa cómo el voltaje en terminales se desploma cuando la carga pide mucha corriente — y por qué una batería vieja “marca bien” pero no arranca.</p><div class="controls"><label class="ctrl">fem E: <span id="sIntEv">12 V</span><input type="range" id="sIntE" min="2" max="24" value="12" oninput="sIntUpd()"></label><label class="ctrl">Resistencia interna r: <span id="sIntRv">0.5 Ω</span><input type="range" id="sIntR" min="1" max="50" value="5" oninput="sIntUpd()"></label><label class="ctrl">Carga R: <span id="sIntLv">6 Ω</span><input type="range" id="sIntL" min="1" max="50" value="6" oninput="sIntUpd()"></label></div><div class="meter"><i id="sIntM" style="width:90%"></i></div><div class="result" id="sIntR2" style="margin-top:12px"></div></div>';sIntUpd();}
+function sIntUpd(){var E=+document.getElementById('sIntE').value,r=+document.getElementById('sIntR').value/10,R=+document.getElementById('sIntL').value;document.getElementById('sIntEv').textContent=E+' V';document.getElementById('sIntRv').textContent=r.toFixed(1)+' Ω';document.getElementById('sIntLv').textContent=R+' Ω';var I=E/(R+r),Vt=I*R,drop=I*r;document.getElementById('sIntM').style.width=Math.round(Vt/E*100)+'%';document.getElementById('sIntR2').innerHTML='I = E ÷ (R + r) = '+E+' ÷ ('+R+' + '+r.toFixed(1)+') = <b>'+I.toFixed(2)+' A</b> · Voltaje en terminales: <b>'+Vt.toFixed(2)+' V</b> · Caída interna I·r: <b>'+drop.toFixed(2)+' V</b> ('+Vt.toFixed(2)+' + '+drop.toFixed(2)+' = '+E+' ✔).<br>En vacío (sin carga) el voltímetro leería los <b>'+E+' V</b> completos. En cortocircuito (R = 0) la corriente sería E ÷ r = <b>'+(E/r).toFixed(1)+' A</b>: por eso un corto en una batería es tan violento.';}
+
+renderPath();updStats();
+</script>
+<footer class="sitefoot sitefoot-fixed" role="contentinfo">
+  <div class="sitefoot-inner"><div class="sitefoot-social">
+    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('sitenav');
+  if(!nav) return;
+  var toggler = document.getElementById('sitenavToggler');
+  var menu = document.getElementById('sitenavMenu');
+  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d !== except){
+        d.classList.remove('sitenav-dd-open');
+        var t = d.querySelector('.sitenav-drop-toggle');
+        if(t) t.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  if(toggler && menu){
+    toggler.addEventListener('click', function(){
+      var open = menu.classList.toggle('sitenav-open');
+      toggler.classList.toggle('sitenav-collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) closeDrops(null);
+    });
+  }
+  drops.forEach(function(d){
+    var t = d.querySelector('.sitenav-drop-toggle');
+    if(!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var was = d.classList.contains('sitenav-dd-open');
+      closeDrops(d);
+      d.classList.toggle('sitenav-dd-open', !was);
+      t.setAttribute('aria-expanded', was ? 'false' : 'true');
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target)) closeDrops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrops(null);
+      if(menu && menu.classList.contains('sitenav-open')){
+        menu.classList.remove('sitenav-open');
+        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
+      }
+    }
+  });
+})();
+
+
+
+(function(){
+  var btn = document.getElementById('sidenavToggle');
+  var bar = document.getElementById('sidenav');
+  if(!btn || !bar) return;
+  btn.addEventListener('click', function(){
+    var open = bar.classList.toggle('sidenav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+
+</script>
+</body>
+</html>
