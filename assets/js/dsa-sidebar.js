@@ -35,6 +35,7 @@
         { label: "CV", url: "/cv/" },
         { label: "medicine reading list", url: "/medicine-reading-list/" },
         { label: "law reading list", url: "/law-reading-list/" },
+        { label: "Derecho SUAyED — Plan 2125", url: "/derecho-suayed/" },
       ],
     },
     {

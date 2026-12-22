@@ -17,4 +17,6 @@ children:
     permalink: /omicademy/tematicas-posgrado/
   - title: Investigaciones Connectomics
     permalink: /recomendaciones/investigaciones-connectomics/
+  - title: Derecho SUAyED — Plan 2125
+    permalink: /derecho-suayed/
 ---
