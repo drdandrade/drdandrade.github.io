@@ -4,6 +4,9 @@ module.exports = {
   output: "_site/assets/css/",
   skippedContentGlobs: ["_site/assets/**/*.html"],
   safelist: [
+    // dsa-sidebar.css / dsa-graph: the left sidebar DOM is built at runtime by
+    // assets/js/dsa-sidebar.js, so its classes never appear in static HTML.
+    /^dsa-/,
     "collapse",
     "collapsing",
     "show",

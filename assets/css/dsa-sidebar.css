@@ -1,0 +1,376 @@
+/* ==========================================================================
+   dsa-sidebar.css — Menú lateral izquierdo + grafo del sitio
+   Daniel Sanchez Andrade · danielsanchezandrade.me
+   Prefijo de clases: dsa-  (safelist en purgecss.config.js: /^dsa-/)
+   Tema: sigue html[data-theme] (al-folio) o, si no existe, el esquema del SO
+   (páginas estáticas autocontenidas).
+   ========================================================================== */
+
+/* Las variables viven en los propios componentes (clases dsa-*) para que
+   PurgeCSS las conserve: ver safelist /^dsa-/ en purgecss.config.js. */
+:root {
+  --dsa-sb-w: 252px;
+}
+
+.dsa-sb,
+.dsa-sb-toggle,
+.dsa-graph-section {
+  --dsa-sb-bg: #ffffff;
+  --dsa-sb-text: #212529;
+  --dsa-sb-muted: #6c757d;
+  --dsa-sb-border: rgba(0, 0, 0, 0.12);
+  --dsa-sb-hover: rgba(0, 0, 0, 0.05);
+  --dsa-sb-active: #b509ac;
+  --dsa-sb-group: #495057;
+  --dsa-graph-line: rgba(0, 0, 0, 0.22);
+  --dsa-graph-label: #212529;
+}
+
+html[data-theme="dark"] .dsa-sb,
+html[data-theme="dark"] .dsa-sb-toggle,
+html[data-theme="dark"] .dsa-graph-section {
+  --dsa-sb-bg: #1c1c1d;
+  --dsa-sb-text: #e8e8e8;
+  --dsa-sb-muted: #a7a7ab;
+  --dsa-sb-border: #424246;
+  --dsa-sb-hover: rgba(255, 255, 255, 0.08);
+  --dsa-sb-active: #2698ba;
+  --dsa-sb-group: #c9c9ce;
+  --dsa-graph-line: rgba(255, 255, 255, 0.25);
+  --dsa-graph-label: #e8e8e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .dsa-sb,
+  html:not([data-theme]) .dsa-sb-toggle,
+  html:not([data-theme]) .dsa-graph-section {
+    --dsa-sb-bg: #1c1c1d;
+    --dsa-sb-text: #e8e8e8;
+    --dsa-sb-muted: #a7a7ab;
+    --dsa-sb-border: #424246;
+    --dsa-sb-hover: rgba(255, 255, 255, 0.08);
+    --dsa-sb-active: #2698ba;
+    --dsa-sb-group: #c9c9ce;
+    --dsa-graph-line: rgba(255, 255, 255, 0.25);
+    --dsa-graph-label: #e8e8e8;
+  }
+}
+
+/* ---------- Desplazamiento del contenido en pantallas amplias ---------- */
+@media (min-width: 992px) {
+  body {
+    padding-left: var(--dsa-sb-w);
+  }
+}
+
+/* ---------- Barra lateral ---------- */
+.dsa-sb {
+  position: fixed;
+  top: 57px;
+  left: 0;
+  bottom: 0;
+  width: var(--dsa-sb-w);
+  background: var(--dsa-sb-bg);
+  color: var(--dsa-sb-text);
+  border-right: 1px solid var(--dsa-sb-border);
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+}
+
+html.dsa-sb-fulltop .dsa-sb {
+  top: 0;
+}
+
+@media (min-width: 992px) {
+  .dsa-sb {
+    transform: none;
+  }
+}
+
+.dsa-sb.dsa-sb-open {
+  transform: none;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.dsa-sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--dsa-sb-border);
+}
+
+.dsa-sb-brand {
+  color: var(--dsa-sb-text);
+  text-decoration: none;
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.dsa-sb-brand strong {
+  font-weight: 700;
+}
+
+.dsa-sb-brand:hover {
+  color: var(--dsa-sb-active);
+  text-decoration: none;
+}
+
+.dsa-sb-close {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--dsa-sb-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+@media (max-width: 991.98px) {
+  .dsa-sb-close {
+    display: block;
+  }
+}
+
+.dsa-sb-nav {
+  overflow-y: auto;
+  padding: 8px 8px 12px;
+  flex: 1 1 auto;
+}
+
+.dsa-sb-link {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--dsa-sb-text);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dsa-sb-link:hover {
+  background: var(--dsa-sb-hover);
+  color: var(--dsa-sb-active);
+  text-decoration: none;
+}
+
+.dsa-sb-link.dsa-sb-current {
+  font-weight: 700;
+  color: var(--dsa-sb-active);
+  background: var(--dsa-sb-hover);
+}
+
+.dsa-sb-group {
+  margin-top: 6px;
+}
+
+.dsa-sb-group > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--dsa-sb-group);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dsa-sb-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dsa-sb-group > summary::after {
+  content: "";
+  border-top: 0.32em solid;
+  border-right: 0.32em solid transparent;
+  border-left: 0.32em solid transparent;
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+
+.dsa-sb-group:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.dsa-sb-group > summary:hover {
+  background: var(--dsa-sb-hover);
+}
+
+.dsa-sb-sub {
+  margin: 2px 0 4px 10px;
+  padding-left: 8px;
+  border-left: 1px solid var(--dsa-sb-border);
+}
+
+.dsa-sb-sub .dsa-sb-link {
+  font-size: 0.94rem;
+  padding: 5px 10px;
+}
+
+.dsa-sb-foot {
+  border-top: 1px solid var(--dsa-sb-border);
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.dsa-sb-theme {
+  background: none;
+  border: 1px solid var(--dsa-sb-border);
+  border-radius: 999px;
+  color: var(--dsa-sb-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+}
+
+.dsa-sb-theme:hover {
+  color: var(--dsa-sb-active);
+  border-color: var(--dsa-sb-active);
+}
+
+.dsa-sb-map {
+  color: var(--dsa-sb-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.dsa-sb-map:hover {
+  color: var(--dsa-sb-active);
+  text-decoration: underline;
+}
+
+/* ---------- Botón hamburguesa (móvil) y fondo ---------- */
+.dsa-sb-toggle {
+  display: none;
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  z-index: 1060;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--dsa-sb-border);
+  background: var(--dsa-sb-bg);
+  color: var(--dsa-sb-text);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.dsa-sb-toggle svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .dsa-sb-toggle {
+    display: flex;
+  }
+}
+
+.dsa-sb-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1039;
+}
+
+.dsa-sb-overlay.dsa-sb-show {
+  display: block;
+}
+
+/* ---------- Grafo del sitio (estilo Obsidian) ---------- */
+.dsa-graph-section {
+  max-width: 930px;
+  margin: 2.5rem auto 1rem;
+  padding: 0 15px;
+  color: var(--dsa-sb-text);
+  font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.dsa-graph-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.dsa-graph-sub {
+  color: var(--dsa-sb-muted);
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+}
+
+.dsa-graph-box {
+  position: relative;
+  border: 1px solid var(--dsa-sb-border);
+  border-radius: 12px;
+  background: var(--dsa-sb-bg);
+  overflow: hidden;
+}
+
+.dsa-graph-box canvas {
+  display: block;
+  width: 100%;
+  height: 430px;
+  touch-action: none;
+  cursor: grab;
+}
+
+@media (max-width: 767.98px) {
+  .dsa-graph-box canvas {
+    height: 300px;
+  }
+}
+
+.dsa-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--dsa-sb-muted);
+}
+
+.dsa-graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsa-graph-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dsa-graph-note {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.dsa-graph-note a {
+  color: var(--dsa-sb-active);
+}
