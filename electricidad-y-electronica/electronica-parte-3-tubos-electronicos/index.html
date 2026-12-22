@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Electrónica · Parte 3 — Tubos electrónicos | Serie 1-7, Mileaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Lora:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f4f6f8;--navy:#101c2c;--navy2:#162a42;--yellow:#ffd166;--yellow-d:#e5a100;--ink:#101c2c;--muted:#5b6b7f;--line:#dde4ec;--green:#059669;--green-d:#047857;--blue:#2563eb;--red:#dc2626;--card:#fff;--teal:#0e7490;--violet:#7c3aed;--amber:#d97706}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+.accent{font-family:Lora,serif;font-style:italic;color:var(--yellow);font-weight:600}
+.topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:Archivo;font-weight:900;font-size:17px;background:none;border:none;color:var(--navy);text-align:left;padding:6px 0}
+.logo span{color:var(--amber)}
+.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.stat b{font-family:Archivo}
+.xpbar{width:110px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--yellow);transition:width .4s}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0a141f;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a141f}
+.btn.yellow{background:var(--yellow);color:var(--navy);box-shadow:0 4px 0 var(--yellow-d)}
+.btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+.btn.green:active{box-shadow:0 1px 0 var(--green-d)}
+.btn.light{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.light:active{box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(32px,6vw,54px);color:#fff}
+.hero p{font-size:16px;line-height:1.65;color:#dbe4ef;max-width:820px}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--yellow);margin:0 0 10px}
+.progressbox{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:16px;margin:22px 0}
+.progressbar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:10px}
+.progressbar i{display:block;height:100%;background:var(--amber);transition:width .4s}
+.small{font-size:13.5px;color:var(--muted);line-height:1.55}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0 30px}
+.chcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;width:100%;transition:transform .1s,border-color .1s}
+.chcard:hover{transform:translateY(-2px);border-color:var(--amber)}
+.chcard .num{display:inline-block;font-family:Archivo;font-weight:900;font-size:12px;color:#fff;border-radius:8px;padding:3px 9px;margin-bottom:8px}
+.chcard h3{font-size:17px;margin-bottom:6px}
+.chcard p{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0}
+.chcard .st{margin-top:10px;font-weight:800;font-size:12.5px}
+.done-tag{color:var(--green)}.todo-tag{color:var(--muted)}
+.badgebox{display:none;background:linear-gradient(135deg,#fff7e0,#ffedb3);border:2px solid var(--yellow-d);border-radius:18px;padding:20px;margin:0 0 30px;text-align:center}
+.badgebox.show{display:block}
+.badgebox .medal{font-size:52px}
+.lesson-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.lesson-head h2{font-size:clamp(26px,4.5vw,38px)}
+.kick{font-weight:800;color:var(--amber);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.stepdot{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.stepdot.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepdot.ok{background:#e7f7f0;color:var(--green-d);border-color:var(--green)}
+.panel{display:none;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
+.panel.on{display:block}
+.panel h3{font-size:21px;margin-bottom:12px}
+.panel p{line-height:1.7;font-size:15.5px}
+.panel ul{line-height:1.7;font-size:15.5px;padding-left:20px}
+.figbox{background:var(--soft);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+.figbox svg{max-width:100%;height:auto}
+.figcap{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:8px;line-height:1.5}
+.factbox{background:#fff8e6;border:2px solid #f3d98b;border-radius:14px;padding:16px;margin-bottom:14px}
+.factbox b{color:#92600a}
+.realbox{background:#eef6ff;border:2px solid #bcd6f7;border-radius:14px;padding:16px}
+.realbox b{color:#1d4ed8}
+.labbox{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+.labbox h4{margin:0 0 6px;font-family:Archivo;font-size:17px}
+.labbox p{color:#c9d6e4;font-size:14px;line-height:1.6}
+canvas.lab{width:100%;background:#0a141f;border-radius:12px;display:block}
+.ctrl{margin:12px 0}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:4px}
+.ctrl label output{color:var(--yellow);font-family:Archivo}
+input[type=range]{width:100%;accent-color:var(--yellow);min-height:32px}
+.readout{background:#0a141f;border:1px solid #2b4258;border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.6;color:#e8f0f8;margin-top:10px}
+.readout b{color:var(--yellow)}
+.phetbox{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.phetbox a{color:var(--blue);font-weight:800}
+.qbox{border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.qbox p{font-weight:700;margin:0 0 10px;line-height:1.55}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.opt.sel{border-color:var(--navy);background:#e8eef5}
+.opt.right{border-color:var(--green);background:#e7f7f0}
+.opt.wrong{border-color:var(--red);background:#fdecec}
+.expl{display:none;font-size:14px;line-height:1.6;color:var(--muted);margin-top:6px}
+.expl.show{display:block}
+.scorebox{display:none;background:#e7f7f0;border:2px solid var(--green);border-radius:14px;padding:16px;margin-top:6px}
+.scorebox.show{display:block}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 34px}
+footer{border-top:2px solid var(--line);padding:22px 0 40px;margin-top:10px}
+</style>
+  <style>
+/* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
+.sitenav{
+  --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
+  --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
+  position:fixed; top:0; left:0; right:0; z-index:1030;
+  background:var(--sn-bg);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--sn-divider);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--sn-text);
+}
+@media (prefers-color-scheme: dark){
+  .sitenav{ --sn-bg:rgba(28,28,29,.95); --sn-text:#e8e8e8; --sn-theme:#2698ba;
+    --sn-divider:#424246; --sn-menu-bg:#1c1c1d; }
+}
+.sitenav *{box-sizing:border-box}
+.sitenav-inner{max-width:930px;margin:0 auto;padding:0 15px;display:flex;align-items:center;flex-wrap:wrap;min-height:57px}
+.sitenav-brand{color:var(--sn-text);text-decoration:none;font-size:1.25rem;font-weight:300;white-space:nowrap;padding:6px 0;line-height:1.2}
+.sitenav-brand:hover{color:var(--sn-text);text-decoration:none}
+.sitenav-brand .sitenav-b{font-weight:700}
+.sitenav-toggler{display:none;margin-left:auto;background:none;border:0;padding:12px 4px;cursor:pointer}
+.sitenav-toggler .sitenav-bar{display:block;width:22px;height:2px;background:var(--sn-text);border-radius:1px;margin-bottom:4px;transition:all .2s}
+.sitenav-toggler .sitenav-bar:last-child{margin-bottom:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb1{transform:rotate(45deg);transform-origin:10% 10%}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb2{opacity:0}
+.sitenav-toggler:not(.sitenav-collapsed) .sitenav-tb3{transform:rotate(-45deg);transform-origin:10% 90%}
+.sitenav-collapse{margin-left:auto}
+.sitenav-list{display:flex;flex-wrap:nowrap;align-items:center;list-style:none;margin:0;padding:0}
+.sitenav-list>li{position:relative}
+.sitenav-link{display:block;padding:.5rem .5rem;color:var(--sn-text);text-decoration:none;font-size:1rem;line-height:1.5;white-space:nowrap}
+a.sitenav-link:hover,.sitenav-link:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-link.sitenav-current{font-weight:700;color:var(--sn-theme)}
+button.sitenav-drop-toggle{background:none;border:0;cursor:pointer;font:inherit;text-align:left;width:auto}
+.sitenav-drop-toggle::after{display:inline-block;margin-left:.3em;vertical-align:.18em;content:"";border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.sitenav-menu{display:none;position:absolute;right:0;left:auto;top:100%;min-width:240px;background:var(--sn-menu-bg);border:1px solid var(--sn-divider);border-radius:.25rem;padding:.5rem 0;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1031}
+.sitenav-dropdown.sitenav-dd-open .sitenav-menu{display:block}
+@media (min-width:992px) and (hover:hover){
+  .sitenav-dropdown:hover .sitenav-menu{display:block}
+}
+.sitenav-item{display:block;padding:.35rem 1.25rem;color:var(--sn-text);text-decoration:none;font-size:.95rem;white-space:nowrap;line-height:1.5}
+.sitenav-item:hover{color:var(--sn-theme);text-decoration:none}
+.sitenav-item.sitenav-current{font-weight:700;color:var(--sn-theme)}
+.sitenav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:991.98px){
+  .sitenav-toggler{display:block}
+  .sitenav-collapse{display:none;width:100%;margin-left:0}
+  .sitenav-collapse.sitenav-open{display:block}
+  .sitenav-list{flex-direction:column;align-items:flex-start;width:100%;padding:4px 0 12px}
+  .sitenav-list>li{width:100%}
+  .sitenav-link{width:100%}
+  button.sitenav-drop-toggle{width:100%}
+  .sitenav-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:transparent;padding:0 0 6px 14px}
+  .sitenav-item{white-space:normal;padding:.3rem .5rem}
+}
+/* ===== Pie de copyright del sitio (réplica autocontenida de al-folio) ===== */
+.sitefoot{--sf-bg:#1c1c1d; --sf-text:#e8e8e8; --sf-link:#ffffff;
+  background:var(--sf-bg); color:var(--sf-text);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:.75rem; line-height:1.5;}
+@media (prefers-color-scheme: dark){
+  .sitefoot{ --sf-bg:#e8e8e8; --sf-text:#1c1c1d; --sf-link:#000000; }
+}
+.sitefoot *{box-sizing:border-box}
+.sitefoot-inner{max-width:930px;margin:0 auto;padding:9px 15px 8px}
+.sitefoot a{color:var(--sf-link);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+.sitefoot-fixed{position:fixed;left:0;right:0;bottom:0;z-index:50}
+.sitefoot-social{display:flex;justify-content:center;gap:18px;padding:2px 0 7px}
+.sitefoot-social a{color:var(--sf-text);display:inline-flex;align-items:center;opacity:.92}
+.sitefoot-social a:hover{color:var(--sf-link);opacity:1;text-decoration:none}
+.sitefoot-social svg{width:18px;height:18px;display:block}
+body{padding-bottom:72px}
+
+
+
+/* ===== Menú lateral izquierdo (sección Electricidad y Electrónica) ===== */
+.sidenav{position:fixed;top:57px;left:0;bottom:0;width:232px;z-index:1020;overflow-y:auto;
+  background:rgba(255,255,255,.97);border-right:1px solid rgba(0,0,0,.1);
+  font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.45;color:#111;
+  padding:14px 0 20px;transform:translateX(-105%);transition:transform .22s ease}
+@media (prefers-color-scheme: dark){.sidenav{background:rgba(24,24,25,.97);color:#e8e8e8;border-right-color:#424246}}
+.sidenav *{box-sizing:border-box}
+.sidenav h3{margin:16px 18px 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8e;font-weight:700}
+.sidenav h3:first-child{margin-top:2px}
+.sidenav a{display:block;padding:.32rem 18px;color:inherit;text-decoration:none}
+.sidenav a:hover{color:#b509ac;text-decoration:none}
+@media (prefers-color-scheme: dark){.sidenav a:hover{color:#2698ba}}
+.sidenav a.sidenav-current{font-weight:700;color:#b509ac;border-left:3px solid #b509ac;padding-left:15px}
+@media (prefers-color-scheme: dark){.sidenav a.sidenav-current{color:#2698ba;border-left-color:#2698ba}}
+.sidenav-course{background:rgba(181,9,172,.06);border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:8px 0 10px;margin-top:10px}
+@media (prefers-color-scheme: dark){.sidenav-course{background:rgba(38,152,186,.10);border-color:#424246}}
+.sidenav-toggle{display:none;position:fixed;left:12px;bottom:84px;z-index:1021;background:#14212b;color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1rem;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:1200px){
+  .sidenav{transform:none}
+  body{padding-left:232px}
+}
+@media (max-width:1199.98px){
+  .sidenav.sidenav-open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.25)}
+  .sidenav-toggle{display:block}
+}
+
+body{padding-top:57px}
+header.topbar{top:57px}
+</style>
+<link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
+<script defer src="/assets/js/dsa-sidebar.js"></script>
+</head>
+<body>
+<aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
+  <div class="sidenav-course">
+    <h3>Electricidad y Electrónica</h3>
+    <a href="/electricidad-y-electronica/">Portal — inicio del curso</a>
+    <h3>Electricidad</h3>
+    <a href="/electricidad-y-electronica/parte-1-fundamentos/">Parte 1 · Fundamentos</a>
+    <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/">Parte 2 · El circuito eléctrico</a>
+    <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
+    <a href="/electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr/">Parte 4 · Vectores y circuitos LCR</a>
+    <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
+    <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/">Parte 6 · Fuentes de energía</a>
+    <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+    <h3>Electrónica</h3>
+    <a href="/electricidad-y-electronica/electronica-parte-1-senales-electronicas/">Parte 1 · Señales electrónicas</a>
+    <a href="/electricidad-y-electronica/electronica-parte-2-circuitos-electronicos/">Parte 2 · Circuitos electrónicos, transmisores y receptores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-3-tubos-electronicos/" class="sidenav-current" aria-current="page">Parte 3 · Tubos electrónicos</a>
+    <a href="/electricidad-y-electronica/electronica-parte-4-dispositivos-semiconductores/">Parte 4 · Dispositivos semiconductores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-5-fuentes-y-amplificadores/">Parte 5 · Fuentes de alimentación y amplificadores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-6-osciladores-y-moduladores/">Parte 6 · Osciladores, moduladores, demoduladores y discriminadores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-7-circuitos-auxiliares-y-antenas/">Parte 7 · Circuitos auxiliares y antenas</a>
+  </div>
+  <h3>Sitio</h3>
+    <a href="/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/projects/">projects</a>
+    <a href="/repositories/">repositories</a>
+    <a href="/news/">news</a>
+  <h3>Académico</h3>
+    <a href="/publications/">publications</a>
+    <a href="/teaching/">teaching</a>
+    <a href="/people/">people</a>
+    <a href="/cv/">CV</a>
+  <h3>My academy</h3>
+    <a href="/omicademy/inicio/">Omicademy — inicio</a>
+    <a href="/omicademy/connect/">Omicademy Connect</a>
+    <a href="/omicademy/research/">Omicademy Research</a>
+    <a href="/omicademy/edu/">Omicademy Edu</a>
+    <a href="/omicademy/omicademip/">OmicadeMIP</a>
+    <a href="/omicademy/stem/">Omicademy STEM</a>
+    <a href="/omicademy/sociolex/">Omicademy SocioLex</a>
+    <a href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
+    <a href="/omicademy/campus/">Campus Omicademy</a>
+  <h3>Más</h3>
+    <a href="/english/">english</a>
+    <a href="/faqs/">faqs</a>
+    <a href="/media/">media</a>
+    <a href="/social/">social</a>
+    <a href="/consultas/">consultas</a>
+    <a href="/eventos/">eventos</a>
+    <a href="/cursos/">cursos</a>
+    <a href="/recomendaciones/">recomendaciones</a>
+    <a href="/guias-eubl/">guías EUBL 2027</a>
+</aside>
+<button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+
+<header class="topbar">
+  <button class="logo" onclick="goHome()">Electrónica <span>· Serie 1-7</span></button>
+  <div class="stats">
+    <div class="stat">⭐ <b id="xpTotal">0</b> XP</div>
+    <div class="stat"><div class="xpbar"><i id="xpBar" style="width:0%"></i></div><span id="xpNext">0 / 1330</span></div>
+    <div class="stat">✅ <b id="doneCount">0</b>&nbsp;capítulos</div>
+  </div>
+</header>
+
+<main id="view-home" class="view active">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Electrónica · Parte 3 de 7</p>
+      <h1>Tubos <span class="accent">electrónicos</span></h1>
+      <p>Antes del transistor, toda la electrónica vivía dentro de una ampolla de vidrio al vacío. Esta Parte 3 sigue, tema por tema y en orden, el índice del libro <strong style="color:#fff">«Electrónica. Serie 1-7» de Harry Mileaf</strong>: parte de los <strong style="color:#fff">tubos electrónicos</strong> y la <strong style="color:#fff">emisión electrónica</strong>, construye la familia completa — <strong style="color:#fff">diodos, triodos, tetrodos y pentodos</strong> — resolviendo en el camino los <strong style="color:#fff">problemas de control</strong>, y continúa con los tubos múltiples, los de <strong style="color:#fff">gas</strong> y los <strong style="color:#fff">fotoeléctricos</strong>. Después vienen los tubos que se ven: el <strong style="color:#fff">indicador de haz electrónico</strong> y el <strong style="color:#fff">tubo de rayos catódicos</strong>; luego los tubos de las frecuencias extremas — <strong style="color:#fff">UHF y microondas, magnetrones, klistrones y el tubo de onda progresiva</strong> — y cierra con la práctica: el <strong style="color:#fff">zócalo</strong>, <strong style="color:#fff">cómo se designan los tubos</strong> y sus <strong style="color:#fff">especificaciones</strong>. Formato Brilliant: contenido amplio, ilustración en cada capítulo, dato curioso, ejemplo real, un laboratorio que mueves tú y — solo al final — el <strong style="color:#fff">repaso conjunto</strong> del capítulo. Cada capítulo suma hasta <strong style="color:#fff">70 XP</strong>; al completar los 19 desbloqueas la insignia <strong style="color:#fff">«Maestro de Tubos»</strong>.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="progressbox">
+      <strong>Tu avance en la Parte 3</strong>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="small">Progreso del libro Electrónica · Parte 3 — 19 temas del índice</span><b id="bookProgressNum">0 / 19 capítulos</b></div>
+      <div class="progressbar"><i id="bookProgressBar" style="width:0%"></i></div>
+    </div>
+    <div class="badgebox" id="badgeBox">
+      <div class="medal">🏆</div>
+      <h3 style="font-size:22px;margin:8px 0 6px">Insignia desbloqueada: «Maestro de Tubos»</h3>
+      <p class="small" style="max-width:560px;margin:0 auto">Completaste los 19 temas de la Parte 3: de la emisión termoiónica al tubo de onda progresiva, sabes cómo nació, cómo se controló y cómo se lee un tubo electrónico.</p>
+    </div>
+    <p class="small">Cómo funciona cada capítulo: <strong>1 · Aprende</strong> (contenido amplio + ilustración) → <strong>2 · Dato curioso y ejemplo real</strong> → <strong>3 · Experimenta</strong> (laboratorio manipulable propio del capítulo + simulación de PhET relacionada, donde aplica) → <strong>4 · Repaso conjunto</strong> (4 preguntas que se califican al entregar, solo al final del capítulo).</p>
+    <div class="path" id="path"></div>
+  </div>
+</main>
+
+<main id="view-lesson" class="view">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div>
+        <p class="kick" id="lesKick"></p>
+        <h2 id="lesTitle"></h2>
+        <p class="small" id="lesDesc" style="margin-top:8px;max-width:720px"></p>
+      </div>
+    </div>
+    <div class="steps" id="stepsBar"></div>
+
+    <section class="panel" id="panel-0">
+      <h3>1 · Aprende</h3>
+      <div id="lesBody"></div>
+      <div class="figbox"><div id="lesFig"></div><p class="figcap" id="lesCap"></p></div>
+      <div id="lesFormula"></div>
+      <button class="btn yellow" onclick="completeStep(0)">Ya lo leí · +10 XP →</button>
+    </section>
+
+    <section class="panel" id="panel-1">
+      <h3>2 · Dato curioso y ejemplo real</h3>
+      <div class="factbox"><b>💡 Dato curioso.</b> <span id="lesFact"></span></div>
+      <div class="realbox"><b>🔧 En el mundo real.</b> <span id="lesReal"></span></div>
+      <button class="btn yellow" style="margin-top:14px" onclick="completeStep(1)">Entendido · +10 XP →</button>
+    </section>
+
+    <section class="panel" id="panel-2">
+      <h3>3 · Experimenta</h3>
+      <div class="labbox">
+        <h4 id="labTitle"></h4>
+        <p id="labIntro"></p>
+        <canvas class="lab" id="labCanvas" width="720" height="300"></canvas>
+        <div id="labCtrls"></div>
+        <div class="readout" id="labRead"></div>
+      </div>
+      <div class="phetbox" id="phetBox"></div>
+      <button class="btn yellow" style="margin-top:14px" onclick="completeStep(2)">Terminé de experimentar · +10 XP →</button>
+    </section>
+
+    <section class="panel" id="panel-3">
+      <h3>4 · Repaso conjunto</h3>
+      <p class="small">Responde las 4 preguntas y pulsa «Entregar repaso»: se califica todo junto, al final, como en las partes anteriores.</p>
+      <div id="quizBox"></div>
+      <button class="btn green" id="submitBtn" onclick="submitReview()">Entregar repaso</button>
+      <div class="scorebox" id="scoreBox"></div>
+    </section>
+
+    <div class="navrow">
+      <button class="btn light" onclick="goHome()">← Volver al mapa de capítulos</button>
+      <button class="btn" id="nextBtn" onclick="goNextChapter()" style="display:none">Siguiente capítulo →</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="small">Electrónica · Parte 3 — Tubos electrónicos · Serie 1-7 de Harry Mileaf (Limusa). El progreso y el XP viven en esta sesión y se reinician al recargar la página; el guardado permanente queda para la versión web, igual que en las partes anteriores.</p>
+  </div>
+</footer>
+
+<script>
+var PHET_SEMI='https://phet.colorado.edu/sims/html/semiconductor/latest/semiconductor_es.html';
+var PHET_CIRCUIT='https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_es.html';
+var PHET_CHARGE='https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_es.html';
+var PHET_WAVE='https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_es.html';
+var CHAPTERS=[
+{t:'Tubos electrónicos',color:'#d97706',fig:'tube',cap:'Anatomía de un tubo de vacío: cátodo caliente, rejilla de control, placa y la ampolla de vidrio que guarda el vacío.',d:'El panorama completo: qué es un tubo electrónico, qué partes lo forman y por qué dominó la electrónica durante medio siglo.',kick:'Tema 1 del índice · La ampolla que lo empezó todo',
+body:'<p>Un <strong>tubo electrónico</strong> (o válvula de vacío) es un dispositivo que controla el flujo de electrones dentro de una <strong>ampolla de vidrio — o de metal — sellada y vaciada de aire</strong>. Su idea central es simple y revolucionaria: en el vacío, los electrones pueden viajar libres de un electrodo a otro, y ese viaje se puede <strong>encender, apagar, acelerar o modular</strong> con voltajes. Con eso se construyeron los primeros amplificadores, rectificadores, osciladores y conmutadores de la historia: radios, televisores, computadoras y radares funcionaron con tubos durante casi cincuenta años.</p><p>Las partes esenciales se repiten en casi toda la familia. El <strong>cátodo</strong> es el emisor: un filamento lo calienta hasta que despide electrones. La <strong>placa</strong> (ánodo) es el colector: con voltaje positivo atrae a los electrones que cruzan el vacío. Entre ambos pueden interponerse una o más <strong>rejillas</strong> — mallas de alambre fino — que gobiernan el flujo con voltajes pequeños. Todo va montado sobre un <strong>zócalo</strong> con patas (pines) que lo conectan al circuito y permiten reemplazarlo como una lámpara.</p><p>¿Por qué el vacío? Porque en el aire los electrones chocarían con las moléculas en micras de recorrido. En el vacío nada los frena ni los desvía salvo los campos eléctricos que el diseñador coloca: el tubo es, en el fondo, <strong>un circuito hecho de campos dentro de una botella</strong>. Su precio: calor, fragilidad, tamaño y consumo. Su gloria: fue el primer dispositivo con <strong>ganancia</strong> — controlar mucha potencia con poca señal — y sin ganancia no hay electrónica.</p><ul><li><strong>Cátodo:</strong> emite electrones al calentarse.</li><li><strong>Placa (ánodo):</strong> los recoge; lleva el voltaje alto.</li><li><strong>Rejilla(s):</strong> controlan el flujo con señales pequeñas.</li><li><strong>Vacío:</strong> el medio que deja viajar a los electrones sin choques.</li></ul>',
+formula:'<p class="small"><strong>Idea rectora de toda la Parte 3:</strong> corriente de placa controlada por voltajes — primero sin rejilla (diodo), luego con una (triodo), con dos (tetrodo) y con tres (pentodo).</p>',
+fact:'La ENIAC (1945), una de las primeras computadoras electrónicas, llevaba 17,468 tubos; en promedio uno fallaba cada dos días, y aun así revolucionó el cálculo. Sus operadoras aprendieron a localizar el tubo muerto por el calor y el brillo: depurar programas era, literalmente, cambiar focos.',
+real:'Los amplificadores de guitarra de tubo siguen fabricándose hoy: músicos de todo el mundo prefieren su distorsión suave al saturar. Marcas como Fender o Marshall venden equipos nuevos con tubos 12AX7 y EL34, los mismos tipos que describe este libro.',
+lab:{mode:'tube',title:'Laboratorio · Anatomía viva del tubo',intro:'Sube la temperatura del filamento y mira nacer la nube de electrones alrededor del cátodo; luego sube el voltaje de placa y observa cómo la nube se convierte en corriente que cruza el vacío.',c1:{label:'Temperatura del cátodo',min:0,max:100,val:40,unit:'%'},c2:{label:'Voltaje de placa',min:0,max:300,val:120,unit:' V'},read:function(a,b){var nube=Math.round(a*0.9);var ip=(a>12)?Math.round((a-10)*(b/300)*1.4):0;return 'Electrones en la nube espacial: <b>'+nube+'</b> · Corriente de placa estimada: <b>'+ip+' mA</b>'+(a<=12?'<br>Sin calor suficiente el cátodo no emite: no hay tubo que funcione frío.':'')+(b===0?'<br>Sin voltaje de placa, los electrones emitidos se quedan en nube alrededor del cátodo: es la <b>carga espacial</b>.':'');}},
+phet:{u:PHET_SEMI,x:'En el simulador «Semiconductores» de PhET observa cómo se mueven los portadores de carga dentro de un material: es el primo sólido del viaje de los electrones en el vacío que verás en esta parte.'},
+quiz:[
+{q:'¿Para qué sirve el vacío dentro de la ampolla?',o:['Para que el tubo pese menos','Para que los electrones viajen sin chocar con moléculas de aire','Para enfriar el filamento','Para que el vidrio no se rompa'],a:1,e:'En el aire un electrón choca en micras; en el vacío solo lo gobiernan los campos eléctricos del diseño.'},
+{q:'El electrodo que emite electrones es…',o:['La placa','La rejilla','El cátodo','El zócalo'],a:2,e:'El cátodo, calentado por el filamento, es la fuente de electrones del tubo.'},
+{q:'La gran aportación histórica del tubo fue…',o:['La ganancia: controlar mucha potencia con una señal pequeña','El primer conductor de cobre','La invención del vidrio','Almacenar programas'],a:0,e:'Amplificar — ganancia — es lo que convierte un fenómeno de laboratorio en electrónica útil.'},
+{q:'La placa o ánodo cumple la función de…',o:['Emitir electrones','Calentar el cátodo','Recoger los electrones con voltaje positivo','Sellar la ampolla'],a:2,e:'La placa atrae y colecta los electrones que cruzan el vacío; por ella sale la corriente útil.'}]},
+{t:'Emisión electrónica',color:'#dc2626',fig:'emission',cap:'Emisión termoiónica: al calentar un metal, los electrones más energéticos escapan de su superficie y forman la nube espacial.',d:'Cómo salen los electrones del cátodo: emisión termoiónica, función trabajo, cátodos directos e indirectos y la nube de carga espacial.',kick:'Tema 2 del índice · Electrones que hierven',
+body:'<p>Todo tubo empieza con un escape. Dentro de un metal, los electrones se mueven en todas direcciones; la superficie los retiene como una pared. Para salir necesitan energía extra que supere la <strong>función trabajo</strong> del material. La manera clásica de darles esa energía es el calor: en la <strong>emisión termoiónica</strong>, un cátodo calentado al rojo «hierve» electrones, que saltan al vacío y forman una nube alrededor del emisor: la <strong>carga espacial</strong>.</p><p>La emisión crece de forma brutal con la temperatura — la ley de Richardson la hace proporcional a T² por un factor exponencial —, así que unos cientos de grados separan un cátodo muerto de uno generoso. Los materiales importan: el tungsteno emite a unos 2,400 K; los cátodos <strong>recubiertos de óxidos</strong> (bario y estroncio) emiten lo mismo a solo ~1,000 K, con mucho menos consumo de filamento. Por eso casi todos los tubos de radio y TV usaron cátodos de óxido.</p><p>Hay dos construcciones. En el cátodo de <strong>calentamiento directo</strong>, el filamento mismo emite: es rápido y simple, pero su voltaje alterno se cuela en la señal. En el de <strong>calentamiento indirecto</strong>, el filamento (calentador) va dentro de un tubito metálico recubierto que es el cátodo propiamente dicho: tarda más en calentar, pero aísla el circuito de filamento del de señal. Existen además otras emisiones — fotoeléctrica, secundaria y de campo — que tendrán su propio papel en capítulos posteriores de esta parte.</p><ul><li><strong>Función trabajo:</strong> la energía mínima para arrancar un electrón del material.</li><li><strong>Ley de Richardson:</strong> la emisión crece ~con T²·e^(−W/kT): la temperatura manda.</li><li><strong>Carga espacial:</strong> la nube de electrones emitidos que rodea al cátodo y limita la corriente.</li></ul>',
+formula:'<p class="small"><strong>Richardson:</strong> J = A·T²·e<sup>−W/kT</sup> — duplicar la temperatura no duplica la emisión: la multiplica muchas veces.</p>',
+fact:'Thomas Edison descubrió el fenómeno en 1883 sin entenderlo: notó que en sus lámparas se ennegrecía el vidrio y que fluía corriente hacia un electrodo extra. El «efecto Edison» durmió 20 años en su patente hasta que Fleming lo convirtió en el primer tubo útil.',
+real:'Las pantallas de rayos catódicos de los televisores viejos perdían brillo con los años porque el recubrimiento de óxido del cátodo se agotaba: la emisión caía y la imagen se volvía pálida. Los técnicos tenían «rejuvenecedores» que sobrecalentaban el filamento para exprimirle sus últimos electrones.',
+lab:{mode:'emission',title:'Laboratorio · La curva de Richardson',intro:'Mueve la temperatura del cátodo y observa cómo la densidad de emisión despega de forma exponencial, no lineal.',c1:{label:'Temperatura del cátodo',min:600,max:2600,val:1200,unit:' K'},c2:{label:'Función trabajo (material)',min:1,max:5,val:2,unit:' eV',step:0.5},read:function(a,b){var J=Math.pow(a/1000,2)*Math.exp(-(b*11600)/a)*100;var s=J<0.01?'prácticamente nula':J<1?'débil':J<40?'útil para un tubo real':'muy intensa (¡vida corta del cátodo!)';return 'Emisión relativa: <b>'+J.toFixed(2)+'</b> — emisión <b>'+s+'</b>.<br>Con función trabajo de <b>'+b.toFixed(1)+' eV</b> a <b>'+a+' K</b>: por eso los óxidos (W baja) dominaron sobre el tungsteno puro (W alta).';}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET coloca cargas y observa el campo resultante: la nube de carga espacial de este capítulo es exactamente eso, una región cargada que modifica el campo a su alrededor.'},
+quiz:[
+{q:'La emisión termoiónica consiste en…',o:['Electrones que salen por efecto de la luz','Electrones que escapan de un material caliente al vencer su función trabajo','Iones que cruzan el vidrio','Corriente dentro del filamento'],a:1,e:'Calor → energía cinética → los electrones más rápidos superan la barrera superficial (función trabajo) y escapan.'},
+{q:'Según Richardson, al subir la temperatura la emisión…',o:['Crece linealmente','Decrece','Crece de forma exponencial','No cambia'],a:2,e:'El término e^(−W/kT) hace que pequeños aumentos de T disparen la emisión.'},
+{q:'Ventaja del cátodo de calentamiento indirecto:',o:['Emite más electrones','Separa eléctricamente el calentador del cátodo y evita que el zumbido de c-a entre a la señal','Calienta al instante','No necesita filamento'],a:1,e:'El calentador queda aislado dentro del cátodo: el circuito de señal no ve el voltaje del filamento.'},
+{q:'La carga espacial es…',o:['La carga del zócalo','La nube de electrones emitidos que rodea al cátodo y tiende a frenar a los siguientes','El voltaje de placa','La carga de la batería'],a:1,e:'Los electrones ya emitidos repelen a los que intentan salir: es el primer límite natural de la corriente del tubo.'}]},
+{t:'Diodos',color:'#2563eb',fig:'diode',cap:'El diodo de vacío: dos electrodos y una sola dirección. Su curva corriente–voltaje nace limitada por la carga espacial.',d:'El tubo más simple: cátodo y placa. Rectificación de media onda y onda completa, y la ley de Child de la carga espacial.',kick:'Tema 3 del índice · Una sola dirección',
+body:'<p>El <strong>diodo de vacío</strong> tiene solo dos electrodos: cátodo y placa. Si la placa es positiva, atrae los electrones emitidos y circula corriente; si es negativa, los repele y no circula nada (los electrones no pueden «emitirse» desde la placa fría). Esa asimetría lo convierte en una <strong>válvula de un solo sentido</strong>: el primer rectificador de la electrónica, con el que Fleming inauguró la era en 1904.</p><p>Su curva característica guarda una sorpresa: a voltajes bajos la corriente no sigue la ley de Ohm sino la <strong>ley de Child</strong>: I ∝ V<sup>3/2</sup>. El freno no es una resistencia, es la propia <strong>carga espacial</strong>: la nube de electrones frente al cátodo repele a los recién emitidos. Solo cuando el voltaje es alto la nube se despeja y la corriente queda limitada por la emisión total del cátodo (saturación). Entender este régimen es entender el comportamiento de todos los tubos que siguen.</p><p>Aplicación reina: la <strong>rectificación</strong>. Un diodo en serie con la red de c-a deja pasar solo los semiciclos positivos: <strong>media onda</strong>. Con dos diodos (o un tubo doble) y un transformador con derivación central se aprovechan ambos semiciclos: <strong>onda completa</strong>, base de las fuentes de alimentación de toda la era del tubo. El diodo también sirvió como detector en las primeras radios: rectificar la portadora modulada recupera el audio.</p><ul><li><strong>Solo conduce en un sentido:</strong> placa positiva sí, placa negativa no.</li><li><strong>Ley de Child:</strong> I ∝ V<sup>3/2</sup> en el régimen de carga espacial.</li><li><strong>Rectificación:</strong> media onda con un diodo; onda completa con dos.</li></ul>',
+formula:'<p class="small"><strong>Ley de Child–Langmuir:</strong> I = k·V<sup>3/2</sup> — la «resistencia» del diodo baja al subir el voltaje, porque la nube se despeja.</p>',
+fact:'El diodo de Fleming nació para la radio: Marconi necesitaba detectar señales débiles de telegrafía sin hilos, y la «válvula» termoiónica fue la respuesta. Fleming era consultor de la compañía de Marconi… y el tubo se patentó en 1904 como instrumento de medición y detector.',
+real:'Las radios de galena detectaban con un cristal y un bigote de gato; al llegar el diodo de vacío, la detección se volvió estable y repetible. Millones de receptores de los años 20 y 30 llevaban un diodo (a menudo dentro de un tubo múltiple) haciendo exactamente ese trabajo.',
+lab:{mode:'diode',title:'Laboratorio · Curva del diodo y ley de Child',intro:'Recorre el voltaje de placa: a bajo voltaje manda la carga espacial (curva de V^3/2); al final la corriente se aplana al llegar a la saturación por emisión.',c1:{label:'Voltaje de placa',min:0,max:200,val:60,unit:' V'},c2:{label:'Emisión máxima del cátodo',min:20,max:120,val:80,unit:' mA'},read:function(a,b){var ichild=0.004*Math.pow(a,1.5);var i=Math.min(ichild,b);var reg=ichild<b?'régimen de <b>carga espacial</b> (ley de Child)':'régimen de <b>saturación</b>: el cátodo ya da todo lo que emite';return 'Corriente de placa: <b>'+i.toFixed(1)+' mA</b> con '+a+' V — '+reg+'.<br>Con voltaje de placa negativo la corriente sería <b>0</b>: el diodo no conduce al revés.';}},
+phet:{u:PHET_CIRCUIT,x:'En el Circuit Construction Kit: AC de PhET arma un circuito con diodo (en la versión de escritorio/laboratorio) o con una batería y observa qué pasa al invertir la polaridad: conducir en un solo sentido es la esencia del diodo.'},
+quiz:[
+{q:'Un diodo de vacío conduce cuando…',o:['La placa es negativa','La placa es positiva respecto al cátodo','El filamento está apagado','La rejilla es positiva'],a:1,e:'Solo con placa positiva los electrones emitidos son atraídos; al revés, son repelidos y la corriente es cero.'},
+{q:'En el régimen de carga espacial, la corriente crece como…',o:['V','V²','V^3/2','1/V'],a:2,e:'Ley de Child: I = k·V^(3/2), porque la nube espacial se despeja progresivamente.'},
+{q:'La rectificación de onda completa necesita…',o:['Un solo diodo','Dos diodos (o un doble diodo) para aprovechar ambos semiciclos','Un triodo','Ningún diodo'],a:1,e:'Cada diodo conduce en su semiciclo: juntos rellenan toda la onda.'},
+{q:'La saturación del diodo ocurre cuando…',o:['El voltaje es cero','La corriente alcanza todo lo que el cátodo puede emitir','Se rompe el vacío','La placa se enfría'],a:1,e:'Agotada la nube, manda la emisión total del cátodo: más voltaje ya no da más corriente.'}]},
+{t:'Problemas de control',color:'#7c3aed',fig:'control',cap:'El problema: sin rejilla, la única forma de controlar la corriente es variar el voltaje de placa — justo el voltaje que queremos obtener como señal.',d:'Por qué el diodo no basta: controlar la corriente exige tocar el voltaje grande. La carga espacial como aliada y la necesidad de un tercer electrodo.',kick:'Tema 4 del índice · El cuello de botella del diodo',
+body:'<p>El diodo rectifica, pero no <strong>amplifica</strong>, y la razón es un problema de control. En un diodo, la única perilla para variar la corriente es el <strong>voltaje de placa</strong>. Pero en un amplificador queremos exactamente lo contrario: que una señal <em>pequeña</em> gobierne una corriente alimentada por un voltaje <em>grande</em>. Si para modular la corriente hay que mover decenas o cientos de volts, la «señal de control» tendría que ser tan grande como la señal que queremos producir: no hay ganancia posible.</p><p>La física señala la salida. La corriente del diodo está gobernada sobre todo por la <strong>carga espacial</strong>: la nube que se forma a micras del cátodo. Quien controle el campo eléctrico <em>justo ahí</em>, junto al cátodo, controla la corriente entera… y ese lugar está mucho más cerca del cátodo que la placa. Un electrodo interpuesto cerca del cátodo — una rejilla — puede ahogar o liberar la nube con <strong>fracciones de volt</strong>, mientras la placa sigue a cientos de volts haciendo su trabajo de colectora.</p><p>Este capítulo es el puente lógico de toda la Parte 3: formula el problema (control caro y lejano) y su solución (control barato y cercano). Los tres capítulos siguientes — triodo, tetrodo y pentodo — son la historia de perfeccionar esa rejilla: primero ponerla, luego blindarla y luego corregir sus efectos secundarios. Sin entender el problema de control, la rejilla parece un adorno; entendiéndolo, es la invención que creó la electrónica.</p><ul><li><strong>Problema:</strong> en el diodo, controlar la corriente = variar el voltaje de placa (grande).</li><li><strong>Clave física:</strong> la corriente se decide en la carga espacial, junto al cátodo.</li><li><strong>Solución:</strong> un electrodo de control cercano al cátodo: la rejilla.</li></ul>',
+formula:'<p class="small"><strong>Regla de proximidad:</strong> el efecto de un electrodo sobre la corriente crece al acercarlo al cátodo — por eso la rejilla, con pocos volts, manda más que la placa con cientos.</p>',
+fact:'Lee de Forest añadió la rejilla en 1906 casi por intuición, sin entender del todo la carga espacial; su «Audión» amplificaba de forma errática y la comunidad lo recibió con escepticismo. La teoría completa del control por rejilla llegó años después, con Langmuir y Schottky.',
+real:'El mismo problema aparece hoy en los transistores: la compuerta (gate) está separada del canal por nanómetros precisamente para controlar mucha corriente con poco voltaje. La «rejilla cercana al cátodo» de 1906 es la abuela del gate del MOSFET.',
+lab:{mode:'control',title:'Laboratorio · ¿Quién manda junto al cátodo?',intro:'Compara el efecto de mover el voltaje de placa contra el de mover un voltaje aplicado cerca del cátodo (la futura rejilla). Mismo tubo, dos perillas: una cara y una barata.',c1:{label:'Voltaje de placa',min:50,max:300,val:150,unit:' V'},c2:{label:'Voltaje junto al cátodo (rejilla)',min:-8,max:2,val:-2,unit:' V',step:0.5},read:function(a,b){var ip=Math.max(0,(0.02*a)*(1+b/4));if(b<=-8)ip=0;return 'Corriente de placa: <b>'+ip.toFixed(1)+' mA</b>.<br>Mover la placa de 150 a 300 V apenas duplica la corriente; mover la rejilla de −2 a −6 V la <b>estrangula casi por completo</b>. El control eficaz vive junto al cátodo.';}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET acerca una carga de prueba a una carga fija y luego aléjala: la intensidad del campo cae con la distancia. Esa es la física detrás de la «regla de proximidad» de este capítulo.'},
+quiz:[
+{q:'El problema de control del diodo es que…',o:['El filamento consume mucho','Para variar la corriente hay que variar el voltaje de placa, que es grande','El vacío se pierde','La placa se calienta'],a:1,e:'Sin electrodo cercano, el control cuesta tantos volts como la propia señal de salida: no hay ganancia.'},
+{q:'La corriente del tubo se decide principalmente en…',o:['La placa','El zócalo','La región de carga espacial junto al cátodo','El transformador'],a:2,e:'La nube espacial junto al cátodo es la compuerta natural del flujo de electrones.'},
+{q:'Un electrodo de control es más eficaz cuando está…',o:['Lejos del cátodo','Cerca del cátodo','Fuera de la ampolla','Conectado a tierra'],a:1,e:'Regla de proximidad: cerca del cátodo, pocos volts equivalen a cientos en la placa.'},
+{q:'La solución al problema de control fue…',o:['Subir el voltaje de placa','La rejilla de control entre cátodo y placa','Usar dos filamentos','Quitar el vacío'],a:1,e:'La rejilla — el tercer electrodo — convierte al diodo en triodo y nace el amplificador.'}]},
+{t:'Triodos',color:'#059669',fig:'triode',cap:'El triodo: la rejilla, a pocos volts, gobierna la corriente que la placa alimenta con cientos. Nace el amplificador.',d:'El tercer electrodo lo cambia todo: factor de amplificación μ, transconductancia, resistencia de placa y las curvas características.',kick:'Tema 5 del índice · La invención que creó la electrónica',
+body:'<p>Añade una <strong>rejilla</strong> — una espiral o malla de alambre fino entre cátodo y placa, mucho más cerca del cátodo — y el diodo se convierte en <strong>triodo</strong>: el primer amplificador de la historia. La rejilla trabaja normalmente con voltaje <strong>negativo</strong> respecto al cátodo (polarización): así repele electrones sin recoger casi ninguno — controla sin consumir corriente, como una compuerta que no gasta agua. Variaciones de 1 volt en la rejilla producen en la corriente de placa el mismo efecto que variaciones de decenas de volts en la placa.</p><p>Esa equivalencia tiene nombre: el <strong>factor de amplificación μ (mu)</strong>. Si μ = 20, subir la rejilla 1 V equivale a subir la placa 20 V. De μ y de la geometría nacen los otros dos parámetros del triodo: la <strong>transconductancia gm</strong> (cuántos mA de placa cambia por cada volt en la rejilla) y la <strong>resistencia de placa rp</strong>. Los tres obedecen la relación de Barkhausen: <strong>μ = gm · rp</strong>. Las curvas características del tubo — familias de Ip contra Vp para distintos Vg — son su retrato completo y la herramienta de diseño de la era.</p><p>Con carga en la placa (una resistencia), la variación de corriente se convierte en variación de voltaje amplificada: ganancia típica de 10 a 100 por etapa. Radios, teléfonos de larga distancia y las primeras computadoras se construyeron encadenando triodos. Sus límites — capacitancia rejilla-placa que realimenta la señal y μ modesto — empujarán la invención del tetrodo.</p><ul><li><strong>Rejilla negativa:</strong> controla sin consumir corriente de señal.</li><li><strong>μ = gm · rp:</strong> los tres parámetros del triodo en una sola relación.</li><li><strong>Ganancia:</strong> con resistencia de carga, la etapa de triodo amplifica de ~10 a ~100 veces.</li></ul>',
+formula:'<p class="small"><strong>Barkhausen:</strong> μ = gm × rp — si conoces dos parámetros del tubo, conoces el tercero.</p>',
+fact:'El triodo hizo posible la telefonía transcontinental: sin amplificadores repetidores, la voz se perdía tras unos cientos de kilómetros de cable. En 1915, con repetidores de triodos, se inauguró la línea Nueva York–San Francisco; Bell llamó a Graham Bell y este repitió su frase de 1876: «Señor Watson, venga, quiero verle»… a 5,000 km.',
+real:'El 12AX7, un doble triodo miniatura de μ = 100, sigue siendo el corazón de los preamplificadores de guitarra y de equipos de audio de alta fidelidad actuales: el mismo capítulo que estás leyendo, en producción desde 1947.',
+lab:{mode:'triode',title:'Laboratorio · Curvas del triodo',intro:'Fija el voltaje de placa y barre el de rejilla: la corriente de placa responde con fuerza. Luego compara: para lograr el mismo cambio desde la placa necesitarías μ veces más volts.',c1:{label:'Voltaje de placa',min:50,max:350,val:200,unit:' V'},c2:{label:'Voltaje de rejilla',min:-12,max:0,val:-4,unit:' V',step:0.5},read:function(a,b){var mu=20;var ip=Math.max(0,(a/25)*(1+b/6));if(b<=-12||(1+b/6)<=0)ip=0;var eq=Math.abs(b)*mu;return 'Corriente de placa: <b>'+ip.toFixed(1)+' mA</b> · gm ≈ <b>'+(ip>0?((a/25)/6).toFixed(1):'0')+' mA/V</b>.<br>Con μ = '+mu+', ese voltaje de rejilla equivale a mover la placa <b>'+eq+' V</b>: la rejilla manda con μ veces menos esfuerzo.';}},
+phet:{u:PHET_SEMI,x:'En «Semiconductores» de PhET aplica voltaje de compuerta y observa el cambio de corriente: es el mismo principio de control por campo que la rejilla del triodo, en versión sólida.'},
+quiz:[
+{q:'La rejilla del triodo trabaja normalmente…',o:['Positiva, recogiendo electrones','Negativa respecto al cátodo, controlando sin recoger corriente apreciable','Al mismo voltaje que la placa','Conectada al filamento'],a:1,e:'Polarizada negativa, la rejilla modula el flujo sin interceptarlo: control casi sin consumo.'},
+{q:'El factor de amplificación μ expresa…',o:['La corriente máxima del tubo','Cuántas veces más eficaz es un volt de rejilla que un volt de placa','El voltaje del filamento','La capacitancia del zócalo'],a:1,e:'μ compara la influencia de la rejilla con la de la placa sobre la corriente.'},
+{q:'La relación de Barkhausen dice que…',o:['μ = gm + rp','μ = gm · rp','gm = μ · rp','rp = μ / Vp'],a:1,e:'μ = gm × rp: amplificación, transconductancia y resistencia de placa están ligadas.'},
+{q:'Para obtener ganancia de voltaje, la etapa de triodo necesita…',o:['Una carga (resistencia) en el circuito de placa','Dos filamentos','Placa negativa','Un segundo vacío'],a:0,e:'La variación de corriente de placa, al pasar por la carga, se convierte en variación de voltaje amplificada.'}]},
+{t:'Tetrodos',color:'#0e7490',fig:'tetrode',cap:'El tetrodo añade la rejilla pantalla: blinda rejilla de placa, sube μ… y trae un huésped incómodo, la emisión secundaria.',d:'La segunda rejilla (pantalla) multiplica la amplificación y mata la realimentación, pero la emisión secundaria de la placa crea una zona de resistencia negativa.',kick:'Tema 6 del índice · El blindaje y su precio',
+body:'<p>El triodo tiene un defecto estructural: rejilla y placa forman un capacitor. A frecuencias altas, ese capacitor <strong>realimenta</strong> parte de la salida hacia la entrada y el amplificador se vuelve inestable u oscila. La solución de Schottky y Hull (1916–1926): interponer una segunda rejilla, la <strong>rejilla pantalla</strong>, mantenida a un voltaje positivo fijo y desacoplada a tierra para la señal. La pantalla actúa como un <strong>blindaje electrostático</strong>: la placa ya casi no «ve» a la rejilla de control.</p><p>Los beneficios son enormes: la capacitancia rejilla-placa cae a centésimas de pF, μ sube a cientos y la corriente de placa deja de depender del voltaje de placa — las curvas se vuelven planas, ideales para amplificar. La pantalla, eso sí, recoge parte de los electrones (corriente de pantalla que hay que presupuestar) y acelera el bombardeo contra la placa.</p><p>Y ahí nace el problema: los electrones llegan a la placa tan rápido que al chocar <strong>arrancan electrones secundarios</strong> de su superficie. Si el voltaje de placa cae por debajo del de pantalla, esos secundarios son atraídos por la pantalla y <em>abandonan</em> la placa: la corriente de placa <strong>baja cuando el voltaje sube</strong> en una zona de la curva — una <strong>resistencia negativa</strong> (el «efecto dinatrón») que deforma la señal y limita el margen útil. El tetrodo es mejor que el triodo… pero pide un quinto electrodo.</p><ul><li><strong>Pantalla:</strong> blindaje a voltaje fijo positivo; desacoplada con capacitor a tierra.</li><li><strong>Ganancia:</strong> μ de cientos y curvas de placa casi horizontales.</li><li><strong>Emisión secundaria:</strong> crea el codo dinatrón, zona prohibida de trabajo.</li></ul>',
+formula:'<p class="small"><strong>Clave del tetrodo:</strong> Ip depende casi solo de Vg1 y de la pantalla; Vp manda poco — salvo en la zona del codo, donde manda mal.</p>',
+fact:'La zona de resistencia negativa del tetrodo no fue solo un defecto: aprovechada con un circuito resonante, se convirtió en un oscilador — el dinatrón — usado en los primeros experimentos de radio. En electrónica, muchos «defectos» son dispositivos esperando circuito.',
+real:'Los transmisores de radio de onda corta de mediados del siglo XX usaron tetrodos de potencia enormes, refrigerados por agua o aire forzado; algunos, como el 4-1000A, siguen apreciados por radioaficionados que restauran equipos clásicos.',
+lab:{mode:'tetrode',title:'Laboratorio · El codo dinatrón',intro:'Barre el voltaje de placa con la pantalla fija en 150 V. Mientras Vp < Vpantalla, los electrones secundarios huyen hacia la pantalla y la curva se hunde: esa es la zona prohibida.',c1:{label:'Voltaje de placa',min:0,max:300,val:220,unit:' V'},c2:{label:'Voltaje de rejilla control',min:-10,max:0,val:-3,unit:' V',step:0.5},read:function(a,b){var base=Math.max(0,30*(1+b/5));var ip;var zona;if(a<40){ip=base*(a/40)*0.7;zona='subida inicial';}else if(a<150){ip=base*(0.7-0.35*((a-40)/110));zona='<b>zona dinatrón</b>: la corriente BAJA al subir Vp';}else{ip=base*(0.35+0.25*((a-150)/150));zona='zona útil: Vp supera a la pantalla y los secundarios regresan';}return 'Corriente de placa: <b>'+Math.max(0,ip).toFixed(1)+' mA</b> — '+zona+'.<br>El pentodo del siguiente capítulo elimina este codo con una tercera rejilla.';}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET coloca una carga positiva entre dos regiones y observa hacia dónde se curva el campo: la pantalla positiva entre rejilla y placa juega ese mismo papel de «imán» intermedio.'},
+quiz:[
+{q:'La rejilla pantalla del tetrodo sirve para…',o:['Emitir electrones','Blindar electrostáticamente la rejilla de control de la placa y reducir su capacitancia','Calentar el cátodo','Rectificar la señal'],a:1,e:'Interpuesta y desacoplada a tierra, la pantalla corta la realimentación rejilla-placa.'},
+{q:'Efecto de la pantalla sobre μ y las curvas:',o:['μ baja a 5','μ sube a cientos y las curvas de placa se aplanan','No cambia nada','La corriente se anula'],a:1,e:'Al apantallar, la placa pierde influencia: μ crece y Ip depende casi solo de la rejilla.'},
+{q:'La emisión secundaria de la placa provoca…',o:['Más emisión del cátodo','Una zona donde la corriente de placa baja al subir su voltaje (efecto dinatrón)','Que se rompa el vidrio','Zumbido de filamento'],a:1,e:'Los secundarios escapan hacia la pantalla cuando Vp < Vpantalla: resistencia negativa.'},
+{q:'La zona dinatrón se evita trabajando con…',o:['Vp menor que el de pantalla','Vp mayor que el voltaje de pantalla','Rejilla positiva','Filamento apagado'],a:1,e:'Con Vp por encima de la pantalla, los secundarios ya no pueden escapar y regresan a la placa.'}]},
+{t:'Pentodos',color:'#b45309',fig:'pentode',cap:'El pentodo: la rejilla supresora, a potencial de cátodo, devuelve los secundarios a la placa y deja curvas limpias y planas.',d:'El quinto electrodo perfecciona la familia: supresora, alta ganancia, curvas de codo marcado y dominio total en radiofrecuencia y audio.',kick:'Tema 7 del índice · La forma perfecta de la familia',
+body:'<p>El <strong>pentodo</strong> (Tellegen, Philips, 1926) añade una tercera rejilla entre pantalla y placa: la <strong>rejilla supresora</strong>, conectada al potencial del cátodo (cero o negativo). Su misión es quirúrgica: crear una zona de potencial bajo frente a la placa para que los electrones <strong>secundarios</strong> — lentos — sean rechazados de vuelta a la placa, mientras los electrones primarios — rápidos, acelerados por la pantalla — la atraviesan sin problema. El codo dinatrón desaparece.</p><p>El resultado es el tubo de señal más completo de la era: curvas de placa <strong>planas y sin hundimientos</strong>, con un codo bajo que permite aprovechar casi todo el voltaje de alimentación; μ de <strong>miles</strong>, transconductancia alta y capacitancia de realimentación despreciable. El pentodo se convirtió en el caballo de batalla de la radiofrecuencia, las etapas de frecuencia intermedia y la salida de audio.</p><p>Existen variantes afinadas: pentodos de <strong>corte remoto</strong> (rejilla enrollada con paso variable) cuya ganancia se controla con el voltaje de polarización — base del control automático de ganancia en radios — y pentodos de potencia de haces dirigidos (beam tetrodes) que logran lo mismo formando láminas de electrones. Con el pentodo, la evolución diodo→triodo→tetrodo llega a su forma madura: cada electrodo nuevo resolvió el problema que creó el anterior.</p><ul><li><strong>Supresora:</strong> a potencial de cátodo; devuelve los secundarios a la placa.</li><li><strong>Curvas limpias:</strong> sin codo dinatrón; planas y con codo bajo.</li><li><strong>μ enorme:</strong> de miles; el amplificador de RF por excelencia.</li></ul>',
+formula:'<p class="small"><strong>Cadena de la evolución:</strong> diodo (rectifica) → triodo (amplifica) → tetrodo (blinda) → pentodo (perfecciona).</p>',
+fact:'El pentodo EL34 y el 6L6 (tetrodo de haces, su primo) definieron el sonido del rock: los amplificadores Marshall y Fender que grabaron los años 60 y 70 los usan como etapa de salida. Ingenieros de audio siguen midiendo y comparando sus curvas hoy.',
+real:'El control automático de ganancia (AGC) de tu radio de coche — que iguala el volumen entre emisoras fuertes y débiles — nació con los pentodos de corte remoto: la propia señal recibida ajustaba la polarización y, con ella, la ganancia de la etapa.',
+lab:{mode:'pentode',title:'Laboratorio · Curvas limpias del pentodo',intro:'Compara mentalmente con el tetrodo: aquí la curva sube una sola vez y se mantiene plana. Mueve la rejilla y observa familias de curvas paralelas, listas para amplificar sin deformar.',c1:{label:'Voltaje de placa',min:0,max:300,val:200,unit:' V'},c2:{label:'Voltaje de rejilla control',min:-12,max:0,val:-4,unit:' V',step:0.5},read:function(a,b){var sat=Math.max(0,34*(1+b/6));var ip=a<50?sat*(a/50):sat;return 'Corriente de placa: <b>'+ip.toFixed(1)+' mA</b> · Sin zona dinatrón: los secundarios vuelven a la placa.<br>Con Vp de 50 a 300 V la corriente casi no cambia: la etapa entrega ganancia estable y predecible — por eso el pentodo dominó la RF durante décadas.';}},
+phet:{u:PHET_SEMI,x:'En «Semiconductores» de PhET observa cómo un campo de compuerta bien colocado gobierna el flujo sin interceptarlo: la supresora gobierna el espacio frente a la placa con la misma elegancia.'},
+quiz:[
+{q:'La rejilla supresora se conecta a…',o:['La placa','El potencial del cátodo','La pantalla','La antena'],a:1,e:'A potencial de cátodo crea el valle que rechaza a los secundarios lentos de vuelta a la placa.'},
+{q:'El pentodo elimina del tetrodo…',o:['La pantalla','El codo dinatrón causado por la emisión secundaria','La necesidad de filamento','La ganancia'],a:1,e:'Con los secundarios devueltos a la placa, las curvas quedan planas y sin hundimiento.'},
+{q:'Los pentodos de corte remoto permiten…',o:['Apagar el tubo','Controlar la ganancia variando la polarización (base del AGC)','Trabajar sin placa','Emitir luz'],a:1,e:'Su rejilla de paso variable hace que gm caiga suavemente con la polarización: ganancia ajustable.'},
+{q:'Orden correcto de la evolución:',o:['Triodo → diodo → pentodo','Diodo → triodo → tetrodo → pentodo','Pentodo → tetrodo → diodo','Diodo → pentodo → triodo'],a:1,e:'Cada electrodo nuevo resolvió el problema del anterior: rectificar, amplificar, blindar, perfeccionar.'}]},
+{t:'Tubos múltiples y de elementos múltiples',color:'#4f46e5',fig:'multi',cap:'Varias unidades en una sola ampolla: doble diodo, doble triodo, triodo-pentodo… menos vidrio, menos zócalos, circuitos compactos.',d:'Compartir ampolla y cátodo: tubos gemelos, combinados y compactrones; la economía de espacio que hizo posibles radios y televisores domésticos.',kick:'Tema 8 del índice · Dos (o tres) tubos en uno',
+body:'<p>Cada ampolla, su zócalo y su filamento cuestan dinero, espacio y calor. La industria respondió metiendo <strong>varias unidades independientes en una sola envoltura</strong>: los <strong>tubos múltiples</strong>. El doble diodo comparte cátodo para rectificar en onda completa; el <strong>doble triodo</strong> (como el 12AX7) pone dos amplificadores completos bajo un mismo vidrio; y las combinaciones mixtas — triodo-pentodo, diodo-triodo — reúnen en una botella las dos funciones que un circuito siempre pedía juntas.</p><p>Compartir tiene reglas. Las unidades suelen compartir cátodo y calentador, así que sus circuitos deben tolerarlo; el acoplamiento entre unidades vecinas se minimiza con pantallas internas y una disposición cuidadosa de pines. A cambio, el ahorro es enorme: un receptor de TV de los años 50 que con tubos sencillos habría necesitado 25 ampollas funcionaba con 14 múltiples.</p><p>El extremo de esta línea fueron los <strong>compactrones</strong> de los años 60: hasta tres unidades con funciones distintas en una ampolla grande de 12 pines, diseñados para abaratar los televisores frente al transistor que ya llamaba a la puerta. Los tubos múltiples son, en espíritu, los antepasados del circuito integrado: la misma idea — meter funciones completas en un solo empaque — cambiando el vacío por silicio.</p><ul><li><strong>Doble diodo / doble triodo:</strong> dos unidades gemelas, un solo cátodo y calentador.</li><li><strong>Combinados:</strong> funciones distintas que el circuito usa juntas (detector + amplificador, etc.).</li><li><strong>Compactrón:</strong> el último escalón: tres unidades, 12 pines, pensado para TV.</li></ul>',
+formula:'<p class="small"><strong>Regla práctica:</strong> en la designación, secciones compartiendo cátodo comparten también sus límites: revisa siempre qué pines son comunes antes de diseñar.</p>',
+fact:'El 12AX7 (doble triodo, 1947) es probablemente el tubo más fabricado de la historia en su categoría: sigue en producción hoy en Rusia, China y Eslovaquia, y es el preamplificador estándar de los amplificadores de guitarra.',
+real:'Restaurar una radio antigua es un curso de tubos múltiples: un solo ECL82 (triodo-pentodo) hace de preamplificador y etapa de salida de audio; si falla, se apagan dos funciones a la vez — y el técnico lo sabe por el esquema de pines.',
+lab:{mode:'multi',title:'Laboratorio · Una ampolla, dos unidades',intro:'Ajusta la señal de cada unidad de un doble triodo imaginario y observa cómo comparten calentador: si el filamento se apaga, ambas mueren a la vez.',c1:{label:'Señal unidad A (Vg)',min:-8,max:0,val:-2,unit:' V',step:0.5},c2:{label:'Señal unidad B (Vg)',min:-8,max:0,val:-5,unit:' V',step:0.5},read:function(a,b){var ia=Math.max(0,8*(1+a/5));var ib=Math.max(0,8*(1+b/5));return 'Corriente unidad A: <b>'+ia.toFixed(1)+' mA</b> · Corriente unidad B: <b>'+ib.toFixed(1)+' mA</b>.<br>Independientes en señal, solidarias en calentador y cátodo: esa es la economía — y el compromiso — del tubo múltiple.';}},
+phet:{u:PHET_CIRCUIT,x:'En el Circuit Construction Kit de PhET arma dos ramas en paralelo alimentadas por la misma fuente: comparten alimentación pero trabajan por separado, igual que dos unidades en una ampolla.'},
+quiz:[
+{q:'Un tubo múltiple contiene…',o:['Un electrodo gigante','Dos o más unidades funcionales en una sola ampolla','Varios filamentos sin cátodo','Solo la placa'],a:1,e:'Doble diodo, doble triodo, triodo-pentodo: varias secciones compartiendo envoltura.'},
+{q:'Lo que típicamente comparten las unidades es…',o:['La señal','El cátodo y el calentador','La placa','La antena'],a:1,e:'Comparten cátodo y calentador (y a veces más): de ahí el ahorro y también las restricciones de diseño.'},
+{q:'Ventaja principal de los tubos múltiples:',o:['Más ganancia por unidad','Menos ampollas, zócalos, espacio y costo para el mismo circuito','No necesitan fuente','Emiten más luz'],a:1,e:'La función por empaque sube: receptores y televisores se volvieron compactos y asequibles.'},
+{q:'El compactrón representa…',o:['Un tubo sin vacío','El extremo de la miniaturización por empaque: hasta tres unidades en una ampolla de 12 pines','Un tipo de zócalo','Un diodo de gas'],a:1,e:'Fue la respuesta de la industria del tubo, ya en los 60, para competir en costo con el transistor.'}]},
+{t:'Tubos de gas',color:'#0891b2',fig:'gas',cap:'Con gas dentro, el tubo cambia de carácter: al ionizarse, el gas conduce de golpe y sostiene descargas luminosas y corrientes grandes.',d:'Romper la regla del vacío: tubos de vapor de mercurio, tiratrones, reguladores de voltaje por resplandor y lámparas de neón.',kick:'Tema 9 del índice · Cuando el gas toma el mando',
+body:'<p>No todo tubo es de vacío: los <strong>tubos de gas</strong> contienen un gas a baja presión (mercurio, neón, argón, hidrógeno) y funcionan por un principio distinto: la <strong>ionización</strong>. Mientras el voltaje es bajo, el gas aísla. Al superar el umbral, los pocos electrones presentes golpean átomos, arrancan más electrones y la descarga se <strong>avalancha</strong>: el gas se vuelve conductor de golpe, con una caída de voltaje interna pequeña y capacidad de corrientes enormes.</p><p>El <strong>tiratron</strong> es el miembro con rejilla: un triodo de gas cuya rejilla decide <em>cuándo</em> se dispara la descarga, pero una vez encendido ya no puede apagarla — solo cortar el voltaje de placa lo apaga. Ese comportamiento de interruptor de un solo disparo lo hizo rey de los controles industriales, soldadoras y radares primitivos. Otros miembros: el <strong>rectificador de vapor de mercurio</strong>, con su resplandor azul y su gran capacidad de corriente, y el <strong>tubo regulador por resplandor (VR)</strong>, cuya descarga mantiene un voltaje casi constante — la referencia de voltaje de la era.</p><p>Su lección física es la otra cara de la Parte 3: en el vacío, el diseñador manda sobre cada electrón; en el gas, manda la avalancha colectiva. Por eso los tubos de gas amplifican mal pero <strong>conmutan y regulan</strong> magníficamente… y por eso las lámparas de neón de los anuncios son primas hermanas de los tiratrones.</p><ul><li><strong>Ionización por avalancha:</strong> pasado el umbral, el gas conduce bruscamente.</li><li><strong>Tiratron:</strong> la rejilla dispara, pero no apaga; apaga el circuito de placa.</li><li><strong>Tubo VR:</strong> la descarga luminosa fija un voltaje de referencia casi constante.</li></ul>',
+formula:'<p class="small"><strong>Contraste clave:</strong> tubo de vacío = control continuo y proporcional; tubo de gas = umbral, avalancha y conducción total hasta cortar la alimentación.</p>',
+fact:'Los letreros de neón son tubos de gas decorativos: el color lo da el gas (neón = rojo-naranja; argón con mercurio = azul) y la descarga es la misma física del tiratron, solo que sin rejilla y con fines luminosos.',
+real:'Los reguladores VR (como el 0A2, 150 V) brillaban con un resplandor violeta dentro de los equipos de radio militares y de laboratorio: ver el tubo encendido era ver la referencia de voltaje trabajando. Los osciloscopios antiguos los usaban para estabilizar sus fuentes.',
+lab:{mode:'gas',title:'Laboratorio · Disparo del tiratron',intro:'Sube el voltaje de placa poco a poco: nada… nada… y al cruzar el umbral de ionización, la descarga se enciende de golpe. Luego baja la rejilla y comprueba que puede impedir el disparo, pero no apagarlo.',c1:{label:'Voltaje de placa',min:0,max:400,val:120,unit:' V'},c2:{label:'Voltaje de rejilla',min:-20,max:0,val:-6,unit:' V'},read:function(a,b){var umbral=180+(-b)*8;var on=a>=umbral;return on?'💥 <b>¡Descarga encendida!</b> Corriente de placa: <b>850 mA</b> — el gas está ionizado y la rejilla ya no manda: para apagar hay que bajar Vp casi a cero.':'Sin disparo: Vp = '+a+' V está bajo el umbral de <b>'+umbral+' V</b> que fija la rejilla ('+b+' V).<br>La rejilla decide el umbral de encendido; una vez ionizado el gas, pierde toda autoridad.';}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET observa cómo se acumula el campo hasta dominar una región: la ionización por avalancha es ese tipo de fenómeno de umbral, donde todo cambia de golpe.'},
+quiz:[
+{q:'Los tubos de gas conducen por…',o:['Emisión termoiónica en vacío','Ionización del gas en avalancha al superar un umbral','Efecto fotoeléctrico','Fusión del cátodo'],a:1,e:'Los electrones acelerados ionizan átomos y cada ionización crea más portadores: avalancha.'},
+{q:'En un tiratron encendido, la rejilla…',o:['Puede apagar la descarga','Ya no puede apagarla; solo bajar el voltaje de placa la extingue','Duplica la corriente','Cambia el gas'],a:1,e:'La nube de iones positivos envuelve la rejilla y la neutraliza: el control se pierde tras el disparo.'},
+{q:'Un tubo regulador VR mantiene constante…',o:['La corriente de filamento','El voltaje entre sus terminales gracias a su descarga luminosa','La temperatura','La frecuencia'],a:1,e:'La descarga por resplandor tiene una caída de voltaje casi fija: sirve de referencia.'},
+{q:'El resplandor azul clásico corresponde a rectificadores de…',o:['Vacío puro','Vapor de mercurio','Neón','Hidrógeno'],a:1,e:'El vapor de mercurio ionizado emite ese resplandor azul verdoso característico.'}]},
+{t:'Tubos fotoeléctricos',color:'#ca8a04',fig:'photo',cap:'La luz también arranca electrones: la fotocelda convierte intensidad luminosa en corriente, sin filamento y al instante.',d:'Efecto fotoeléctrico en el vacío y en gas: fototubos, celdas fotoemisoras, fotomultiplicadores y sus aplicaciones de medición y sonido.',kick:'Tema 10 del índice · Electrones hijos de la luz',
+body:'<p>Einstein lo explicó en 1905 y los tubos lo volvieron instrumento: la <strong>emisión fotoeléctrica</strong>. Cuando luz de frecuencia suficiente golpea ciertos materiales (cesio, potasio y sus óxidos), los fotones entregan su energía de golpe y arrancan electrones de la superficie. El <strong>tubo fotoeléctrico</strong> o fotocelda pone ese material como cátodo — sin filamento — frente a una placa positiva: la corriente resultante es <strong>proporcional a la intensidad de la luz</strong>. Es un transductor luz→corriente directo e instantáneo.</p><p>Hay dos familias. El <strong>fototubo de vacío</strong> es lineal y rápido, ideal para medir. El <strong>fototubo de gas</strong> añade un truco: los electrones arrancados ionizan un poco de gas y la corriente se multiplica de 5 a 10 veces — más sensible, pero menos lineal y más lento. Y el campeón de la sensibilidad es el <strong>fotomultiplicador</strong>: encadena dínodos con emisión secundaria y multiplica cada fotoelectrón por hasta un millón, capaz de contar fotones individuales.</p><p>Sus aplicaciones escribieron historia: la <strong>banda sonora óptica</strong> del cine sonoro se leía con una fotocelda (la luz que pasaba por la pista modulada se volvía audio), los fotómetros de laboratorio midieron luz con precisión, y los detectores de humo, controles de alumbrado y contadores de piezas en fábricas descienden de esta celda. La lección de fondo: el cátodo no solo obedece al calor — también a la luz y, como verás luego, a los impactos (emisión secundaria).</p><ul><li><strong>Fotocátodo:</strong> emite electrones en proporción a la luz recibida; sin filamento.</li><li><strong>Umbral de frecuencia:</strong> luz demasiado roja no emite, por intensa que sea (E = h·f).</li><li><strong>Fotomultiplicador:</strong> emisión secundaria en cadena: ganancias de hasta 10⁶.</li></ul>',
+formula:'<p class="small"><strong>Einstein:</strong> E = h·f — cada fotón entrega su energía completa; si no alcanza la función trabajo, no hay emisión aunque sobren fotones.</p>',
+fact:'El cine sonoro (1927) fue la aplicación masiva del tubo fotoeléctrico: la pista óptica al borde del filme modula un haz de luz y la fotocelda lo convierte en la voz de los actores. Sin fotocelda, el cine habría seguido mudo varios años más.',
+real:'Los telescopios y detectores de partículas actuales usan fotomultiplicadores gigantes: el observatorio Super-Kamiokande, en Japón, vigila 11,000 fototubos esperando los destellos de los neutrinos. La celda de este capítulo, multiplicada y en grande, caza partículas subatómicas.',
+lab:{mode:'photo',title:'Laboratorio · Luz que se vuelve corriente',intro:'Aumenta la intensidad de luz y observa la corriente: proporcional y sin inercia. Cambia el color hacia el rojo y descubre el umbral: hay luz que, por intensa que sea, no emite.',c1:{label:'Intensidad de luz',min:0,max:100,val:40,unit:'%'},c2:{label:'Color de la luz (frecuencia)',min:1,max:5,val:4,unit:'',step:1},read:function(a,b){var colores=['','rojo (bajo el umbral)','naranja (bajo el umbral)','verde (justo en el umbral)','azul (emite)','violeta (emite con energía)'];var emite=b>=3;var i=emite?(a*(b-2)*0.9).toFixed(1):'0.0';return 'Luz '+colores[b]+' · Corriente fotoeléctrica: <b>'+i+' µA</b>.<br>'+(emite?'Cada fotón supera la función trabajo: la corriente sigue fielmente a la intensidad.':'Aunque subas la intensidad al 100%, la corriente es <b>cero</b>: cada fotón trae poca energía (E = h·f baja) y ninguno puede arrancar un electrón.');}},
+phet:{u:PHET_SEMI,x:'En «Semiconductores» de PhET (sección de fotoconductores en la versión completa) o en «Cargas y campos», reflexiona: la fotocelda es el puente entre la óptica y los circuitos que PhET explora por separado.'},
+quiz:[
+{q:'En el tubo fotoeléctrico, la corriente es proporcional a…',o:['El voltaje de filamento','La intensidad de la luz, si su frecuencia supera el umbral','El tamaño de la ampolla','La presión del gas'],a:1,e:'Cada fotón útil arranca un electrón: más luz, más corriente, al instante.'},
+{q:'Luz muy intensa pero de frecuencia bajo el umbral produce…',o:['Mucha corriente','Corriente cero: ningún fotón alcanza la función trabajo','Corriente alterna','Ionización'],a:1,e:'E = h·f manda por fotón, no por cantidad: intensidad sin frecuencia no emite.'},
+{q:'El fotomultiplicador logra su enorme sensibilidad gracias a…',o:['Un filamento gigante','Dínodos con emisión secundaria en cascada','Gas a alta presión','Un imán'],a:1,e:'Cada electrón arranca varios en el dínodo siguiente: la cascada multiplica por millones.'},
+{q:'La banda sonora del cine clásico se leía con…',o:['Un micrófono','Una fotocelda que convertía la luz modulada por la pista óptica en audio','Un tiratron','Un magnetron'],a:1,e:'Luz → fotocelda → corriente de audio: el tubo fotoeléctrico le dio voz al cine.'}]},
+{t:'Indicadores de haz electrónico',color:'#db2777',fig:'eye',cap:'El «ojo mágico»: un abanico luminoso que se abre y se cierra con la intensidad de la señal — el medidor visual de la radio clásica.',d:'El tubo indicador de sintonía: cómo un haz de electrones y una pantalla fluorescente convierten voltaje en una imagen que guía la mano del oyente.',kick:'Tema 11 del índice · El ojo mágico de la radio',
+body:'<p>Antes de las pantallas digitales, ¿cómo sabía el oyente que había centrado bien la emisora? Con un <strong>indicador de haz electrónico</strong>, el famoso <strong>«ojo mágico»</strong>: un tubo que muestra un abanico o sector luminoso verde cuya apertura depende de un voltaje de control. Al sintonizar, el sector se cierra (o la sombra se estrecha) justo en el punto de máxima señal: el ojo te dice, sin números, «ahí es».</p><p>Por dentro combina dos mundos de esta parte: una sección de <strong>triodo</strong> que amplifica el voltaje de control (el que entrega el AGC del receptor) y una sección indicadora donde los electrones bombardean una <strong>pantalla fluorescente</strong> en forma de cono. Un electrodo deflector, gobernado por la placa del triodo interno, proyecta una <strong>sombra</strong> sobre el resplandor: según el voltaje, la sombra se abre como abanico o se cierra hasta casi desaparecer.</p><p>El ojo mágico es un instrumento de medición disfrazado de adorno — y una lección de diseño de interfaces: convierte una magnitud invisible (voltaje de AGC) en una percepción inmediata (¿se cerró el ojo?). Grabadoras de cinta, receptores de comunicaciones y equipos de medición lo usaron durante décadas; hoy los restauradores lo buscan porque un ojo cansado — fluorescencia agotada — delata un equipo con muchas horas de vuelo.</p><ul><li><strong>Doble función:</strong> triodo amplificador + indicador fluorescente en una ampolla.</li><li><strong>La sombra manda:</strong> el electrodo deflector recorta el haz según el voltaje de control.</li><li><strong>Sintonía óptima:</strong> sector luminoso más cerrado (o banda más estrecha) en el pico de señal.</li></ul>',
+formula:'<p class="small"><strong>Idea de interfaz:</strong> el mejor indicador no siempre es un número: una forma que se cierra en el punto exacto se lee de un vistazo, sin apartar la mano del dial.</p>',
+fact:'El primer ojo mágico comercial, el 6E5 de RCA (1935), causó sensación en las ferias de radio: los vendedores sintonizaban frente al público y el «ojo» verde que se cerraba vendía receptores mejor que cualquier folleto técnico.',
+real:'Las grabadoras de carrete profesionales (Studer, Ampex) usaron indicadores de haz para ajustar el nivel de grabación sin saturar: el ojo era el «medidor VU» de antes del medidor VU. Restauradores de radios Philco y Telefunken aún cotizan los EM34 y EM84 originales en buen brillo.',
+lab:{mode:'eye',title:'Laboratorio · Cierra el ojo sintonizando',intro:'Mueve el dial de sintonía: la señal sube y baja como una campana al pasar por la emisora. El ojo mágico traduce el voltaje de AGC en apertura: busca el punto donde el sector luminoso se cierra al mínimo.',c1:{label:'Dial de sintonía',min:0,max:100,val:20,unit:''},c2:{label:'Brillo del tubo (estado de la fluorescencia)',min:20,max:100,val:90,unit:'%'},read:function(a,b){var sig=Math.exp(-Math.pow(a-62,2)/180);var apertura=Math.round(100-sig*88);return 'Intensidad de señal: <b>'+Math.round(sig*100)+'%</b> · Apertura del sector: <b>'+apertura+'%</b>.<br>'+(sig>0.92?'🎯 <b>¡Sintonía perfecta!</b> El ojo está casi cerrado: estás en el centro exacto de la emisora.':'Sigue girando: el ojo se irá cerrando al acercarte al pico de señal (dial ≈ 62).')+' Con brillo al '+b+'% el verde '+(b<50?'se ve pálido: tubo «cansado», típico tras décadas de uso.':'se ve intenso, como recién instalado.');}},
+phet:{u:PHET_WAVE,x:'En «Ondas: introducción» de PhET observa la amplitud de una onda al variar un control: el ojo mágico hacía esa misma traducción — magnitud invisible convertida en imagen inmediata.'},
+quiz:[
+{q:'El indicador de haz electrónico muestra…',o:['La hora','Un sector luminoso cuya apertura depende del voltaje de control (señal recibida)','La temperatura del tubo','El voltaje de red'],a:1,e:'Convierte el voltaje de AGC en una imagen: sintonía visible de un vistazo.'},
+{q:'La sintonía es óptima cuando el ojo…',o:['Está totalmente abierto','Su sector luminoso se cierra al mínimo (sombra más estrecha)','Parpadea','Se apaga del todo'],a:1,e:'En el pico de señal, el deflector cierra el abanico: ese es el punto que busca la mano.'},
+{q:'Dentro del ojo mágico, la señal de control pasa primero por…',o:['Un fototubo','Una sección de triodo que la amplifica','Un magnetron','El filamento'],a:1,e:'El tubo combina triodo + indicador: el triodo interno gobierna el electrodo deflector.'},
+{q:'Un ojo mágico «cansado» se reconoce por…',o:['Zumbido','Fluorescencia débil y pálida tras años de bombardeo electrónico','Pines oxidados','Mayor consumo'],a:1,e:'El material fluorescente se agota: el verde pierde brillo aunque el resto del tubo funcione.'}]},
+{t:'Tubos de rayos catódicos',color:'#0284c7',fig:'crt',cap:'El haz de electrones como pincel: deflexión electrostática o magnética y una pantalla fluorescente que dibuja imágenes y formas de onda.',d:'El tubo que dibuja: cañón electrónico, deflexión en X e Y, persistencia del fósforo; osciloscopios, televisores y radares nacen aquí.',kick:'Tema 12 del índice · El pincel de electrones',
+body:'<p>El <strong>tubo de rayos catódicos</strong> (TRC o CRT) es el tubo más influyente de todos: un cañón que produce un haz fino de electrones, un sistema que lo <strong>desvía</strong> en horizontal y vertical, y una pantalla recubierta de <strong>fósforo</strong> que brilla donde el haz golpea. Con eso se dibuja cualquier cosa: la forma de onda de un osciloscopio, la imagen de un televisor, el barrido de un radar.</p><p>El cañón combina lo aprendido: cátodo caliente, rejilla de control que regula el <strong>brillo</strong> (cuántos electrones pasan) y electrodos de enfoque y aceleración que aprietan el haz hasta un punto fino. La deflexión puede ser <strong>electrostática</strong> — dos pares de placas, rápida y precisa, la del osciloscopio — o <strong>magnética</strong> — bobinas externas (yugo), capaz de ángulos amplios, la de los televisores. Barrer el punto miles de veces por segundo, con la persistencia del fósforo y la del ojo, convierte un punto móvil en una imagen completa.</p><p>El osciloscopio de rayos catódicos fue el instrumento que hizo visible la electrónica: por primera vez se pudo <em>ver</em> un voltaje en el tiempo — justo las señales de la Parte 1 de este libro. Y el televisor CRT llevó el tubo a cada hogar: durante 70 años, la ventana al mundo fue una ampolla de vacío con un pincel de electrones.</p><ul><li><strong>Cañón:</strong> cátodo + rejilla de brillo + enfoque + aceleración (ánodos de cientos a miles de volts).</li><li><strong>Deflexión electrostática:</strong> placas internas; osciloscopios. <strong>Magnética:</strong> yugo externo; TV.</li><li><strong>Fósforo:</strong> convierte el impacto en luz; su persistencia «completa» la imagen.</li></ul>',
+formula:'<p class="small"><strong>La ecuación del CRT:</strong> posición del punto = f(voltaje X, voltaje Y); brillo = f(voltaje de rejilla). Tres voltajes dibujan el mundo.</p>',
+fact:'El primer televisor electrónico práctico, de Philo Farnsworth (1927), y el iconoscopio de Zworykin pelearon la patente del siglo: ambos descansaban en haces de electrones. Farnsworth tenía 21 años y había concebido la idea a los 14, arando un campo de papas en hileras — el barrido línea por línea le vino de la agricultura.',
+real:'Los osciloscopios Tektronix de tubo formaron a dos generaciones de ingenieros; muchos laboratorios aún conservan uno «porque se ve mejor la señal». Y los monitores CRT de los años 80-90 son hoy objeto de culto entre jugadores retro: su tiempo de respuesta y sus negros reales no tienen rival en pantallas planas económicas.',
+lab:{mode:'crt',title:'Laboratorio · Dibuja con el haz',intro:'Controla las placas de deflexión X e Y y mueve el punto luminoso por la pantalla, como en un osciloscopio en modo X-Y. El tercer control es la rejilla: el brillo del trazo.',c1:{label:'Deflexión horizontal (X)',min:-100,max:100,val:0,unit:''},c2:{label:'Deflexión vertical (Y)',min:-100,max:100,val:0,unit:''},read:function(a,b){var r=Math.round(Math.sqrt(a*a+b*b));return 'Posición del punto: X = <b>'+a+'</b>, Y = <b>'+b+'</b> · Distancia al centro: <b>'+r+'</b>.<br>'+(r<8?'Punto centrado: así se calibra el cero de un osciloscopio.':r>95?'⚠️ Cerca del borde: en un tubo real, el haz puede salir de la zona útil de la pantalla.':'El haz obedece al instante: en TV este punto barre 15,625 líneas por segundo (sistema europeo) y tu ojo integra la imagen completa.');}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET mueve una carga de prueba entre placas cargadas y observa su trayectoria: la deflexión electrostática del CRT es esa misma física guiando electrones.'},
+quiz:[
+{q:'En el CRT, el brillo del punto lo controla…',o:['Las placas X','La rejilla de control del cañón','El yugo magnético','El fósforo'],a:1,e:'La rejilla regula cuántos electrones salen del cañón: eso es el brillo (eje Z).'},
+{q:'La deflexión electrostática se usa típicamente en…',o:['Televisores grandes','Osciloscopios, por su rapidez y precisión','Radios','Fototubos'],a:1,e:'Placas internas: respuesta rapidísima y deflexión proporcional al voltaje aplicado.'},
+{q:'La pantalla brilla porque está recubierta de…',o:['Cesio','Fósforo fluorescente que convierte el impacto electrónico en luz','Mercurio','Tungsteno'],a:1,e:'Cada impacto excita el fósforo, que emite luz al relajarse: su persistencia ayuda a formar la imagen.'},
+{q:'Un televisor CRT forma la imagen…',o:['Iluminando toda la pantalla a la vez','Barriendo un punto línea por línea más rápido de lo que el ojo distingue','Con miles de filamentos','Proyectando una foto'],a:1,e:'Barrido + persistencia del fósforo + persistencia retiniana = imagen continua.'}]},
+{t:'Tubos de UHF y de microondas',color:'#9333ea',fig:'uhf',cap:'A frecuencias altísimas el electrón tarda demasiado en cruzar el tubo: el tiempo de tránsito arruina la amplificación clásica.',d:'El límite de los tubos ordinarios: tiempo de tránsito, inductancias de los conductores y las soluciones — tubos bellota, de disco sellado y de faro.',kick:'Tema 13 del índice · Cuando el electrón llega tarde',
+body:'<p>Los tubos ordinarios mueren por arriba: al subir la frecuencia aparece un enemigo nuevo, el <strong>tiempo de tránsito</strong> — lo que tarda el electrón en viajar del cátodo a la placa. A 1 MHz ese viaje es una fracción despreciable del ciclo; a 500 MHz puede durar <strong>medio ciclo o más</strong>: la rejilla ya cambió de signo cuando el electrón llega, la fase se arruina y la ganancia se desploma. Se suman las inductancias de los propios conductores internos, que a UHF dejan de ser despreciables.</p><p>La respuesta fue rediseñar la geometría: electrodos <strong>planos y muy juntos</strong> (menos distancia = menos tiempo de tránsito), conexiones cortísimas y formas nuevas. El <strong>tubo bellota</strong> (acorn) sacó los pines por los lados para acortar caminos; los tubos de <strong>disco sellado</strong> o «de faro» integraron sus electrodos en la estructura misma del circuito resonante de cavidad. Con ellos, los amplificadores y osciladores llegaron a trabajar en UHF y en los bordes de las microondas.</p><p>Pero la lección profunda es otra: a estas frecuencias conviene dejar de pensar en «rejilla que abre y cierra» y empezar a pensar en <strong>velocidades</strong>: modular la velocidad del haz y dejar que el propio vuelo agrupe los electrones. Ese cambio de paradigma da los tres tubos siguientes — magnetrón, klistrón y tubo de onda progresiva — donde el tiempo de tránsito, el enemigo, se convierte en el mecanismo de trabajo.</p><ul><li><strong>Tiempo de tránsito:</strong> si se acerca al periodo de la señal, el tubo clásico deja de amplificar.</li><li><strong>Soluciones geométricas:</strong> electrodos cercanos y planos, conductores mínimos (bellota, faro).</li><li><strong>Cambio de paradigma:</strong> de modular corriente a modular velocidad.</li></ul>',
+formula:'<p class="small"><strong>Regla de UHF:</strong> tiempo de tránsito ≪ periodo de la señal. A 1 GHz el periodo es 1 ns: el electrón tiene que cruzar en mucho menos que eso.</p>',
+fact:'Los primeros radares de la Segunda Guerra Mundial trabajaban en VHF con tubos convencionales forzados al límite; el salto a microondas (10 cm) exigió tubos nuevos y cambió la guerra: radares pequeños cabían por fin en aviones y barcos.',
+real:'El tubo «bellota» 955 (1934) era tan pequeño que su apodo en inglés era acorn, bellota. Se usó en los primeros equipos de FM y en radios militares de mochila: prueba de que miniaturizar electrodos era, literalmente, ganar frecuencia.',
+lab:{mode:'uhf',title:'Laboratorio · El tiempo de tránsito contraataca',intro:'Sube la frecuencia y observa la fase con la que llega el electrón respecto a la señal de rejilla: mientras el tránsito sea una fracción pequeña del ciclo, hay amplificación; al acercarse a medio ciclo, el tubo se vuelve inútil.',c1:{label:'Frecuencia de trabajo',min:1,max:1000,val:60,unit:' MHz'},c2:{label:'Distancia cátodo–placa',min:1,max:10,val:5,unit:' mm',step:0.5},read:function(a,b){var ttr=b*0.9;var ciclo=1000/a;var frac=ttr/ciclo;var estado=frac<0.1?'✅ tránsito despreciable: el tubo amplifica bien':frac<0.35?'⚠️ la fase ya se resiente: la ganancia cae y aparece ruido de tránsito':'❌ tránsito comparable al ciclo: el control clásico colapsa — toca cambiar de geometría o de principio';return 'Tiempo de tránsito ≈ <b>'+ttr.toFixed(1)+' ns</b> · Periodo de la señal: <b>'+ciclo.toFixed(1)+' ns</b> · Fracción: <b>'+frac.toFixed(2)+'</b>.<br>'+estado+'. Acercar los electrodos (menos mm) compra frecuencia: así nacieron la bellota y el tubo de faro.';}},
+phet:{u:PHET_WAVE,x:'En «Ondas: introducción» de PhET sube la frecuencia y mira cómo se acorta el periodo: ese periodo menguante es el presupuesto de tiempo que el electrón tiene para cruzar el tubo.'},
+quiz:[
+{q:'El tiempo de tránsito es…',o:['El tiempo de calentamiento del filamento','Lo que tarda el electrón en viajar del cátodo a la placa','El periodo de la red eléctrica','La vida útil del tubo'],a:1,e:'A frecuencias altas ese viaje dura una fracción importante del ciclo y arruina la fase.'},
+{q:'El tubo clásico deja de amplificar bien cuando el tránsito…',o:['Es de 1 segundo','Se acerca a una fracción grande del periodo de la señal','Es cero','Supera al voltaje de placa'],a:1,e:'Si el electrón llega cuando la rejilla ya cambió, control y corriente se desfasan.'},
+{q:'Los tubos bellota y de faro atacaron el problema…',o:['Subiendo el voltaje de filamento','Acercando electrodos y acortando conductores','Añadiendo gas','Usando cátodos fríos'],a:1,e:'Geometría mínima: menos distancia, menos tránsito; menos conductor, menos inductancia parásita.'},
+{q:'El paradigma que sustituye al control por rejilla en microondas es…',o:['La rectificación','La modulación de velocidad del haz','La emisión fotoeléctrica','La regulación por gas'],a:1,e:'Modular velocidades y dejar que el vuelo agrupe electrones: klistrones y compañía.'}]},
+{t:'Magnetrones',color:'#e11d48',fig:'magnetron',cap:'Un campo magnético curva el haz hasta hacerlo girar entre cavidades: el magnetrón convierte c-c en microondas con enorme potencia.',d:'El generador de microondas por excelencia: ánodo de cavidades resonantes, campo magnético axial y la física que alimentó al radar y a tu horno.',kick:'Tema 14 del índice · El corazón del radar (y del horno)',
+body:'<p>El <strong>magnetrón</strong> no amplifica: <strong>genera</strong> microondas de gran potencia desde corriente continua. Su estructura: un cátodo central rodeado por un ánodo cilíndrico de cobre tallado con <strong>cavidades resonantes</strong> (como botellas en círculo), todo bajo un potente <strong>campo magnético axial</strong> de imanes permanentes. Los electrones emitidos, en vez de ir derechos al ánodo, son curvados por el campo magnético y pasan rozando las bocas de las cavidades.</p><p>Al pasar, cada electrón cede o gana energía según la fase del campo de radiofrecuencia de las cavidades: los que van «a favor» se frenan y entregan su energía a la oscilación; los que van en contra se aceleran y son retirados pronto. El resultado es una selección natural: el haz giratorio <strong>alimenta</strong> las cavidades, que resuenan a su frecuencia geométrica — típicamente 2.45 GHz en el magnetrón de horno — y la energía sale por una antena o guía de ondas. Eficiencias del 50–70 % con potencias de cientos de watts a megawatts pulsados.</p><p>Su historia es doble y famosa: el magnetrón de cavidades de Randall y Boot (Birmingham, 1940) le dio al radar aliado sus «ojos» de 10 cm y viajó a EE. UU. en la Misión Tizard como «el cargamento más valioso que llegó a nuestras costas». En 1945, Percy Spencer notó que una barra de chocolate se derretía en su bolsillo junto a un magnetrón… y nació el horno de microondas: el mismo tubo, en tu cocina.</p><ul><li><strong>Ingredientes:</strong> cátodo central + ánodo con cavidades + campo magnético axial.</li><li><strong>Mecanismo:</strong> interacción haz giratorio–cavidades; los electrones útiles entregan energía neta a la RF.</li><li><strong>Salidas:</strong> radar (pulsos de MW) y hornos (∼1 kW continuo a 2.45 GHz).</li></ul>',
+formula:'<p class="small"><strong>Frecuencia del magnetrón:</strong> la fijan las dimensiones de sus cavidades resonantes — geometría pura, como el tono de una botella al soplarla.</p>',
+fact:'El primer horno comercial, el Radarange de Raytheon (1947), medía 1.8 m, pesaba 340 kg, costaba unos 5,000 dólares y se refrigeraba por agua. El magnetrón de su interior era tecnología militar desclasificada sobre la marcha.',
+real:'Cada vez que calientas comida en el microondas, un magnetrón de ~1,000 W convierte la electricidad de tu casa en ondas de 2.45 GHz — la misma frecuencia que WiFi y Bluetooth, elegida porque el agua la absorbe bien y porque la banda es libre.',
+lab:{mode:'magnetron',title:'Laboratorio · Ajusta el campo, enciende la oscilación',intro:'El campo magnético debe curvar los electrones hasta la trayectoria crítica: muy débil y caen al ánodo sin interactuar; en su punto, el haz roza las cavidades y la oscilación despega.',c1:{label:'Campo magnético',min:0,max:100,val:35,unit:'%'},c2:{label:'Voltaje de ánodo',min:0,max:5000,val:2600,unit:' V',step:100},read:function(a,b){var crit=55+((b-2600)/2600)*10;var ok=Math.abs(a-crit)<10&&b>1200;var p=ok?Math.round(700*(b/4000)+250):0;return ok?'🌀 <b>¡Oscilación!</b> Potencia de RF ≈ <b>'+p+' W a 2.45 GHz</b>: el haz gira en sincronía con las cavidades y les entrega energía. Así calienta tu horno.':'Sin oscilación útil: '+(b<=1200?'el voltaje es demasiado bajo para sostener la interacción.':'el campo está '+(a<crit?'por debajo':'por encima')+' del valor crítico (≈ '+Math.round(crit)+'%) para este voltaje: los electrones no rozan las cavidades en fase.')+'<br>El magnetrón es un equilibrio: campo, voltaje y geometría deben coincidir.';}},
+phet:{u:PHET_CHARGE,x:'En «Cargas y campos» de PhET no hay campo magnético, pero sí la idea madre: los campos curvan trayectorias. En el magnetrón, un campo magnético constante convierte trayectorias rectas en órbitas útiles.'},
+quiz:[
+{q:'El magnetrón se distingue porque…',o:['Amplifica con rejilla','Genera microondas de potencia a partir de c-c, sin señal de entrada','Rectifica la red','Mide la luz'],a:1,e:'Es un oscilador de potencia: cátodo, cavidades e imán bastan para producir RF.'},
+{q:'El campo magnético en el magnetrón sirve para…',o:['Calentar el cátodo','Curvar los electrones en trayectorias giratorias que interactúan con las cavidades','Sellar el vacío','Enfriar el ánodo'],a:1,e:'Sin campo, los electrones irían derechos al ánodo; curvados, rozan las cavidades y les ceden energía.'},
+{q:'La frecuencia del magnetrón la determina…',o:['El voltaje de red','La geometría de sus cavidades resonantes','El filamento','La antena del radar'],a:1,e:'Las cavidades son resonadores: su tamaño fija la frecuencia, como en una botella soplada.'},
+{q:'Aplicaciones históricas del magnetrón:',o:['Televisión en color','Radar de microondas y horno doméstico','Fotografía','Telefonía conmutada'],a:1,e:'Del radar de 1940 al Radarange de 1947 y a tu cocina: el mismo principio.'}]},
+{t:'Klistrones',color:'#65a30d',fig:'klystron',cap:'Modulación de velocidad: una cavidad «empaca» el haz en racimos y otra cavidad cosecha su energía amplificada.',d:'El amplificador de microondas de alta potencia: cavidad agrupadora, tubo de deriva y cavidad colectora; UHF-TV, aceleradores y enlaces espaciales.',kick:'Tema 15 del índice · Racimos de electrones',
+body:'<p>El <strong>klistrón</strong> (hermanos Varian, Stanford, 1937) resuelve el problema de UHF cambiando de estrategia: en vez de frenar el haz con una rejilla, lo <strong>modula en velocidad</strong>. El haz continuo pasa por una primera cavidad resonante (la <strong>agrupadora</strong>) alimentada con la señal débil: su campo acelera unos electrones y frena otros, apenas un poco. Después viene el <strong>tubo de deriva</strong>, un pasillo libre donde los rápidos alcanzan a los lentos: el haz uniforme se convierte en <strong>racimos</strong> periódicos — modulación de densidad nacida de la de velocidad.</p><p>Al final del pasillo, los racimos cruzan una segunda cavidad (la <strong>colectora</strong>) justo en la fase en que su campo los frena: entregan su energía cinética a la cavidad, y esa energía — mucho mayor que la de la señal de entrada — sale como señal amplificada. Añadir cavidades intermedias sube la ganancia (30–60 dB típicos) con potencias de kilovatios a megavatios en pulsos.</p><p>El klistrón es el amplificador de potencia serio de las microondas: transmisores de TV UHF, radares, enlaces de espacio profundo y los <strong>aceleradores de partículas</strong> (los klistrones de SLAC alimentan un acelerador de 3 km). Su primo reflex — una sola cavidad y un electrodo reflector que devuelve el haz — sirvió como oscilador local en radares y equipos de medición. La idea que queda: en microondas, el tiempo de vuelo dejó de ser el enemigo y se volvió el mecanismo.</p><ul><li><strong>Modulación de velocidad → de densidad:</strong> la deriva convierte velocidades distintas en racimos.</li><li><strong>Dos cavidades (o más):</strong> agrupadora a la entrada, colectora a la salida.</li><li><strong>Perfil:</strong> ganancia alta y potencia enorme, pero banda estrecha (cavidades resonantes).</li></ul>',
+formula:'<p class="small"><strong>La deriva es el amplificador:</strong> sin deriva no hay racimos; sin racimos, la cavidad colectora no recibe energía concentrada en fase.</p>',
+fact:'Los hermanos Russell y Sigurd Varian desarrollaron el klistrón en Stanford con apoyo de la Sperry; Russell, que era piloto, buscaba ayudar a la navegación aérea. La empresa que fundaron, Varian Associates, llegó a ser gigante de la instrumentación científica.',
+real:'Las comunicaciones con las sondas Voyager — a más de 24,000 millones de km — se apoyan en transmisores y amplificadores de microondas de esta familia tecnológica: cuando la señal llega con la potencia de un reloj de pulsera dividido por un billón, cada dB de ganancia limpia cuenta.',
+lab:{mode:'klystron',title:'Laboratorio · La deriva hace los racimos',intro:'La señal de entrada modula velocidades ±. Recorre la longitud de deriva: al principio el haz sigue uniforme; en la distancia óptima los racimos están perfectamente formados y la cavidad colectora extrae la máxima energía.',c1:{label:'Longitud de deriva',min:0,max:100,val:30,unit:'%'},c2:{label:'Amplitud de la señal de entrada',min:0,max:100,val:60,unit:'%'},read:function(a,b){var bunch=Math.sin(Math.min(a,100)/100*Math.PI*0.5)*(b/100);var p=Math.round(bunch*bunch*900);var estado=a<25?'racimos apenas insinuados: la colectora recibe poco':a<75?'racimos formándose: la ganancia crece con la deriva':'racimos plenos: si te pasas, los racimos se deshacen por repulsión mutua (carga espacial)';return 'Energía entregada a la cavidad colectora ≈ <b>'+p+' W</b> · Estado: '+estado+'.<br>La ganancia nace del vuelo, no de una rejilla: el klistrón convirtió el tiempo de tránsito en su principio de trabajo.';}},
+phet:{u:PHET_WAVE,x:'En «Ondas: introducción» de PhET genera pulsos y observa cómo se propagan: los racimos del klistrón son paquetes periódicos que viajan por el tubo de deriva como pulsos en una cuerda.'},
+quiz:[
+{q:'El klistrón modula primero el haz en…',o:['Densidad','Velocidad, en la cavidad agrupadora','Temperatura','Color'],a:1,e:'La señal acelera y frena electrones apenas; la densidad (racimos) aparece después, en la deriva.'},
+{q:'El tubo de deriva sirve para…',o:['Enfriar el haz','Que los electrones rápidos alcancen a los lentos y formen racimos','Vaciar el tubo','Rectificar la señal'],a:1,e:'Sin deriva no hay agrupamiento: es el corazón silencioso del klistrón.'},
+{q:'La cavidad colectora obtiene energía porque los racimos la cruzan…',o:['Apagados','En la fase en que su campo los frena, cediéndole su energía cinética','A máxima velocidad sin interactuar','Ionizados'],a:1,e:'Racimo en fase de frenado = entrega neta de energía a la cavidad: eso es la amplificación.'},
+{q:'Frente al magnetrón, el klistrón es…',o:['Un oscilador sin entrada','Un amplificador: necesita señal de entrada y la entrega multiplicada','Un rectificador','Un fototubo'],a:1,e:'Magnetrón genera; klistrón amplifica. Ambos viven de la interacción haz–cavidad.'}]},
+{t:'Tubo de onda progresiva',color:'#0d9488',fig:'twt',cap:'Una hélice frena la onda hasta la velocidad del haz: onda y electrones viajan juntos, intercambiando energía durante todo el camino.',d:'El amplificador de banda ancha de las microondas: hélice, sincronismo onda–haz y las comunicaciones por satélite.',kick:'Tema 16 del índice · Surfeando la onda',
+body:'<p>El <strong>tubo de onda progresiva</strong> (TWT, por <em>traveling-wave tube</em>; Rudolf Kompfner, 1943) resuelve la limitación del klistrón — su banda estrecha — con una idea elegante: en vez de cavidades que resuenan a una sola frecuencia, una <strong>hélice</strong> de alambre por cuyo interior viaja el haz. La señal recorre la hélice dando vueltas, así que su avance axial es <strong>lento</strong> — casi igual a la velocidad de los electrones — aunque por el alambre viaje casi a la velocidad de la luz.</p><p>Si onda y haz avanzan <strong>sincronizados</strong>, interactúan durante todo el trayecto: los electrones tienden a agruparse en la fase en que la onda los frena, cediéndole energía de forma continua. La onda crece exponencialmente a lo largo del tubo y la ganancia (30–60 dB) se mantiene en una <strong>banda anchísima</strong> — octavas enteras — imposible para cavidades. Un atenuador central evita oscilaciones por reflexiones, y un colector final recoge el haz gastado.</p><p>El TWT se convirtió en el amplificador de los <strong>satélites de comunicaciones</strong>: ligero, fiable por décadas y de banda ancha, amplifica las señales que rebotan entre continentes. También sirve en radares y guerra electrónica. Con él se cierra la trilogía de microondas de esta parte: magnetrón que genera, klistrón que amplifica con cavidades, TWT que amplifica viajando con la onda.</p><ul><li><strong>Hélice:</strong> estructura de onda lenta; sincroniza la onda con el haz.</li><li><strong>Interacción continua:</strong> el haz cede energía a lo largo de todo el tubo, no en un punto.</li><li><strong>Banda ancha:</strong> su gran ventaja frente al klistrón; su reino, los satélites.</li></ul>',
+formula:'<p class="small"><strong>Sincronismo:</strong> v<sub>onda axial</sub> ≈ v<sub>haz</sub> — si la onda adelanta o se atrasa, el intercambio de energía se cancela.</p>',
+fact:'Kompfner, arquitecto austriaco refugiado en Inglaterra, inventó el TWT trabajando para el Almirantazgo británico; publicó su hallazgo tras la guerra y luego desarrolló en Bell Labs los repetidores de comunicaciones por satélite. La hélice nació, en parte, de dibujar espirales.',
+real:'Los satélites geoestacionarios que llevan TV e internet a zonas remotas montan TWTs que llevan 15+ años funcionando sin mantenimiento posible: su fiabilidad es legendaria — cuando un TWT espacial muere, suele ser porque el satélite entero se jubiló.',
+lab:{mode:'twt',title:'Laboratorio · Sincroniza la onda con el haz',intro:'La hélice ya fijó la velocidad axial de la onda. Ajusta el voltaje del haz (su velocidad) hasta igualarla: solo en sincronismo la onda crece a lo largo del tubo.',c1:{label:'Voltaje acelerador del haz',min:500,max:4000,val:1200,unit:' V',step:50},c2:{label:'Longitud de interacción',min:10,max:100,val:60,unit:'%'},read:function(a,b){var sync=Math.exp(-Math.pow(a-2200,2)/450000);var g=Math.round(sync*b*0.55);return 'Ganancia estimada: <b>'+g+' dB</b> · Sincronismo: <b>'+Math.round(sync*100)+'%</b>.<br>'+(sync>0.85?'🌊 Sincronismo casi perfecto (Vp ≈ 2,200 V): onda y haz viajan abrazados y la señal crece en todo el recorrido.':'La onda y el haz se deslizan entre sí: el intercambio se promedia y la ganancia se desploma. Busca el voltaje de sincronismo.')+' Más longitud = más ganancia, solo si hay sincronismo.';}},
+phet:{u:PHET_WAVE,x:'En «Ondas: introducción» de PhET compara la velocidad de una onda con el movimiento de un punto: el sincronismo del TWT es exactamente ese empate de velocidades sostenido en el tiempo.'},
+quiz:[
+{q:'La hélice del TWT sirve para…',o:['Calentar el cátodo','Hacer lenta la onda para que avance a la velocidad del haz','Rectificar la señal','Generar el campo magnético'],a:1,e:'La onda recorre el alambre rápido, pero su avance axial es lento: sincronismo con los electrones.'},
+{q:'La ventaja decisiva del TWT frente al klistrón es…',o:['Más potencia pico','Banda de frecuencias mucho más ancha','No necesita vacío','Menor voltaje'],a:1,e:'Sin cavidades resonantes, la interacción funciona en octavas completas de frecuencia.'},
+{q:'Si onda y haz pierden el sincronismo…',o:['La ganancia aumenta','El intercambio de energía se cancela y la ganancia cae','El tubo rectifica','Se ioniza el gas'],a:1,e:'El promedio del intercambio se anula cuando las fases se deslizan: sincronismo o nada.'},
+{q:'El reino histórico del TWT es…',o:['La radio de galena','Los satélites de comunicaciones','El alumbrado','La fotografía'],a:1,e:'Banda ancha, ganancia y fiabilidad por décadas: el amplificador espacial por excelencia.'}]},
+{t:'Zócalo de tubo',color:'#57534e',fig:'socket',cap:'El zócalo: interfaz mecánica y eléctrica del tubo — pines numerados, llave de orientación y la convención de contar desde abajo.',d:'La parte práctica empieza por los pies: tipos de base (octal, miniatura de 7 y 9 pines, loctal, acorn), numeración de pines y cómo leer un diagrama de base.',kick:'Tema 17 del índice · Donde el tubo toca el mundo',
+body:'<p>El <strong>zócalo</strong> (base, socket) es el conector donde el tubo se enchufa al chasis: sostiene la ampolla, hace contacto con cada electrodo y permite cambiar el tubo en segundos cuando muere — que era a menudo. Cada familia tiene su base: la <strong>octal</strong> de 8 pines con espiga central con llave, las <strong>miniatura</strong> de 7 y 9 pines de los tubos pequeños de posguerra, la <strong>loctal</strong> con anillo de bloqueo, las laterales del tubo bellota… La espiga o la separación desigual de pines impiden insertarlo al revés.</p><p>La convención universal de lectura: los pines se numeran <strong>mirando el zócalo desde abajo</strong> (el lado del cableado), en el sentido de las agujas del reloj, empezando tras la llave. Los manuales de tubos dibujan siempre la base vista desde abajo: confundir el punto de vista es el error clásico del principiante — equivale a espejar todas las conexiones. En el diagrama de base de cada tubo, cada pin se etiqueta con su electrodo: f (filamento), k (cátodo), g1, g2, g3 (rejillas), a/p (placa), y a veces conexiones internas o «sin conexión».</p><p>Detalles que salvan equipos: algunos tubos llevan la conexión de placa o de rejilla en un <strong>casquillo superior</strong> (cap) cuando el voltaje es alto o la frecuencia exige separarla de la base; los contactos del zócalo se oxidan y son la causa número uno de fallas intermitentes en equipos restaurados; y un tubo «muerto» a veces solo tiene un pin sucio. La electrónica práctica empieza por los contactos.</p><ul><li><strong>Numeración:</strong> desde abajo, en sentido horario, tras la llave — siempre.</li><li><strong>Familias:</strong> octal (8), miniatura (7 y 9), loctal, bellota, con casquillo superior para alta tensión/RF.</li><li><strong>Mantenimiento:</strong> contactos limpios y firmes; la mitad de las «fallas de tubo» son fallas de zócalo.</li></ul>',
+formula:'<p class="small"><strong>Regla de oro del taller:</strong> antes de condenar un tubo, limpia sus pines y revisa su zócalo. El manual se lee desde abajo; el tubo se juzga con los contactos limpios.</p>',
+fact:'La base octal (1935, RCA) unificó la industria: antes cada fabricante tenía bases propias de 4 a 7 pines incompatibles. Su espiga central con llave es el ancestro conceptual de la muesca de orientación de los conectores actuales.',
+real:'Los restauradores de radios antiguas tienen una frase: «el 80 % de las fallas están en los contactos». Zócalos con resortes flojos producen crujidos y cortes que imitan tubos agonizantes; un palillo, limpiacontactos y paciencia resucitan más radios que los tubos nuevos.',
+lab:{mode:'socket',title:'Laboratorio · Lee la base de un 12AX7 (miniatura 9 pines)',intro:'Un doble triodo 12AX7 visto desde abajo: elige un pin y comprueba qué electrodo es. Aprender esta lectura es aprender el idioma de todos los manuales de tubos.',c1:{label:'Pin a consultar',min:1,max:9,val:1,unit:''},c2:{label:'Vista',min:0,max:1,val:0,unit:'',step:1},read:function(a,b){var pins={1:'Placa del triodo A',2:'Rejilla del triodo A',3:'Cátodo del triodo A',4:'Filamento (un extremo)',5:'Filamento (otro extremo)',6:'Placa del triodo B',7:'Rejilla del triodo B',8:'Cátodo del triodo B',9:'Derivación central del filamento'};return 'Pin <b>'+a+'</b> = <b>'+pins[a]+'</b> · Vista: <b>'+(b===0?'desde abajo (la del manual)':'desde arriba — ¡cuidado! así la numeración se espeja')+'</b>.<br>'+(b===1?'⚠️ Los manuales dibujan la base desde abajo: leerla desde arriba intercambia izquierda y derecha y arruina el cableado.':'Correcto: en sentido horario desde la separación entre pines 9 y 1, tal como lo dibuja el manual.');}},
+phet:{u:PHET_CIRCUIT,x:'En el Circuit Construction Kit de PhET cada componente tiene terminales definidos: el zócalo es esa misma idea en el mundo del tubo — cada pin, un nodo del circuito con nombre y función.'},
+quiz:[
+{q:'Los pines de un tubo se numeran mirando el zócalo…',o:['Desde arriba','Desde abajo, en sentido horario desde la llave','Desde el casquillo','Al azar según el fabricante'],a:1,e:'Convención universal: vista inferior, sentido horario. Todos los manuales la usan.'},
+{q:'La espiga con llave de la base octal sirve para…',o:['Decorar','Impedir insertar el tubo en posición incorrecta','Conducir la señal','Enfriar la base'],a:1,e:'Orientación forzada: el tubo solo entra en su posición correcta.'},
+{q:'Un casquillo superior (cap) en un tubo suele indicar…',o:['Un tubo decorativo','Conexión de placa o rejilla separada por alta tensión o por RF','Que el tubo es de gas','Que no lleva filamento'],a:1,e:'Se aleja ese electrodo de la base por aislamiento o por comportamiento en alta frecuencia.'},
+{q:'Ante una falla intermitente en un equipo de tubos, lo primero es sospechar…',o:['El transformador','Los contactos del zócalo y los pines','El diseño original','La red eléctrica'],a:1,e:'Oxidación y resortes flojos imitan tubos muertos: contactos primero, tubo después.'}]},
+{t:'Cómo se designan los tubos',color:'#0369a1',fig:'names',cap:'El código tiene lógica: en el sistema americano, el primer número es el voltaje de filamento y las letras finales hablan de la envoltura.',d:'Decodificar designaciones americanas (12AX7, 6L6, 5Y3) y europeas (ECC83, EL34): el mismo tubo, dos nombres; cómo leer un código sin manual.',kick:'Tema 18 del índice · El idioma de los códigos',
+body:'<p>Los tubos se nombran con códigos que, bien leídos, ya cuentan medio tubo. En el sistema <strong>americano (RETMA)</strong>, la designación se arma así: el <strong>primer número</strong> indica el voltaje de filamento aproximado (6 → 6.3 V; 12 → 12.6 V; 5 → 5 V); siguen <strong>una o dos letras</strong> que identifican la serie/tipo dentro de su época; luego un <strong>número</strong> que da el total de elementos útiles (electrodos conectados, contando el filamento como uno); y a veces una letra final: <strong>G</strong> = ampolla de vidrio grande, <strong>GT</strong> = vidrio tubular pequeño, <strong>M</strong> = envoltura de metal, sin letra en los miniatura.</p><p>Así, el <strong>12AX7</strong>: filamento de 12.6 V (que también puede conectarse a 6.3 usando su derivación central), serie AX, 7 elementos útiles: un doble triodo miniatura. El <strong>6L6</strong>: 6.3 V, tetrodo de haces de potencia. El <strong>5Y3</strong>: rectificador doble diodo de 5 V. El sistema <strong>europeo (Mullard-Philips)</strong> codifica distinto: la primera letra da el filamento (E = 6.3 V), la segunda y tercera la función (C = triodo, L = pentodo de potencia, F = pentodo de señal, Y = rectificador…), y el número, la base y la serie: <strong>ECC83</strong> = doble triodo de 6.3 V — ¡el mismo tubo que el 12AX7!; <strong>EL34</strong> = pentodo de potencia.</p><p>Dominar ambos sistemas es dominar los manuales, los esquemas y el mercado de repuestos: los equivalentes cruzados (12AX7 = ECC83 = 7025 en su versión de bajo ruido) son el pan diario de técnicos, audiófilos y restauradores. Y una advertencia clásica: códigos parecidos no garantizan equivalencia — la designación sugiere la familia; las especificaciones, que vienen en el capítulo siguiente, dan el veredicto.</p><ul><li><strong>Americano:</strong> [voltaje de filamento][letras de serie][nº de elementos][envoltura].</li><li><strong>Europeo:</strong> [filamento][función por letras][base/serie]: E=6.3 V, C=triodo, L=pentodo de potencia, F=pentodo de señal.</li><li><strong>Equivalencias:</strong> 12AX7 = ECC83; 6L6 ≈ EL34 no — ojo: familias distintas, verificar siempre especificaciones.</li></ul>',
+formula:'<p class="small"><strong>Ejercicio mental:</strong> 6SN7 → 6.3 V, serie SN, 7 elementos: doble triodo octal. ECC83 → 6.3 V, C+C (dos triodos), base miniatura serie 80: el mismo concepto en europeo.</p>',
+fact:'El 7025 era la versión industrial de bajo ruido y bajo microfonismo del 12AX7, seleccionada para equipos profesionales. Los audiófilos pagan fortunas por ciertos 12AX7 «de placa larga» de los años 50: la designación es la misma, pero la construcción interna — y el sonido — varían por fábrica y época.',
+real:'En los foros de restauración, la primera pregunta ante un esquema europeo es la equivalencia: «¿qué lleva el EL84 en americano?» (el 6BQ5). Las tablas cruzadas de equivalencias son, todavía hoy, de las páginas más consultadas por técnicos de audio.',
+lab:{mode:'names',title:'Laboratorio · Decodifica la designación (sistema americano)',intro:'Construye un código: elige voltaje de filamento y número de elementos útiles, y lee su significado. Luego compara con los famosos: 5Y3 (rectificador), 12AX7 (doble triodo).',c1:{label:'Primer número · voltaje de filamento',min:1,max:35,val:12,unit:' V'},c2:{label:'Último número · elementos útiles',min:2,max:9,val:7,unit:''},read:function(a,b){var guess=b<=3?'probablemente un diodo o rectificador':b<=5?'probablemente un triodo o tubo sencillo':b<=7?'probablemente un pentodo o un doble triodo':'probablemente un tubo múltiple o complejo';return 'Código tipo: <b>'+a+'??'+b+'</b> → filamento de ≈ <b>'+a+' V</b> (los valores reales se redondean: 6 = 6.3 V, 12 = 12.6 V), <b>'+b+' elementos útiles</b>: '+guess+'.<br>Referencia: <b>12AX7</b> = 12 V · doble triodo · 7 elementos. <b>ECC83</b> es su nombre europeo: mismo tubo, otro idioma.';}},
+phet:{u:PHET_CIRCUIT,x:'En el Circuit Construction Kit de PhET cada componente trae su símbolo y valor: la designación del tubo es su «etiqueta de componente» — sin leerla bien, no hay circuito que funcione.'},
+quiz:[
+{q:'En el sistema americano, el primer número de la designación indica…',o:['La potencia','El voltaje de filamento aproximado','El año de fabricación','El número de pines'],a:1,e:'12AX7 → filamento de 12.6 V; 6L6 → 6.3 V; 5Y3 → 5 V.'},
+{q:'El último número (antes de letras de envoltura) cuenta…',o:['Los pines totales','Los elementos útiles del tubo','La ganancia','Las horas de vida'],a:1,e:'Cuenta electrodos con conexión, incluido el filamento: el 12AX7 suma 7.'},
+{q:'ECC83 y 12AX7 son…',o:['Tubos distintos','El mismo doble triodo en designación europea y americana','Un diodo y un triodo','Rectificadores'],a:1,e:'E = 6.3 V (con derivación para 12.6), C+C = dos triodos: equivalencia clásica.'},
+{q:'En el código europeo, la letra L indica…',o:['Bajo consumo','Pentodo de potencia','Luz','Lento'],a:1,e:'EL34, EL84: E = filamento 6.3 V, L = pentodo de potencia.'}]},
+{t:'Especificaciones del tubo',color:'#15803d',fig:'specs',cap:'La hoja de datos manda: voltajes y corrientes típicas, máximos absolutos, curvas características y condiciones de prueba.',d:'Cerrar la parte leyendo como un ingeniero de 1955 (o un restaurador de hoy): ratings, punto de operación, curvas y cómo elegir un tubo para un trabajo.',kick:'Tema 19 del índice · La hoja de datos manda',
+body:'<p>Todo lo aprendido en esta parte se vuelve útil cuando sabes leer una <strong>hoja de especificaciones</strong> (<em>data sheet</em>). Sus secciones son siempre las mismas. Primero, la descripción y los datos de filamento. Luego las <strong>condiciones típicas de operación</strong>: voltajes de placa, pantalla y rejilla, corriente de placa, transconductancia y μ en el punto de trabajo recomendado. Después, los <strong>máximos absolutos</strong> (<em>ratings</em>): voltaje máximo de placa, disipación máxima de placa y de pantalla, corriente máxima de cátodo — líneas rojas que no se cruzan ni «un poquito», porque la vida del tubo se paga en horas.</p><p>El corazón gráfico son las <strong>curvas características</strong>: familias de Ip–Vp para distintos Vg (las que experimentaste en los laboratorios de triodo, tetrodo y pentodo), y las curvas de transferencia Ip–Vg. Sobre ellas se dibuja la <strong>recta de carga</strong> del circuito real y se elige el <strong>punto de operación Q</strong>: el compromiso entre ganancia, linealidad y margen antes de la saturación y el corte. Ese procedimiento — curvas + recta de carga + punto Q — fue el diseño electrónico diario durante medio siglo.</p><p>Cierra con esto la Parte 3 y, con ella, el retrato completo del tubo: qué es, cómo emite, cómo se controla, cómo se especializa (gas, luz, imagen, microondas) y cómo se usa profesionalmente (zócalo, designación, especificaciones). La Parte 4 cambiará el vacío por el cristal: los <strong>semiconductores</strong> heredarán cada una de estas funciones — rectificar, amplificar, conmutar — en sólido, frío y diminuto. Pero las palabras que usarás allí (ánodo, cátodo, compuerta, ganancia, punto Q) nacieron aquí, dentro de una ampolla de vidrio.</p><ul><li><strong>Ratings:</strong> máximos absolutos; la disipación de placa (Vp × Ip) es el límite que más se vigila.</li><li><strong>Punto Q:</strong> se elige sobre las curvas con la recta de carga; define ganancia y linealidad.</li><li><strong>gm y μ típicos:</strong> se dan en condiciones concretas: fuera de ellas, hay que ir a las curvas.</li></ul>',
+formula:'<p class="small"><strong>Disipación de placa:</strong> P = Vp × Ip ≤ P<sub>máx</sub> — la comprobación de seguridad número uno de cualquier diseño con tubos.</p>',
+fact:'Los manuales de tubos de RCA (el famoso «Radiotron Designer\'s Handbook» y los manuales RC) llegaron a tener miles de páginas y fueron la biblia de dos generaciones de ingenieros: antes de internet, la hoja de datos en papel era la única fuente — y se trataba con respeto.',
+real:'Quien restaura un amplificador clásico hoy sigue el mismo ritual de 1955: buscar la hoja del tubo, verificar el punto Q midiendo voltajes, y comprobar que la disipación de placa no supere el 70–80 % del máximo para alargar la vida de tubos ya irreemplazables.',
+lab:{mode:'specs',title:'Laboratorio · El punto Q sobre las curvas',intro:'Elige voltaje de placa y corriente deseada y verifica la regla de oro: la disipación no debe superar el máximo del tubo (ejemplo: 12 W). La polarización de rejilla decide en qué curva vives.',c1:{label:'Voltaje de placa en el punto Q',min:50,max:400,val:250,unit:' V'},c2:{label:'Corriente de placa en el punto Q',min:5,max:80,val:35,unit:' mA'},read:function(a,b){var p=(a*b/1000);var pct=Math.round(p/12*100);return 'Disipación de placa: <b>'+p.toFixed(1)+' W</b> = <b>'+pct+'%</b> del máximo (12 W).<br>'+(pct>100?'❌ <b>Sobre el límite:</b> la placa se pondrá al rojo cereza y el tubo morirá joven. Baja Vp o Ip (rejilla más negativa).':pct>80?'⚠️ Zona caliente: funciona, pero la vida del tubo se acorta; los restauradores apuntan al 70 %.':'✅ Punto Q prudente: margen sano para señal y para años de servicio.')+' Así se cerraba un diseño en la era del tubo — y así se verifica una restauración hoy.';}},
+phet:{u:PHET_SEMI,x:'En «Semiconductores» de PhET lee los valores de voltaje y corriente al operar el dispositivo: la disciplina de respetar máximos y puntos de operación es idéntica para tubos y semiconductores.'},
+quiz:[
+{q:'La disipación de placa se calcula como…',o:['Vp + Ip','Vp × Ip, y no debe superar el máximo del tubo','Vp / Ip','gm × μ'],a:1,e:'Potencia convertida en calor en la placa: el límite térmico que manda en el diseño.'},
+{q:'El punto de operación Q se elige…',o:['Al azar','Sobre las curvas características, con la recta de carga del circuito','Solo con el voltaje de filamento','En el zócalo'],a:1,e:'Curvas + recta de carga: ahí se negocian ganancia, linealidad y margen.'},
+{q:'Los valores «típicos» de gm y μ de la hoja…',o:['Valen para cualquier condición','Están dados para un punto de operación concreto; fuera de él hay que consultar las curvas','Son máximos absolutos','Dependen del zócalo'],a:1,e:'gm y μ cambian con el punto Q: la hoja los cita en condiciones definidas.'},
+{q:'Superar los máximos absolutos de forma continua provoca…',o:['Más ganancia','Vida útil muy reducida o destrucción del tubo','Mejor sonido','Nada, son orientativos'],a:1,e:'Los ratings son líneas rojas térmicas y eléctricas: cruzarlas se paga en horas de vida.'}]}
+];
+var MAXXP=CHAPTERS.length*70;
+var state={xp:0,done:{},cur:0,step:0,stepsDone:{},answers:{},graded:false};
+function figSVG(kind,color){
+  var c=color||'#d97706';
+  var parts={
+  tube:'<circle cx="90" cy="30" r="6" fill="'+c+'"/><rect x="55" y="60" width="70" height="10" rx="4" fill="#94a3b8"/><rect x="70" y="85" width="40" height="55" fill="none" stroke="'+c+'" stroke-width="3"/><line x1="40" y1="95" x2="140" y2="95" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/><rect x="45" y="150" width="90" height="12" rx="5" fill="#475569"/><text x="90" y="185" font-size="11" fill="#64748b" text-anchor="middle">placa · rejilla · cátodo</text>',
+  emission:'<rect x="40" y="120" width="100" height="12" rx="6" fill="#dc2626"/><circle cx="60" cy="95" r="5" fill="'+c+'"/><circle cx="85" cy="80" r="5" fill="'+c+'"/><circle cx="110" cy="98" r="5" fill="'+c+'"/><circle cx="75" cy="60" r="5" fill="'+c+'"/><circle cx="100" cy="48" r="5" fill="'+c+'"/><text x="90" y="160" font-size="11" fill="#64748b" text-anchor="middle">nube de electrones sobre el cátodo caliente</text>',
+  diode:'<path d="M20 110 L60 110 L60 70 L120 130 L120 110 L160 110" fill="none" stroke="'+c+'" stroke-width="4"/><text x="90" y="160" font-size="11" fill="#64748b" text-anchor="middle">símbolo del diodo: un solo sentido</text>',
+  control:'<rect x="35" y="60" width="12" height="80" fill="#94a3b8"/><rect x="75" y="45" width="8" height="110" fill="'+c+'"/><rect x="135" y="30" width="14" height="140" fill="#475569"/><text x="90" y="185" font-size="11" fill="#64748b" text-anchor="middle">cátodo · rejilla cercana · placa lejana</text>',
+  triode:'<circle cx="90" cy="95" r="55" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="50" y="55" width="80" height="8" fill="#475569"/><line x1="55" y1="85" x2="125" y2="85" stroke="'+c+'" stroke-width="3" stroke-dasharray="6 4"/><rect x="60" y="125" width="60" height="8" rx="4" fill="#dc2626"/><text x="90" y="175" font-size="11" fill="#64748b" text-anchor="middle">placa · rejilla · cátodo</text>',
+  tetrode:'<circle cx="90" cy="95" r="58" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="48" y="48" width="84" height="8" fill="#475569"/><line x1="52" y1="75" x2="128" y2="75" stroke="#0891b2" stroke-width="3"/><line x1="55" y1="100" x2="125" y2="100" stroke="'+c+'" stroke-width="3" stroke-dasharray="6 4"/><rect x="60" y="130" width="60" height="8" rx="4" fill="#dc2626"/><text x="90" y="178" font-size="11" fill="#64748b" text-anchor="middle">placa · pantalla · control · cátodo</text>',
+  pentode:'<circle cx="90" cy="95" r="60" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="46" y="44" width="88" height="8" fill="#475569"/><line x1="50" y1="66" x2="130" y2="66" stroke="#b45309" stroke-width="3"/><line x1="52" y1="88" x2="128" y2="88" stroke="#0891b2" stroke-width="3"/><line x1="55" y1="110" x2="125" y2="110" stroke="'+c+'" stroke-width="3" stroke-dasharray="6 4"/><rect x="60" y="134" width="60" height="8" rx="4" fill="#dc2626"/><text x="90" y="180" font-size="11" fill="#64748b" text-anchor="middle">placa · supresora · pantalla · control · cátodo</text>',
+  multi:'<circle cx="62" cy="95" r="42" fill="none" stroke="#94a3b8" stroke-width="2"/><circle cx="122" cy="95" r="42" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="40" y="88" width="44" height="7" fill="#475569"/><rect x="100" y="88" width="44" height="7" fill="#475569"/><rect x="45" y="150" width="90" height="10" rx="5" fill="'+c+'"/><text x="90" y="182" font-size="11" fill="#64748b" text-anchor="middle">dos unidades, un cátodo y un calentador</text>',
+  gas:'<circle cx="90" cy="90" r="55" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/><circle cx="70" cy="75" r="6" fill="'+c+'"/><circle cx="105" cy="95" r="6" fill="'+c+'"/><circle cx="85" cy="115" r="6" fill="'+c+'"/><circle cx="110" cy="60" r="6" fill="'+c+'"/><text x="90" y="172" font-size="11" fill="#64748b" text-anchor="middle">gas ionizado: la avalancha conduce</text>',
+  photo:'<line x1="25" y1="40" x2="70" y2="80" stroke="#eab308" stroke-width="4"/><line x1="40" y1="30" x2="80" y2="75" stroke="#eab308" stroke-width="4"/><rect x="75" y="70" width="14" height="60" fill="'+c+'"/><rect x="120" y="60" width="10" height="80" fill="#475569"/><circle cx="105" cy="85" r="4" fill="#0284c7"/><circle cx="112" cy="105" r="4" fill="#0284c7"/><text x="90" y="168" font-size="11" fill="#64748b" text-anchor="middle">luz → electrones → corriente</text>',
+  eye:'<path d="M90 140 L45 55 A55 55 0 0 1 135 55 Z" fill="#bbf7d0" stroke="#94a3b8" stroke-width="2"/><path d="M90 140 L78 60 A55 55 0 0 1 102 60 Z" fill="#475569"/><circle cx="90" cy="145" r="7" fill="'+c+'"/><text x="90" y="178" font-size="11" fill="#64748b" text-anchor="middle">el sector se cierra en la sintonía exacta</text>',
+  crt:'<path d="M25 70 L95 70 L130 45 L130 125 L95 100 L25 100 Z" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="128" y="45" width="8" height="80" fill="'+c+'" opacity="0.35"/><circle cx="132" cy="72" r="4" fill="'+c+'"/><line x1="35" y1="85" x2="128" y2="72" stroke="'+c+'" stroke-width="2"/><text x="90" y="160" font-size="11" fill="#64748b" text-anchor="middle">cañón · deflexión · pantalla</text>',
+  uhf:'<path d="M15 100 Q35 40 55 100 T95 100 T135 100 T170 100" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="55" cy="100" r="5" fill="#475569"/><text x="90" y="150" font-size="11" fill="#64748b" text-anchor="middle">el electrón tarda una fracción del ciclo en cruzar</text>',
+  magnetron:'<circle cx="90" cy="90" r="52" fill="none" stroke="#475569" stroke-width="10"/><circle cx="90" cy="90" r="14" fill="#dc2626"/><path d="M90 38 A52 52 0 0 1 142 90" fill="none" stroke="'+c+'" stroke-width="3"/><path d="M90 142 A52 52 0 0 1 38 90" fill="none" stroke="'+c+'" stroke-width="3"/><text x="90" y="168" font-size="11" fill="#64748b" text-anchor="middle">cavidades + campo magnético = microondas</text>',
+  klystron:'<rect x="15" y="75" width="30" height="30" fill="none" stroke="'+c+'" stroke-width="3"/><rect x="135" y="75" width="30" height="30" fill="none" stroke="'+c+'" stroke-width="3"/><line x1="45" y1="90" x2="135" y2="90" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 4"/><circle cx="80" cy="90" r="4" fill="#65a30d"/><circle cx="92" cy="90" r="4" fill="#65a30d"/><circle cx="104" cy="90" r="4" fill="#65a30d"/><text x="90" y="140" font-size="11" fill="#64748b" text-anchor="middle">agrupadora · deriva con racimos · colectora</text>',
+  twt:'<path d="M15 90 Q30 55 45 90 T75 90 T105 90 T135 90 T165 90" fill="none" stroke="'+c+'" stroke-width="3"/><line x1="15" y1="90" x2="165" y2="90" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/><text x="90" y="140" font-size="11" fill="#64748b" text-anchor="middle">hélice (onda lenta) + haz sincronizado</text>',
+  socket:'<circle cx="90" cy="90" r="52" fill="none" stroke="#94a3b8" stroke-width="2"/><circle cx="90" cy="52" r="6" fill="'+c+'"/><circle cx="117" cy="65" r="6" fill="'+c+'"/><circle cx="126" cy="95" r="6" fill="'+c+'"/><circle cx="112" cy="120" r="6" fill="'+c+'"/><circle cx="68" cy="120" r="6" fill="'+c+'"/><circle cx="54" cy="95" r="6" fill="'+c+'"/><circle cx="63" cy="65" r="6" fill="'+c+'"/><circle cx="90" cy="90" r="9" fill="#475569"/><text x="90" y="168" font-size="11" fill="#64748b" text-anchor="middle">base vista desde abajo, sentido horario</text>',
+  names:'<rect x="30" y="60" width="120" height="55" rx="10" fill="none" stroke="'+c+'" stroke-width="3"/><text x="90" y="95" font-size="22" font-family="Archivo,sans-serif" font-weight="900" fill="#101c2c" text-anchor="middle">12AX7</text><text x="90" y="145" font-size="11" fill="#64748b" text-anchor="middle">12 V · serie AX · 7 elementos</text>',
+  specs:'<path d="M25 130 L25 40 M25 130 L165 130" stroke="#94a3b8" stroke-width="2"/><path d="M25 110 Q80 105 160 100" fill="none" stroke="'+c+'" stroke-width="3"/><path d="M25 95 Q80 88 160 82" fill="none" stroke="#0891b2" stroke-width="3"/><path d="M25 122 L160 55" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/><circle cx="105" cy="86" r="5" fill="#dc2626"/><text x="112" y="78" font-size="11" fill="#dc2626">Q</text><text x="90" y="158" font-size="11" fill="#64748b" text-anchor="middle">curvas + recta de carga + punto Q</text>'};
+  return '<svg width="180" height="195" viewBox="0 0 180 195" role="img" aria-label="Ilustración del capítulo">'+(parts[kind]||parts.tube)+'</svg>';
+}
+function addXP(n){state.xp+=n;updStats();}
+function updStats(){
+  document.getElementById('xpTotal').textContent=state.xp;
+  document.getElementById('xpNext').textContent=state.xp+' / '+MAXXP;
+  document.getElementById('xpBar').style.width=Math.min(100,state.xp/MAXXP*100)+'%';
+  var d=Object.keys(state.done).length;
+  document.getElementById('doneCount').textContent=d;
+  document.getElementById('bookProgressNum').textContent=d+' / '+CHAPTERS.length+' capítulos';
+  document.getElementById('bookProgressBar').style.width=(d/CHAPTERS.length*100)+'%';
+  document.getElementById('badgeBox').classList.toggle('show',d===CHAPTERS.length);
+}
+function renderPath(){
+  var h='';
+  CHAPTERS.forEach(function(ch,i){
+    var done=state.done[i];
+    h+='<button class="chcard" onclick="openChapter('+i+')"><span class="num" style="background:'+ch.color+'">Tema '+(i+1)+'</span><h3>'+ch.t+'</h3><p>'+ch.d+'</p><div class="st '+(done?'done-tag':'todo-tag')+'">'+(done?'✅ Completado · 70 XP':'○ Sin completar · hasta 70 XP')+'</div></button>';
+  });
+  document.getElementById('path').innerHTML=h;
+}
+function goHome(){document.getElementById('view-lesson').classList.remove('active');document.getElementById('view-home').classList.add('active');renderPath();updStats();window.scrollTo(0,0);}
+var labState={a:0,b:0};
+function openChapter(i){
+  state.cur=i;state.step=0;state.stepsDone={};state.answers={};state.graded=false;
+  var ch=CHAPTERS[i];
+  document.getElementById('view-home').classList.remove('active');
+  document.getElementById('view-lesson').classList.add('active');
+  document.getElementById('lesKick').textContent=ch.kick;
+  document.getElementById('lesTitle').textContent=ch.t;
+  document.getElementById('lesDesc').textContent=ch.d;
+  document.getElementById('lesBody').innerHTML=ch.body;
+  document.getElementById('lesFig').innerHTML=figSVG(ch.fig,ch.color);
+  document.getElementById('lesCap').textContent=ch.cap;
+  document.getElementById('lesFormula').innerHTML=ch.formula||'';
+  document.getElementById('lesFact').innerHTML=ch.fact;
+  document.getElementById('lesReal').innerHTML=ch.real;
+  buildLab(ch);buildReview(ch);
+  document.getElementById('nextBtn').style.display=(i<CHAPTERS.length-1)?'':'none';
+  showStep(0);window.scrollTo(0,0);
+}
+function showStep(s){
+  state.step=s;
+  var names=['1 · Aprende','2 · Dato y ejemplo','3 · Experimenta','4 · Repaso'];
+  var h='';
+  names.forEach(function(n,j){h+='<span class="stepdot'+(j===s?' on':'')+(state.stepsDone[j]?' ok':'')+'">'+(state.stepsDone[j]?'✓ ':'')+n+'</span>';});
+  document.getElementById('stepsBar').innerHTML=h;
+  for(var j=0;j<4;j++){document.getElementById('panel-'+j).classList.toggle('on',j===s);}
+}
+function completeStep(s){
+  if(!state.stepsDone[s]){state.stepsDone[s]=true;addXP(10);}
+  if(s<3){showStep(s+1);}
+}
+function buildLab(ch){
+  var L=ch.lab;
+  document.getElementById('labTitle').textContent=L.title;
+  document.getElementById('labIntro').textContent=L.intro;
+  labState={a:L.c1.val,b:L.c2.val};
+  function ctrl(key,cfg){
+    return '<div class="ctrl"><label>'+cfg.label+' <output id="out-'+key+'">'+cfg.val+(cfg.unit||'')+'</output></label><input type="range" id="rng-'+key+'" min="'+cfg.min+'" max="'+cfg.max+'" step="'+(cfg.step||1)+'" value="'+cfg.val+'"></div>';
+  }
+  document.getElementById('labCtrls').innerHTML=ctrl('a',L.c1)+ctrl('b',L.c2);
+  ['a','b'].forEach(function(k){
+    document.getElementById('rng-'+k).addEventListener('input',function(){
+      var cfg=(k==='a')?L.c1:L.c2;var v=parseFloat(this.value);labState[k]=v;
+      document.getElementById('out-'+k).textContent=(cfg.step&&cfg.step<1?v.toFixed(1):Math.round(v))+(cfg.unit||'');
+      updLab();
+    });
+  });
+  document.getElementById('phetBox').innerHTML='<strong>Simulación relacionada · PhET (Universidad de Colorado Boulder)</strong><p class="small">'+ch.phet.x+'</p><a href="'+ch.phet.u+'" target="_blank" rel="noopener">Abrir simulación de PhET ↗</a>';
+  updLab();
+}
+function updLab(){
+  var ch=CHAPTERS[state.cur];var L=ch.lab;
+  document.getElementById('labRead').innerHTML=L.read(labState.a,labState.b);
+  drawLab(L.mode,labState.a,labState.b,ch.color);
+}
+function drawLab(mode,a,b,color){
+  var cv=document.getElementById('labCanvas');if(!cv)return;var ctx=cv.getContext('2d');
+  var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
+  for(var x=60;x<W-20;x+=40){ctx.beginPath();ctx.moveTo(x,15);ctx.lineTo(x,H-35);ctx.stroke();}
+  for(var y=15;y<H-35;y+=35){ctx.beginPath();ctx.moveTo(60,y);ctx.lineTo(W-20,y);ctx.stroke();}
+  ctx.strokeStyle='#5b6b7f';ctx.beginPath();ctx.moveTo(60,15);ctx.lineTo(60,H-35);ctx.lineTo(W-20,H-35);ctx.stroke();
+  ctx.fillStyle='#8fa5bd';ctx.font='12px Manrope,sans-serif';
+  function curve(fn,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw||3;ctx.beginPath();var started=false;for(var px=60;px<=W-20;px+=4){var t=(px-60)/(W-80);var v=fn(t);if(v===null){started=false;continue;}var py=(H-35)-v*(H-70);if(!started){ctx.moveTo(px,py);started=true;}else{ctx.lineTo(px,py);}}ctx.stroke();}
+  var mid=(H-35)-(0.5)*(H-70);
+  if(mode==='emission'){var W_=(b);curve(function(t){var T=600+t*2000;return Math.min(1,Math.pow(T/1000,2)*Math.exp(-(W_*11600)/T)*0.9);},'#ffd166');ctx.fillText('Temperatura →',W-120,H-12);ctx.fillText('Emisión J',66,28);var tA=(a-600)/2000;var vA=Math.min(1,Math.pow(a/1000,2)*Math.exp(-(W_*11600)/a)*0.9);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(60+tA*(W-80),(H-35)-vA*(H-70),6,0,7);ctx.fill();}
+  else if(mode==='diode'||mode==='control'){var sat=b;if(mode==='diode'){curve(function(t){var V=t*200;return Math.min(0.004*Math.pow(V,1.5),sat)/120;},color);}else{curve(function(t){var V=50+t*250;return Math.max(0,(0.02*V)*(1+b/4))/70;},color);}ctx.fillText(mode==='diode'?'Voltaje de placa →':'Voltaje de placa →',W-150,H-12);ctx.fillText('Ip (mA)',66,28);}
+  else if(mode==='triode'||mode==='tetrode'||mode==='pentode'){
+    [-2,-4,-6].forEach(function(off,idx){var vg=b+off+ (idx===0?0:0);});
+    [-4,-2,0].forEach(function(dv,idx){var vg=b+dv-2;curve(function(t){var Vp=t*350;var base;if(mode==='triode'){base=Math.max(0,(Vp/25)*(1+vg/6))/60;}else if(mode==='pentode'){var s=Math.max(0,34*(1+vg/6))/40;base=(Vp<50?s*(Vp/50):s);}else{var s2=Math.max(0,30*(1+vg/5))/40;if(Vp<40)base=s2*(Vp/40)*0.7;else if(Vp<150)base=s2*(0.7-0.35*((Vp-40)/110));else base=s2*(0.35+0.25*((Vp-150)/200));}return Math.max(0,base);},idx===1?color:'rgba(255,209,102,.55)',idx===1?3:2);});
+    ctx.fillText('Voltaje de placa →',W-150,H-12);ctx.fillText('Ip (mA) · familia por Vg',66,28);
+    if(mode==='tetrode'){ctx.fillStyle='#fca5a5';ctx.fillText('← codo dinatrón',120,mid-30);}
+  }
+  else if(mode==='gas'){ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(60,H-35);ctx.lineTo(60+((180+(-b)*8)/400)*(W-80),H-35);ctx.lineTo(60+((180+(-b)*8)/400)*(W-80),40);ctx.lineTo(W-20,40);ctx.stroke();ctx.fillStyle='#8fa5bd';ctx.fillText('Voltaje de placa → (umbral según rejilla)',W-290,H-12);ctx.fillText('Corriente: cero… ¡y de golpe, total!',66,28);}
+  else if(mode==='photo'){curve(function(t){return b>=3?(t*(b-2))/3:0;},'#ffd166');ctx.fillText('Intensidad de luz →',W-160,H-12);ctx.fillText('Corriente fotoeléctrica',66,28);if(b<3){ctx.fillStyle='#fca5a5';ctx.fillText('Bajo el umbral: sin emisión por intensa que sea la luz',180,mid);}}
+  else if(mode==='crt'){var cx=60+(a+100)/200*(W-80);var cy=(H-35)-(b+100)/200*(H-70);ctx.strokeStyle='rgba(255,255,255,.15)';ctx.strokeRect(60,15,W-80,H-50);ctx.fillStyle='#4ade80';ctx.beginPath();ctx.arc(cx,cy,8,0,7);ctx.fill();ctx.fillStyle='rgba(74,222,128,.25)';ctx.beginPath();ctx.arc(cx,cy,16,0,7);ctx.fill();ctx.fillStyle='#8fa5bd';ctx.fillText('Pantalla del CRT · X = '+a+' · Y = '+b,66,28);}
+  else if(mode==='eye'){var sig=Math.exp(-Math.pow(a-62,2)/180);var ap=(100-sig*88)/100;ctx.fillStyle='rgba(74,222,128,'+(0.25+0.65*(b/100))+')';ctx.beginPath();ctx.moveTo(W/2,H-40);ctx.arc(W/2,H-40,120,Math.PI*1.15,Math.PI*1.85);ctx.closePath();ctx.fill();ctx.fillStyle='#0a141f';ctx.beginPath();ctx.moveTo(W/2,H-40);var half=ap*0.35;ctx.arc(W/2,H-40,120,Math.PI*(1.5-half),Math.PI*(1.5+half));ctx.closePath();ctx.fill();ctx.fillStyle='#8fa5bd';ctx.fillText('Sector luminoso: '+(sig>0.92?'¡casi cerrado — sintonía perfecta!':'apertura '+(100-sig*88).toFixed(0)+'%'),66,28);}
+  else if(mode==='uhf'){curve(function(t){return 0.5+0.42*Math.sin(t*6.28);},'#5b6b7f',2);var frac=Math.min(1,(b*0.9)/(1000/a));ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();var ph=frac*6.28;for(var px=60;px<=W-20;px+=4){var t2=(px-60)/(W-80);var py=(H-35)-(0.5+0.42*Math.sin(t2*6.28+ph))*(H-70);if(px===60)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.fillStyle='#8fa5bd';ctx.fillText('Amarillo: fase del electrón al llegar (desfase por tránsito)',66,28);}
+  else if(mode==='klystron'){ctx.fillStyle='#a3e635';for(var i=0;i<26;i++){var x0=70+i*((W-110)/26);var bunch=Math.sin(i/26*Math.PI*0.5)*(b/100);var spread=14-bunch*11;for(var j=0;j<3;j++){ctx.beginPath();ctx.arc(x0+((j-1)*spread)*(1-i/40),mid+((j%2)?-8:8)*(1-bunch*0.6),3.4,0,7);ctx.fill();}}ctx.fillStyle='#8fa5bd';ctx.fillText('El haz se agrupa en racimos a lo largo de la deriva →',66,28);}
+  else if(mode==='twt'){curve(function(t){var sync=Math.exp(-Math.pow(a-2200,2)/450000);return 0.15+ (Math.exp(t*1.6)-1)*0.16*sync + 0.05*Math.sin(t*22);},'#ffd166');curve(function(t){return 0.5+0.3*Math.sin(t*9);},'rgba(56,189,248,.7)',2);ctx.fillStyle='#8fa5bd';ctx.fillText('Amarillo: onda que crece · Azul: haz',66,28);}
+  else if(mode==='magnetron'){var crit=55+((b-2600)/2600)*10;var ok=Math.abs(a-crit)<10&&b>1200;ctx.strokeStyle=ok?'#ffd166':'#5b6b7f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,(H-20)/2,70,0,7);ctx.stroke();ctx.strokeStyle='#e11d48';ctx.beginPath();ctx.arc(W/2,(H-20)/2,26,0,7);ctx.stroke();ctx.fillStyle='#8fa5bd';ctx.fillText(ok?'Campo en el valor crítico: ¡oscilación!':'Campo al '+a+'% · crítico ≈ '+Math.round(crit)+'%',66,28);}
+  else if(mode==='names'||mode==='socket'||mode==='specs'||mode==='multi'||mode==='tube'){
+    if(mode==='specs'){[-2,-4,-6].forEach(function(vg,idx){curve(function(t){var Vp=t*400;var s=Math.max(0,34*(1+vg/6))/45;return Vp<50?s*(Vp/50):s;},idx===1?color:'rgba(255,209,102,.5)',2);});ctx.strokeStyle='#dc2626';ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(60,(H-35)-0.08*(H-70));ctx.lineTo(60+(a/400)*(W-80),(H-35)-(Math.min(1,(a*b/1000)/12*0.85+0.08))*(H-70));ctx.lineTo(60+(a/400)*(W-80),H-35);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fca5a5';var px=60+(a/400)*(W-80);var py=(H-35)-((a*b/1000)/45)*(H-70);ctx.beginPath();ctx.arc(px,Math.max(22,py),6,0,7);ctx.fill();ctx.fillStyle='#8fa5bd';ctx.fillText('Punto Q y recta de carga (rojo)',66,28);}
+    else if(mode==='socket'){ctx.fillStyle='#ffd166';for(var i=0;i<9;i++){var ang=Math.PI*0.75+i*(Math.PI*1.5/8);var px2=W/2+Math.cos(ang)*80;var py2=(H-20)/2+Math.sin(ang)*70;ctx.beginPath();ctx.arc(px2,py2,i+1===a?13:9,0,7);ctx.fill();ctx.fillStyle='#0a141f';ctx.font='bold 12px Manrope';ctx.fillText(String(i+1),px2-4,py2+4);ctx.fillStyle='#ffd166';ctx.font='12px Manrope';}ctx.fillStyle='#8fa5bd';ctx.fillText('Pin seleccionado: '+a+' (vista desde abajo)',66,28);}
+    else{ctx.fillStyle='#8fa5bd';ctx.font='15px Manrope';ctx.fillText('Ajusta los controles y lee el resultado en el panel inferior.',90,(H)/2-10);ctx.fillText('El diagrama de este capítulo está en la sección «Aprende».',90,(H)/2+16);}
+  }
+}
+function buildReview(ch){
+  var h='';
+  ch.quiz.forEach(function(q,qi){
+    h+='<div class="qbox"><p>'+(qi+1)+'. '+q.q+'</p>';
+    q.o.forEach(function(o,oi){h+='<button class="opt" id="opt-'+qi+'-'+oi+'" onclick="pickOpt('+qi+','+oi+')">'+o+'</button>';});
+    h+='<div class="expl" id="expl-'+qi+'"></div></div>';
+  });
+  document.getElementById('quizBox').innerHTML=h;
+  document.getElementById('scoreBox').className='scorebox';
+  document.getElementById('scoreBox').innerHTML='';
+  document.getElementById('submitBtn').disabled=false;
+}
+function pickOpt(qi,oi){
+  if(state.graded)return;
+  state.answers[qi]=oi;
+  var ch=CHAPTERS[state.cur];
+  ch.quiz[qi].o.forEach(function(_,j){document.getElementById('opt-'+qi+'-'+j).classList.toggle('sel',j===oi);});
+}
+function submitReview(){
+  var ch=CHAPTERS[state.cur];var correct=0;
+  ch.quiz.forEach(function(q,qi){
+    var sel=state.answers[qi];
+    q.o.forEach(function(_,j){var el=document.getElementById('opt-'+qi+'-'+j);el.classList.remove('sel');if(j===q.a)el.classList.add('right');else if(j===sel)el.classList.add('wrong');});
+    var ex=document.getElementById('expl-'+qi);ex.textContent=(sel===q.a?'✅ Correcto. ':'❌ ')+' '+q.e;ex.classList.add('show');
+    if(sel===q.a)correct++;
+  });
+  if(!state.graded){
+    state.graded=true;
+    addXP(correct*10);
+    if(correct===4&&!state.done[state.cur]){state.done[state.cur]=true;}
+    else if(correct===4){/* already */}
+    if(correct===4){state.done[state.cur]=true;}
+  }
+  var sb=document.getElementById('scoreBox');sb.classList.add('show');
+  sb.innerHTML='<strong>Resultado: '+correct+' / 4 correctas · +'+(correct*10)+' XP</strong><br><span class="small">'+(correct===4?'Capítulo completado. Quedan '+(CHAPTERS.length-Object.keys(state.done).length)+' capítulos para la insignia «Maestro de Tubos».':'Para completar el capítulo necesitas las 4 correctas: revisa las explicaciones, vuelve a los pasos anteriores y reintenta en una nueva visita al capítulo.')+'</span>';
+  document.getElementById('submitBtn').disabled=true;
+  updStats();
+}
+function goNextChapter(){if(state.cur<CHAPTERS.length-1)openChapter(state.cur+1);}
+renderPath();updStats();
+</script>
+</body>
+</html>
