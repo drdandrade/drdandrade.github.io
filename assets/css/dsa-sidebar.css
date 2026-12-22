@@ -56,10 +56,22 @@ html[data-theme="dark"] .dsa-graph-section {
   }
 }
 
-/* ---------- Desplazamiento del contenido en pantallas amplias ---------- */
+/* ---------- Desplazamiento del contenido en pantallas amplias ----------
+   Solo cuando la barra lateral está activa (html.dsa-sb-on, lo pone el JS)
+   y no está colapsada (html.dsa-sb-collapsed). */
 @media (min-width: 992px) {
-  body {
+  html.dsa-sb-on:not(.dsa-sb-collapsed) body {
     padding-left: var(--dsa-sb-w);
+  }
+
+  /* Barra colapsada en escritorio: se oculta y queda el botón flotante
+     para volver a desplegarla. */
+  html.dsa-sb-collapsed .dsa-sb {
+    transform: translateX(-105%);
+  }
+
+  html.dsa-sb-collapsed .dsa-sb-toggle {
+    display: flex;
   }
 }
 
@@ -124,8 +136,10 @@ html.dsa-sb-fulltop .dsa-sb {
   text-decoration: none;
 }
 
+/* Botón de cierre/colapso: visible siempre (en escritorio colapsa la
+   barra; en móvil la cierra como panel). */
 .dsa-sb-close {
-  display: none;
+  display: block;
   background: none;
   border: 0;
   color: var(--dsa-sb-text);
@@ -133,12 +147,6 @@ html.dsa-sb-fulltop .dsa-sb {
   line-height: 1;
   cursor: pointer;
   padding: 2px 6px;
-}
-
-@media (max-width: 991.98px) {
-  .dsa-sb-close {
-    display: block;
-  }
 }
 
 .dsa-sb-nav {
@@ -253,6 +261,25 @@ html.dsa-sb-fulltop .dsa-sb {
 }
 
 .dsa-sb-map:hover {
+  color: var(--dsa-sb-active);
+  text-decoration: underline;
+}
+
+/* Texto legal del antiguo pie de página, incorporado a la barra lateral
+   en las páginas que ya no tienen pie (grupo de apps y recursos). */
+.dsa-sb-legal {
+  flex: 1 1 100%;
+  color: var(--dsa-sb-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.dsa-sb-legal a {
+  color: var(--dsa-sb-text);
+  text-decoration: none;
+}
+
+.dsa-sb-legal a:hover {
   color: var(--dsa-sb-active);
   text-decoration: underline;
 }

@@ -1,21 +1,22 @@
 # frozen_string_literal: true
 
-# dsa_sidebar.rb — Inyecta el menú lateral izquierdo (CSS + JS) en todas las
-# páginas generadas por Jekyll y, solo en la portada, la sección del grafo
-# del sitio estilo Obsidian. Las páginas HTML estáticas autocontenidas
-# (guias-eubl/, omicademy/, recomendaciones/, inmuno-interactiva/, …)
-# enlazan los mismos archivos directamente en su <head>.
+# dsa_sidebar.rb — Ajuste de navegación (21 dic 2026): la barra lateral
+# izquierda SOLO vive en las páginas nuevas de apps y recursos (páginas
+# HTML estáticas autocontenidas: inmuno-interactiva/, guias-eubl/,
+# electricidad-y-electronica/, mapa-del-sitio/ y subpáginas de
+# recomendaciones/), que enlazan assets/css/dsa-sidebar.css y
+# assets/js/dsa-sidebar.js directamente en su <head>.
 #
-# Archivos: assets/css/dsa-sidebar.css · assets/js/dsa-sidebar.js ·
-#           assets/js/dsa-graph.js
+# Las páginas generadas por Jekyll (about, blog, projects, news, CV,
+# Omicademy, recomendaciones, …) ya NO reciben la barra lateral: conservan
+# únicamente su barra superior original de la plantilla.
+#
+# Este plugin solo mantiene, en la portada, la sección del grafo del sitio
+# estilo Obsidian (sus estilos viven en dsa-sidebar.css, clases dsa-graph-*).
 
 module DsaSidebar
-  HEAD_TAGS = <<~HTML.freeze
-    <link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
-    <script defer src="/assets/js/dsa-sidebar.js"></script>
-  HTML
-
   GRAPH_TAGS = <<~HTML.freeze
+    <link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
     <script defer src="/assets/js/dsa-graph.js"></script>
   HTML
 
@@ -31,15 +32,17 @@ module DsaSidebar
   def self.inject(page)
     output = page.output
     return unless output.is_a?(String) && page.output_ext == ".html"
-    return if output.include?("dsa-sidebar.css")
     return if output.include?('http-equiv="refresh"')
     return unless output.include?("</head>")
 
-    tags = HEAD_TAGS.dup
-    tags << GRAPH_TAGS if page.url == "/"
-    output = output.sub("</head>", "#{tags}</head>")
+    # Sin barra lateral en páginas de plantilla: solo la portada recibe el
+    # grafo (CSS de la familia dsa- + JS del grafo, sin dsa-sidebar.js).
+    return unless page.url == "/"
+    return if output.include?("dsa-graph.js")
 
-    if page.url == "/" && output.include?("<footer")
+    output = output.sub("</head>", "#{GRAPH_TAGS}</head>")
+
+    if output.include?("<footer")
       output = output.sub("<footer", "#{GRAPH_SECTION}<footer")
     end
 

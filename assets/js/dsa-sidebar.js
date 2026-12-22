@@ -100,6 +100,17 @@
     if (document.querySelector(".dsa-sb")) return;
     var path = norm(window.location.pathname);
 
+    // Marca el documento como «con barra lateral»: la CSS solo desplaza el
+    // contenido en escritorio cuando esta clase está presente.
+    document.documentElement.classList.add("dsa-sb-on");
+
+    // Restaura la preferencia de colapso en escritorio.
+    var collapsed = false;
+    try {
+      collapsed = window.localStorage.getItem("dsa-sb-collapsed") === "1";
+    } catch (e) {}
+    if (collapsed) document.documentElement.classList.add("dsa-sb-collapsed");
+
     // Si la página no tiene barra superior, la lateral llega hasta arriba.
     if (!document.querySelector(".sitenav") && !document.querySelector("header .navbar")) {
       document.documentElement.classList.add("dsa-sb-fulltop");
@@ -107,8 +118,8 @@
 
     var toggle = el("button", "dsa-sb-toggle");
     toggle.type = "button";
-    toggle.setAttribute("aria-label", "Abrir menú de navegación");
-    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Mostrar u ocultar el menú lateral");
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
     toggle.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
@@ -178,8 +189,24 @@
     map.href = "/mapa-del-sitio/";
     foot.appendChild(themeBtn);
     foot.appendChild(map);
+    // Texto legal del antiguo pie de página (copyright y créditos de
+    // hospedaje), incorporado a la barra lateral.
+    var legal = el("div", "dsa-sb-legal");
+    legal.innerHTML =
+      '© Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.';
+    foot.appendChild(legal);
     aside.appendChild(foot);
 
+    function isDesktop() {
+      return window.innerWidth >= 992;
+    }
+    function setCollapsed(v) {
+      document.documentElement.classList.toggle("dsa-sb-collapsed", v);
+      try {
+        window.localStorage.setItem("dsa-sb-collapsed", v ? "1" : "0");
+      } catch (e) {}
+      toggle.setAttribute("aria-expanded", v ? "false" : "true");
+    }
     function openSb() {
       aside.classList.add("dsa-sb-open");
       overlay.classList.add("dsa-sb-show");
@@ -191,13 +218,23 @@
       toggle.setAttribute("aria-expanded", "false");
     }
     toggle.addEventListener("click", function () {
-      if (aside.classList.contains("dsa-sb-open")) closeSb();
-      else openSb();
+      if (isDesktop()) {
+        setCollapsed(!document.documentElement.classList.contains("dsa-sb-collapsed"));
+      } else if (aside.classList.contains("dsa-sb-open")) {
+        closeSb();
+      } else {
+        openSb();
+      }
     });
-    close.addEventListener("click", closeSb);
+    close.addEventListener("click", function () {
+      if (isDesktop()) setCollapsed(true);
+      else closeSb();
+    });
     overlay.addEventListener("click", closeSb);
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeSb();
+      if (e.key !== "Escape") return;
+      if (isDesktop()) setCollapsed(true);
+      else closeSb();
     });
 
     document.body.appendChild(toggle);
