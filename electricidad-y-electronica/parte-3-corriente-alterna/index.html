@@ -138,7 +138,6 @@ a.phet{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px
 </style>
 <style>
 /* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
-body{padding-top:57px}
 .sitenav{
   --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
   --sn-divider:rgba(0,0,0,.1); --sn-menu-bg:#ffffff;
@@ -245,69 +244,6 @@ body{padding-bottom:72px}
 <script defer src="/assets/js/dsa-sidebar.js"></script>
 </head>
 <body>
-<header class="sitenav-header">
-<nav class="sitenav" id="sitenav" role="navigation" aria-label="Navegación principal del sitio">
-  <div class="sitenav-inner">
-    <a class="sitenav-brand" href="/"><span class="sitenav-b">Daniel</span> Sanchez Andrade</a>
-    <button class="sitenav-toggler sitenav-collapsed" type="button" id="sitenavToggler" aria-controls="sitenavMenu" aria-expanded="false" aria-label="Mostrar u ocultar navegación">
-      <span class="sitenav-sr">Toggle navigation</span>
-      <span class="sitenav-bar sitenav-tb1"></span>
-      <span class="sitenav-bar sitenav-tb2"></span>
-      <span class="sitenav-bar sitenav-tb3"></span>
-    </button>
-    <div class="sitenav-collapse" id="sitenavMenu">
-      <ul class="sitenav-list">
-        <li><a class="sitenav-link" href="/">about</a></li>
-        <li><a class="sitenav-link" href="/blog/">blog</a></li>
-        <li class="sitenav-dropdown">
-          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">my academy</button>
-          <div class="sitenav-menu">
-            <a class="sitenav-item" href="/omicademy/inicio/">Omicademy — inicio</a>
-            <a class="sitenav-item" href="/omicademy/connect/">Omicademy Connect — clases de inglés</a>
-            <a class="sitenav-item" href="/omicademy/research/">Omicademy Research</a>
-            <a class="sitenav-item" href="/omicademy/edu/">Omicademy Edu</a>
-            <a class="sitenav-item" href="/omicademy/omicademip/">OmicadeMIP</a>
-            <a class="sitenav-item" href="/omicademy/stem/">Omicademy STEM</a>
-            <a class="sitenav-item" href="/omicademy/sociolex/">Omicademy SocioLex</a>
-            <a class="sitenav-item" href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a>
-            <a class="sitenav-item" href="/omicademy/campus/">Campus Omicademy</a>
-          </div>
-        </li>
-        <li><a class="sitenav-link" href="/projects/">projects</a></li>
-        <li><a class="sitenav-link" href="/repositories/">repositories</a></li>
-        <li><a class="sitenav-link" href="/news/">news</a></li>
-        <li class="sitenav-dropdown">
-          <button class="sitenav-link sitenav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">académico</button>
-          <div class="sitenav-menu">
-            <a class="sitenav-item" href="/publications/">publications</a>
-            <a class="sitenav-item" href="/teaching/">teaching</a>
-            <a class="sitenav-item" href="/people/">people</a>
-            <a class="sitenav-item" href="/cv/">CV</a>
-            <a class="sitenav-item" href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a>
-            <a class="sitenav-item" href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a>
-          </div>
-        </li>
-        <li class="sitenav-dropdown">
-          <button class="sitenav-link sitenav-drop-toggle sitenav-current" type="button" aria-haspopup="true" aria-expanded="false">más</button>
-          <div class="sitenav-menu">
-            <a class="sitenav-item" href="/english/">english</a>
-            <a class="sitenav-item" href="/faqs/">faqs</a>
-            <a class="sitenav-item" href="/media/">media</a>
-            <a class="sitenav-item" href="/social/">social</a>
-            <a class="sitenav-item" href="/consultas/">consultas</a>
-            <a class="sitenav-item" href="/eventos/">eventos</a>
-            <a class="sitenav-item" href="/cursos/">cursos</a>
-            <a class="sitenav-item" href="/recomendaciones/">recomendaciones</a>
-            <a class="sitenav-item" href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a>
-            <a class="sitenav-item" href="/guias-eubl/">guías EUBL 2027</a>
-            <a class="sitenav-item sitenav-current" href="/electricidad-y-electronica/">electricidad y electrónica</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-</header>
 <aside class="sidenav" id="sidenav" aria-label="Menú lateral del sitio">
   <div class="sidenav-course">
     <h3>Electricidad y Electrónica</h3>
@@ -735,77 +671,6 @@ function sCCoUpd(){var b=window._capBands;var i1=+document.getElementById('sCC1'
 function rcSim(h){h.innerHTML='<div class="lab"><h3>📐 El RC completo: impedancia, fase y corte</h3><p>Con R y C fijos, barre la frecuencia: XC cae, Z se acerca a R y el adelanto de la corriente se desvanece. En fc, XC = R exactamente.</p><canvas class="sim" id="sRCC" width="700" height="200"></canvas><div class="controls"><label class="ctrl">Resistencia R: <span id="sRCRv">100 Ω</span><input type="range" id="sRCR" min="10" max="500" step="10" value="100" oninput="sRCUpd()"></label><label class="ctrl">Capacitancia C: <span id="sRCCv">10 µF</span><input type="range" id="sRCC2" min="1" max="100" value="10" oninput="sRCUpd()"></label><label class="ctrl">Frecuencia: <span id="sRCFv">159 Hz</span><input type="range" id="sRCF" min="5" max="2000" step="1" value="159" oninput="sRCUpd()"></label></div><div class="result" id="sRCR2"></div></div>';sRCUpd();}
 function sRCUpd(){var R=+document.getElementById('sRCR').value,C=+document.getElementById('sRCC2').value,f=+document.getElementById('sRCF').value;document.getElementById('sRCRv').textContent=R+' Ω';document.getElementById('sRCCv').textContent=C+' µF';document.getElementById('sRCFv').textContent=f+' Hz';var XC=1/(2*Math.PI*f*C*1e-6),Z=Math.sqrt(R*R+XC*XC),phi=Math.atan2(XC,R)*180/Math.PI,I=12/Z,fc=1/(2*Math.PI*R*C*1e-6),tau=R*C/1000;var cv=document.getElementById('sRCC');var ctx=cv.getContext('2d');ctx.clearRect(0,0,700,200);drawAxes(ctx,700,200);ctx.strokeStyle='#ffd166';ctx.lineWidth=4;sinePath(ctx,700,200,75,0,'seno',2);ctx.strokeStyle='#7dd3fc';ctx.lineWidth=3;sinePath(ctx,700,200,55,-phi*Math.PI/180,'seno',2);document.getElementById('sRCR2').innerHTML='XC = <b>'+XC.toFixed(0)+' Ω</b> · Z = √('+R+'² + '+XC.toFixed(0)+'²) = <b>'+Z.toFixed(0)+' Ω</b> · Con 12 V: I = <b>'+I.toFixed(3)+' A</b> adelantada <b>'+phi.toFixed(1)+'°</b>.<br>Este RC tiene fc = 1/(2πRC) = <b>'+fc.toFixed(0)+' Hz</b> y τ = R·C = <b>'+tau.toFixed(1)+' ms</b>. '+(Math.abs(f-fc)/fc<0.15?'🎯 Estás en la frecuencia de corte: XC ≈ R y φ ≈ 45°.':(f<fc?'Por debajo de fc domina XC: el capacitor manda y la corriente se adelanta mucho.':'Por encima de fc domina R: el circuito se comporta casi como resistivo.'));}
 renderPath();updStats();
-</script>
-<footer class="sitefoot sitefoot-fixed" role="contentinfo">
-  <div class="sitefoot-inner"><div class="sitefoot-social">
-    <a href="https://www.linkedin.com/in/daniel-sanchez-andrade/" target="_blank" rel="external nofollow noopener" aria-label="LinkedIn de Daniel Sanchez Andrade" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
-    <a href="mailto:danielsanchezandrade@ieee.org" aria-label="Correo de Daniel Sanchez Andrade" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
-    <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener" aria-label="GitHub de Daniel Sanchez Andrade" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-    <a href="https://www.instagram.com/d.sanchezandrade/" target="_blank" rel="external nofollow noopener" aria-label="Instagram médico de Daniel Sanchez Andrade" title="Instagram médico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".4" fill="currentColor" stroke="none"/></svg></a>
-  </div>
-  © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.</div>
-</footer>
-<script>
-(function(){
-  var nav = document.getElementById('sitenav');
-  if(!nav) return;
-  var toggler = document.getElementById('sitenavToggler');
-  var menu = document.getElementById('sitenavMenu');
-  var drops = Array.prototype.slice.call(nav.querySelectorAll('.sitenav-dropdown'));
-  function closeDrops(except){
-    drops.forEach(function(d){
-      if(d !== except){
-        d.classList.remove('sitenav-dd-open');
-        var t = d.querySelector('.sitenav-drop-toggle');
-        if(t) t.setAttribute('aria-expanded','false');
-      }
-    });
-  }
-  if(toggler && menu){
-    toggler.addEventListener('click', function(){
-      var open = menu.classList.toggle('sitenav-open');
-      toggler.classList.toggle('sitenav-collapsed', !open);
-      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if(!open) closeDrops(null);
-    });
-  }
-  drops.forEach(function(d){
-    var t = d.querySelector('.sitenav-drop-toggle');
-    if(!t) return;
-    t.addEventListener('click', function(e){
-      e.preventDefault();
-      var was = d.classList.contains('sitenav-dd-open');
-      closeDrops(d);
-      d.classList.toggle('sitenav-dd-open', !was);
-      t.setAttribute('aria-expanded', was ? 'false' : 'true');
-    });
-  });
-  document.addEventListener('click', function(e){
-    if(!nav.contains(e.target)) closeDrops(null);
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){
-      closeDrops(null);
-      if(menu && menu.classList.contains('sitenav-open')){
-        menu.classList.remove('sitenav-open');
-        if(toggler){ toggler.classList.add('sitenav-collapsed'); toggler.setAttribute('aria-expanded','false'); }
-      }
-    }
-  });
-})();
-
-
-
-(function(){
-  var btn = document.getElementById('sidenavToggle');
-  var bar = document.getElementById('sidenav');
-  if(!btn || !bar) return;
-  btn.addEventListener('click', function(){
-    var open = bar.classList.toggle('sidenav-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-})();
-
 </script>
 </body>
 </html>
