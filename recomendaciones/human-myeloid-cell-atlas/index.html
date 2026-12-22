@@ -70,6 +70,24 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-si
 .rev{font-size:.78rem;color:var(--muted);opacity:.75;text-align:right;margin-top:10px}
 .backlink{font-size:.9rem}
 @media (max-width:560px){ .tab{flex:1 1 44%;text-align:center} table{font-size:.86rem} }
+
+.chip{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem;margin:2px 2px 2px 0}
+.chip.red{background:var(--coral-soft)} .chip.green{background:var(--green-soft)} .chip.gold{background:var(--amber-soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.flow .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem;font-weight:600}
+.flow .arrow{color:var(--muted)}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}
+.axisx{margin-top:18px}
+.axisx label{font-weight:700;font-size:.95rem;display:block;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.optb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:2.6rem}
+.optb[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.result{margin-top:20px;border:1.5px solid var(--teal);background:var(--teal-soft);border-radius:14px;padding:16px}
+.result .rlabel{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.result h3{font-family:"Archivo",sans-serif;margin:6px 0}
+.answerbox{margin-top:14px;border:1.5px solid var(--teal);background:var(--teal-soft);border-radius:14px;padding:14px 16px}
+.answerbox .badge{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 9px;margin-bottom:8px}
+blockquote{margin:10px 0;padding-left:14px;border-left:3px solid var(--teal);font-style:italic}
 </style>
 <link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
 <script defer src="/assets/js/dsa-sidebar.js"></script>
@@ -95,47 +113,53 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-si
   <nav class="tabs" aria-label="Secciones">
     <div class="tabrow" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-panel="p1">1 · Las células</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p2">2 · M1/M2 y su límite</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p2">2 · M1 vs. M2</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="p3">3 · El atlas</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p4">4 · TREM2 · LAM · SAM</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p4">4 · TREM2: LAM vs. SAM</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="p5">5 · scLAVI y M.A.C.S.</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="p6">6 · Comprensión</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p6">6 · Los 4 ejes ✦ interactivo</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p7">7 · Pregunta final</button>
     </div>
   </nav>
 
   <section class="panel active" id="p1" role="tabpanel">
     <h2>¿De qué células estamos hablando?</h2>
-    <p>Las <strong>células mieloides</strong> son una familia grande del sistema inmune innato. Para esta sesión quédate con tres miembros:</p>
+    <p>Las <strong>células mieloides</strong> son una familia grande del sistema inmune innato. Tres protagonistas — y uno que se roba la escena:</p>
     <div class="cards">
-      <div class="card t"><h3>Monocitos</h3><p>Circulan en la sangre: son como patrullas.</p></div>
-      <div class="card v"><h3>Macrófagos</h3><p>Monocitos (o precursores embrionarios) ya instalados en un tejido. Comen microbios y células muertas, avisan del peligro y reparan.</p></div>
-      <div class="card a"><h3>Células dendríticas</h3><p>Presentadoras: muestran pedazos del invasor a los linfocitos T.</p></div>
+      <div class="card t"><h3>Monocitos</h3><p>Circulan en la sangre, como <strong>patrullas</strong>. Cuando un tejido pide refuerzos, salen del vaso, entran y se transforman.</p></div>
+      <div class="card v"><h3>Macrófagos</h3><p>Monocitos —o precursores embrionarios— <strong>ya instalados en un tejido</strong>. Comen microbios y células muertas, avisan del peligro y reparan.</p></div>
+      <div class="card a"><h3>Células dendríticas</h3><p>Las <strong>presentadoras</strong>: recogen pedazos del invasor y se los muestran a los linfocitos T para activar la respuesta adaptativa.</p></div>
     </div>
-    <div class="note">El protagonista es el <b>macrófago</b>, la célula más plástica del sistema inmune: presente en todos los tejidos, con funciones en homeostasis, infección, reparación e inflamación. <b>Plástica</b> = cambia su programa según dónde vive y qué está pasando.</div>
+    <div class="note">El protagonista es el <b>macrófago: la célula más plástica del sistema inmune</b>. Está en todos los tejidos y participa en homeostasis, infección, reparación e inflamación. <b>Plástica</b> = cambia su programa según dónde vive y qué está pasando. Esa plasticidad es justo lo que el modelo binario no podía capturar.</div>
   </section>
 
   <section class="panel" id="p2" role="tabpanel">
     <h2>El modelo viejo: M1 vs. M2</h2>
+    <p>Durante años se enseñó como si fueran dos interruptores. En el laboratorio funciona. <strong>En un paciente, no.</strong></p>
     <div class="cards">
-      <div class="card c"><h3>M1 «clásico»</h3><p>Proinflamatorio: mata microbios y células tumorales. En laboratorio se obtiene con LPS + interferón-γ.</p></div>
-      <div class="card g"><h3>M2 «alternativo»</h3><p>Antiinflamatorio: repara tejido. En laboratorio se obtiene con IL-4 / IL-13.</p></div>
+      <div class="card c"><h3>M1 «clásico» — Proinflamatorio</h3><p>Mata microbios y células tumorales.</p><ul><li>En laboratorio: <strong>LPS + interferón-γ</strong></li><li>Genes inflamatorios encendidos</li><li>Pensado para atacar</li></ul></div>
+      <div class="card g"><h3>M2 «alternativo» — Antiinflamatorio</h3><p>Repara tejido y apaga la inflamación.</p><ul><li>En laboratorio: <strong>IL-4 / IL-13</strong></li><li>Genes de reparación encendidos</li><li>Pensado para reconstruir</li></ul></div>
     </div>
-    <p style="margin-top:18px"><strong>El problema:</strong> la nomenclatura binaria ya no alcanza para la especialización funcional real <em>in vivo</em>. Un macrófago real —por ejemplo, en un hígado fibrótico humano— puede traer al mismo tiempo genes inflamatorios, de reparación, de manejo de grasa y programas impuestos por el tejido. No es M1 ni M2.</p>
-    <div class="note">El post lo dice sin rodeos: el modelo M1/M2 <b>ya cumplió su vida útil</b>, y el descubrimiento de fármacos sigue apoyándose en modelos celulares sobresimplificados.</div>
+    <p style="margin-top:18px"><strong>El problema:</strong> la nomenclatura binaria ya no alcanza para la especialización funcional real <em>in vivo</em>. Un macrófago real —por ejemplo, en un hígado fibrótico humano— puede traer al mismo tiempo genes inflamatorios, de reparación, de manejo de grasa y programas impuestos por el tejido. No es M1 ni M2: es otra cosa, con nombre propio en el atlas.</p>
+    <div class="card" style="margin-top:16px"><h3>Un macrófago real, todo mezclado</h3><p><span class="chip red">↑ inflamatorio</span> <span class="chip green">↑ reparación</span> <span class="chip gold">↑ manejo de lípidos</span> <span class="chip">↑ firma del tejido</span> <span class="chip">TREM2+</span></p><p style="margin-top:10px">El post lo dice sin rodeos: el modelo M1/M2 <strong>ya cumplió su vida útil</strong> y el descubrimiento de fármacos sigue apoyándose en modelos celulares sobresimplificados.</p></div>
   </section>
 
   <section class="panel" id="p3" role="tabpanel">
     <h2>El atlas, célula por célula</h2>
-    <p>El atlas integra <strong>33 estudios de célula única</strong> (<em>single-cell</em>): 498,642 células mieloides de 581 donantes, en <strong>7 tejidos</strong> —sinovio, riñón, hígado, pulmón, piel, intestino y corazón—, en salud y en ~22 enfermedades.</p>
-    <p><strong>Single-cell</strong> = medir qué genes están encendidos en cada célula individual, no el promedio del tejido molido; así se ven estados raros que el promedio esconde.</p>
-    <div class="note"><b>Riesgo técnico — el <em>batch effect</em>:</b> al juntar 33 estudios, cada laboratorio deja su firma técnica; si al integrar se borran las diferencias, también se pueden borrar los programas específicos de cada tejido. El atlas se diseñó para preservar las firmas de identidad, nicho, tiempo y contexto, con selección de genes ponderada por frecuencia («unión suave»).</div>
+    <p><strong>Single-cell</strong> significa medir qué genes están encendidos en <em>cada célula individual</em>, no el promedio del tejido molido. Así aparecen estados raros que el promedio esconde.</p>
+    <p>El atlas integra <strong>33 estudios de célula única</strong>: 498,642 células mieloides de 581 donantes, en <strong>7 tejidos</strong>, en salud y en ~22 enfermedades.</p>
+    <p><span class="chip">Sinovio</span> <span class="chip">Riñón</span> <span class="chip">Hígado</span> <span class="chip">Pulmón</span> <span class="chip">Piel</span> <span class="chip">Intestino</span> <span class="chip">Corazón</span> <span class="chip">Salud + ~22 enfermedades</span></p>
+    <div class="note"><b>⚠ El problema técnico — el <em>batch effect</em>:</b> al juntar 33 estudios, cada laboratorio deja su firma técnica; si al integrar se borran las diferencias, también se pueden borrar los programas específicos de cada tejido. El atlas se diseñó para preservar las firmas de identidad, nicho, tiempo y contexto, con selección de genes ponderada por frecuencia («unión suave»).</div>
     <h2 style="margin-top:28px">Hallazgos principales</h2>
     <div class="cards">
       <div class="card t"><h3>No hay 2 estados: hay 24</h3><p>24 estados mieloides únicos, definidos por consenso de varios métodos, con firmas cortas de 5 genes.</p></div>
       <div class="card v"><h3>13 estados residentes</h3><p>Los macrófagos residentes no son uno: son 13 estados = programa central de residencia + programa específico del tejido, y esos programas se alteran en enfermedad.</p></div>
       <div class="card a"><h3>El tejido manda</h3><p>El macrófago alveolar limpia surfactante a diario; la célula de Kupffer filtra la sangre que viene del intestino. Mismo apellido, trabajos distintos.</p></div>
       <div class="card c"><h3>TREM2+ no es una sola caja</h3><p>Dentro de los macrófagos TREM2+ se separaron dos estados que antes se confundían: LAM y SAM (pestaña 4).</p></div>
+      <div class="card t"><h3>Macrófago alveolar — pulmón</h3><p>Limpia el <strong>surfactante</strong> a diario para que el alvéolo pueda respirar.</p></div>
+      <div class="card v"><h3>Célula de Kupffer — hígado</h3><p>Filtra la <strong>sangre que viene del intestino</strong>, con todo lo que trae.</p></div>
     </div>
+    <p style="margin-top:12px">Misma familia, trabajos diarios completamente distintos. Por eso el nicho importa tanto como el nombre de la célula.</p>
   </section>
 
   <section class="panel" id="p4" role="tabpanel">
@@ -146,8 +170,9 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-si
       <thead><tr><th></th><th>LAM — Lipid-Associated Macrophages</th><th>SAM — Scar-Associated Macrophages</th></tr></thead>
       <tbody>
         <tr><th>Su programa</th><td>Manejar lípidos/grasa: captarla, procesarla, guardarla.</td><td>La cicatriz: remodelar la matriz extracelular (el andamiaje de colágeno y fibras del tejido) y hacer eferocitosis.</td></tr>
-        <tr><th>Su pregunta interna</th><td>¿Qué hago con toda esta grasa?</td><td>¿Cómo limpio los muertos y reorganizo este tejido dañado?</td></tr>
+        <tr><th>Su pregunta interna</th><td><em>¿Qué hago con toda esta grasa?</em></td><td><em>¿Cómo limpio los muertos y reorganizo este tejido dañado?</em></td></tr>
         <tr><th>Contextos</th><td>Tejido adiposo con obesidad, placa de aterosclerosis, hígado graso.</td><td>Hígado o pulmón con fibrosis.</td></tr>
+        <tr><th>Clave</th><td>La eferocitosis no es su centro; el lípido sí.</td><td>Eferocitosis = comerse limpiamente las células muertas, sin escándalo inflamatorio.</td></tr>
       </tbody>
     </table>
     <p style="font-size:.9rem;color:var(--muted)">Eferocitosis = comerse limpiamente las células muertas, sin escándalo inflamatorio.</p>
@@ -156,38 +181,68 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-si
 
   <section class="panel" id="p5" role="tabpanel">
     <h2>scLAVI, la brújula, y el marco M.A.C.S.</h2>
+    <p><strong>scLAVI</strong> es un modelo probabilístico que toma un conjunto nuevo de células —por ejemplo, macrófagos crecidos <em>in vitro</em>— y lo mapea contra los estados <em>in vivo</em> del atlas: dice a qué estado humano real se parece más y qué genes explican el parecido.</p>
+    <div class="flow"><span class="step">Tus células de laboratorio</span><span class="arrow">→</span><span class="step">scLAVI las compara con el atlas</span><span class="arrow">→</span><span class="step">¿A qué estado humano real se parecen?</span><span class="arrow">→</span><span class="step">Qué genes explican el parecido</span></div>
     <div class="cards">
       <div class="card t"><h3>scLAVI</h3><p>Modelo probabilístico que mapea un conjunto nuevo de células (p. ej., macrófagos crecidos <em>in vitro</em>) contra los estados <em>in vivo</em> del atlas y dice a qué estado humano real se parece más y qué genes explican el parecido.</p></div>
-      <div class="card v"><h3>Ejemplo práctico</h3><p>El TGF-β puede inducir macrófagos tipo SAM, eferocíticos y parecidos a los <em>in vivo</em>, mucho más relevantes para enfermedad que los cócteles clásicos con los que se fabricaban los «M2» de laboratorio.</p></div>
+      <div class="card v"><h3>Ejemplo práctico: TGF-β → tipo SAM</h3><p>El <strong>TGF-β</strong> puede inducir macrófagos <strong>tipo SAM</strong>, eferocíticos y parecidos a los <em>in vivo</em>, mucho más relevantes para enfermedad que los cócteles clásicos con los que se fabricaban los «M2» de laboratorio.</p></div>
       <div class="card c"><h3>Traducción clínica</h3><p>Si pruebas tu fármaco en un modelo de macrófago que ni siquiera existe en el paciente, no sorprende que fracase en el ensayo clínico.</p></div>
       <div class="card g"><h3>M.A.C.S.</h3><p><em>Myeloid Associated Cell States</em>: marco para comparar sistemáticamente estados mieloides entre tejidos, enfermedades y modelos experimentales, conectando perturbaciones <em>in vitro</em> con la especialización <em>in vivo</em>.</p></div>
     </div>
-    <h2 style="margin-top:28px">Los cuatro ejes cardinales</h2>
-    <p>Un estado mieloide se define por cuatro ejes — no por una etiqueta binaria:</p>
-    <div class="axes">
-      <div class="axis"><div class="num">1</div><h3>Origen</h3><p>¿Quién es?</p></div>
-      <div class="axis"><div class="num">2</div><h3>Nicho / ambiente</h3><p>¿Dónde vive?</p></div>
-      <div class="axis"><div class="num">3</div><h3>Tiempo</h3><p>¿Cuánto lleva ahí, en qué momento?</p></div>
-      <div class="axis"><div class="num">4</div><h3>Contexto</h3><p>¿Inflamación o homeostasis?</p></div>
-    </div>
-    <p style="margin-top:14px">Quién + dónde + cuándo + en qué contexto = su estado.</p>
   </section>
 
   <section class="panel" id="p6" role="tabpanel">
+    <h2>Los cuatro ejes cardinales</h2>
+    <p>Un estado mieloide no es una etiqueta binaria. Se define combinando cuatro ejes. <strong>Toca cada eje y mira cómo cambia el estado resultante.</strong></p>
+    <div class="formula">Quién es &nbsp;+&nbsp; Dónde vive &nbsp;+&nbsp; Cuándo / cuánto lleva &nbsp;+&nbsp; En qué contexto &nbsp;=&nbsp; <strong>Su estado</strong></div>
+    <div class="axisx"><label>1 · Origen — ¿Quién es?</label><div class="opts" data-axis="origen">
+      <button class="optb" aria-pressed="true" data-val="Monocito recién llegado">Monocito recién llegado</button>
+      <button class="optb" aria-pressed="false" data-val="Precursor embrionario">Precursor embrionario</button>
+      <button class="optb" aria-pressed="false" data-val="Residente veterano">Residente veterano</button>
+    </div></div>
+    <div class="axisx"><label>2 · Nicho — ¿Dónde vive?</label><div class="opts" data-axis="nicho">
+      <button class="optb" aria-pressed="true" data-val="Hígado">Hígado</button>
+      <button class="optb" aria-pressed="false" data-val="Pulmón">Pulmón</button>
+      <button class="optb" aria-pressed="false" data-val="Piel">Piel</button>
+      <button class="optb" aria-pressed="false" data-val="Intestino">Intestino</button>
+    </div></div>
+    <div class="axisx"><label>3 · Tiempo — ¿Cuánto lleva ahí?</label><div class="opts" data-axis="tiempo">
+      <button class="optb" aria-pressed="false" data-val="Fase aguda (horas–días)">Fase aguda · horas–días</button>
+      <button class="optb" aria-pressed="true" data-val="Fase crónica (semanas)">Fase crónica · semanas</button>
+      <button class="optb" aria-pressed="false" data-val="Residencia larga (meses–años)">Residencia larga · meses–años</button>
+    </div></div>
+    <div class="axisx"><label>4 · Contexto — ¿Qué está pasando?</label><div class="opts" data-axis="contexto">
+      <button class="optb" aria-pressed="false" data-val="Homeostasis">Homeostasis</button>
+      <button class="optb" aria-pressed="false" data-val="Inflamación activa">Inflamación activa</button>
+      <button class="optb" aria-pressed="true" data-val="Fibrosis / cicatriz">Fibrosis / cicatriz</button>
+      <button class="optb" aria-pressed="false" data-val="Sobrecarga de lípidos">Sobrecarga de lípidos</button>
+    </div></div>
+    <div class="result" id="axisResult" aria-live="polite">
+      <div class="rlabel">Estado resultante</div>
+      <h3 id="rTitle">—</h3>
+      <p id="rDesc">—</p>
+      <p id="rCombo" style="margin-top:10px;font-size:.85rem;opacity:.75"></p>
+    </div>
+    <p style="margin-top:12px;font-size:.93rem;color:var(--muted)">Ejercicio: deja todo igual y cambia solo el contexto a «Sobrecarga de lípidos» — la misma célula, en el mismo hígado, pasa de un perfil tipo SAM a uno tipo LAM. Eso es exactamente lo que M1/M2 no podía ver.</p>
+  </section>
+
+  <section class="panel" id="p7" role="tabpanel">
     <h2>Pregunta de comprensión</h2>
-    <p>Un macrófago de un hígado fibrótico expresa TREM2, genes de manejo de lípidos y genes inflamatorios al mismo tiempo. <strong>¿Por qué llamarlo simplemente «M2» sería no solo impreciso, sino peligroso si estás diseñando un fármaco contra él?</strong></p>
-    <p><strong>Respuesta de Daniel:</strong> sería impreciso y peligroso porque puede traer efectos colaterales no esperados. <span class="ok">✔</span></p>
-    <details>
-      <summary>Ver la respuesta completada</summary>
-      <p>Llamarlo «M2 = reparador, bueno» asume que todo su programa es reparar, pero trae <strong>tres programas mezclados</strong> a la vez: TREM2, manejo de lípidos (tipo LAM) e inflamatorio.</p>
-      <p>Un fármaco diseñado contra «los M2» podría, sin querer:</p>
-      <ul>
-        <li>Bloquear su limpieza de lípidos y de células muertas — y <strong>empeorar la fibrosis</strong> en vez de mejorarla.</li>
-        <li>No tocar su parte inflamatoria.</li>
-        <li>Funcionar en el modelo de laboratorio —donde ese estado ni siquiera existe igual— y fracasar en el paciente real.</li>
-      </ul>
-      <p>En corto: se atacó una etiqueta, no un estado real. Sesión #41 cerrada ✔</p>
-    </details>
+    <p>Con la que se cerró la sesión #41.</p>
+    <p><strong>Un macrófago de un hígado fibrótico expresa TREM2, genes de manejo de lípidos y genes inflamatorios al mismo tiempo. ¿Por qué llamarlo simplemente «M2» sería no solo impreciso, sino peligroso si estás diseñando un fármaco contra él?</strong></p>
+    <div class="answerbox">
+      <span class="badge">✓ Respuesta de Daniel — Correcta</span>
+      <blockquote>«Sería impreciso y peligroso porque puede traer efectos colaterales no esperados.»</blockquote>
+    </div>
+    <h3 style="margin-top:22px">La explicación, completada</h3>
+    <p>Llamarlo <strong>«M2 = reparador, bueno»</strong> asume que todo su programa es reparar, pero trae <strong>tres programas mezclados</strong>: TREM2, manejo de lípidos tipo LAM e inflamatorio.</p>
+    <p>Un fármaco contra «los M2» podría:</p>
+    <ul>
+      <li>Bloquear su limpieza de lípidos y de células muertas y <strong>empeorar la fibrosis</strong></li>
+      <li>No tocar su parte inflamatoria</li>
+      <li>Funcionar en el modelo de laboratorio —donde ese estado ni siquiera existe igual— y <strong>fracasar en el paciente real</strong></li>
+    </ul>
+    <p><strong>Se atacó una etiqueta, no un estado real.</strong> &nbsp;·&nbsp; Sesión #41 cerrada ✔</p>
   </section>
 
   <footer>
@@ -206,6 +261,48 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-si
     document.getElementById(t.getAttribute('data-panel')).classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
   }); });
+})();
+</script>
+
+<script>
+(function(){
+  var state={origen:'Monocito recién llegado', nicho:'Hígado', tiempo:'Fase crónica (semanas)', contexto:'Fibrosis / cicatriz'};
+  document.querySelectorAll('.opts').forEach(function(group){
+    group.addEventListener('click',function(e){
+      var btn=e.target.closest('.optb'); if(!btn) return;
+      group.querySelectorAll('.optb').forEach(function(o){o.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed','true');
+      state[group.getAttribute('data-axis')]=btn.getAttribute('data-val');
+      renderAxes();
+    });
+  });
+  function renderAxes(){
+    var title, desc;
+    var c=state.contexto, n=state.nicho;
+    if(c==='Sobrecarga de lípidos'){
+      title='Perfil tipo LAM — TREM2+ lipid-associated';
+      desc='La prioridad ya no es reparar ni atacar: es manejar grasa. Capta, procesa y guarda lípidos. Es el perfil que domina en tejido adiposo con obesidad, placa de aterosclerosis e hígado graso. Bloquearlo «por ser TREM2+» podría empeorar el manejo lipídico.';
+    } else if(c==='Fibrosis / cicatriz'){
+      title='Perfil tipo SAM — TREM2+ scar-associated';
+      desc='La prioridad es limpiar y reorganizar: eferocitosis de células muertas sin ruido inflamatorio y remodelación de la matriz extracelular. Clave en hígado y pulmón fibróticos. No es un «M2 bueno» genérico: es un programa de cicatriz concreto.';
+    } else if(c==='Inflamación activa'){
+      title='Perfil inflamatorio / reclutado';
+      desc='Programa de ataque y alarma: genes inflamatorios encendidos, reclutamiento de más células y presentación de peligro. Si el origen es un monocito recién llegado, todavía no ha adquirido el programa residente completo del tejido.';
+    } else {
+      if(n==='Pulmón'){ title='Macrófago alveolar residente'; desc='En homeostasis y en pulmón, el trabajo diario es limpiar el surfactante y mantener el alvéolo despejado, sin disparar inflamación por cada partícula inhalada.'; }
+      else if(n==='Hígado'){ title='Célula de Kupffer residente'; desc='En homeostasis y en hígado, filtra la sangre que viene del intestino y tolera lo inofensivo mientras vigila lo peligroso. Programa central de residencia + firma hepática.'; }
+      else if(n==='Piel'){ title='Macrófago dérmico residente'; desc='En homeostasis y en piel, vigila la barrera, limpia detritos y coordina la reparación local sin convertir cada microlesión en inflamación mayor.'; }
+      else { title='Macrófago intestinal residente'; desc='En homeostasis y en intestino, convive con la microbiota: tolerancia como trabajo diario, con limpieza constante y alarma solo cuando toca.'; }
+    }
+    var extra='';
+    if(state.tiempo.indexOf('aguda')>-1) extra=' En fase aguda el programa aún es transitorio: mucho de lo que ves es respuesta inmediata, no identidad estable.';
+    if(state.tiempo.indexOf('larga')>-1) extra=' Con residencia larga, el programa del nicho ya está profundamente impreso: es de los estados más estables del atlas.';
+    if(state.origen==='Precursor embrionario' && c==='Homeostasis') extra=' Su origen embrionario refuerza la identidad residente: nació con el tejido, no llegó de la sangre.';
+    document.getElementById('rTitle').textContent=title;
+    document.getElementById('rDesc').textContent=desc+extra;
+    document.getElementById('rCombo').textContent=state.origen+'  ·  '+state.nicho+'  ·  '+state.tiempo+'  ·  '+state.contexto;
+  }
+  renderAxes();
 })();
 </script>
 </body>
