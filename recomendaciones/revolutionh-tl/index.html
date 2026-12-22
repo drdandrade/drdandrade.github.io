@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>REvolutionH-tl 2.0 — Aprender el paper</title>
+<style>
+:root{
+  --bg:#eef2ef; --card:#ffffff; --card2:#f7faf8; --ink:#16211d; --muted:#5a6b63;
+  --line:#d3ddd7; --teal:#0e6b5e; --teal2:#0a4f45; --ochre:#a96f14; --ochre-bg:#fdf3dd;
+  --red:#b42318; --red-bg:#fdecea; --green-bg:#e6f4ef; --code-bg:#12211d; --code-ink:#d9f2e7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1412; --card:#17211d; --card2:#1b2722; --ink:#e8f0ec; --muted:#a3b5ac;
+  --line:#2c3d36; --teal:#2fbfa5; --teal2:#7fd8c6; --ochre:#e0a83e; --ochre-bg:#2b2413;
+  --red-bg:#3a1d1a; --green-bg:#16382e; --code-bg:#0a0f0e; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.75rem} h2{font-size:1.35rem} h3{font-size:1.08rem}
+p{margin:.4rem 0 .8rem} a{color:var(--teal)} small{color:var(--muted)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 28px}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--ochre-bg);color:var(--ochre);border:1px solid var(--ochre)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.hero .doi{word-break:break-all;font-size:.9rem}
+.quote{background:var(--card2);border-left:4px solid var(--teal);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95rem;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:1.45rem}}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.mini b{color:var(--teal2)}
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+.tabs-inner{display:flex;flex-wrap:wrap;gap:6px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 10px;font-size:.86rem;font-weight:600;cursor:pointer;min-height:40px}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+.tab .lock{font-size:.75rem}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.progress>div{height:100%;background:var(--teal);width:0%;transition:width .4s}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel.active{display:block}
+.panel h2{margin-top:0}
+.callout{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+.callout.ask{background:var(--ochre-bg);border:1px solid var(--ochre)}
+.callout.check{background:var(--green-bg);border:1px solid var(--teal)}
+.callout.warn{background:var(--red-bg);border:1px solid var(--red)}
+.callout h3{margin-bottom:4px}
+.quiz q{display:block}
+.q{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.q p{font-weight:600;margin-top:0}
+.q label{display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer;min-height:36px}
+.q label:hover{background:var(--card)}
+.fb{font-size:.9rem;margin-top:6px;min-height:1.2em}
+.fb.ok{color:var(--teal2);font-weight:700} .fb.bad{color:var(--red);font-weight:700}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn.secondary{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
+.btn:disabled{opacity:.5}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);color:var(--code-ink);padding:12px;border-radius:10px;overflow-x:auto;font-size:.83rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--card2)}
+.stack{display:grid;gap:10px}
+.stepbtns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.stepbtns button{border:1.5px solid var(--teal);background:var(--card);color:var(--teal);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.stepbtns button.on{background:var(--teal);color:#fff}
+input[type="range"]{width:100%;accent-color:var(--teal)}
+input[type="search"],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.gloss{grid-template-columns:1fr}}
+.gitem{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card2)}
+.gitem b{color:var(--teal2)}
+.svgbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.svgbox svg{max-width:100%;height:auto}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{flex:1;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:14px 4px}
+ul{margin:.3rem 0 .8rem;padding-left:1.2rem} li{margin:.25rem 0}
+.tag{font-size:.75rem;background:var(--green-bg);color:var(--teal2);border-radius:99px;padding:2px 8px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="margin:0 0 12px;font-size:.9rem"><a href="/recomendaciones/">← Volver a Recomendaciones</a></p>
+
+<!-- ============ PORTADA ============ -->
+<header class="hero">
+  <span class="badge">VERSIÓN EN REVISIÓN · Espacio de aprendizaje</span>
+  <h1 style="margin-top:10px">REvolutionH-tl 2.0 — Aprender el paper, juntos</h1>
+  <p><strong>Ramírez-Rafael JA, Korchmaros A, Aviña-Padilla K, López-Sánchez A, Martinez-Medina G, Hernández-Álvarez AJ, et al. (2026)</strong> “REvolutionH-tl 2.0: A fast and robust tool for decoding evolutionary gene histories”. <em>PLoS Computational Biology</em> 22(8): e1013017.</p>
+  <p class="doi">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1013017" target="_blank" rel="noopener">10.1371/journal.pcbi.1013017</a> · <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013017" target="_blank" rel="noopener">Leer el artículo en PLOS</a> · <a href="https://pypi.org/project/revolutionhtl/" target="_blank" rel="noopener">Paquete en PyPI: revolutionhtl</a></p>
+  <p>En una frase: REvolutionH-tl parte de secuencias (archivos FASTA) y reconstruye, en un solo flujo, <strong>ortogrupos, pares de ortólogos, árboles de genes, árbol de especies y escenarios reconciliados</strong> (con duplicaciones y pérdidas), usando la teoría de <em>Best Match Graphs</em> (BMG) — sin necesitar árboles precalculados ni encadenar muchas herramientas.</p>
+  <div class="quote">
+    <strong>¿Por qué este paper, Daniel?</strong> Correo de la <strong>Dra. Maribel Hernandez Rosales</strong> (maribel.hr@cinvestav.mx, CINVESTAV — Laboratorio de Bioinformática y Redes Complejas), 24–25 de agosto de 2026, asunto <em>“Re: Redes y Enfermedades”</em>:
+    <blockquote style="margin:8px 0 4px">“Podemos comenzar a hacer un análisis de familias de genes de todas las cepas de <em>Helicobacter</em>, ¿qué te parece? Te invito a que le eches un ojo a nuestra herramienta REvolutionH-tl para que la puedas correr. ¿Puedes intentar hacer algunas pruebas de juguete en tu computadora y ya que lo tengas claro nos reunimos?”</blockquote>
+    <small>Marcó copia a José Antonio Ramirez Rafael (Toño), desarrollador de la herramienta y primer autor del paper. Tu tarea pendiente: entender la teoría, lograr correr la herramienta y llegar a la reunión con preguntas buenas. Este espacio es para eso.</small>
+  </div>
+  <div class="grid2">
+    <div class="mini"><b>Tu ruta en 6 módulos</b><br>1 Teoría base → 2 BMG → 3 Pipeline de 7 pasos → 4 Resultados → 5 Instalación y práctica → 6 Tu proyecto <em>Helicobacter</em>. Cada módulo se desbloquea al completar el anterior.</div>
+    <div class="mini"><b>Cómo usarlo</b><br>Lee la explicación sencilla, juega con el interactivo, responde el “comprueba lo que entendiste” y anota lo de la caja ámbar: eso es literalmente lo que puedes decirle a Maribel y a Toño.</div>
+  </div>
+  <p style="margin-top:12px"><span id="progLabel">Progreso: 0 de 6 módulos</span></p>
+  <div class="progress" aria-hidden="true"><div id="progBar"></div></div>
+</header>
+
+<!-- ============ TABS ============ -->
+<nav class="tabs" aria-label="Módulos">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-panel="p1" aria-selected="true">1 · Teoría base</button>
+    <button class="tab" role="tab" data-panel="p2" aria-selected="false" disabled>2 · BMG <span class="lock">🔒</span></button>
+    <button class="tab" role="tab" data-panel="p3" aria-selected="false" disabled>3 · Pipeline <span class="lock">🔒</span></button>
+    <button class="tab" role="tab" data-panel="p4" aria-selected="false" disabled>4 · Resultados <span class="lock">🔒</span></button>
+    <button class="tab" role="tab" data-panel="p5" aria-selected="false" disabled>5 · Instalación <span class="lock">🔒</span></button>
+    <button class="tab" role="tab" data-panel="p6" aria-selected="false" disabled>6 · Helicobacter <span class="lock">🔒</span></button>
+    <button class="tab" role="tab" data-panel="pgloss" aria-selected="false">Glosario</button>
+  </div>
+</nav>
+
+<!-- ============ MÓDULO 1 ============ -->
+<section class="panel active" id="p1" role="tabpanel">
+  <h2>Módulo 1 · Teoría base: ¿ortólogo o parálogo?</h2>
+  <p><strong>La idea central en lenguaje sencillo.</strong> Dos genes son <strong>homólogos</strong> si descienden de un mismo gen ancestral. Dentro de los homólogos, todo depende de <em>qué evento</em> separó sus linajes:</p>
+  <ul>
+    <li><strong>Ortólogos:</strong> el ancestro común más reciente (LCA) es un evento de <strong>especiación</strong>. Suelen conservar la misma función — por eso importan para anotar genes nuevos.</li>
+    <li><strong>Parálogos:</strong> el LCA es una <strong>duplicación</strong> dentro de un mismo genoma. Pueden divergir y adquirir funciones nuevas.</li>
+    <li><strong>Pérdida:</strong> un linaje pierde el gen. Las pérdidas “engañan”: pueden hacer parecer cercanos a genes que no son ortólogos (lo verás en el Módulo 2).</li>
+  </ul>
+  <p>Un <strong>árbol de especies</strong> cuenta cómo se separaron las especies (cada nodo interno = especiación). Un <strong>árbol de genes</strong> cuenta la historia de una familia génica: sus nodos internos pueden ser especiación, duplicación o pérdida. <strong>Reconciliar</strong> es “meter” el árbol de genes dentro del árbol de especies y explicar cada diferencia con duplicaciones y pérdidas. El paper asume que <strong>no hay transferencia horizontal (HGT)</strong> y no modela <em>incomplete lineage sorting</em>.</p>
+
+  <h3>Interactivo: cambia el evento y observa la etiqueta</h3>
+  <div class="seg" role="group" aria-label="Tipo de evento">
+    <button id="evSpec" class="on" onclick="setEvent('spec')">Especiación</button>
+    <button id="evDup" onclick="setEvent('dup')">Duplicación</button>
+  </div>
+  <div class="svgbox">
+    <svg viewBox="0 0 360 170" width="360" height="170" role="img" aria-label="Diagrama de árbol de genes">
+      <line x1="180" y1="18" x2="100" y2="70" stroke="currentColor" stroke-width="2"/><line x1="180" y1="18" x2="260" y2="70" stroke="currentColor" stroke-width="2"/>
+      <line x1="100" y1="70" x2="70" y2="120" stroke="currentColor" stroke-width="2"/><line x1="100" y1="70" x2="130" y2="120" stroke="currentColor" stroke-width="2"/>
+      <line x1="260" y1="70" x2="230" y2="120" stroke="currentColor" stroke-width="2"/><line x1="260" y1="70" x2="290" y2="120" stroke="currentColor" stroke-width="2"/>
+      <g id="nodeShape"><circle cx="180" cy="18" r="11" fill="#0e6b5e"/></g>
+      <text x="180" y="22" text-anchor="middle" fill="#fff" font-size="11" id="nodeGlyph">●</text>
+      <text x="180" y="8" text-anchor="middle" font-size="11" fill="currentColor">ancestro</text>
+      <text x="70" y="140" text-anchor="middle" font-size="12">gen A1</text><text x="130" y="140" text-anchor="middle" font-size="12">gen A2</text>
+      <text x="230" y="140" text-anchor="middle" font-size="12">gen B1</text><text x="290" y="140" text-anchor="middle" font-size="12">gen B2</text>
+      <text x="180" y="162" text-anchor="middle" font-size="12" font-weight="bold" id="evResult">A vs B = ORTÓLOGOS (● = especiación)</text>
+    </svg>
+    <p id="evText" style="text-align:left">Si el nodo de arriba es una <strong>especiación</strong>, la especie ancestral se dividió en dos especies (A y B). Los genes que quedan en especies distintas son <strong>ortólogos</strong>. En las figuras del paper: ● = especiación.</p>
+  </div>
+
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste</h3>
+    <div class="q"><p>1. Dos genes en especies distintas cuyo ancestro común fue una duplicación son…</p>
+      <label><input type="radio" name="q1a" value="0"> Ortólogos</label>
+      <label><input type="radio" name="q1a" value="1"> Parálogos</label>
+      <label><input type="radio" name="q1a" value="0"> No son homólogos</label>
+      <div class="fb" id="fb1a"></div></div>
+    <div class="q"><p>2. ¿Qué hace la reconciliación?</p>
+      <label><input type="radio" name="q1b" value="1"> Explica el árbol de genes dentro del de especies con duplicaciones y pérdidas</label>
+      <label><input type="radio" name="q1b" value="0"> Alinea secuencias con BLAST</label>
+      <label><input type="radio" name="q1b" value="0"> Elimina los genes duplicados</label>
+      <div class="fb" id="fb1b"></div></div>
+    <button class="btn" onclick="checkQuiz(1,['q1a','q1b'])">Revisar y desbloquear el Módulo 2</button>
+    <span class="fb" id="fbM1" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Qué le puedo decir / preguntar a Maribel y a Toño</h3>
+    <p><em>Decir:</em> “Ya tengo clara la diferencia ortólogo/parálogo según el evento en el ancestro común, y que el paper trabaja sin HGT.”<br>
+    <em>Preguntar:</em> “En <em>Helicobacter pylori</em>, que recombina mucho, ¿qué tanto les preocupa la transferencia horizontal para aplicar REvolutionH-tl?” — es LA pregunta crítica del proyecto.</p></div>
+</section>
+
+<!-- ============ MÓDULO 2 ============ -->
+<section class="panel" id="p2" role="tabpanel">
+  <h2>Módulo 2 · Best Match Graphs (BMG): el corazón matemático</h2>
+  <p><strong>Best match (teórico):</strong> el gen <em>y</em> de otra especie es <em>best match</em> de <em>x</em> si es su homólogo evolutivamente más cercano en esa especie (su LCA es el más reciente posible). <strong>Best hit (práctico):</strong> el gen con mejor puntaje de similitud (bit-score) en BLAST o DIAMOND. Ojo: <strong>no son lo mismo</strong> (Fig. 3 del paper): un best match puede no ser el best hit si las tasas evolutivas no son uniformes.</p>
+  <p>El <strong>BMG</strong> es un grafo dirigido y coloreado por especie: hay flecha x → y si y es best match de x. Propiedad clave (Geiß et al.): los ortólogos verdaderos <strong>siempre</strong> aparecen como best matches bidireccionales (sin falsos negativos, sin HGT)… pero <strong>no todo</strong> best match bidireccional es ortólogo.</p>
+  <div class="callout warn"><h3>El engaño: pseudo-ortólogos por pérdida diferencial</h3>
+    <p>Imagina: un gen se duplica <em>antes</em> de la especiación → copias α y β. La especie A pierde β; la especie B pierde α. Lo que queda (α en A, β en B) son best matches mutuos… pero su ancestro común fue la <strong>duplicación</strong>: son <strong>parálogos</strong>, no ortólogos. Por eso el BMG solo es el punto de partida: hacen falta los triples y el árbol para desenmascararlos.</p></div>
+  <p><strong>Triples informativos y BUILD.</strong> De un BMG se extraen afirmaciones de tres hojas tipo <em>xy|z</em> (“x e y están más emparentados entre sí que con z”). El algoritmo <strong>BUILD</strong> toma el conjunto de triples, construye el <strong>grafo de Aho</strong> (conecta x–y por cada triple xy|z) y, si el conjunto es <em>compatible</em>, devuelve el árbol que muestra todos los triples. Si hay ruido (el best hit graph solo aproxima al BMG verdadero), REvolutionH-tl usa una heurística que busca el <strong>máximo subconjunto compatible</strong> de triples. Teorema 2 del paper: un grafo es BMG ⇔ sus triples informativos son compatibles.</p>
+
+  <h3>Interactivo: el umbral f de “casi mejores hits”</h3>
+  <p>En el paso 2, un gen cuenta como best hit si su bit-score normalizado es ≥ <em>f</em> × el mejor score (por defecto <strong>f = 0.95</strong>). Mueve el control y observa el efecto:</p>
+  <label for="fRange"><strong>f = <span id="fVal">0.95</span></strong></label>
+  <input type="range" id="fRange" min="0.70" max="1.00" step="0.01" value="0.95" oninput="updF()">
+  <p id="fText">Con f = 0.95 aceptas hits con ≥95% del mejor score: captas co-ortólogos (varios ortólogos por duplicación reciente) sin abrir demasiado la puerta a ruido.</p>
+  <div class="seg" role="group" aria-label="Pérdida diferencial">
+    <button id="lossOff" class="on" onclick="setLoss(false)">Sin pérdida diferencial</button>
+    <button id="lossOn" onclick="setLoss(true)">Con pérdida diferencial</button>
+  </div>
+  <p id="lossText">Sin pérdida: α↔β entre especies distintas con ancestro = especiación → <strong>ortólogos verdaderos</strong>. El BMG no miente.</p>
+
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste</h3>
+    <div class="q"><p>1. Todo best match bidireccional es un ortólogo verdadero.</p>
+      <label><input type="radio" name="q2a" value="0"> Verdadero</label>
+      <label><input type="radio" name="q2a" value="1"> Falso: la pérdida diferencial crea pseudo-ortólogos</label>
+      <div class="fb" id="fb2a"></div></div>
+    <div class="q"><p>2. ¿Para qué sirve el algoritmo BUILD?</p>
+      <label><input type="radio" name="q2a2" value="0"> Para alinear secuencias</label>
+      <label><input type="radio" name="q2a2" value="1"> Para construir el árbol que muestra un conjunto compatible de triples</label>
+      <div class="fb" id="fb2b"></div></div>
+    <button class="btn" onclick="checkQuiz(2,['q2a','q2a2'])">Revisar y desbloquear el Módulo 3</button>
+    <span class="fb" id="fbM2" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Qué le puedo decir / preguntar a Maribel y a Toño</h3>
+    <p><em>Decir:</em> “Entiendo por qué el BMG solo da un superconjunto de ortólogos y por qué necesitan los triples.”<br>
+    <em>Preguntar a Toño:</em> “¿Han probado valores de f distintos de 0.95 en bacterias? ¿Cambia mucho el número de ortogrupos?”</p></div>
+</section>
+
+<!-- ============ MÓDULO 3 ============ -->
+<section class="panel" id="p3" role="tabpanel">
+  <h2>Módulo 3 · El pipeline de 7 pasos (Fig. 2 del paper)</h2>
+  <p>Toca cada paso: verás qué entra, qué sale y qué archivo produce. Esa tabla de archivos es la que vas a usar en la práctica.</p>
+  <div class="stepbtns" id="stepBtns"></div>
+  <div class="mini" id="stepDetail"></div>
+  <div class="callout"><h3>Lectura de figuras como un experto</h3>
+    <p><strong>Fig. 1:</strong> el resumen teórico completo (árbol etiquetado → BMG → triples → grafo de Aho → BUILD). <strong>Fig. 2:</strong> el pipeline de arriba. <strong>Fig. 7:</strong> escenarios reconciliados: el árbol de especies es un “tubo” gris, dentro va el árbol de genes; ● especiación, ■ duplicación, hojas rojas = genes actuales, negras = pérdidas.</p></div>
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste</h3>
+    <div class="q"><p>1. ¿En qué paso se resuelven las politomías de duplicación y con qué método?</p>
+      <label><input type="radio" name="q3a" value="0"> Paso 1, con BLAST</label>
+      <label><input type="radio" name="q3a" value="1"> Paso 4, con Neighbor-Joining modificado usando distancias de score</label>
+      <label><input type="radio" name="q3a" value="0"> Paso 7, con R</label>
+      <div class="fb" id="fb3a"></div></div>
+    <div class="q"><p>2. ¿De dónde sale el árbol de especies si no lo das tú?</p>
+      <label><input type="radio" name="q3a2" value="1"> De los “color triples” de especiación de los árboles de genes (paso 5)</label>
+      <label><input type="radio" name="q3a2" value="0"> De NCBI Taxonomy, automáticamente</label>
+      <div class="fb" id="fb3b"></div></div>
+    <button class="btn" onclick="checkQuiz(3,['q3a','q3a2'])">Revisar y desbloquear el Módulo 4</button>
+    <span class="fb" id="fbM3" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Qué le puedo decir / preguntar a Maribel y a Toño</h3>
+    <p><em>Preguntar:</em> “Para <em>Helicobacter</em>, ¿prefieren que dé yo un árbol de especies de referencia o que REvolutionH-tl lo infiera de los color triples?” y “¿Qué archivos de salida revisan primero cuando algo se ve raro?”</p></div>
+</section>
+
+<!-- ============ MÓDULO 4 ============ -->
+<section class="panel" id="p4" role="tabpanel">
+  <h2>Módulo 4 · Resultados y benchmarking: ¿cómo saben que funciona?</h2>
+  <p><strong>La trampa que evitaron:</strong> en datos reales nadie conoce la verdad. Por eso simularon genomas con <strong>SaGePhy</strong> (dataset SaGePhy5–50): 1,210 combinaciones de nº de especies y tasas de duplicación/pérdida, con historia verdadera conocida (<em>ground truth</em>). Contra eso midieron precisión, recall, exactitud y tasa de falsos positivos (FPR). Además usaron datos reales: <strong>Phylome05</strong> (humano, ratón, rata, pez cebra, mosca) y el servicio <strong>Quest for Orthologs (QfO)</strong>.</p>
+  <h3>Qué compararon (Tabla 1 del paper)</h3>
+  <table>
+    <tr><th>Tarea</th><th>REvolutionH-tl contra…</th><th>Resultado clave (Figs. 8–10)</th></tr>
+    <tr><td>Ortogrupos</td><td>OrthoFinder, Proteinortho</td><td>REvolutionH-tl recupera casi todos los ortogrupos exactos; Proteinortho ~3% menos; OrthoFinder ~40% menos y fusiona (merge) ~30% de los verdaderos.</td></tr>
+    <tr><td>Ortología (pares)</td><td>OrthoFinder, Proteinortho</td><td>Exactitud promedio &gt;0.9 en REvolutionH-tl y Proteinortho (este, ligeramente arriba); OrthoFinder ~0.8.</td></tr>
+    <tr><td>Árboles de genes</td><td>RAxML, GeneRax</td><td>FPR de triples: REvolutionH-tl 0.019, RAxML 0.027, GeneRax 0.053 — sin modelo de máxima verosimilitud ni alineamientos MAFFT previos.</td></tr>
+    <tr><td>Reconciliación</td><td>RANGER-DTL, GeneRax</td><td>Distancia PLR menor o comparable, reconciliando 5,736 árboles de genes.</td></tr>
+    <tr><td>QfO (datos reales)</td><td>19 herramientas</td><td>2º lugar en precisión global, solo detrás de OMA-Groups: en el top 25% en 12 de 13 pruebas reportadas.</td></tr>
+  </table>
+  <h3>Interactivo: lee la Fig. 9B como los autores</h3>
+  <p>FPR de triples de árboles de genes (más bajo = mejor). Son los promedios reportados en el pie de la Fig. 9:</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 360 130" width="360" height="130" role="img" aria-label="Barras de FPR: REvolutionH-tl 0.019, RAxML 0.027, GeneRax 0.053">
+      <text x="4" y="24" font-size="12">REvolutionH-tl</text><rect x="118" y="12" width="68" height="16" fill="#0e6b5e"/><text x="192" y="25" font-size="12">0.019</text>
+      <text x="4" y="54" font-size="12">RAxML</text><rect x="118" y="42" width="97" height="16" fill="#7aa79d"/><text x="221" y="55" font-size="12">0.027</text>
+      <text x="4" y="84" font-size="12">GeneRax</text><rect x="118" y="72" width="190" height="16" fill="#c98f2d"/><text x="314" y="85" font-size="12">0.053</text>
+      <text x="4" y="118" font-size="11" fill="currentColor">Velocidad: el paper reporta tiempos significativamente menores que las herramientas comparadas, con paralelización de los pasos de hits y best matches.</text>
+    </svg>
+  </div>
+  <p><strong>Matiz honesto que debes saber decir:</strong> en QfO, REvolutionH-tl rinde peor en las pruebas de “árboles de genes de referencia” — los autores argumentan que esos árboles de referencia también son hipótesis inferidas y pueden contener errores. Y en ortología por pares, Proteinortho empata/supera por poco en exactitud. No es “gana en todo”: gana en integración, ortogrupos, velocidad y visualización.</p>
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste</h3>
+    <div class="q"><p>1. ¿Por qué el benchmarking principal usa datos simulados?</p>
+      <label><input type="radio" name="q4a" value="1"> Porque solo ahí se conoce la historia evolutiva verdadera</label>
+      <label><input type="radio" name="q4a" value="0"> Porque los datos reales son muy grandes</label>
+      <div class="fb" id="fb4a"></div></div>
+    <div class="q"><p>2. Un FPR de triples de 0.019 significa…</p>
+      <label><input type="radio" name="q4a2" value="0"> Que el 1.9% de los genes son falsos</label>
+      <label><input type="radio" name="q4a2" value="1"> Que casi todos los triples inferidos coinciden con los verdaderos (pocos falsos positivos)</label>
+      <div class="fb" id="fb4b"></div></div>
+    <button class="btn" onclick="checkQuiz(4,['q4a','q4a2'])">Revisar y desbloquear el Módulo 5</button>
+    <span class="fb" id="fbM4" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Qué le puedo decir / preguntar a Maribel y a Toño</h3>
+    <p><em>Decir:</em> “Vi que el fuerte es ortogrupos y velocidad, y que en QfO quedaron segundos tras OMA.” <em>Preguntar:</em> “¿Tienen un benchmarking específico en bacterias o con muchas cepas de una misma especie? SaGePhy5–50 llega a 50 especies; mi caso son cepas.”</p></div>
+</section>
+
+<!-- ============ MÓDULO 5 ============ -->
+<section class="panel" id="p5" role="tabpanel">
+  <h2>Módulo 5 · Parte computacional: instalarlo (y por qué no pudiste)</h2>
+  <p>REvolutionH-tl es un paquete de <strong>Python ≥ 3.7</strong> en PyPI. La instalación “de libro” es una línea — el problema casi nunca es esa línea, sino lo que la rodea: DIAMOND/BLAST, el PATH de Windows y R para una figura. Diagnostiquemos como lo haría Toño.</p>
+
+  <h3>Instalación paso a paso (ruta recomendada: Linux / WSL2 / conda)</h3>
+  <div class="copyrow"><pre style="flex:1">python -m venv revtl_env        # o: conda create -n revtl python=3.11
+source revtl_env/bin/activate   # Windows/WSL: source .../activate
+pip install --upgrade pip
+pip install revolutionhtl
+python -m revolutionhtl -h      # ← si esto imprime la ayuda, YA INSTALÓ</pre></div>
+  <p><strong>Requisito extra para el paso 1 (alineamientos):</strong> necesitas <strong>DIAMOND</strong> (proteínas, rápido) <em>o</em> <strong>BLAST+</strong> (ADN). Sin uno de los dos en el PATH, el pipeline se detiene aunque el paquete esté bien instalado.</p>
+  <div class="copyrow"><pre style="flex:1"># DIAMOND en Linux/WSL2:
+wget http://github.com/bbuchfink/diamond/releases/download/v2.1.8/diamond-linux64.tar.gz
+tar xzf diamond-linux64.tar.gz
+diamond version        # debe responder
+# BLAST+ en Debian/Ubuntu/WSL2:
+sudo apt-get install ncbi-blast+</pre></div>
+  <p><strong>Solo para UNA figura</strong> (<em>change in gene content</em>, Fig. 6): hacen falta <strong>R 4.4.0 y paquetes de R vía conda</strong> (<code>conda install -c conda-forge r-base=4.4.0</code> + script de paquetes). Si eso falla, <strong>el análisis principal sí corre</strong>: es un extra de visualización, no lo bloquees todo por eso.</p>
+
+  <h3>Diagnóstico interactivo: ¿qué te pasó a ti?</h3>
+  <label for="diagSel">Elige lo que recuerdas que ocurrió al intentarlo:</label>
+  <select id="diagSel" onchange="diagnose()">
+    <option value="">— Elige un síntoma —</option>
+    <option value="win">Lo intenté en Windows (PowerShell/CMD) y falló</option>
+    <option value="diamond">Instalé el paquete pero al correr dice que no encuentra diamond/blast</option>
+    <option value="module">Dice “No module named revolutionhtl”</option>
+    <option value="pip">pip marcó error al instalar / conflictos de versiones</option>
+    <option value="r">Falló al generar la figura de cambio en contenido génico (R)</option>
+  </select>
+  <div class="mini" id="diagOut" style="margin-top:10px">Selecciona un síntoma y aquí aparecerá la causa probable y la solución, en orden.</div>
+
+  <div class="callout warn"><h3>Por qué suele fallar en Windows (y tus 3 salidas)</h3>
+    <ul>
+      <li><strong>DIAMOND/BLAST son binarios pensados para Linux:</strong> en Windows nativo o no existen o no quedan en el PATH.</li>
+      <li><strong>Rutas y permisos:</strong> espacios en rutas, múltiples Pythons (Microsoft Store vs python.org) y <code>pip</code> de otro intérprete que <code>python</code>.</li>
+      <li><strong>Salida 1 — WSL2 (recomendada en tu PC):</strong> instala Ubuntu en WSL2 y sigue los pasos de arriba tal cual, en Linux.</li>
+      <li><strong>Salida 2 — Conda:</strong> un entorno conda aísla Python + R + dependencias y reduce conflictos.</li>
+      <li><strong>Salida 3 — Servidor “botanero” del laboratorio:</strong> Toño ya te dio acceso a datos de <em>Helicobacter</em> en el servidor del grupo (correos de septiembre de 2026, José Antonio Ramirez Rafael). Ahí el entorno ya es Linux: pide que te confirmen si REvolutionH-tl y DIAMOND ya están instalados.</li>
+    </ul></div>
+
+  <h3>El comando y los pasos 1–6 en la práctica</h3>
+  <div class="copyrow"><pre style="flex:1">python -m revolutionhtl -F fastas/     # corrida estándar desde FASTAs
+python -m revolutionhtl -h              # ayuda completa de argumentos
+python -m revolutionhtl.plot_reconciliation &lt;ids&gt;   # ver un escenario
+python -m revolutionhtl.plot_summary &lt;args&gt;         # resumen de familias</pre></div>
+  <table>
+    <tr><th>Paso</th><th>Entrada</th><th>Salida que debes buscar</th></tr>
+    <tr><td>1 Alineamientos</td><td>Un <code>.fa</code> (FASTA) por especie/cepa en una carpeta</td><td>Carpeta de hits por pares (vía DIAMOND/BLAST)</td></tr>
+    <tr><td>2 Best hits + ortogrupos</td><td>Hits del paso 1</td><td><code>best_hits.tsv</code> y <code>orthogroups.tsv</code></td></tr>
+    <tr><td>3 BMG + árboles de genes</td><td>Ortogrupos</td><td><code>gene_trees.tsv</code> (NHX), best matches y <code>orthologs.tsv</code></td></tr>
+    <tr><td>4 Politomías de duplicación</td><td>Árboles del paso 3</td><td>Árboles binarizados (NJ modificado)</td></tr>
+    <tr><td>5 Árbol de especies</td><td>Color triples</td><td><code>species_tree.nhx</code></td></tr>
+    <tr><td>6 Reconciliación</td><td>Árboles de genes + de especies</td><td>Árboles reconciliados (NHX) + mapa de reconciliación con duplicaciones y pérdidas</td></tr>
+  </table>
+  <p><small>Nota: el paper numera 7 pasos contando la visualización; la documentación de PyPI agrupa la corrida principal en 6. <strong>NHX</strong> = Newick extendido: el árbol en texto con etiquetas de eventos por nodo. Evita los caracteres <code>;</code> y <code>/</code> en nombres de especies y genes.</small></p>
+
+  <h3>Prueba de juguete guiada (lo que te pidió Maribel)</h3>
+  <div class="stack">
+    <div class="mini"><b>1.</b> Crea <code>fastas/</code> con 3 archivos <code>.fa</code> pequeños (3 “especies” de juguete, 4–6 proteínas cortas cada uno; pueden ser secuencias de ejemplo de la wiki del proyecto en PyPI).</div>
+    <div class="mini"><b>2.</b> Verifica el entorno: <code>diamond version</code> y <code>python -m revolutionhtl -h</code> deben responder <em>antes</em> de correr nada.</div>
+    <div class="mini"><b>3.</b> Corre <code>python -m revolutionhtl -F fastas/</code> y <strong>no juzgues el resultado biológico</strong>: juzga que aparezcan los 6 archivos de salida de la tabla.</div>
+    <div class="mini"><b>4.</b> Abre <code>orthogroups.tsv</code> y <code>species_tree.nhx</code>: ¿los ortogrupos agrupan lo que esperabas a ojo? Anota UNA duda concreta.</div>
+    <div class="mini"><b>5.</b> Genera una figura con <code>plot_reconciliation</code> de un ortogrupo. Esa figura + tu duda = tu mensaje de “ya lo corrí” para Maribel. 🎉</div>
+  </div>
+
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste</h3>
+    <div class="q"><p>1. Instalaste el paquete pero el paso 1 no corre. Causa más probable:</p>
+      <label><input type="radio" name="q5a" value="0"> El paper está mal</label>
+      <label><input type="radio" name="q5a" value="1"> Falta DIAMOND o BLAST+ en el PATH</label>
+      <div class="fb" id="fb5a"></div></div>
+    <div class="q"><p>2. Si falla la figura de cambio en contenido génico por R, ¿qué haces?</p>
+      <label><input type="radio" name="q5a2" value="1"> Sigo: es un extra de visualización; el análisis principal no depende de R</label>
+      <label><input type="radio" name="q5a2" value="0"> Reinstalo todo desde cero en Windows nativo</label>
+      <div class="fb" id="fb5b"></div></div>
+    <button class="btn" onclick="checkQuiz(5,['q5a','q5a2'])">Revisar y desbloquear el Módulo 6</button>
+    <span class="fb" id="fbM5" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Qué le puedo decir / preguntar a Maribel y a Toño</h3>
+    <p><em>Decir (con honestidad, como te pasó):</em> “Intenté instalarlo en Windows y no pude; ya entendí que el bloqueo típico es DIAMOND/BLAST y el entorno, y lo estoy montando en WSL2.”<br>
+    <em>Preguntar a Toño:</em> “¿En botanero ya están REvolutionH-tl y DIAMOND? ¿Qué versión de Python usan ahí?” y “¿Me compartes los FASTA de juguete del ejemplo de la wiki para validar mi instalación?”</p></div>
+</section>
+
+<!-- ============ MÓDULO 6 ============ -->
+<section class="panel" id="p6" role="tabpanel">
+  <h2>Módulo 6 · Tu proyecto: familias de genes en <em>Helicobacter pylori</em></h2>
+  <p>La propuesta de Maribel (25 ago 2026) y el seguimiento de Toño (9 sep 2026): <strong>análisis de familias de genes de todas las cepas de <em>Helicobacter</em></strong>, con datos ya depositados para ti en el servidor <strong>botanero</strong> y Luis Felipe Hernández Ramírez apoyando la interpretación. Traducido al pipeline:</p>
+  <ul>
+    <li><strong>Entrada:</strong> un FASTA de proteínas por cepa. Cada cepa se trata como una “especie” (hoja) del análisis.</li>
+    <li><strong>Productos:</strong> ortogrupos = familias génicas entre cepas; ortólogos 1-a-1 = el <em>core genome</em> conservado; duplicaciones y genes específicos de cepa = candidatos de adaptación/virulencia; pérdidas = familias ausentes en ciertas cepas.</li>
+    <li><strong>Figuras para tu reunión:</strong> el árbol de cepas (paso 5), el resumen de contenido génico (ganancias/pérdidas por rama) y 2–3 reconciliaciones de familias interesantes.</li>
+  </ul>
+  <h3>Interactivo: ¿qué escala es tu análisis?</h3>
+  <label for="strainRange"><strong>Cepas a incluir: <span id="strainVal">10</span></strong></label>
+  <input type="range" id="strainRange" min="3" max="60" value="10" oninput="updStrains()">
+  <p id="strainText"></p>
+  <div class="callout warn"><h3>Preguntas biológicas que debes llevar pensadas</h3>
+    <ul>
+      <li><em>H. pylori</em> recombina y transfiere genes: el paper <strong>asume ausencia de HGT</strong>. ¿Qué familias podrían salir “raras” por eso y cómo las van a tratar?</li>
+      <li>Cepas ≠ especies: las distancias son cortísimas. ¿El BMG seguirá discriminando, o conviene agrupar por filogrupo primero?</li>
+      <li>¿Qué anotación usan (mismos pipeline y versión para todas las cepas)? Ortogrupos con anotaciones mezcladas = ruido.</li>
+    </ul></div>
+  <div class="callout check"><h3>✓ Comprueba lo que entendiste (final)</h3>
+    <div class="q"><p>1. En tu proyecto, un ortogrupo presente en todas las cepas con un solo gen por cepa sugiere…</p>
+      <label><input type="radio" name="q6a" value="1"> Una familia del core genome, conservada y de copia única</label>
+      <label><input type="radio" name="q6a" value="0"> Un error del pipeline</label>
+      <div class="fb" id="fb6a"></div></div>
+    <div class="q"><p>2. La limitación teórica #1 a discutir con Maribel es…</p>
+      <label><input type="radio" name="q6a2" value="0"> La velocidad</label>
+      <label><input type="radio" name="q6a2" value="1"> Que el modelo no incluye transferencia horizontal (HGT)</label>
+      <div class="fb" id="fb6b"></div></div>
+    <button class="btn" onclick="checkQuiz(6,['q6a','q6a2'])">Revisar y terminar la ruta</button>
+    <span class="fb" id="fbM6" style="margin-left:8px"></span>
+  </div>
+  <div class="callout ask"><h3>💬 Tu guion para pedir la reunión (cópialo y ajústalo)</h3>
+    <p>“Dra. Maribel, ya leí el paper de REvolutionH-tl 2.0 y corrí la prueba de juguete. Me quedan tres dudas para avanzar con <em>Helicobacter</em>: (1) cómo tratamos la posible HGT si el modelo no la incluye, (2) si prefieren que aporte un árbol de cepas o que lo infiera la herramienta, y (3) si trabajo directo en botanero donde están los datos. ¿Podemos reunirnos esta semana para definirlo?”</p></div>
+  <div class="mini" id="finalBox" style="display:none"><b>🎓 Ruta completada.</b> Ya puedes: explicar ortología con BMG sin leer apuntes, nombrar los 7 pasos y sus archivos, diagnosticar tu instalación y defender las preguntas de <em>Helicobacter</em>. Siguiente acción real: la prueba de juguete del Módulo 5.</div>
+</section>
+
+<!-- ============ GLOSARIO ============ -->
+<section class="panel" id="pgloss" role="tabpanel">
+  <h2>Glosario buscable</h2>
+  <input type="search" id="glossSearch" placeholder="Busca: ortólogo, triple, NHX…" oninput="filterGloss()" aria-label="Buscar en el glosario">
+  <div class="gloss" id="glossList" style="margin-top:10px"></div>
+  <p><small id="glossCount"></small></p>
+</section>
+
+<footer>REvolutionH-tl 2.0 · Ramírez-Rafael et al., PLoS Comput Biol 2026 · DOI 10.1371/journal.pcbi.1013017 · Espacio de estudio de Daniel Sanchez Andrade a partir del correo de la Dra. Maribel Hernandez Rosales (CINVESTAV, 25 ago 2026) · Versión en revisión<br>© 2026 Daniel Sanchez Andrade · <a href="/">danielsanchezandrade.me</a></footer>
+</div>
+
+<script>
+var done={}; var order=['p1','p2','p3','p4','p5','p6'];
+function showPanel(id){
+  var panels=document.querySelectorAll('.panel'); for(var i=0;i<panels.length;i++) panels[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  var tabs=document.querySelectorAll('.tab'); for(var j=0;j<tabs.length;j++){ tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-panel')===id?'true':'false'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+var tabEls=document.querySelectorAll('.tab');
+for(var t=0;t<tabEls.length;t++){ tabEls[t].addEventListener('click',function(){ if(!this.disabled) showPanel(this.getAttribute('data-panel')); }); }
+function refreshProgress(){
+  var n=Object.keys(done).length;
+  document.getElementById('progBar').style.width=(n/6*100)+'%';
+  document.getElementById('progLabel').textContent='Progreso: '+n+' de 6 módulos';
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){
+    var p=tabs[i].getAttribute('data-panel'); var idx=order.indexOf(p);
+    if(idx>0 && !done[order[idx-1]]){ tabs[i].disabled=true; var l=tabs[i].querySelector('.lock'); if(l) l.textContent='🔒'; }
+    else if(idx>=0){ tabs[i].disabled=false; var l2=tabs[i].querySelector('.lock'); if(l2) l2.textContent=done[p]?'✓':''; }
+  }
+}
+function checkQuiz(mod,names){
+  var ok=true;
+  for(var i=0;i<names.length;i++){
+    var sel=document.querySelector('input[name="'+names[i]+'"]:checked');
+    var fb=document.getElementById('fb'+mod+String.fromCharCode(97+i));
+    if(!sel){ ok=false; if(fb){fb.textContent='Elige una opción.'; fb.className='fb bad';} continue; }
+    if(sel.value==='1'){ if(fb){fb.textContent='✓ Correcto.'; fb.className='fb ok';} } else { ok=false; if(fb){fb.textContent='✗ No exactamente: revisa la explicación de arriba e inténtalo de nuevo.'; fb.className='fb bad';} }
+  }
+  var mfb=document.getElementById('fbM'+mod);
+  if(ok){ done['p'+mod]=true; if(mfb){mfb.textContent='¡Módulo completado! Ya se desbloqueó el siguiente.'; mfb.className='fb ok';}
+    if(mod===6){ document.getElementById('finalBox').style.display='block'; }
+    refreshProgress();
+    if(mod<6){ setTimeout(function(){ showPanel('p'+(mod+1)); },900); }
+  } else if(mfb){ mfb.textContent='Te falta una respuesta correcta.'; mfb.className='fb bad'; }
+}
+/* Módulo 1 interactivo */
+function setEvent(ev){
+  document.getElementById('evSpec').className = ev==='spec'?'on':'';
+  document.getElementById('evDup').className = ev==='dup'?'on':'';
+  var g=document.getElementById('nodeGlyph'), r=document.getElementById('evResult'), tx=document.getElementById('evText'), sh=document.getElementById('nodeShape');
+  if(ev==='spec'){ g.textContent='●'; sh.innerHTML='<circle cx="180" cy="18" r="11" fill="#0e6b5e"/>'; r.textContent='A vs B = ORTÓLOGOS (● = especiación)';
+    tx.innerHTML='Si el nodo de arriba es una <strong>especiación</strong>, la especie ancestral se dividió en dos especies (A y B). Los genes que quedan en especies distintas son <strong>ortólogos</strong>. En las figuras del paper: ● = especiación.';
+  } else { g.textContent='■'; sh.innerHTML='<rect x="169" y="7" width="22" height="22" fill="#a96f14"/>'; r.textContent='Dentro de una especie = PARÁLOGOS (■ = duplicación)';
+    tx.innerHTML='Si el nodo es una <strong>duplicación</strong>, un gen se copió dentro del MISMO genoma: las copias (p. ej. A1 y A2) son <strong>parálogos</strong>. Si luego viene una especiación, cada copia genera su propia familia de ortólogos. En el paper: ■ = duplicación.';
+  }
+}
+/* Módulo 2 */
+function updF(){
+  var f=parseFloat(document.getElementById('fRange').value); document.getElementById('fVal').textContent=f.toFixed(2);
+  var tx=document.getElementById('fText');
+  if(f>=0.99) tx.textContent='Con f ≈ 1.00 solo aceptas EL mejor hit: pierdes co-ortólogos reales (duplicaciones recientes) → falsos negativos.';
+  else if(f>=0.90) tx.textContent='Con f = '+f.toFixed(2)+' aceptas hits casi tan buenos como el mejor: equilibrio del paper (default 0.95) para captar co-ortólogos sin tanto ruido.';
+  else tx.textContent='Con f = '+f.toFixed(2)+' (bajo) entra mucho ruido: genes apenas parecidos cuentan como “best hits” → ortogrupos fusionados y falsos ortólogos.';
+}
+function setLoss(on){
+  document.getElementById('lossOff').className = on?'':'on'; document.getElementById('lossOn').className = on?'on':'';
+  document.getElementById('lossText').innerHTML = on
+    ? 'Con pérdida diferencial: la especie A perdió la copia β y la B perdió la α. Los genes restantes son best matches mutuos en el BMG, <strong>pero son parálogos (pseudo-ortólogos)</strong>: su ancestro común fue la duplicación previa. Por eso REvolutionH-tl no se queda en el BMG: reconstruye el árbol y etiqueta el evento.'
+    : 'Sin pérdida: α↔β entre especies distintas con ancestro = especiación → <strong>ortólogos verdaderos</strong>. El BMG no miente.';
+}
+/* Módulo 3 pipeline */
+var steps=[
+ {n:'1 · Alineamientos',d:'<strong>Qué hace:</strong> compara todas las secuencias contra todas con DIAMOND (proteínas) o BLAST (ADN).<br><strong>Entra:</strong> carpeta de FASTA (.fa), uno por especie.<br><strong>Sale:</strong> carpeta de hits por pares de especies.'},
+ {n:'2 · Best hit graph + ortogrupos',d:'<strong>Qué hace:</strong> normaliza bit-scores, aplica el umbral f=0.95 y arma el grafo de best hits; cada componente conexa = un ortogrupo.<br><strong>Sale:</strong> best_hits.tsv + orthogroups.tsv.'},
+ {n:'3 · BMG + árbol de genes + ortología',d:'<strong>Qué hace:</strong> estima el BMG, extrae triples informativos, busca el máximo subconjunto compatible y construye el árbol con BUILD; etiqueta nodos (especiación si los hijos no comparten especies; duplicación si sí) y declara ortólogos los pares cuyo LCA es especiación.<br><strong>Sale:</strong> gene_trees.tsv (NHX), best matches, orthologs.tsv.'},
+ {n:'4 · Politomías de duplicación',d:'<strong>Qué hace:</strong> un nodo con >2 hijos es una politomía. Las de duplicación se binarizan con Neighbor-Joining modificado usando distancias derivadas de los scores (promedios entre clusters, raíz por midpoint).<br><strong>Sale:</strong> árboles de genes resueltos.'},
+ {n:'5 · Árbol de especies',d:'<strong>Qué hace:</strong> junta los color triples de especiación de todos los árboles de genes y construye el árbol de especies con BUILD (con la misma heurística de compatibilidad). También puedes aportar tu propio árbol.<br><strong>Sale:</strong> species_tree.nhx.'},
+ {n:'6 · Reconciliación',d:'<strong>Qué hace:</strong> mete cada árbol de genes en el de especies (mapa μ). Si un triple contradice al árbol de especies, poda la hoja más conflictiva (algoritmo Prune-L) hasta reconciliar; infiere pérdidas donde falta una rama esperada y resuelve politomías de especiación usando el propio árbol de especies.<br><strong>Sale:</strong> árboles reconciliados NHX + mapa de reconciliación.'},
+ {n:'7 · Visualización',d:'<strong>Qué hace:</strong> plot_reconciliation dibuja un escenario (gen dentro de especie); plot_summary resume contenido génico: heredados, duplicados, ganancias de clado, singletons y cambio relativo en contenido génico (esta última figura usa scripts en R).<br><strong>Sale:</strong> figuras listas para interpretar y para tu reunión.'}
+];
+var sb=document.getElementById('stepBtns');
+for(var s=0;s<steps.length;s++){ (function(i){ var b=document.createElement('button'); b.textContent=steps[i].n; if(i===0)b.className='on'; b.onclick=function(){ var bs=sb.querySelectorAll('button'); for(var k=0;k<bs.length;k++)bs[k].className=''; b.className='on'; document.getElementById('stepDetail').innerHTML=steps[i].d; }; sb.appendChild(b); })(s); }
+document.getElementById('stepDetail').innerHTML=steps[0].d;
+/* Módulo 5 diagnóstico */
+function diagnose(){
+  var v=document.getElementById('diagSel').value, o=document.getElementById('diagOut');
+  var map={
+   win:'<strong>Causa probable:</strong> Windows nativo: DIAMOND/BLAST y rutas POSIX fallan. <strong>Solución:</strong> no insistas ahí — instala WSL2 (Ubuntu) y repite la instalación dentro de Linux, o trabaja en el servidor botanero.',
+   diamond:'<strong>Causa probable:</strong> el paquete Python sí instaló, pero falta el binario externo. <strong>Solución:</strong> instala DIAMOND, verifica con <code>diamond version</code> en la MISMA terminal/entorno, y vuelve a correr.',
+   module:'<strong>Causa probable:</strong> instalaste con un pip y corres con otro python (clásico con Python de Microsoft Store). <strong>Solución:</strong> usa siempre <code>python -m pip install revolutionhtl</code> y <code>python -m revolutionhtl</code> con el mismo intérprete, dentro de tu entorno virtual/conda activado.',
+   pip:'<strong>Causa probable:</strong> conflicto de dependencias (pandas/networkx/numpy) o pip viejo. <strong>Solución:</strong> entorno nuevo y limpio (venv o conda), <code>pip install --upgrade pip</code> primero, y reinstala. No mezcles con otros proyectos.',
+   r:'<strong>Causa probable:</strong> falta R 4.4.0 o sus paquetes de conda. <strong>Solución:</strong> déjalo al final — genera primero todos los demás resultados; instala R solo para la figura de cambio en contenido génico, idealmente en el entorno conda.'
+  };
+  o.innerHTML = v? map[v] : 'Selecciona un síntoma y aquí aparecerá la causa probable y la solución, en orden.';
+}
+/* Módulo 6 */
+function updStrains(){
+  var n=parseInt(document.getElementById('strainRange').value); document.getElementById('strainVal').textContent=n;
+  var t=document.getElementById('strainText');
+  if(n<=8) t.innerHTML='<strong>Escala piloto (ideal para empezar):</strong> con '+n+' cepas validas el pipeline completo en minutos-horas y puedes inspeccionar cada ortogrupo a mano. Es tu “prueba de juguete” con datos reales.';
+  else if(n<=25) t.innerHTML='<strong>Escala de proyecto:</strong> con '+n+' cepas ya ves estructura de población: core genome, familias accesorias y pérdidas por linaje. Corre en WSL2/conda o en botanero.';
+  else t.innerHTML='<strong>Escala “todas las cepas” ('+n+'):</strong> es la meta de Maribel. El paso 1 crece como pares de cepas (~n² comparaciones): plantéalo en el servidor botanero, no en tu laptop, y acuerda antes el criterio de inclusión de cepas.';
+}
+updStrains();
+/* Glosario */
+var gloss=[
+ ['Ortólogo','Genes en especies distintas cuyo ancestro común más reciente es una especiación. Tienden a conservar función.'],
+ ['Parálogo','Genes cuyo ancestro común más reciente es una duplicación. Pueden divergir en función.'],
+ ['Homólogo','Cualquier gen que comparte ancestro común con otro: ortólogos y parálogos son homólogos.'],
+ ['Xenólogo','Homólogo adquirido por transferencia horizontal (HGT). El paper lo deja fuera del modelo.'],
+ ['Ortogrupo','Conjunto de genes descendientes de un gen del ancestro común de las especies analizadas; en REvolutionH-tl, componente conexa del best hit graph.'],
+ ['BMG (Best Match Graph)','Grafo dirigido coloreado por especie: x→y si y es el homólogo más cercano (best match) de x en su especie.'],
+ ['Best match','Relación teórica: homólogo evolutivamente más cercano en otra especie, según el árbol de genes verdadero.'],
+ ['Best hit','Aproximación práctica: gen con mejor bit-score en BLAST/DIAMOND. No siempre coincide con el best match.'],
+ ['Pseudo-ortólogo','Best match bidireccional que en realidad es parálogo, creado por duplicación + pérdida diferencial.'],
+ ['Triple (xy|z)','Afirmación sobre 3 hojas: x e y están más emparentados entre sí que cualquiera con z.'],
+ ['Grafo de Aho','Grafo auxiliar de BUILD: une x–y por cada triple xy|z; sus componentes guían la recursión.'],
+ ['BUILD','Algoritmo que, dado un conjunto compatible de triples, construye el árbol que los muestra todos.'],
+ ['Reconciliación','Mapeo del árbol de genes dentro del de especies que explica duplicaciones, especiaciones y pérdidas.'],
+ ['Politomía','Nodo con más de dos hijos: parentesco no resuelto. Resolverla = binarizar el árbol.'],
+ ['Neighbor-Joining (NJ)','Método por distancias para construir árboles; REvolutionH-tl usa una versión modificada para politomías de duplicación.'],
+ ['FASTA (.fa)','Formato de texto para secuencias: línea “>nombre” seguida de la secuencia. Entrada del paso 1.'],
+ ['NHX','Newick extendido: árbol en texto con anotaciones de eventos por nodo (p. ej. especiación/duplicación).'],
+ ['Bit-score','Puntaje de similitud de BLAST/DIAMOND, comparable entre búsquedas; base de los best hits.'],
+ ['E-value','Nº de hits con ese score esperables por azar en la base buscada: menor = más significativo. No confundir con cercanía evolutiva.'],
+ ['LCA','Ancestro común más reciente (last common ancestor) de dos genes/especies en un árbol.'],
+ ['Core genome','Familias presentes en (casi) todas las cepas: en tu proyecto, ortogrupos ubicuos de H. pylori.']
+];
+var gl=document.getElementById('glossList');
+function renderGloss(list){
+  gl.innerHTML=''; for(var i=0;i<list.length;i++){ var d=document.createElement('div'); d.className='gitem'; d.innerHTML='<b>'+list[i][0]+'</b><br>'+list[i][1]; gl.appendChild(d); }
+  document.getElementById('glossCount').textContent=list.length+' términos';
+}
+function filterGloss(){ var q=document.getElementById('glossSearch').value.toLowerCase(); renderGloss(gloss.filter(function(g){ return (g[0]+' '+g[1]).toLowerCase().indexOf(q)>=0; })); }
+renderGloss(gloss);
+refreshProgress();
+</script>
+</body>
+</html>

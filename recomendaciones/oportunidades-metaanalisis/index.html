@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Oportunidades de Metaanálisis y Revisiones Sistemáticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef3f1; --ink:#0f1e2e; --muted:#5b6b7c; --line:#dbe3e8;
+  --teal:#0a6b5e; --teal-dark:#084f45; --navy:#122a4a; --amber:#b7790a; --amber-bg:#fff6db; --red:#9e2b25; --red-bg:#fdeceb;
+  --green-bg:#e6f4ef; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c141c; --surface:#14202e; --surface2:#1a2c3d; --ink:#eef3f6; --muted:#a9bccb; --line:#2a3d50; --amber-bg:#3a2f0e; --red-bg:#3d1f1d; --green-bg:#12332c; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+button{min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
+.hero{background:var(--navy);color:#fff;margin:0 -18px;padding:34px 22px 28px;border-radius:0 0 28px 28px}
+@media(min-width:700px){.hero{padding:44px 40px 36px}}
+.hero .date{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-weight:600}
+.hero h1{font-family:"Newsreader",serif;font-size:clamp(32px,6vw,52px);line-height:.95;margin:12px 0 14px;font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:#7fe3cf}
+.hero p{font-size:17px;line-height:1.6;max-width:720px;opacity:.92;margin:0}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px}
+.stat b{font-size:26px;display:block;line-height:1}
+.stat span{font-size:12.5px;opacity:.85;line-height:1.3;display:block;margin-top:4px}
+@media(max-width:560px){.hero-stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:20px}.stat{padding:10px}}
+.top3{margin-top:26px}
+.top3 h2,.section h2{font-family:"Newsreader",serif;font-size:28px;line-height:1.05;margin:0 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:760px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:12px;display:flex;gap:16px}
+.pick-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.pick h3{margin:2px 0 6px;font-size:17px;line-height:1.3}
+.pick p{margin:0;font-size:14.5px;color:var(--muted)}
+.pick p strong{color:var(--ink)}
+.filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;margin-top:22px}
+.filters-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;margin-top:10px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.card.hidden{display:none}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:999px;line-height:1}
+.b-open{background:var(--green-bg);color:var(--teal)}
+.b-urgent{background:var(--amber-bg);color:var(--amber)}
+.b-closed{background:var(--surface2);color:var(--muted)}
+.b-personal{background:#e8e2ff;color:#4b2ea6}
+@media(prefers-color-scheme:dark){.b-personal{background:#2e2560;color:#cfc4ff}}
+.b-source{background:var(--surface2);color:var(--ink)}
+.card h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.org{font-size:13.5px;color:var(--teal);font-weight:700;margin:0 0 10px}
+.theme{font-size:15px;margin:0 0 12px}
+.meta{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.meta div{font-size:13px;line-height:1.4}
+.meta dt{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.meta dd{margin:2px 0 0;font-weight:600}
+.card h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;font-size:14.5px}
+.card ul li{margin-bottom:4px}
+.how{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.how strong{display:block;margin-bottom:4px}
+.cta{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;border-radius:12px;background:var(--teal);color:#fff!important;text-decoration:none;font-weight:800;font-size:14.5px;border:none;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--ink)!important;border:1.5px solid var(--line)}
+.section{margin-top:34px}
+.template{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.template h3{margin:0 0 8px;font-size:17px}
+.template pre{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.6;background:var(--surface2);border-radius:12px;padding:14px;margin:0 0 12px}
+.checklist{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px}
+.checklist h2{color:#fff}
+.checklist ul{padding-left:20px}
+.checklist li{margin-bottom:8px;font-size:15px}
+.note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.count{font-size:14px;color:var(--muted);font-weight:600;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="margin:14px 0 12px;font-size:.9rem"><a href="/recomendaciones/">← Volver a Recomendaciones</a></p>
+
+<header class="hero">
+  <div class="date">Búsqueda realizada · 21 de diciembre de 2026 · LinkedIn · Instagram · Cochrane Engage · Web</div>
+  <h1>Metaanálisis y revisiones sistemáticas <em>con mentor</em>, para unirte a un equipo real</h1>
+  <p>Prioricé convocatorias donde entras a un <strong>proyecto real</strong>, trabajas con un mentor o líder de equipo y tu contribución puede terminar en coautoría. Cuando una opción es principalmente formación (curso/taller), la tarjeta lo dice claramente. Cada tarjeta dice temática, fechas, costo, requisitos y el paso exacto para aplicar hoy.</p>
+  <div class="hero-stats">
+    <div class="stat"><b>16</b><span>oportunidades con enlace directo a la fuente</span></div>
+    <div class="stat"><b>13</b><span>abiertas o con waitlist activa al 21 de diciembre</span></div>
+    <div class="stat"><b>8</b><span>gratuitas o sin costo de participación</span></div>
+  </div>
+</header>
+
+<section class="top3">
+  <h2>Si solo aplicas a 3, que sean estas</h2>
+  <p class="sub">Pensado para tu perfil hoy: 6.º semestre de Medicina en USEP, base en inmunología, interés en síntesis de evidencia, poco tiempo entre clases y ventaja de hablar español e inglés.</p>
+
+  <article class="pick"><div class="pick-num">1</div><div>
+    <h3>Medical Research and Associates — RC12, plan Platinum</h3>
+    <p><strong>Por qué tú:</strong> es en español, por Zoom, entras a un protocolo real por especialidad con líder de grupo y cierras con manuscrito. <strong>Cierra el 6 de enero de 2027</strong> y la Semana 0 es hoy, 21 de diciembre — es la única con ventana urgente y estructura completa. Platinum ($4,500 MXN) es el punto justo: Gold no trae proyecto; Elite solo si quieres acompañamiento extra.</p>
+  </div></article>
+
+  <article class="pick"><div class="pick-num">2</div><div>
+    <h3>Cochrane Engage — Prevalencia en diabetes tipo 2: enfermedad cardiovascular + renal</h3>
+    <p><strong>Por qué tú:</strong> el equipo dice explícitamente <strong>“Spanish speakers are also welcome”</strong>, trabaja 100% por correo/archivos compartidos, <strong>sin juntas regulares</strong> y ofrece coautoría ICMJE. El cribado es diciembre 2026–enero 2027: si escribes esta semana, entras en la fase que está empezando.</p>
+  </div></article>
+
+  <article class="pick"><div class="pick-num">3</div><div>
+    <h3>Cochrane Engage — Psiquiatría y salud mental, desde la Universidad de Granada</h3>
+    <p><strong>Por qué tú:</strong> solo pide <strong>2–4 horas por semana</strong>, el coordinador es psiquiatra y candidato a PhD que supervisa metodología y lidera el envío a revista, y <strong>no cobra nada</strong>. Es el mejor balance carga/mentor/aprendizaje para un semestre activo.</p>
+  </div></article>
+</section>
+
+<div class="filters" id="filtros">
+  <div class="filters-row" role="group" aria-label="Filtros">
+    <button class="chip" data-filter="all" aria-pressed="true">Todas (16)</button>
+    <button class="chip" data-filter="open" aria-pressed="false">Abiertas ahora</button>
+    <button class="chip" data-filter="free" aria-pressed="false">Gratuitas</button>
+    <button class="chip" data-filter="es" aria-pressed="false">En español / LatAm</button>
+    <button class="chip" data-filter="cochrane" aria-pressed="false">Cochrane Engage</button>
+    <button class="chip" data-filter="project" aria-pressed="false">Proyecto real + coautoría</button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Buscar por tema: cardiología, psiquiatría, neurología, diabetes…" aria-label="Buscar por tema"/>
+  <p class="count" id="count"></p>
+</div>
+
+<div class="grid" id="grid">
+
+<!-- PERSONAL -->
+<article class="card" data-tags="open project" data-text="better brain neurooncologia neuro-oncology muneer shah linkedin">
+  <div class="badges"><span class="badge b-personal">Ya en tu seguimiento</span><span class="badge b-source">LinkedIn</span><span class="badge b-open">Invitación pendiente</span></div>
+  <h3>Better Brain — Revisión sistemática / metaanálisis en neuro-oncología</h3>
+  <p class="org">Convocatoria de Muneer Shah · vía LinkedIn</p>
+  <p class="theme">Oportunidad de systematic review / meta-analysis en neuro-oncología publicada por Muneer Shah. Es la que ya detectaste: comentaste en LinkedIn el 20 de diciembre y tu invitación de conexión quedó pendiente.</p>
+  <dl class="meta">
+    <div><dt>Estado para ti</dt><dd>Comentario publicado · conexión pendiente</dd></div>
+    <div><dt>Siguiente paso</dt><dd>DM en cuanto acepte la conexión</dd></div>
+    <div><dt>Temática</dt><dd>Neuro-oncología</dd></div>
+    <div><dt>Costo</dt><dd>No publicado — preguntar en el DM</dd></div>
+  </dl>
+  <h4>Qué hacer ahora</h4>
+  <ul><li>No vuelvas a comentar en público; espera la conexión y manda un solo DM corto con tu afiliación USEP, tu interés en neuro-oncología y tu disponibilidad semanal.</li><li>Usa la plantilla en inglés de abajo.</li></ul>
+  <div class="how"><strong>Nota honesta:</strong> los detalles completos (fechas, rol exacto, autoría) no estaban en el post público que viste — hay que pedirlos en el primer mensaje. No asumas que es gratuita ni que garantiza autoría hasta que te lo confirme por escrito.</div>
+</article>
+
+<!-- MRA -->
+<article class="card" data-tags="open es project" data-text="medical research associates revision sistematica español mexico zoom protocolo especialidad">
+  <div class="badges"><span class="badge b-urgent">Cierra 6 ene 2027</span><span class="badge b-source">Web · México</span><span class="badge b-open">Inscripciones abiertas</span></div>
+  <h3>Curso de revisiones sistemáticas RC12 — con proyecto real en equipo</h3>
+  <p class="org">Medical Research and Associates (MRA)</p>
+  <p class="theme">8 semanas en vivo por Zoom. Aprendes el método completo y, en Platinum/Elite, lo aplicas a un protocolo real de tu especialidad con líder de grupo, entregas semanales y manuscrito listo para revisión final en la Semana 8.</p>
+  <dl class="meta">
+    <div><dt>Inicio</dt><dd>Semana 0: 21 dic 2026 · Semana 1: 6 ene 2027</dd></div>
+    <div><dt>Cierre</dt><dd>6 de enero de 2027 (hora Houston)</dd></div>
+    <div><dt>Modalidad</dt><dd>Zoom mié. 9:00 pm Houston · grabaciones en Skool</dd></div>
+    <div><dt>Tiempo</dt><dd>3–4 h / semana</dd></div>
+    <div><dt>Costo</dt><dd>Gold $3,500 · Platinum $4,500 · Elite $7,000 MXN</dd></div>
+    <div><dt>Requisitos</dt><dd>Sin experiencia previa · desde primeros semestres</dd></div>
+  </dl>
+  <h4>Qué harías</h4>
+  <ul><li>Pregunta de investigación, búsqueda, screening, extracción, riesgo de sesgo, PRISMA y redacción por secciones.</li><li>En Platinum/Elite: equipo por especialidad + WhatsApp del equipo. El líder envía a revista; MRA asesora elección de revista.</li><li>Constancia de 52 h. Autoría según contribución real — no prometen publicación, y eso es buena señal.</li></ul>
+  <div class="how"><strong>Cómo aplicar:</strong> 1) Elige plan en la página · 2) Escribe por WhatsApp desde ahí para apartar lugar · 3) Pago (SPEI sin comisión) + formulario. Sin reembolsos por abandono; sin cambios de equipo tras el formulario.</div>
+  <div class="cta"><a class="btn" href="https://medicalresearchandassociates.com/curso/" target="_blank" rel="noopener">Ver RC12 y aplicar</a></div>
+</article>
+
+<!-- DATA LAB -->
+<article class="card" data-tags="open es project" data-text="data lab 101 metaanalisis r metafor cecilio armengol mexico enero 2027">
+  <div class="badges"><span class="badge b-open">Generación 03 · Ene 2027</span><span class="badge b-source">Web · México</span></div>
+  <h3>DATA LAB 101 — De la pregunta al metaanálisis, en R</h3>
+  <p class="org">Mentor: Cecilio Armengol García, MPSS · Médico Tec de Monterrey</p>
+  <p class="theme">10 semanas, una clase en vivo por Zoom a la semana + grabaciones en Skool. Es el programa más fuerte en la parte estadística: PICOTT, PROSPERO, búsqueda, cribado, R con <em>metafor</em>, heterogeneidad, forest/funnel plots, TSA y escritura PRISMA 2020.</p>
+  <dl class="meta">
+    <div><dt>Inicio</dt><dd>Enero 2027 (tentativo)</dd></div>
+    <div><dt>Duración</dt><dd>10 semanas · ~3 h/semana</dd></div>
+    <div><dt>Costo</dt><dd>$6,300 MXN contado · $7,000 a 9 MSI</dd></div>
+    <div><dt>Perfil</dt><dd>Estudiantes, residentes y fellows</dd></div>
+  </dl>
+  <h4>Por qué destaca</h4>
+  <ul><li>El mentor tiene 18 publicaciones y sus alumnos han publicado su proyecto del curso (testimonios verificables en la página con nombres y temas).</li><li>No necesitas estadística previa: R se enseña desde cero en la semana 6.</li><li>Ideal si quieres salir capaz de hacer tu <em>propio</em> metaanálisis, no solo sumarte a uno.</li></ul>
+  <div class="cta"><a class="btn" href="https://datalab101.com/" target="_blank" rel="noopener">Ver programa e inscribirme</a></div>
+</article>
+
+<!-- COCHRANE DIABETES -->
+<article class="card" data-tags="open free cochrane project" data-text="diabetes tipo 2 cardiovascular renal prevalencia cochrane rayyan estadistica screening">
+  <div class="badges"><span class="badge b-open">Abierta · Fase Dic 2026</span><span class="badge b-source">Cochrane Engage</span><span class="badge b-open">Gratuita · Coautoría ICMJE</span></div>
+  <h3>Prevalencia en diabetes tipo 2: enfermedad cardiovascular + renal coexistentes</h3>
+  <p class="org">Cochrane Engage · Task 4699 · Protocolo registrado en OSF</p>
+  <p class="theme">Revisión sistemática y metaanálisis de prevalencia ya registrada. Estima cuántas personas con diabetes tipo 2 tienen <em>a la vez</em> enfermedad cardiovascular establecida y enfermedad renal — algo que la literatura previa estima por separado.</p>
+  <dl class="meta">
+    <div><dt>Cronograma</dt><dd>Búsqueda dic 2026 · Screening dic–ene · Extracción feb–mar · Manuscrito mar–abr 2027</dd></div>
+    <div><dt>Modalidad</dt><dd>Remoto, por correo · sin juntas regulares</dd></div>
+    <div><dt>Idioma</dt><dd>Inglés · hispanohablantes bienvenidos</dd></div>
+    <div><dt>Costo</dt><dd>Sin costo</dd></div>
+  </dl>
+  <h4>Roles abiertos</h4>
+  <ul><li><strong>Screeners (2–3):</strong> calibración con 100 registros, screening en Rayyan en ciego, 5–7 h/sem en dic–ene. Requiere ≥1 revisión previa o formación (Cochrane Crowd / Interactive Learning).</li><li><strong>Tercer revisor, estadístico/a</strong> (R, metafor/meta, metaanálisis de proporciones), <strong>especialista en información</strong> (PRESS/Embase) y <strong>cardiólogo/nefrólogo</strong>.</li><li>Coautoría ICMJE para quien complete su rol y apruebe el manuscrito.</li></ul>
+  <div class="how"><strong>Cómo aplicar:</strong> responde en la tarea de Cochrane Engage indicando rol, experiencia breve y disponibilidad semanal. Estadísticos y clínicos: incluir 1–2 publicaciones.</div>
+  <div class="cta"><a class="btn" href="https://engage.cochrane.org/tasks/4699" target="_blank" rel="noopener">Aplicar en Cochrane Engage</a></div>
+</article>
+
+<!-- COCHRANE PSIQUIATRIA GRANADA -->
+<article class="card" data-tags="open free cochrane project" data-text="psiquiatria salud mental granada españa rayyan r stata revman screening extraccion">
+  <div class="badges"><span class="badge b-open">Abierta · 3 lugares</span><span class="badge b-source">Cochrane Engage</span><span class="badge b-open">Gratuita · Sin cuotas</span></div>
+  <h3>3 colaboradores — Revisiones sistemáticas en psiquiatría y salud mental</h3>
+  <p class="org">Psiquiatra y candidato a PhD · Universidad de Granada, España</p>
+  <p class="theme">Temas: epidemiología psiquiátrica, trastornos de personalidad, trauma, salud mental infanto-juvenil, trastornos alimentarios y más. El coordinador supervisa la metodología, distribuye tareas y lidera envío a revista y respuesta a revisores.</p>
+  <dl class="meta">
+    <div><dt>Tiempo</dt><dd>2–4 h / semana</dd></div>
+    <div><dt>Modalidad</dt><dd>100% remoto, desde cualquier país</dd></div>
+    <div><dt>Costo</dt><dd>Sin costo — “There are no participation fees”</dd></div>
+    <div><dt>Autoría</dt><dd>Solo con contribución sustancial ICMJE, orden transparente</dd></div>
+  </dl>
+  <h4>Qué harías y qué piden</h4>
+  <ul><li>Screening, texto completo, extracción, riesgo de sesgo, análisis, tablas/figuras y redacción/revisión del manuscrito.</li><li>Deseable: experiencia en RS/MA, psiquiatría, psicología o epidemiología. Se valora Rayyan, R, Stata, SPSS o RevMan.</li><li>Al aplicar envía: afiliación, ORCID, publicaciones/experiencia, habilidades metodológicas, intereses y disponibilidad.</li></ul>
+  <div class="cta"><a class="btn" href="https://engage.cochrane.org/tasks/4575" target="_blank" rel="noopener">Aplicar en Cochrane Engage</a></div>
+</article>
+
+<!-- COCHRANE STEM CELLS -->
+<article class="card" data-tags="open free cochrane project" data-text="celulas madre lesion medular spinal cord injury neurologia rehabilitacion cochrane propuesta">
+  <div class="badges"><span class="badge b-open">Abierta · Propuesta Cochrane</span><span class="badge b-source">Cochrane Engage</span><span class="badge b-open">Gratuita · Con mentoría</span></div>
+  <h3>Células madre para lesión medular — nueva Revisión Cochrane</h3>
+  <p class="org">Cochrane Engage · Equipo en formación</p>
+  <p class="theme">Propuesta de Revisión Cochrane sobre efectividad y seguridad de terapias con células madre en lesión medular espinal. El equipo se está armando ahora para pasar el proceso editorial de Cochrane — entrar en esta fase es entrar desde el protocolo.</p>
+  <dl class="meta">
+    <div><dt>Modalidad</dt><dd>Remoto · equipo multidisciplinario</dd></div>
+    <div><dt>Mentoría</dt><dd>De revisores Cochrane experimentados</dd></div>
+    <div><dt>Costo</dt><dd>Sin costo</dd></div>
+    <div><dt>Perfil ideal</dt><dd>Ciencias de la salud, neuro, rehab o biología de células madre</dd></div>
+  </dl>
+  <h4>Roles abiertos (8)</h4>
+  <ul><li>Especialista en información, equipo de screening (Covidence/Rayyan), riesgo de sesgo (RoB 2 / ROBINS-I), extracción de datos, metodólogo/estadístico, GRADE, expertos de contenido y representante de pacientes.</li><li>Ofrecen coautoría y formación en síntesis de evidencia. Dan la bienvenida explícita a investigadores jóvenes y de regiones subrepresentadas.</li></ul>
+  <div class="how"><strong>Cómo aplicar:</strong> responde en Cochrane Engage con una motivación breve y el/los rol(es) que te interesan.</div>
+  <div class="cta"><a class="btn" href="https://engage.cochrane.org/tasks/4012" target="_blank" rel="noopener">Aplicar en Cochrane Engage</a></div>
+</article>
+
+<!-- COCHRANE TEAM GENERAL -->
+<article class="card" data-tags="open free cochrane project" data-text="equipo general campos medicos revman rob pico cochrane redaccion">
+  <div class="badges"><span class="badge b-open">Abierta</span><span class="badge b-source">Cochrane Engage</span><span class="badge b-open">Gratuita</span></div>
+  <h3>Equipo de revisiones sistemáticas y metaanálisis en varios campos médicos</h3>
+  <p class="org">Cochrane Engage · Task 3954</p>
+  <p class="theme">Convocatoria abierta para formar un equipo dedicado a RS/MA en diversos campos de la medicina: búsquedas, extracción, análisis estadístico y síntesis orientados a mejorar la práctica clínica y la toma de decisiones basada en evidencia.</p>
+  <dl class="meta">
+    <div><dt>Modalidad</dt><dd>Remoto · horario flexible, sin tiempo completo</dd></div>
+    <div><dt>Reuniones</dt><dd>Virtuales regulares para avances y tareas</dd></div>
+    <div><dt>Herramientas</dt><dd>RevMan, herramienta RoB, PubMed / Embase / Cochrane</dd></div>
+    <div><dt>Experiencia</dt><dd>Preferida, no obligatoria</dd></div>
+  </dl>
+  <h4>Encajas si tienes</h4>
+  <ul><li>Búsqueda bibliográfica sólida, escritura científica y revisión crítica.</li><li>Interés real en quedarte varios meses: una RS completa toma meses y el metaanálisis suma tiempo extra.</li></ul>
+  <div class="cta"><a class="btn" href="https://engage.cochrane.org/tasks/3954" target="_blank" rel="noopener">Aplicar en Cochrane Engage</a></div>
+</article>
+
+<!-- COCHRANE PSIQUIATRIA ESTUDIANTE -->
+<article class="card" data-tags="open free cochrane project" data-text="psiquiatria cardiologia endocrinologia pediatria inteligencia artificial estudiante medicina grupo">
+  <div class="badges"><span class="badge b-open">Abierta</span><span class="badge b-source">Cochrane Engage</span><span class="badge b-open">Gratuita</span></div>
+  <h3>Grupo nuevo de RS en psiquiatría — también busca mentor</h3>
+  <p class="org">Iniciado por un estudiante de medicina · Cochrane Engage</p>
+  <p class="theme">Un estudiante con experiencia en RS/MA está formando grupo: empieza en psiquiatría (incluye aplicaciones de IA) y puede expandirse a cardiología, endocrinología y pediatría. Siguen PRISMA y guías Cochrane. Buscan tutor Y colaboradores — es un grupo entre pares, no un programa con mentor ya asignado.</p>
+  <dl class="meta">
+    <div><dt>Modalidad</dt><dd>Remoto · tiempo parcial flexible</dd></div>
+    <div><dt>Reuniones</dt><dd>Virtuales semanales o quincenales</dd></div>
+    <div><dt>Beneficio</dt><dd>Coautoría en revistas revisadas por pares</dd></div>
+    <div><dt>Requisitos</dt><dd>Experiencia suma, no es obligatoria</dd></div>
+  </dl>
+  <div class="how"><strong>Ojo:</strong> al no tener mentor senior confirmado todavía, vale como red de pares y práctica — no la pongas por encima de las opciones con supervisión ya establecida.</div>
+  <div class="cta"><a class="btn" href="https://engage.cochrane.org:443/tasks/3838" target="_blank" rel="noopener">Ver tarea en Cochrane Engage</a></div>
+</article>
+
+<!-- BINAY -->
+<article class="card" data-tags="open free project" data-text="binay panjiyar harvard mentoria gratuita grupos pequeños systematic review meta-analysis linkedin">
+  <div class="badges"><span class="badge b-open">Abierta · 2026 Cohort</span><span class="badge b-source">LinkedIn</span><span class="badge b-open">100% gratuita</span></div>
+  <h3>Mentoría gratuita en investigación clínica — grupos pequeños</h3>
+  <p class="org">Binay Panjiyar, MD, GCSRT · Residente de Medicina Interna, TTUHSC · Formación en Harvard (GCSRT) y Johns Hopkins</p>
+  <p class="theme">Grupo gratuito y competitivo de mentoría para estudiantes, aspirantes a residencia, residentes y fellows sin experiencia previa. Te colocan en un grupo pequeño para que todos contribuyan de verdad.</p>
+  <dl class="meta">
+    <div><dt>Costo</dt><dd>100% FREE · lugares limitados</dd></div>
+    <div><dt>Selección</dt><dd>Motivación y compromiso, no CV largo</dd></div>
+    <div><dt>Incluye</dt><dd>RS/MA, case reports, investigación en bases de datos, QI/IRB, abstracts y manuscritos</dd></div>
+    <div><dt>Idioma</dt><dd>Inglés</dd></div>
+  </dl>
+  <h4>Cómo aplicar (los 3 pasos son obligatorios)</h4>
+  <ul><li>1) Repostear/compartir el post de LinkedIn · 2) Comentar “INTERESTED” · 3) Completar el formulario de Microsoft Forms enlazado en el post (Clinical Research &amp; Career Mentorship Program — 2026 Cohort).</li></ul>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/posts/binay-panjiyar-md-gcsrt-340b12246_clinicalresearch-researchmentorship-medicalstudents-activity-7528138580024668161-wyD0" target="_blank" rel="noopener">Ver post y aplicar en LinkedIn</a></div>
+</article>
+
+<!-- BIODESK -->
+<article class="card" data-tags="open project" data-text="biodesk india cancer gastrointestinal microbioma resistoma antibioticos linfedema mama diciembre 2026">
+  <div class="badges"><span class="badge b-urgent">Inició 15 dic 2026 · Pregunta si aún hay lugar</span><span class="badge b-source">LinkedIn</span></div>
+  <h3>3 revisiones sistemáticas colaborativas — Cohorte diciembre 2026</h3>
+  <p class="org">BioDesk INDIA Labs · BioDesk Research Ecosystem</p>
+  <p class="theme">Tres proyectos concretos, equipos de máximo 10 por módulo y duración tentativa de 10 semanas. Autoría solo por contribución según ICMJE, documentada con taxonomía CRediT.</p>
+  <dl class="meta">
+    <div><dt>Inicio</dt><dd>15 de diciembre de 2026</dd></div>
+    <div><dt>Duración</dt><dd>~10 semanas</dd></div>
+    <div><dt>Contacto</dt><dd>info@biodeskindia.com</dd></div>
+    <div><dt>Perfil</dt><dd>Estudiantes, académicos y profesionales de salud</dd></div>
+  </dl>
+  <h4>Los 3 módulos</h4>
+  <ul><li><strong>1.</strong> Biomarcadores moleculares para detección de cáncer gastrointestinal.</li><li><strong>2.</strong> Discordancia temporal entre recuperación del microbioma intestinal y persistencia del resistoma tras antibióticos sistémicos en adultos — el más cercano a tu línea de inmunología/microbiota.</li><li><strong>3.</strong> Severidad objetiva del linfedema de miembro superior vs. resultados reportados por pacientes en sobrevivientes de cáncer de mama con rehabilitación conservadora.</li></ul>
+  <div class="how"><strong>Cómo aplicar:</strong> envía tu expresión de interés por correo a info@biodeskindia.com indicando módulo. Como la cohorte ya inició el 15 de diciembre, pregunta primero si queda un lugar o si puedes entrar a la siguiente.</div>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/posts/delbiodesk-research-and-innovations-pvt-ltd_callforcollaborators-researchcollaboration-activity-7534324728338075648-V466" target="_blank" rel="noopener">Ver convocatoria en LinkedIn</a><a class="btn secondary" href="mailto:info@biodeskindia.com?subject=Expression%20of%20interest%20—%20Systematic%20Review%20Cohort%20(Module%202)">Escribir correo</a></div>
+</article>
+
+<!-- DARIO / MAA -->
+<article class="card" data-tags="open project" data-text="dario madera meta-analysis academy cirugia vascular waitlist linkedin instagram expertos">
+  <div class="badges"><span class="badge b-open">Waitlist abierta</span><span class="badge b-source">LinkedIn · Instagram</span></div>
+  <h3>Meta-Analysis Academy + grupo de investigación de Darío Madera, MD</h3>
+  <p class="org">Darío Madera, MD · Residente de Cirugía Vascular, Montevideo · 9 metaanálisis publicados</p>
+  <p class="theme">Doble vía: (a) Darío está expandiendo sus equipos de metaanálisis —sobre todo en cirugía vascular— y acepta mensajes de estudiantes, residentes y médicos motivados; (b) la Meta-Analysis Academy abrió su waitlist para la nueva cohorte, con plataforma paso a paso, sesiones en vivo, mentoría personalizada y comunidad internacional. Sus alumnos han publicado en <em>Annals of Vascular Surgery</em>, <em>JAMA</em> y <em>Journal of Vascular Surgery</em>.</p>
+  <dl class="meta">
+    <div><dt>Temática fuerte</dt><dd>Cirugía vascular y áreas afines</dd></div>
+    <div><dt>Cómo entrar al grupo</dt><dd>Comentar el post o enviar DM en LinkedIn</dd></div>
+    <div><dt>Academy</dt><dd>Waitlist abierta con descuento vía enlace del post</dd></div>
+    <div><dt>Instagram</dt><dd>@metaanalysis.academy · 200K seguidores</dd></div>
+  </dl>
+  <div class="how"><strong>Honestidad de la Academy:</strong> en su carta oficial aclara que no hace publicaciones por ti ni garantiza publicación — entrena para que hagas tu RS/MA con autonomía, con tutorías para dudas de método, estadística y escritura. Eso es lo correcto.</div>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/posts/dario-madera-m-d-0a1064aa_research-collaboration-invitation-activity-7471038350146260992-YpDQ" target="_blank" rel="noopener">Invitación en LinkedIn</a><a class="btn secondary" href="https://www.instagram.com/p/DeUJB8nDJio/" target="_blank" rel="noopener">Ver en Instagram</a></div>
+</article>
+
+<!-- HANDY -->
+<article class="card" data-tags="open project" data-text="handy research fellowship srma 2026 pico prospero prisma grade certificado portfolio">
+  <div class="badges"><span class="badge b-open">Fellowship 2026</span><span class="badge b-source">Web</span></div>
+  <h3>Handy Research — SRMA Fellowship Program 2026</h3>
+  <p class="org">Handy Research · handyresearcher@gmail.com</p>
+  <p class="theme">Fellowship insignia con enfoque <em>learn-by-doing</em>: trabajas en proyectos reales de RS/MA en equipos pequeños, con dashboard personal, tareas por módulo que desbloquean la siguiente etapa y retroalimentación de mentores nacionales e internacionales.</p>
+  <dl class="meta">
+    <div><dt>Perfil</dt><dd>Medicina, odontología, enfermería, farmacia, residentes, clínicos e investigadores</dd></div>
+    <div><dt>Experiencia</dt><dd>No requerida — principiantes bienvenidos</dd></div>
+    <div><dt>Incluye</dt><dd>Certificado, portafolio digital, acceso de por vida a grabaciones, red alumni</dd></div>
+    <div><dt>Contacto</dt><dd>handyresearcher@gmail.com</dd></div>
+  </dl>
+  <h4>Temario completo</h4>
+  <ul><li>PICO, protocolo y registro PROSPERO, estrategia de búsqueda, screening PRISMA, extracción, riesgo de sesgo, metaanálisis estadístico, GRADE, escritura y respuesta a revisión por pares.</li><li>Los fellows destacados pueden ser invitados como mentores o líderes locales de Handy Research.</li></ul>
+  <div class="how"><strong>Antes de pagar:</strong> la página pública no muestra precio ni fecha de cierre — pide ambos por correo antes de comprometerte. No pagues sin esa respuesta por escrito.</div>
+  <div class="cta"><a class="btn" href="https://www.handyresearch.com/learn/5affdd78-3c04-4b59-aff4-c299cc279a7c" target="_blank" rel="noopener">Ver fellowship</a><a class="btn secondary" href="mailto:handyresearcher@gmail.com?subject=SRMA%20Fellowship%202026%20—%20fechas%20y%20costo">Preguntar fechas y costo</a></div>
+</article>
+
+<!-- GRC -->
+<article class="card" data-tags="open" data-text="global research council grc mentorship srma cdc wonder gbd 65 dolares">
+  <div class="badges"><span class="badge b-open">Aplicaciones abiertas en el post</span><span class="badge b-source">LinkedIn</span></div>
+  <h3>GRC Mentorship Cohort — SRMA + CDC WONDER + GBD</h3>
+  <p class="org">Global Research Council · Global Research Mentorship Academy</p>
+  <p class="theme">La cohorte de mentoría más completa de GRC: cada participante trabaja en 1 revisión sistemática y metaanálisis, 1 estudio CDC WONDER y 1 estudio Global Burden of Disease, de fundamentos a publicación. La vía SRMA Academy cubre además revisiones asistidas por IA, metarregresión, TSA, metaanálisis de exactitud diagnóstica y de red.</p>
+  <dl class="meta">
+    <div><dt>Costo</dt><dd>USD 65 · USD 50 por persona en grupos de 5+</dd></div>
+    <div><dt>Cupo</dt><dd>Solo 20 investigadores por cohorte</dd></div>
+    <div><dt>Perfil</dt><dd>Estudiantes de medicina, médicos y salud pública</dd></div>
+    <div><dt>Aplicación</dt><dd>Formulario enlazado en el post de LinkedIn</dd></div>
+  </dl>
+  <div class="how"><strong>Verifica al abrir:</strong> el post anuncia cohortes con inicio en julio 2026 y mantiene el formulario abierto — confirma en el formulario que estás aplicando a una cohorte futura y no a una ya iniciada antes de pagar los USD 65.</div>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/posts/globalresearchmentorshipacademy_medicalresearch-researchmentorship-systematicreview-activity-7482878951951003648-KbCG" target="_blank" rel="noopener">Ver post y formulario</a></div>
+</article>
+
+<!-- SOCIEMA -->
+<article class="card" data-tags="es free project" data-text="sociema medskillz peru cohorte gratuita revision sistematica metaanalisis instagram casos clinicos">
+  <div class="badges"><span class="badge b-closed">Última cohorte cerró 7 nov 2026</span><span class="badge b-source">Instagram</span><span class="badge b-open">Gratuita</span></div>
+  <h3>SOCIEMA × MEDSKILLZ — I Cohorte de Revisión Sistemática y Metaanálisis</h3>
+  <p class="org">@sociema_oficial · Instagram · Perú · En español</p>
+  <p class="theme">“¡Tu primera publicación, en equipo!” Cohorte gratuita con cupos limitados: sesión virtual de apertura y trabajo con mentor desde el protocolo hasta el manuscrito listo para enviar a revista. Es el modelo latinoamericano gratuito más parecido a lo que buscas — síguelos para la II Cohorte.</p>
+  <dl class="meta">
+    <div><dt>Último cierre</dt><dd>7 de noviembre de 2026 · Apertura 13 nov 2026</dd></div>
+    <div><dt>Costo</dt><dd>Gratuita</dd></div>
+    <div><dt>Perfiles</dt><dd>A: quiero aprender · B (prioridad): traigo pregunta/caso · C: ya publiqué y quiero mentorear</dd></div>
+    <div><dt>Idioma</dt><dd>Español</dd></div>
+  </dl>
+  <div class="how"><strong>Qué hacer hoy:</strong> seguir a @sociema_oficial y a MedSkillz en Instagram y activar notificaciones. Cuando abra la II Cohorte, postula con el Perfil B si ya tienes una pregunta de investigación — tiene prioridad de selección.</div>
+  <div class="cta"><a class="btn" href="https://www.instagram.com/p/DfXgqVBoObD/" target="_blank" rel="noopener">Ver convocatoria en Instagram</a></div>
+</article>
+
+<!-- ARCH -->
+<article class="card" data-tags="free" data-text="arch academy research clinical health sciences taller gratuito workshop mentores publicaciones">
+  <div class="badges"><span class="badge b-closed">Taller 3–5 dic 2026 ya realizado</span><span class="badge b-source">LinkedIn · Instagram</span><span class="badge b-open">Gratuito</span></div>
+  <h3>ARCH — Taller práctico gratuito de 3 días + mentoría SRMA</h3>
+  <p class="org">Academy of Research in Clinical and Health Sciences · @arch.medresearch · archofficial.info@gmail.com</p>
+  <p class="theme">Taller intensivo gratuito (más de 500 registros en la última edición): Día 1 planificación, búsqueda y screening; Día 2 extracción, análisis y evaluación de evidencia; Día 3 escritura, elección de revista y envío. Mentores: Dr. Maaz Bin Amir (40+ pubs), Dr. Danyal Bakht (55+) y Dr. Muhammad Arham (35+). La misma red anuncia batches de mentoría SRMA de la IMPACT Research Academy.</p>
+  <dl class="meta">
+    <div><dt>Última edición</dt><dd>3–5 diciembre 2026 · en vivo en línea</dd></div>
+    <div><dt>Costo</dt><dd>Gratuito</dd></div>
+    <div><dt>Experiencia</dt><dd>No requerida</dd></div>
+    <div><dt>Contacto</dt><dd>archofficial.info@gmail.com · WhatsApp +92 371 6580380</dd></div>
+  </dl>
+  <div class="how"><strong>Qué hacer hoy:</strong> síguelos en LinkedIn e Instagram (@arch.medresearch) — los talleres se llenan en días y el registro de la edición pasada cerró el 1 de diciembre. Es una puerta de entrada gratuita antes de comprometerte a un programa largo.</div>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/posts/academy-of-research-in-clinical-and-health-sciences-arch_arch-systematicreview-metaanalysis-activity-7533255883711995905-OZK2" target="_blank" rel="noopener">Ver en LinkedIn</a></div>
+</article>
+
+<!-- ISC UPCH -->
+<article class="card" data-tags="es project" data-text="isc upch cardiologia cardiovascular peru cayetano heredia revision sistematica metaanalisis instagram">
+  <div class="badges"><span class="badge b-closed">Convocatoria oct 2026 cerrada</span><span class="badge b-source">Instagram</span></div>
+  <h3>ISC-UPCH — Proyecto de RS con metaanálisis en cardiología</h3>
+  <p class="org">International Society of Cardiology · Universidad Peruana Cayetano Heredia · @isc_upch</p>
+  <p class="theme">Referencia útil de cómo se ve una convocatoria universitaria seria en español: solo 3 vacantes, proyecto cardiovascular con mentores, tareas definidas (búsqueda/selección, extracción, sesgo, síntesis y escritura) y cronograma de una semana entre postulación y arranque.</p>
+  <dl class="meta">
+    <div><dt>Último cierre</dt><dd>21 de octubre de 2026, 11:59 pm</dd></div>
+    <div><dt>Vacantes</dt><dd>3</dd></div>
+    <div><dt>Requisitos</dt><dd>Estudiante de medicina, experiencia previa en RS/MA, compromiso y tiempo</dd></div>
+    <div><dt>Beneficios</dt><dd>Formación, experiencia metodológica y networking</dd></div>
+  </dl>
+  <div class="how"><strong>Lección para ti:</strong> las sociedades científicas estudiantiles de tu propia universidad y de otras universidades latinoamericanas abren este tipo de plazas por Instagram con ventanas de 1–2 días. Ten listo tu CV de una página y tu ORCID para poder postular el mismo día.</div>
+  <div class="cta"><a class="btn" href="https://www.instagram.com/p/Deu7b11lHmL/" target="_blank" rel="noopener">Ver convocatoria en Instagram</a></div>
+</article>
+
+</div>
+
+<section class="section">
+  <h2>Plantillas listas para copiar</h2>
+  <p class="sub">Copia, cambia solo lo que está entre [corchetes] y envía. Corto gana: los coordinadores leen decenas de mensajes.</p>
+
+  <div class="template">
+    <h3>En inglés — para Cochrane Engage y LinkedIn (DM)</h3>
+    <pre id="tpl-en">Dear [Name / Project Team],
+
+I am Daniel Sanchez Andrade, a 6th-semester medical student at USEP (Puebla, Mexico) and immunology teaching assistant. I would like to apply for the [screener / collaborator] role in your systematic review on [topic].
+
+- Affiliation: USEP, Mexico · ORCID: [your ORCID]
+- Relevant experience: [e.g., literature searching in PubMed, Rayyan screening, data extraction — write only what is true]
+- Tools: [Rayyan / Covidence / R / RevMan — only those you actually use]
+- Availability: [X] hours per week, consistently, remote from Mexico (UTC-6)
+- English: fluent reading and writing
+
+I can commit to the agreed deadlines and I am applying because I want to learn rigorous evidence synthesis under mentorship, not only to add a publication.
+
+Thank you for your consideration,
+Daniel Sanchez Andrade</pre>
+    <button class="btn" data-copy="tpl-en">Copiar plantilla en inglés</button>
+  </div>
+
+  <div class="template">
+    <h3>En español — para MRA, SOCIEMA/MedSkillz y sociedades en LatAm</h3>
+    <pre id="tpl-es">Hola, equipo de [nombre]:
+
+Soy Daniel Sanchez Andrade, estudiante de 6.º semestre de Medicina en la USEP (Puebla, México) y ayudante/instructor de Inmunología. Quiero postular a [la cohorte / el equipo de revisión sistemática] sobre [tema, si aplica].
+
+- Afiliación: USEP · ORCID: [tu ORCID]
+- Experiencia: [búsqueda en PubMed, cribado, extracción — solo lo verdadero]
+- Disponibilidad: [X] horas por semana, de forma constante, en remoto
+- Mi pregunta de investigación (si postulas con tema propio): [una frase en formato PICO]
+
+Busco aprender el método completo con mentoría y comprometerme hasta terminar el manuscrito. Quedo atento a los siguientes pasos.
+
+Gracias,
+Daniel Sanchez Andrade</pre>
+    <button class="btn" data-copy="tpl-es">Copiar plantilla en español</button>
+  </div>
+</section>
+
+<section class="section checklist">
+  <h2>Antes de aplicar a cualquiera</h2>
+  <ul>
+    <li><strong>Ten tu ORCID creado y público.</strong> Granada y Cochrane lo piden explícitamente; sin ORCID muchos formularios ni te dejan avanzar.</li>
+    <li><strong>Di tu disponibilidad real en horas/semana.</strong> 2–4 h sostenidas valen más que prometer 15 y desaparecer en exámenes.</li>
+    <li><strong>Autoría solo por ICMJE.</strong> Si alguien te promete autoría garantizada o te cobra por “poner tu nombre”, sal de ahí. Las convocatorias serias de esta lista dicen lo contrario por escrito.</li>
+    <li><strong>Nunca pagues sin precio, fechas y qué incluye por escrito.</strong> Aplica a HandyResearch y GRC: confirma cohorte, costo total y política de reembolso antes de pagar.</li>
+    <li><strong>Una aplicación fuerte a la vez.</strong> Mejor 3 aplicaciones completas (con ORCID, experiencia y disponibilidad) que 10 mensajes de “interested”.</li>
+    <li><strong>Guarda evidencia:</strong> captura del post, fecha en que aplicaste y respuesta. Las ventanas de Instagram a veces duran 48 horas.</li>
+  </ul>
+</section>
+
+<p class="note"><strong>Cómo se hizo esta búsqueda (21 de diciembre de 2026):</strong> revisión de resultados públicos de LinkedIn e Instagram, tareas abiertas de Cochrane Engage y páginas oficiales de cada programa. Los estados “abierta/cerrada” reflejan las fechas publicadas en cada fuente a esa fecha: las cohortes de noviembre y principios de diciembre de 2026 ya cerraron y se incluyen solo como referencia para seguir la siguiente edición, marcadas como cerradas. Precios y fechas pueden cambiar — verifica siempre en el enlace oficial antes de pagar o comprometer tu tiempo. No se envió ningún mensaje ni aplicación en tu nombre.</p>
+
+<footer style="margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:.92rem;color:var(--muted)"><p>© 2026 Daniel Sanchez Andrade · <a href="/">danielsanchezandrade.me</a></p></footer>
+</div>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.card');
+  var search=document.getElementById('search');
+  var count=document.getElementById('count');
+  var active='all';
+  function apply(){
+    var q=(search.value||'').toLowerCase().trim();
+    var n=0;
+    cards.forEach(function(c){
+      var tags=c.getAttribute('data-tags')||'';
+      var okF = active==='all' || tags.split(' ').indexOf(active)>-1;
+      var okQ = !q || (c.getAttribute('data-text')+' '+c.textContent).toLowerCase().indexOf(q)>-1;
+      var show=okF&&okQ;
+      c.classList.toggle('hidden',!show);
+      if(show)n++;
+    });
+    count.textContent = n===cards.length ? 'Mostrando las '+n+' oportunidades' : 'Mostrando '+n+' de '+cards.length+' oportunidades';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      ch.setAttribute('aria-pressed','true');
+      active=ch.getAttribute('data-filter');
+      apply();
+    });
+  });
+  search.addEventListener('input',apply);
+  apply();
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.textContent:'';
+      function done(){ var old=btn.textContent; btn.textContent='¡Copiado!'; setTimeout(function(){btn.textContent=old},1800); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); }
+      else{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(ta); done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

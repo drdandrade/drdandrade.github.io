@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hartmut Michel: temperatura y longevidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f6; --surface:#ffffff; --surface2:#eaf1ef; --ink:#13201c; --muted:#5a6b66;
+  --line:#d5e0dc; --teal:#0b6b5c; --teal-soft:#dff0ec; --cold:#1f5fa8; --cold-soft:#ddeaf7;
+  --warm:#b94a12; --warm-soft:#fbe9dd; --amber:#8a6100; --amber-soft:#fdf0c8;
+  --red:#9e2b25; --red-soft:#fbe3e1; --green:#1a6b3c; --green-soft:#dcf0e2;
+  --radius:16px; --shadow:0 10px 30px rgba(19,32,28,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1513; --surface:#16211d; --surface2:#1c2b25; --ink:#e8f0ed; --muted:#9db3ab;
+  --line:#2b3d36; --teal:#4ec9b0; --teal-soft:#173a33; --cold:#7db3ec; --cold-soft:#1a2f47;
+  --warm:#f09a6b; --warm-soft:#3d2417; --amber:#e8c766; --amber-soft:#38300f;
+  --red:#f09a94; --red-soft:#3d1e1c; --green:#7ed6a2; --green-soft:#173526; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.12;margin:0}
+a{color:var(--teal);text-underline-offset:3px;word-break:break-word}
+button{min-height:44px;cursor:pointer;font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* HERO */
+.hero{padding:44px 0 8px}
+.hero-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.pill-teal{background:var(--teal-soft);color:var(--teal)} .pill-line{border:1.5px solid var(--line);color:var(--muted)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.lede{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--muted);max-width:46em;margin:16px 0 0}
+.quote-box{margin:28px 0 0;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.quote-box blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-size:1.3rem;line-height:1.4;font-style:italic}
+.quote-box figcaption{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.verdict{margin:22px 0 0;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:24px}
+@media(prefers-color-scheme:dark){.verdict{background:#e8f0ed;color:#13201c}}
+.verdict h2{font-size:1.45rem;margin-bottom:8px}
+.verdict p{margin:0 0 14px;max-width:52em}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.verdict-grid div{background:rgba(128,128,128,.14);border-radius:12px;padding:14px}
+.verdict-grid b{display:block;margin-bottom:6px;font-size:.92rem}
+.verdict-grid span{font-size:.9rem;line-height:1.5;display:block}
+@media(max-width:760px){.verdict-grid{grid-template-columns:1fr}
+nav.toc .wrap{flex-wrap:wrap;overflow-x:visible}
+.tbl-wrap table{min-width:0;width:100%}
+.tbl-wrap thead{display:none}
+.tbl-wrap tr{display:block;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.tbl-wrap td{display:block;border-bottom:none;padding:4px 12px}
+}
+
+/* NAV */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);margin-top:34px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:600;border:1.5px solid var(--line);background:var(--surface)}
+nav.toc a:hover{border-color:var(--teal);color:var(--teal)}
+
+/* SECTIONS */
+section{padding:46px 0 6px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.sec-num{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem}
+@media(prefers-color-scheme:dark){.sec-num{color:#0e1513}}
+.sec-head h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;padding-top:4px}
+.sec-sub{color:var(--muted);max-width:50em;margin:6px 0 20px}
+.ev{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 13px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:14px}
+.ev::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.ev-green{background:var(--green-soft);color:var(--green)} .ev-amber{background:var(--amber-soft);color:var(--amber)} .ev-red{background:var(--red-soft);color:var(--red)} .ev-mix{background:var(--surface2);color:var(--ink)}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:14px 0}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{margin:8px 0}.card ul{margin:8px 0;padding-left:22px}.card li{margin:6px 0}
+.small{font-size:.88rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.two,.three{grid-template-columns:1fr}}
+.callout{border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.callout h3{font-size:1.15rem;margin-bottom:6px}.callout p{margin:6px 0}
+.co-warm{background:var(--warm-soft)} .co-cold{background:var(--cold-soft)} .co-green{background:var(--green-soft)} .co-amber{background:var(--amber-soft)}
+.big-num{font-family:"Newsreader",Georgia,serif;font-size:2.6rem;font-weight:800;line-height:1}
+.stat{text-align:left}.stat .lbl{font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* TEMP BARS */
+.trow{display:grid;grid-template-columns:170px 1fr 110px;gap:14px;align-items:center;padding:13px 0;border-bottom:1.5px dashed var(--line)}
+.trow:last-child{border-bottom:none}
+.trow .name{font-weight:700;font-size:.95rem}.trow .name span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+.track{height:26px;background:var(--surface2);border-radius:8px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.tval{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.95rem;text-align:right}
+@media(max-width:640px){.trow{grid-template-columns:1fr;gap:6px}.tval{text-align:left}}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td b{white-space:nowrap}
+
+/* LIFE BARS */
+.lrow{margin:14px 0}.lrow .lhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.95rem}
+.lbar{height:16px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:5px}
+.lbar i{display:block;height:100%;border-radius:99px}
+
+/* CALC */
+.calc-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+@media(max-width:640px){.calc-controls{grid-template-columns:1fr}}
+.calc-controls label{font-weight:700;font-size:.92rem;display:block;margin-bottom:8px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap}
+.qbtns button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.qbtns button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.calc-out{background:var(--surface2);border-radius:12px;padding:18px 20px;margin-top:6px}
+.calc-out .big-num{color:var(--teal)}
+.formula{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px 20px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;overflow-x:auto;white-space:nowrap;margin:12px 0}
+@media(prefers-color-scheme:dark){.formula{background:#e8f0ed;color:#13201c}}
+
+/* TIMELINE */
+.tl{border-left:3px solid var(--line);margin:10px 0 4px 8px;padding-left:24px}
+.tl div{position:relative;padding:0 0 18px}
+.tl div::before{content:"";position:absolute;left:-31.5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.tl b{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--teal);display:block}
+
+/* QUIZ */
+.quiz-item{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px 22px;margin:12px 0}
+.quiz-item h3{font-size:1.08rem;font-family:"Public Sans",sans-serif;font-weight:700;margin-bottom:6px}
+.quiz-item button{margin-top:10px;min-height:44px;padding:9px 20px;border-radius:999px;border:none;background:var(--teal);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){.quiz-item button{color:#0e1513}}
+.answer{display:none;margin-top:12px;background:var(--green-soft);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.answer.open{display:block}
+
+/* GLOSSARY + KEY IDEAS */
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+@media(max-width:700px){.gloss{grid-template-columns:1fr}}
+.gloss div{padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.gloss dt{font-weight:800}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:.93rem}
+.keys{counter-reset:k;list-style:none;padding:0;margin:0}
+.keys li{counter-increment:k;display:flex;gap:14px;padding:13px 0;border-bottom:1.5px dashed var(--line)}
+.keys li::before{content:counter(k);flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:800;font-family:"IBM Plex Mono",monospace}
+footer{margin-top:56px;border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+.src-list{font-size:.9rem}.src-list li{margin:9px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:2px 9px;border-radius:99px;vertical-align:2px;margin-left:6px}
+.tag-pre{background:var(--amber-soft);color:var(--amber)} .tag-conf{background:var(--red-soft);color:var(--red)}
+</style>
+</head>
+<body>
+<div style="max-width:1060px;margin:0 auto;padding:14px 20px 0"><p style="margin:0;font-size:.9rem"><a href="/recomendaciones/">← Volver a Recomendaciones</a></p></div>
+
+<header class="hero wrap">
+  <div class="hero-top">
+    <span class="pill pill-teal">Espacio de aprendizaje · Medicina</span>
+    <span class="pill pill-line">Investigación con fuentes primarias · 21 de diciembre de 2026</span>
+  </div>
+  <h1>¿Vive menos el perro porque está <em>2&nbsp;°C más caliente</em> que nosotros?</h1>
+  <p class="lede">Hartmut Michel, Premio Nobel de Química, lo sugirió en una entrevista en España: los humanos estamos a unos 37&nbsp;°C, su perro entre 38 y 39&nbsp;°C, y «puede que esa temperatura más elevada reduzca su esperanza de vida». Esta página verifica esa idea con la evidencia disponible: qué está demostrado, qué es hipótesis plausible y qué no se sostiene.</p>
+
+  <figure class="quote-box">
+    <p style="margin:0 0 10px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)">Síntesis fiel (paráfrasis) de lo dicho en la entrevista — no es transcripción literal</p>
+    <blockquote>Podría tratarse de un proceso enzimático relacionado con la epigenética, ya que, a mayor temperatura, determinadas reacciones podrían producirse más rápidamente y contribuir a acelerar el envejecimiento. Así que quizá, si redujéramos nuestra temperatura corporal, podríamos ralentizar ese proceso.</blockquote>
+    <figcaption>Síntesis fiel de lo dicho por Michel en la entrevista reproducida por <i>Noticias de Bariloche</i> (conversación con <i>La Vanguardia</i>, diciembre de 2026). Fíjate en los condicionales: <b>«quizá», «puede que», «podría»</b>. Y un dato clave de la misma entrevista: Michel reconoce que <b>nunca ha trabajado directamente en envejecimiento</b>. Autoridad Nobel ≠ especialidad en el tema comentado.</figcaption>
+  </figure>
+
+  <div class="verdict" role="region" aria-label="Veredicto en 30 segundos">
+    <h2>Veredicto en 30 segundos</h2>
+    <p>La frase de Michel es <b>una hipótesis sugerente de entrevista divulgativa, no una conclusión demostrada</b>. La temperatura modula el envejecimiento en organismos modelo, pero no explica la brecha perro–humano.</p>
+    <div class="verdict-grid">
+      <div><b>🟢 Sí demostrado</b><span>Perros 38,3–39,2&nbsp;°C; humanos ~36,6–37&nbsp;°C; tiburón de Groenlandia ≥272 años; bajar la temperatura alarga la vida en <i>C. elegans</i>, <i>Drosophila</i> y ratones transgénicos (−0,3/−0,5&nbsp;°C → +12–20&nbsp;% de vida mediana); los relojes epigenéticos miden la edad con gran precisión.</span></div>
+      <div><b>🟡 Hipótesis plausible</b><span>Que una temperatura algo menor contribuya —vía proteostasis, señalización de nutrientes y epigenética— a parte del efecto de la restricción calórica; que el frío sea <i>uno</i> de los factores de la longevidad del tiburón.</span></div>
+      <div><b>🔴 No se sostiene</b><span>Que 1,5–2&nbsp;°C expliquen 12 frente a 84 años: con Q<sub>10</sub> típico predicen solo un 11–15&nbsp;% de diferencia, no un factor ~7. Aves a 41–42&nbsp;°C longevas y razas de perro con igual temperatura y vidas muy distintas lo contradicen como explicación única. <b>No hay evidencia en humanos de que bajar la temperatura alargue la vida, y hacerlo es peligroso.</b></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <div class="wrap">
+    <a href="#michel">1 · ¿Quién es Michel?</a>
+    <a href="#temperaturas">2 · Temperaturas reales</a>
+    <a href="#q10">3 · La cuenta Q₁₀</a>
+    <a href="#relojes">4 · Relojes epigenéticos</a>
+    <a href="#experimentos">5 · Experimentos</a>
+    <a href="#contraejemplos">6 · Contraejemplos</a>
+    <a href="#vida">7 · Esperanza de vida</a>
+    <a href="#sintesis">8 · Síntesis</a>
+    <a href="#memorizar">9 · Ideas clave</a>
+    <a href="#quiz">10 · Autoevaluación</a>
+    <a href="#fuentes">11 · Fuentes</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 MICHEL -->
+<section id="michel">
+  <div class="sec-head"><div class="sec-num">1</div><h2>¿Quién es Hartmut Michel?</h2></div>
+  <span class="ev ev-green">Demostrado · Fuentes institucionales primarias</span>
+  <p class="sec-sub">Un gigante de la bioquímica de membranas. Su Nobel no fue por envejecimiento — y eso importa para ponderar su hipótesis.</p>
+  <div class="card">
+    <div class="tl">
+      <div><b>18 DE JULIO DE 1948</b>Nace en Ludwigsburg, Alemania. Estudia bioquímica en Tubinga y se doctora en Wurzburgo con Dieter Oesterhelt, trabajando en bacteriorrodopsina y halobacterias.</div>
+      <div><b>1981–1982</b>Logra cristalizar —algo considerado casi imposible en proteínas de membrana— el <b>centro de reacción fotosintético</b> de la bacteria púrpura <i>Rhodopseudomonas viridis</i> (hoy <i>Blastochloris viridis</i>) y, con Johann Deisenhofer y Robert Huber, determina por cristalografía de rayos X su estructura tridimensional (&gt;10.000 átomos): la primera de una proteína integral de membrana.</div>
+      <div><b>1988 · PREMIO NOBEL DE QUÍMICA</b>A los 40 años, compartido a tercios con Deisenhofer y Huber, <i>«for the determination of the three-dimensional structure of a photosynthetic reaction centre»</i>.</div>
+      <div><b>DESDE OCTUBRE DE 1987</b>Director en el Max-Planck-Institut für Biophysik (Fráncfort), Departamento de Biología Molecular de Membranas. Su trabajo posterior se centra en la respiración celular —citocromo c oxidasa y otras oxidasas: cómo las células reducen O<sub>2</sub> a agua obteniendo energía—, de ahí su interés por las mitocondrias. Se jubiló de la dirección en 2022 y continúa con un grupo emérito.</div>
+      <div><b>DICIEMBRE DE 2026 · ESPAÑA</b>Protagoniza la 6.ª edición en España de la <b>Nobel Prize Inspiration Initiative</b> (Nobel Prize Outreach + Fundación AstraZeneca): conferencia «The challenges in biomedicine and agriculture» el 14 de diciembre en la Facultad de Ciencias Químicas de la Universidad Complutense de Madrid (~450 asistentes) y cierre el 17 de diciembre en el Hospital General Universitario Gregorio Marañón, con 400 estudiantes, profesionales e investigadores. En la entrevista, a los 78 años, cuenta que está poniendo en marcha un laboratorio en Shantou (China) sobre cáncer y proteínas de membrana.</div>
+    </div>
+    <p class="small">Fuentes: <a href="https://www.nobelprize.org/prizes/chemistry/1988/summary/">NobelPrize.org — resumen del premio 1988</a> · <a href="https://www.nobelprize.org/prizes/chemistry/1988/michel/biographical/">Biografía oficial de Michel</a> · <a href="https://www.biophys.mpg.de/2071343/nobel-prize">Max Planck Institute of Biophysics</a> · <a href="https://tribuna.ucm.es/news/premio-nobel-harmut-michel-facultad-quimicas-ucm">Tribuna UCM</a> · <a href="https://www.comunidad.madrid/noticias/2026/12/17/hospital-publico-gregorio-maranon-recibe-premio-nobel-quimica-hartmut-michel">Comunidad de Madrid</a>. No confundir esta visita con el Nobel Prize Dialogue Madrid 2022.</p>
+  </div>
+  <div class="callout co-amber">
+    <h3>La noticia original, verificada</h3>
+    <p>El artículo se publicó el 21 de diciembre de 2026 en <i>Noticias de Bariloche</i>, reproduciendo la conversación con <i>La Vanguardia</i>: <a href="https://www.noticiasdebariloche.com.ar/hartmut-michel-nobel-de-quimica-quizas-si-redujesemos-nuestra-temperatura-corporal-podriamos-ralentizar-el-envejecimiento/">«Hartmut Michel, Nobel de Química: “Quizás si redujésemos nuestra temperatura corporal podríamos ralentizar el envejecimiento”»</a>. Michel añade como ejemplo al tiburón de Groenlandia —«puede vivir hasta 400 o 500 años; quizá una de las explicaciones sea su baja temperatura corporal»—. Ojo: la nota entre corchetes del medio (hábitat 1–5&nbsp;°C, metabolismo lento y reparación del ADN) es <b>añadido editorial, no palabras de Michel</b>.</p>
+  </div>
+</section>
+
+<!-- 2 TEMPERATURAS -->
+<section id="temperaturas">
+  <div class="sec-head"><div class="sec-num">2</div><h2>Temperaturas corporales reales</h2></div>
+  <span class="ev ev-green">Demostrado</span>
+  <p class="sec-sub">Las cifras de la entrevista son correctas. El problema no son los datos de partida: es la inferencia que se hace con ellos.</p>
+  <div class="card">
+    <div class="trow"><div class="name">Rata topo desnuda<span>Mamífero casi poiquilotermo</span></div><div class="track"><div class="fill" style="width:38%;background:var(--cold)"></div></div><div class="tval">~30–33 °C</div></div>
+    <div class="trow"><div class="name">Humano<span>Media oral moderna</span></div><div class="track"><div class="fill" style="width:55%;background:var(--teal)"></div></div><div class="tval">~36,6–37 °C</div></div>
+    <div class="trow"><div class="name">Perro adulto<span>Rango rectal normal</span></div><div class="track"><div class="fill" style="width:66%;background:var(--warm)"></div></div><div class="tval">38,3–39,2 °C</div></div>
+    <div class="trow"><div class="name">Aves (loros)<span>Homeotermas «calientes»</span></div><div class="track"><div class="fill" style="width:80%;background:var(--warm)"></div></div><div class="tval">~41–42 °C</div></div>
+    <div class="trow"><div class="name">Tiburón de Groenlandia<span>Ectotermo: ≈ temperatura del agua</span></div><div class="track"><div class="fill" style="width:6%;background:var(--cold)"></div></div><div class="tval">−1,5 a 5 °C</div></div>
+    <p class="small" style="margin-top:14px">Escala visual aproximada (0–45&nbsp;°C). Fuentes: perro — <a href="https://www.msdvetmanual.com/multimedia/table/normal-physiological-values-for-dogs">MSD Veterinary Manual, «Normal Physiological Values for Dogs»</a>; humano y tiburón — ver tabla siguiente.</p>
+  </div>
+  <div class="card tbl-wrap">
+    <table>
+      <thead><tr><th>Especie</th><th>Temperatura</th><th>Fuente y matiz</th></tr></thead>
+      <tbody>
+        <tr><td><b>Perro adulto</b></td><td><b>38,3–39,2&nbsp;°C</b> (101–102,5&nbsp;°F), rectal</td><td>MSD Veterinary Manual</td></tr>
+        <tr><td><b>Humano</b></td><td>Canónica 37&nbsp;°C (Wunderlich, 1851, axilar); <b>media oral moderna ~36,6&nbsp;°C</b></td><td>Protsiv et al., <i>eLife</i> 2020: descenso de <b>−0,03&nbsp;°C por década de nacimiento</b> en 3 cohortes de EE.&nbsp;UU. (1860–2017, &gt;189.000 personas); media de ~36,6&nbsp;°C en &gt;35.000 pacientes británicos (Obermeyer 2017). Los autores lo interpretan como marcador de menor inflamación crónica / menor tasa metabólica en reposo — <b>no</b> como prueba de que enfriarse alargue la vida.</td></tr>
+        <tr><td><b>Tiburón de Groenlandia</b></td><td><b>Ectotermo</b>: su temperatura ≈ la del agua; preferencia registrada aprox. <b>−1,5 a 5&nbsp;°C</b></td><td>Hábitat Atlántico Norte/Ártico, de superficie a &gt;1.800–2.200&nbsp;m (síntesis en Nielsen et al. 2016 y revisiones de telemetría). El rango 1–5&nbsp;°C de la entrevista es compatible, con límite inferior real algo menor.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout co-cold">
+    <h3>Comparar no es tan simple</h3>
+    <p>Perro y humano son <b>homeotermos</b>: <i>defienden</i> su temperatura gastando energía. El tiburón es <b>ectotermo</b>: la <i>acepta</i> del ambiente. En el tiburón, frío, tamaño enorme, crecimiento lentísimo y maduración tardía forman un mismo «paquete» evolutivo. Comparar estrategias fisiológicas distintas como si solo cambiara un dial es el primer error a evitar.</p>
+  </div>
+</section>
+
+<!-- 3 Q10 -->
+<section id="q10">
+  <div class="sec-head"><div class="sec-num">3</div><h2>La cuenta que desmonta la explicación simple: Q<sub>10</sub> y Arrhenius</h2></div>
+  <span class="ev ev-mix">🟢 Física/química demostrada · 🟡 Teoría de la tasa de vida como heurística · 🔴 Como ley universal, refutada</span>
+  <p class="sec-sub">Michel invoca una intuición química real: a mayor temperatura, reacciones más rápidas. La pregunta científica es <i>cuánto</i> más rápidas. Hagamos la cuenta.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Arrhenius</h3>
+      <div class="formula">k = A · e<sup>(−Ea/RT)</sup></div>
+      <p>La constante de velocidad <i>k</i> crece exponencialmente con la temperatura <i>T</i> (en kelvin). Ea es la energía de activación de cada reacción: <b>cada reacción tiene la suya</b>, y por encima del óptimo la enzima se desnaturaliza.</p>
+    </div>
+    <div class="card">
+      <h3>Q<sub>10</sub></h3>
+      <p><b>Q<sub>10</sub></b> = factor por el que se multiplica una velocidad al subir 10&nbsp;°C. Para muchas reacciones enzimáticas en rango fisiológico, <b>Q<sub>10</sub> ≈ 2–3</b> (los textos de enzimología dan ~1,2–2,5 según Ea). Es una aproximación útil, no una constante de la naturaleza.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧮 Calculadora Q<sub>10</sub>: prueba tú mismo la hipótesis</h3>
+    <p>Mueve la diferencia de temperatura y elige un Q<sub>10</sub>. La calculadora aplica <span class="mono">factor = Q<sub>10</sub><sup>(ΔT/10)</sup></span>.</p>
+    <div class="calc-controls">
+      <div>
+        <label for="dt">Diferencia de temperatura ΔT: <span id="dtVal" class="mono">2,0 °C</span> <span class="small">(perro − humano ≈ 1,3–2,2&nbsp;°C)</span></label>
+        <input type="range" id="dt" min="0" max="10" step="0.1" value="2">
+      </div>
+      <div>
+        <label>Q<sub>10</sub> (2–3 es lo típico en biología)</label>
+        <div class="qbtns" role="group" aria-label="Valor de Q10">
+          <button type="button" class="qbtn" data-q="2" aria-pressed="true">Q₁₀ = 2</button>
+          <button type="button" class="qbtn" data-q="2.5" aria-pressed="false">Q₁₀ = 2,5</button>
+          <button type="button" class="qbtn" data-q="3" aria-pressed="false">Q₁₀ = 3</button>
+        </div>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div class="big-num" id="calcFactor">×1,15</div>
+      <p id="calcText" style="margin:6px 0 0">Las reacciones irían un <b>15&nbsp;% más rápido</b>. Para explicar que el perro viva ~6,7 veces menos (84 / 12,5 años) solo por temperatura haría falta un factor ×6,7: con Q<sub>10</sub>=2, una diferencia de <b>~27&nbsp;°C</b>. La temperatura puede ser un <b>modulador menor</b> (orden del 10&nbsp;%), nunca la explicación principal.</p>
+    </div>
+    <p class="small">Cálculo elaborado a partir del Q<sub>10</sub> estándar y de las cifras de temperatura (§2) y esperanza de vida (§7) de esta página.</p>
+  </div>
+
+  <div class="card">
+    <h3>La teoría de la tasa de vida (<i>rate of living</i>)</h3>
+    <p>Loeb y Northrop (1916–1917) ya mostraron que <i>Drosophila</i> vive más en frío. <b>Raymond Pearl (1928), <i>The Rate of Living</i></b>, formalizó la idea: a mayor tasa metabólica por gramo, menor vida; Rubner (1908) había notado un gasto energético vital total por gramo parecido entre mamíferos domésticos.</p>
+    <p><b>Por qué falló como ley:</b> dentro de los mamíferos, gran parte de la correlación metabolismo–vida desaparece al corregir por <b>tamaño corporal</b>. Aves y murciélagos gastan en su vida mucha más energía por gramo que mamíferos similares sin morir antes. Y ratones con mayor metabolismo individual vivieron <i>más</i> en un estudio clásico (Speakman et al. 2004, por desacoplamiento mitocondrial y menos ROS): no es «gastar» lo que daña, sino <b>cómo</b> se produce y gestiona esa energía —eficiencia mitocondrial, defensas, reparación—.</p>
+    <p class="small">Revisión crítica clásica: Speakman, J.R. <i>J Exp Biol</i> 2005;208:1717–1730. DOI: 10.1242/jeb.01556.</p>
+  </div>
+</section>
+
+<!-- 4 RELOJES -->
+<section id="relojes">
+  <div class="sec-head"><div class="sec-num">4</div><h2>Relojes epigenéticos: qué miden y qué NO miden</h2></div>
+  <span class="ev ev-mix">🟢 Demostrados como biomarcadores predictivos · 🔴 No demostrado que sean la causa del envejecimiento ni un «termostato» reajustable con la temperatura</span>
+  <p class="sec-sub">Michel conecta temperatura, enzimas y epigenética. El puente «la temperatura acelera la metilación y por eso envejecemos» suena bien, pero no tiene evidencia directa publicada. Esto es lo que sí sabemos.</p>
+  <div class="card">
+    <h3>Metilación del ADN, en una frase</h3>
+    <p>Adición de un grupo metilo (–CH<sub>3</sub>) a la citosina, típicamente en dinucleótidos <b>CpG</b>, sin cambiar la secuencia. En promotores suele asociarse a <b>silenciamiento génico</b>. Es reversible y cambia con el desarrollo, el ambiente y la edad de forma en parte predecible — esa predictibilidad es lo que explotan los relojes.</p>
+  </div>
+  <div class="three">
+    <div class="card stat"><div class="big-num">353</div><div class="lbl"><b>CpG del reloj de Horvath (2013).</b> Steve Horvath (UCLA) construyó un predictor multitecido con 353 CpG seleccionados por regresión penalizada a partir de ~8.000 muestras de 51 tejidos/tipos celulares. Edad de metilación ≈ 0 en células embrionarias/iPS; en cáncer se acelera (~+36 años de media en los tumores analizados). Relojes posteriores (PhenoAge, GrimAge) se entrenaron contra fenotipo/mortalidad y predicen riesgo mejor. <i>Genome Biology</i> 2013;14:R115. DOI: 10.1186/gb-2013-14-10-r115.</div></div>
+    <div class="card stat"><div class="big-num">104</div><div class="lbl"><b>Labradores en el reloj del perro.</b> Wang et al. (0–16 años): los cambios de metilación conservados perro–humano traducen la edad de forma <b>logarítmica</b> —el perro envejece epigenéticamente muy rápido de joven y más despacio de viejo; por eso «1 año = 7 años humanos» es falso— y se concentran en redes de genes del desarrollo. <i>Cell Systems</i> 2020. DOI: 10.1016/j.cels.2020.06.006.</div></div>
+    <div class="card stat"><div class="big-num">185</div><div class="lbl"><b>Especies en el reloj pan-mamífero.</b> Lu et al. 2023: 3 relojes universales desde 11.754 arrays y 59 tipos de tejido; precisión r &gt; 0,96. Haghani et al. 2023 (<i>Science</i>): 15.456 perfiles, 348 especies; las firmas de vida máxima se sitúan cerca de genes <i>HOX</i> y del desarrollo, <b>en gran parte fijadas desde el nacimiento</b>. Li et al. 2024: predictor de la vida máxima de la especie con r = 0,89 que <b>no cambia con restricción calórica ni con reprogramación parcial</b>.</div></div>
+  </div>
+  <div class="callout co-warm">
+    <h3>El matiz esencial para medicina</h3>
+    <p>1) Los relojes miden una <b>correlación estadística entrenada</b>, primero contra la edad cronológica: «edad biológica» es una inferencia, no una magnitud física. 2) Que un reloj se «retrase» tras una intervención <b>no prueba</b> rejuvenecimiento funcional ni mayor supervivencia: hacen falta desenlaces clínicos. 3) La relación metilación ↔ vida máxima sugiere que el envejecimiento está entrelazado con <b>programas de desarrollo</b> (gestación larga, maduración lenta), no que la metilación sea un simple contador de daño térmico.</p>
+  </div>
+</section>
+
+<!-- 5 EXPERIMENTOS -->
+<section id="experimentos">
+  <div class="sec-head"><div class="sec-num">5</div><h2>Evidencia experimental: temperatura y longevidad</h2></div>
+  <span class="ev ev-mix">🟢 En organismos modelo · 🟡 Traslación a humanos no demostrada</span>
+  <p class="sec-sub">Aquí la hipótesis de Michel sí tiene apoyo real — pero con efectos modestos y mecanismos más interesantes que «química más lenta».</p>
+
+  <div class="card">
+    <h3>🪱 Ectotermos: <i>C. elegans</i> y <i>Drosophila</i> 🟢</h3>
+    <p><i>C. elegans</i> a <b>15&nbsp;°C vive notablemente más</b> que a 20&nbsp;°C (estándar) y menos a 25&nbsp;°C. No es solo termodinámica pasiva: el frío activa el canal <b>TRPA-1 → DAF-16/FOXO</b> y, según Lee et al. 2023, induce el activador del proteasoma <b>PA28γ/PSME-3</b>, que elimina agregados proteicos de modelos de Huntington y ELA. En <b>células humanas a 36&nbsp;°C</b> —solo 1&nbsp;°C menos— también se activó esa vía. En <i>Drosophila</i>, el frío prolonga la vida desde Loeb &amp; Northrop; el mecanismo moderno pasa por la modulación de <b>4E-BP</b>, la traducción proteica y el metabolismo mitocondrial.</p>
+    <p class="small">Lee, H.J. et al. <i>Nature Aging</i> 2023;3:546–566. DOI: 10.1038/s43587-023-00383-4.</p>
+  </div>
+
+  <div class="card">
+    <h3>🐭 Conti 2006: el experimento causal clave en un mamífero 🟢 (en ratón)</h3>
+    <p>Ratones transgénicos que sobreexpresan <b>UCP2 en neuronas de hipocretina</b>: el hipotálamo «cree» que hace calor y baja el punto de ajuste. Resultado: temperatura central <b>−0,3 a −0,5&nbsp;°C</b>, <b>misma ingesta</b> (ad libitum), mayor eficiencia energética y <b>vida mediana +12&nbsp;% en machos y +20&nbsp;% en hembras</b>.</p>
+    <p>Es la mejor prueba de que la temperatura <i>per se</i> puede modular la longevidad en un mamífero <b>sin</b> restricción calórica. Limitaciones honestas: un solo modelo transgénico, efecto modesto, sin réplica equivalente en primates/humanos, y la UCP2 hipotalámica puede tener efectos más allá del termostato.</p>
+    <p class="small">Conti, B. et al. <i>Science</i> 2006;314:825–828. DOI: 10.1126/science.1132191.</p>
+  </div>
+
+  <div class="callout co-green">
+    <h3>La versión 2025 matiza directamente a Michel</h3>
+    <p>Conti &amp; de Cabo (<i>Nature Aging</i> 2025, Perspective): bajar la temperatura corporal alarga la vida en modelos y contribuye al efecto de la restricción calórica, <b>pero</b> los datos recientes «divergen» de las hipótesis clásicas: no se explica solo por termodinámica de reacciones no enzimáticas, menos ROS mitocondriales ni menor tasa metabólica. Intervienen vías específicas: detección de nutrientes, proteostasis, canales termosensibles, proteínas de choque por frío, splicing diferencial, inflamación y firma epigenética. En resumen: <b>«proceso enzimático que se acelera con la temperatura» es la versión 1928; la versión 2025 es «la temperatura es una señal que activa programas regulados».</b> DOI: 10.1038/s43587-025-00850-0.</p>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>Restricción calórica (RC) y temperatura 🟡</h3>
+      <p>La RC baja la temperatura central en roedores, monos rhesus y humanos: con RC prolongada (~6 años), temperatura central de 24&nbsp;h de <b>36,64&nbsp;°C frente a 36,83&nbsp;°C</b> en controles con dieta occidental (Soare et al., <i>Aging</i> 2011). En CALERIE-2 (2 años, 25&nbsp;% de RC objetivo), la caída frente al grupo ad libitum <b>no fue significativa</b>. No se ha demostrado que la caída térmica sea <i>la</i> causa del beneficio de la RC en humanos, ni que la RC alargue la vida humana (sí mejora marcadores cardiometabólicos). En el estudio longitudinal de Baltimore (BLSA), los hombres con temperatura por debajo de la mediana vivieron más: asociación observacional, confundible.</p>
+    </div>
+    <div class="card">
+      <h3>Hibernación y torpor 🟡</h3>
+      <p>Los hibernadores (ardillas terrestres, marmotas, murciélagos) reducen el metabolismo al <b>1–5&nbsp;% del basal</b> y la temperatura hasta cerca de 0&nbsp;°C durante el torpor, con despertares periódicos costosos. Estudios comparativos asocian mayor duración de hibernación a mayor longevidad, sobre todo en especies pequeñas, y el envejecimiento epigenético se ralentiza durante la hibernación en marmotas y murciélagos. Pero hibernar no es «estar frío y ya»: es un <b>programa neuroendocrino completo</b> (supresión de síntesis proteica, citoprotección, control inflamatorio), no extrapolable a «pasar frío» en humanos.</p>
+      <p class="small">Revisión: Wu &amp; Storey, <i>Biomolecular Concepts</i> 2016. DOI: 10.1515/bmc-2015-0032.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🦈 Tiburón de Groenlandia: lo nuevo (2022–2025)</h3>
+    <ul>
+      <li><b>Genoma</b> <span class="tag tag-pre">PREPRINT 2024</span> Ensamblaje a nivel cromosómico de <b>6,45&nbsp;Gb</b> (uno de los mayores fuera de tetrápodos), expansión de elementos transponibles, <b>duplicaciones de genes de la red de reparación del ADN</b> y una <b>inserción única en la región C-terminal de p53</b>. Los autores <i>proponen</i> —no demuestran funcionalmente— un mejor mantenimiento genómico. <i>bioRxiv</i> 2024. DOI: 10.1101/2024.09.09.611499.</li>
+      <li><b>Segundo genoma</b> <span class="tag tag-pre">PREPRINT 2025</span> 5,9&nbsp;Gb, expansión/selección en inmunidad, resistencia al cáncer y reparación del ADN; sustituciones en histona H1.0 que <i>podrían</i> compactar/proteger la cromatina. Hipótesis genómica hasta validación funcional. <i>bioRxiv</i> 2025. DOI: 10.1101/2025.02.19.638963 (versión en revista: <i>PNAS</i> 2026).</li>
+      <li><b>Metabolismo muscular</b> <span class="tag tag-conf">CONGRESO, SIN REVISIÓN POR PARES</span> Camplisson (Univ. de Manchester, SEB Praga, julio 2024): la actividad enzimática del músculo rojo <b>no varía significativamente con la edad</b> (60–200 años estimados) y es <b>mayor a mayor temperatura</b> — su músculo no parece especialmente adaptado al frío ni muestra el declive metabólico típico del envejecimiento.</li>
+    </ul>
+    <p><b>Lectura honesta:</b> frío + metabolismo lentísimo + crecimiento &lt;1&nbsp;cm/año + madurez a ~150 años + reparación del ADN/p53 + baja depredación forman un <b>sistema</b>. Aislar «la temperatura» como causa es injustificado: ningún experimento ha calentado tiburones de Groenlandia para ver si envejecen antes (ni sería viable ni ético).</p>
+  </div>
+</section>
+
+<!-- 6 CONTRAEJEMPLOS -->
+<section id="contraejemplos">
+  <div class="sec-head"><div class="sec-num">6</div><h2>Contraejemplos: donde la hipótesis se rompe</h2></div>
+  <span class="ev ev-green">Contraejemplos sólidos · Conclusión: la temperatura por sí sola NO explica la diferencia perro–humano</span>
+  <div class="two">
+    <div class="card">
+      <h3>🦜 Aves: calientes y longevas</h3>
+      <p>Homeotermas a <b>~40–42&nbsp;°C</b> (periquito 41,7&nbsp;°C en tablas clásicas; Psittaciformes descritos a 42&nbsp;°C), con glucemia y tasa metabólica altas, y aun así viven <b>2–3 veces más que mamíferos de igual masa</b>; guacamayos de 500–1.000&nbsp;g pueden acercarse a 80–100 años en cautividad excepcional. Si 1,5&nbsp;°C extra condenaran al perro, 4–5&nbsp;°C extra deberían condenar al loro. No ocurre: importan la eficiencia mitocondrial (menos fuga de ROS por O<sub>2</sub> consumido), las defensas antioxidantes, la reparación y la presión de depredación —el vuelo reduce la mortalidad extrínseca—.</p>
+      <p class="small">Holmes &amp; Austad, <i>ILAR Journal</i> 1997 · Domínguez-de-Barros et al., <i>Frontiers in Genetics</i> 2023. DOI: 10.3389/fgene.2023.1156730.</p>
+    </div>
+    <div class="card">
+      <h3>🦇 Murciélagos: pequeños, intensos y longevos</h3>
+      <p>El murciélago de Brandt (<i>Myotis brandtii</i>), de pocos gramos, está registrado hasta los <b>41 años</b>; el pequeño murciélago pardo (<i>M. lucifugus</i>, ~10&nbsp;g), hasta 34 años. Vuelo + hibernación/torpor + inmunidad y mantenimiento de telómeros peculiares. Es la excepción clásica a la teoría de la tasa de vida (Austad &amp; Fischer 1991).</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>🐀 Rata topo desnuda: apoya <i>y</i> complica</h3>
+      <p><i>Heterocephalus glaber</i>, del tamaño de un ratón, vive <b>&gt;30 años (máximo reportado 37)</b> —~5 veces lo esperado por su masa—, con riesgo de mortalidad que no aumenta con la edad en cautividad y gran resistencia al cáncer. A favor de Michel: es un mamífero casi poiquilotermo, con temperatura baja (<b>~30–33&nbsp;°C</b>). En contra de la explicación única: vive bajo tierra, sin depredadores, es eusocial y tiene proteostasis y resistencia a la hipoxia excepcionales. Temperatura, ecología y biología celular van juntas.</p>
+      <p class="small">Ruby et al., <i>eLife</i> 2018 y actualización en reviewed preprint <i>eLife</i> 2023.</p>
+    </div>
+    <div class="card">
+      <h3>🐕 Dentro del perro: el tamaño manda, la temperatura no varía</h3>
+      <p><b>Todas las razas comparten ~38,3–39,2&nbsp;°C</b>, pero su vida mediana va de <b>5,4 años (pastor caucásico) a 15,4 años (Lancashire Heeler)</b>. Si la temperatura fuera la causa, esa horquilla de ~10 años no existiría. Kraus, Pavard &amp; Promislow (2013, 74 razas): los perros grandes no empiezan a envejecer antes, <b>envejecen más rápido</b> una vez adultos. Mecanismos con apoyo: crecimiento rápido y señalización <b>GH/IGF-1</b> (un haplotipo de <i>IGF1</i> define en gran parte el tamaño pequeño), mayor carga de cáncer en razas grandes, selección artificial extrema, consanguinidad y enfermedades de raza —braquicefalia: mediana 11,2 frente a 12,8 años en mesocéfalos (McMillan 2024)—.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 VIDA -->
+<section id="vida">
+  <div class="sec-head"><div class="sec-num">7</div><h2>Esperanza de vida real</h2></div>
+  <span class="ev ev-green">Demostrado · No mezclar esperanza de vida (media poblacional), vida mediana y vida máxima</span>
+  <div class="card">
+    <div class="lrow"><div class="lhead"><span><b>Tiburón de Groenlandia</b> — ejemplar mayor, estimación central</span><span class="mono">392 ± 120 años</span></div><div class="lbar"><i style="width:100%;background:var(--cold)"></i></div><p class="small">Mínimo demostrado: 272 años. Escala logarítmica visual.</p></div>
+    <div class="lrow"><div class="lhead"><span><b>Humano, España 2024</b> — esperanza de vida al nacer</span><span class="mono">84,0 años</span></div><div class="lbar"><i style="width:46%;background:var(--teal)"></i></div></div>
+    <div class="lrow"><div class="lhead"><span><b>Perro, conjunto (Reino Unido)</b> — vida mediana</span><span class="mono">12,5 años</span></div><div class="lbar"><i style="width:17%;background:var(--warm)"></i></div></div>
+    <div class="lrow"><div class="lhead"><span><b>Lancashire Heeler</b> — la raza más longeva del estudio</span><span class="mono">15,4 años</span></div><div class="lbar"><i style="width:19%;background:var(--warm)"></i></div></div>
+    <div class="lrow"><div class="lhead"><span><b>Pastor caucásico</b> — la menos longeva</span><span class="mono">5,4 años</span></div><div class="lbar"><i style="width:9%;background:var(--warm)"></i></div></div>
+  </div>
+  <div class="card tbl-wrap">
+    <table>
+      <thead><tr><th>Especie / grupo</th><th>Cifra</th><th>Tipo de cifra y fuente</th></tr></thead>
+      <tbody>
+        <tr><td><b>Perro, conjunto (RU)</b></td><td><b>12,5 años</b></td><td>Vida <b>mediana</b>; 584.734 perros, 155 razas. McMillan et al., <i>Scientific Reports</i> 2024. DOI: 10.1038/s41598-023-50458-w</td></tr>
+        <tr><td>Perro pequeño / mediano / grande</td><td>12,7 / 12,5 / 11,9 años</td><td>Medianas por tamaño, mismo estudio</td></tr>
+        <tr><td>Extremos por raza</td><td>5,4 → 15,4 años</td><td>Pastor caucásico → Lancashire Heeler; mastín 9,0; gran danés 10,6; border collie/labrador 13,1. El rango divulgativo «8–16 años» es una aproximación razonable, pero los extremos reales medidos son más amplios.</td></tr>
+        <tr><td><b>Humano, España 2024</b></td><td><b>84,0 años</b> (hombres 81,3; mujeres 86,6)</td><td><b>Esperanza de vida al nacer</b>. INE / Ministerio de Sanidad</td></tr>
+        <tr><td>Humano, vida máxima verificada</td><td>122 años</td><td>Jeanne Calment; cifra usada como referencia de vida máxima en la literatura de relojes. No confundir con esperanza de vida.</td></tr>
+        <tr><td><b>Tiburón de Groenlandia</b></td><td><b>≥272 años</b>; mayor: <b>392 ± 120</b> (rango ~272–512); madurez ≥156 ± 22 años</td><td>Datación por <b>radiocarbono del núcleo del cristalino</b> —proteínas formadas antes del nacimiento, metabólicamente inertes; el pulso de bomba nuclear de ~1960 como marcador—, 28 hembras. Nielsen et al., <i>Science</i> 2016. DOI: 10.1126/science.aaf1703</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-bottom:0"><b>Precisión sobre «400–500 años»:</b> es el extremo superior del intervalo de incertidumbre del ejemplar mayor, no una edad medida directamente. La formulación rigurosa es «≥272 años demostrados; estimación central ~392 ± 120».</p>
+  </div>
+  <div class="card tbl-wrap">
+    <h3 style="margin-bottom:10px">Tabla comparativa final: ¿la temperatura lo explica?</h3>
+    <table>
+      <thead><tr><th>Especie</th><th>T corporal</th><th>Vida</th><th>¿Lo explica la temperatura?</th></tr></thead>
+      <tbody>
+        <tr><td>Humano</td><td>~36,6–37&nbsp;°C</td><td>84 años (España, media) / máx. 122</td><td>—</td></tr>
+        <tr><td>Perro</td><td>38,3–39,2&nbsp;°C</td><td>Mediana 12,5; razas 5,4–15,4</td><td><b>No</b>: ΔT predice ~+11–15&nbsp;% de velocidad, no ×7 de vida</td></tr>
+        <tr><td>Loro / guacamayo</td><td>~41–42&nbsp;°C</td><td>Décadas; hasta ~80 en cautividad</td><td>Contraejemplo directo</td></tr>
+        <tr><td>Murciélago de Brandt</td><td>~37&nbsp;°C activo; ~0&nbsp;°C en torpor</td><td>Hasta 41 años con &lt;10&nbsp;g</td><td>Solo con hibernación + vuelo + reparación</td></tr>
+        <tr><td>Rata topo desnuda</td><td>~30–33&nbsp;°C</td><td>&gt;30 años</td><td>Compatible, pero multifactorial</td></tr>
+        <tr><td>Tiburón de Groenlandia</td><td>≈ agua, −1,5 a 5&nbsp;°C</td><td>≥272; ~392 ± 120</td><td>El frío es 1 factor entre ≥6</td></tr>
+        <tr><td>Ratón transgénico Conti</td><td>−0,3/−0,5&nbsp;°C vs control</td><td>+12–20&nbsp;% vida mediana</td><td>Prueba causal en ratón, efecto modesto</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8 SÍNTESIS -->
+<section id="sintesis">
+  <div class="sec-head"><div class="sec-num">8</div><h2>Entonces, ¿por qué vive menos el perro que el humano?</h2></div>
+  <span class="ev ev-mix">Síntesis multifactorial 🟢/🟡</span>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li style="margin:10px 0"><b>Historia evolutiva y estrategia vital.</b> El ancestro del perro es un carnívoro de vida rápida (madurez ~1 año, camadas, alta mortalidad extrínseca ancestral); el humano es un primate de desarrollo lentísimo (gestación larga, infancia prolongada, madurez ~18 años, cerebro grande, cuidado multigeneracional) — exactamente los rasgos que los relojes pan-mamíferos asocian a vida máxima larga.</li>
+      <li style="margin:10px 0"><b>Tasa metabólica por masa y crecimiento</b>, mayor en el perro, sobre todo en razas grandes de crecimiento explosivo.</li>
+      <li style="margin:10px 0"><b>Selección artificial:</b> 15.000–30.000 años de domesticación y ~200 años de cría cerrada por razas han fijado variantes deletéreas; el cáncer es causa principal de muerte en muchas razas.</li>
+      <li style="margin:10px 0"><b>Medicina y ambiente:</b> la comparación «natural» está sesgada — los humanos se benefician de medicina, saneamiento y nutrición modernas; los perros también viven más que sus ancestros salvajes gracias a la veterinaria y la alimentación.</li>
+      <li style="margin:10px 0"><b>Temperatura:</b> contribuyente menor plausible (orden del 10&nbsp;%), no protagonista.</li>
+    </ol>
+  </div>
+  <div class="callout co-warm">
+    <h3>⚠️ Qué responder a un paciente que quiere «bajar su temperatura» para vivir más</h3>
+    <p>No hay evidencia de beneficio en longevidad humana. La hipotermia y los fármacos que alteran el termostato tienen riesgos reales: <b>arritmias, inmunosupresión, trastornos tiroideos</b>. Lo demostrado sigue siendo lo de siempre: no fumar, ejercicio, control cardiometabólico, vacunación y sueño.</p>
+  </div>
+</section>
+
+<!-- IDEAS CLAVE -->
+<section id="memorizar">
+  <div class="sec-head"><div class="sec-num">9</div><h2>8 ideas clave para memorizar</h2></div>
+  <div class="card">
+    <ol class="keys">
+      <li><span><b>Michel habló en condicional y fuera de su especialidad experimental</b>: «quizás/podría»; su Nobel (1988) fue por la estructura del centro de reacción fotosintético, no por envejecimiento.</span></li>
+      <li><span><b>353 CpG</b> = reloj de Horvath 2013; los relojes <b>predicen</b>, no demuestran causalidad ni rejuvenecimiento.</span></li>
+      <li><span><b>Perro 38,3–39,2&nbsp;°C; humano ~36,6–37&nbsp;°C; tiburón ≈ agua ártica (−1,5 a 5&nbsp;°C).</b></span></li>
+      <li><span><b>Q<sub>10</sub> ≈ 2</b> ⇒ 2&nbsp;°C más ≈ reacciones un <b>~15&nbsp;%</b> más rápidas: insuficiente para explicar 12 frente a 84 años. Haz siempre la cuenta.</span></li>
+      <li><span><b>Conti 2006</b>: −0,3/−0,5&nbsp;°C en ratones = <b>+12–20&nbsp;%</b> de vida mediana, sin comer menos. Es <i>la</i> prueba causal en mamíferos — y su efecto es modesto.</span></li>
+      <li><span><b>El frío actúa por programas regulados</b> (TRPA-1, proteasoma PA28γ, 4E-BP), no solo por «química más lenta» (Conti &amp; de Cabo 2025).</span></li>
+      <li><span><b>Contraejemplos que debes citar</b>: aves a 41–42&nbsp;°C longevas; murciélago de 41 años con gramos de peso; razas de perro con igual temperatura y vidas de 5,4 a 15,4 años.</span></li>
+      <li><span><b>Tiburón de Groenlandia: ≥272 años (392 ± 120 el mayor)</b>, por radiocarbono del cristalino (Nielsen 2016); «500» es el techo del intervalo, no un dato.</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Glosario breve</h3>
+    <dl class="gloss">
+      <div><dt>Epigenética</dt><dd>Cambios en la actividad génica sin cambiar la secuencia de ADN (metilación, modificaciones de histonas), heredables entre divisiones celulares.</dd></div>
+      <div><dt>Metilación del ADN</dt><dd>Adición de –CH<sub>3</sub> a citosinas CpG; suele silenciar el gen/promotor afectado.</dd></div>
+      <div><dt>Reloj epigenético</dt><dd>Modelo estadístico que estima la edad (cronológica o asociada a riesgo) a partir del estado de metilación de un conjunto de CpG.</dd></div>
+      <div><dt>Q<sub>10</sub></dt><dd>Factor de cambio de una velocidad de reacción al variar la temperatura 10&nbsp;°C (típico ~2–3 en biología).</dd></div>
+      <div><dt>Homeotermo / ectotermo</dt><dd>Homeotermo (endotermo): mantiene su temperatura interna con producción metabólica de calor (mamíferos, aves). Ectotermo: su temperatura depende del ambiente (peces, reptiles). <i>Poiquilotermo</i> = temperatura variable; la rata topo desnuda es un mamífero casi poiquilotermo.</dd></div>
+      <div><dt>Proteostasis</dt><dd>Mantenimiento de la calidad del proteoma (síntesis, plegamiento, degradación por proteasoma/autofagia).</dd></div>
+      <div><dt>Torpor / hibernación</dt><dd>Estado regulado de metabolismo y temperatura muy reducidos, con despertares periódicos.</dd></div>
+      <div><dt>Tasa metabólica basal / por masa</dt><dd>Energía en reposo, total o por gramo; los animales pequeños tienen mayor tasa por gramo.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="sec-head"><div class="sec-num">10</div><h2>Autoevaluación</h2></div>
+  <p class="sec-sub">Intenta responder antes de desplegar cada respuesta.</p>
+
+  <div class="quiz-item"><h3>1. ¿Qué midió exactamente Nielsen et al. 2016 y por qué sirve para datar al tiburón?</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">El <sup>14</sup>C del núcleo del cristalino, formado antes del nacimiento con proteínas inertes que no se recambian; el pulso de <sup>14</sup>C de las pruebas nucleares (~1960) marca qué animales nacieron después. Resultado: ≥272 años.</div></div>
+
+  <div class="quiz-item"><h3>2. Un compañero dice: «El perro vive 7 veces menos porque está 2&nbsp;°C más caliente». Refútalo con números.</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">Con Q<sub>10</sub>=2, 2&nbsp;°C aceleran ~15&nbsp;% (2<sup>0,2</sup>≈1,15), no un 600&nbsp;%. Además, razas con idéntica temperatura difieren ~10 años de vida mediana.</div></div>
+
+  <div class="quiz-item"><h3>3. ¿Qué diferencia hay entre el reloj de Horvath y el predictor de vida máxima de Li et al. 2024?</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">Horvath estima la edad de un individuo (353 CpG, multitecido); Li predice una propiedad de la <i>especie</i> (vida máxima, r=0,89) que no cambia con restricción calórica ni reprogramación.</div></div>
+
+  <div class="quiz-item"><h3>4. ¿Por qué Conti 2006 es más fuerte que una correlación entre especies?</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">Manipulación experimental de una sola variable (punto de ajuste hipotalámico, −0,3/−0,5&nbsp;°C) con ingesta idéntica: diseño causal, no observacional.</div></div>
+
+  <div class="quiz-item"><h3>5. Cita dos mecanismos del frío distintos de la termodinámica de Arrhenius.</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">Activación de PA28γ/proteasoma (proteostasis) en <i>C. elegans</i> y células humanas a 36&nbsp;°C; señalización TRPA-1→DAF-16/FOXO. (También: 4E-BP/traducción en <i>Drosophila</i>, proteínas de choque por frío.)</div></div>
+
+  <div class="quiz-item"><h3>6. ¿Por qué el tiburón de Groenlandia no prueba que «el frío alarga la vida» en humanos?</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">Es ectotermo, gigante, de crecimiento y maduración ultralentos, con duplicaciones de reparación del ADN y alteraciones en p53, en un hábitat sin depredadores: variables inseparables, sin experimento de calentamiento, y fisiología no comparable a un homeotermo.</div></div>
+
+  <div class="quiz-item"><h3>7. ¿Qué deberías responder a un paciente que quiere «bajar su temperatura» con baños fríos o fármacos para vivir más?</h3><button type="button" class="reveal">Ver respuesta</button><div class="answer">No hay evidencia de beneficio en longevidad humana; la hipotermia y los fármacos que alteran el termostato tienen riesgos reales (arritmias, inmunosupresión, trastornos tiroideos). Lo demostrado: no fumar, ejercicio, control cardiometabólico, vacunación, sueño.</div></div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <div class="sec-head"><div class="sec-num">11</div><h2>Fuentes</h2></div>
+  <div class="card">
+    <h3>A. Primarias (artículos con DOI e instituciones)</h3>
+    <ol class="src-list">
+      <li>NobelPrize.org — <a href="https://www.nobelprize.org/prizes/chemistry/1988/summary/">Premio de Química 1988, resumen</a> · <a href="https://www.nobelprize.org/prizes/chemistry/1988/michel/biographical/">Biografía de Michel</a> · <a href="https://www.nobelprize.org/prizes/chemistry/1988/speedread/">Lectura divulgativa oficial</a></li>
+      <li>Horvath, S. <i>Genome Biology</i> 2013. DOI: 10.1186/gb-2013-14-10-r115</li>
+      <li>Wang, T. et al. <i>Cell Systems</i> 2020. DOI: 10.1016/j.cels.2020.06.006 — <a href="https://pubmed.ncbi.nlm.nih.gov/32619550/">PubMed</a></li>
+      <li>Lu, A.T. et al. <i>Nature Aging</i> 2023. DOI: 10.1038/s43587-023-00462-6 — <a href="https://www.nature.com/articles/s43587-023-00462-6">Nature</a></li>
+      <li>Haghani, A. et al. <i>Science</i> 2023;381:eabq5693. DOI: 10.1126/science.abq5693</li>
+      <li>Li, C.Z. et al. <i>Science Advances</i> 2024. DOI: 10.1126/sciadv.adm7273</li>
+      <li>Protsiv, M. et al. <i>eLife</i> 2020;9:e49555. DOI: 10.7554/eLife.49555 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6946399/">PMC</a></li>
+      <li>MSD Veterinary Manual — <a href="https://www.msdvetmanual.com/multimedia/table/normal-physiological-values-for-dogs">Valores fisiológicos normales del perro</a></li>
+      <li>Nielsen, J. et al. <i>Science</i> 2016;353:702–704. DOI: 10.1126/science.aaf1703 — <a href="https://pubmed.ncbi.nlm.nih.gov/27516602/">PubMed</a></li>
+      <li>Conti, B. et al. <i>Science</i> 2006;314:825–828. DOI: 10.1126/science.1132191 — <a href="https://pubmed.ncbi.nlm.nih.gov/17082459/">PubMed</a></li>
+      <li>Lee, H.J. et al. <i>Nature Aging</i> 2023;3:546–566. DOI: 10.1038/s43587-023-00383-4 — <a href="https://pubmed.ncbi.nlm.nih.gov/37118550/">PubMed</a></li>
+      <li>Conti, B. &amp; de Cabo, R. <i>Nature Aging</i> 2025 (Perspective). DOI: 10.1038/s43587-025-00850-0 — <a href="https://pubmed.ncbi.nlm.nih.gov/40205073/">PubMed</a></li>
+      <li>McMillan, K.M. et al. <i>Scientific Reports</i> 2024;14:531. DOI: 10.1038/s41598-023-50458-w</li>
+      <li>Kraus, C., Pavard, S. &amp; Promislow, D. <i>The American Naturalist</i> 2013;181:492–505 (tamaño y envejecimiento en perros, 74 razas)</li>
+      <li>Speakman, J.R. <i>J Exp Biol</i> 2005;208:1717–1730. DOI: 10.1242/jeb.01556</li>
+      <li>Holmes, D.J. &amp; Austad, S.N. <i>ILAR Journal</i> 1997 — <a href="https://academic.oup.com/ilarjournal/article/38/3/137/728745">Oxford Academic</a></li>
+      <li>Genoma del tiburón de Groenlandia. <i>bioRxiv</i> 2024. DOI: 10.1101/2024.09.09.611499 · <i>bioRxiv</i> 2025. DOI: 10.1101/2025.02.19.638963 — versión en revista: <a href="https://www.pnas.org/doi/10.1073/pnas.2601272123">PNAS</a></li>
+      <li>Ministerio de Sanidad / INE — <a href="https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/Esperanza_vida_2024.pdf">Esperanza de vida en España 2024 (PDF)</a></li>
+      <li>Visita a España 2026: <a href="https://tribuna.ucm.es/news/premio-nobel-harmut-michel-facultad-quimicas-ucm">Tribuna UCM</a> · <a href="https://eventos.ucm.es/event_detail/164009/dates/nobel-prize-inspiration-initiative-2026-hartmut-michel.html">Agenda UCM</a> · <a href="https://www.comunidad.madrid/noticias/2026/12/17/hospital-publico-gregorio-maranon-recibe-premio-nobel-quimica-hartmut-michel">Comunidad de Madrid</a></li>
+      <li>Revisión tamaño/diversidad en perros: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9886701/">PMC</a> (DOI: 10.1007/s11357-022-00653-w) · Rata topo desnuda: <a href="https://elifesciences.org/reviewed-preprints/88057v1">eLife reviewed preprint</a></li>
+    </ol>
+    <h3 style="margin-top:22px">B. Divulgativas / periodísticas</h3>
+    <ol class="src-list">
+      <li>Entrevista original (reproducción de <i>La Vanguardia</i>), <i>Noticias de Bariloche</i>, 21-12-2026: <a href="https://www.noticiasdebariloche.com.ar/hartmut-michel-nobel-de-quimica-quizas-si-redujesemos-nuestra-temperatura-corporal-podriamos-ralentizar-el-envejecimiento/">noticiasdebariloche.com.ar</a></li>
+      <li>Phys.org / SEB 2024 (Camplisson, tiburón): <a href="https://phys.org/news/2024-07-anti-aging-secrets-world-longest.html">phys.org</a></li>
+      <li>Scripps Research (nota sobre Conti 2006): <a href="https://www.scripps.edu/newsandviews/e_20061106/conti.html?_ga=2.218586201.1172363781.1516228522-915670239.1516228522">scripps.edu</a></li>
+      <li>EurekAlert / UCLA 2023 (consorcio de metilación): <a href="https://www.eurekalert.org/news-releases/997969">eurekalert.org</a></li>
+    </ol>
+  </div>
+  <div class="callout co-amber">
+    <h3>Lo que no se pudo verificar (transparencia)</h3>
+    <p>• <b>Texto original en <i>La Vanguardia</i>:</b> solo se accedió a la reproducción íntegra en <i>Noticias de Bariloche</i>, que la atribuye a <i>La Vanguardia</i>; el original está probablemente tras muro de pago. • <b>Genomas del tiburón:</b> versiones localizadas como preprints de <i>bioRxiv</i> (con una segunda versión genómica en <i>PNAS</i> 2026): genómica emergente, no mecanismo funcional demostrado. • <b>Trabajo de Camplisson (2024):</b> presentado en congreso (SEB), sin artículo revisado por pares localizado. • <b>«Laboratorio en Shantou» frente a «profesor en Jilin 2026»:</b> la entrevista dice Shantou; fuentes secundarias recientes mencionan Jilin University; la discrepancia no se resolvió y se reporta lo que dice la entrevista. • <b>Ninguna fuente apoya una intervención en humanos para bajar la temperatura con fin de longevidad</b>: ausencia de evidencia, afirmada como tal.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Hartmut Michel: temperatura y longevidad</b> — Página educativa elaborada el 21 de diciembre de 2026 a partir de la entrevista verificada y de fuentes primarias con DOI. Niveles de evidencia: 🟢 demostrado · 🟡 hipótesis plausible con apoyo parcial · 🔴 especulación o afirmación insuficiente. El cálculo Q<sub>10</sub> de la §3 es elaboración propia a partir de valores estándar y de las cifras citadas.</p>
+    <p>© 2026 Daniel Sanchez Andrade · <a href="/">danielsanchezandrade.me</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dt=document.getElementById('dt'), dtVal=document.getElementById('dtVal'),
+      factor=document.getElementById('calcFactor'), text=document.getElementById('calcText'),
+      q=2;
+  function fmt(n){return n.toFixed(2).replace('.',',');}
+  function update(){
+    var d=parseFloat(dt.value);
+    dtVal.textContent=fmt(d)+' °C';
+    var f=Math.pow(q,d/10);
+    var pct=Math.round((f-1)*100);
+    factor.textContent='×'+fmt(f);
+    var need=Math.log(6.7)/Math.log(q)*10;
+    text.innerHTML='Las reacciones irían un <b>'+pct+'&nbsp;% más rápido</b>. Para explicar que el perro viva ~6,7 veces menos (84 / 12,5 años) solo por temperatura haría falta un factor ×6,7: con Q<sub>10</sub>='+String(q).replace('.',',')+', una diferencia de <b>~'+Math.round(need)+'&nbsp;°C</b>. La temperatura puede ser un <b>modulador menor</b> (orden del 10&nbsp;%), nunca la explicación principal.';
+  }
+  dt.addEventListener('input',update);
+  var btns=document.querySelectorAll('.qbtn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      for(var j=0;j<btns.length;j++) btns[j].setAttribute('aria-pressed','false');
+      this.setAttribute('aria-pressed','true');
+      q=parseFloat(this.getAttribute('data-q'));
+      update();
+    });
+  }
+  update();
+  var reveals=document.querySelectorAll('.reveal');
+  for(var k=0;k<reveals.length;k++){
+    reveals[k].addEventListener('click',function(){
+      var ans=this.nextElementSibling;
+      var open=ans.classList.toggle('open');
+      this.textContent=open?'Ocultar respuesta':'Ver respuesta';
+    });
+  }
+})();
+</script>
+</body>
+</html>
