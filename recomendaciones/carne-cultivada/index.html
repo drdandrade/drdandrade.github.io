@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Carne cultivada — De cero a hero: ruta interactiva estilo Brilliant para aprender la producción de carne cultivada y la industria actual, de la célula al mercado."/>
+<link rel="icon" href="data:,"/>
+<title>Carne cultivada — De cero a hero | danielsanchezandrade.me</title>
+<style>
+:root{--bg:#fbfcfe;--bg2:#eef2f7;--card:#ffffff;--ink:#14202e;--muted:#54687c;--line:#d7e0ea;--teal:#0e6b6e;--teal-soft:#e2f1f0;--amber:#9a6b12;--amber-soft:#f7ecd2;--green:#2e6b34;--green-soft:#e4f0e2;--red:#b3372a;--red-soft:#fae3df;--shadow:0 10px 28px rgba(20,32,46,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#0d141d;--bg2:#121d2a;--card:#152231;--ink:#e8eef5;--muted:#9db0c2;--line:#2a3b4f;--teal:#4fc4c0;--teal-soft:#123231;--amber:#e0b45c;--amber-soft:#33290f;--green:#8fce97;--green-soft:#1c2f1e;--red:#f08a68;--red-soft:#3a2018;--shadow:0 10px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 48px}
+a{color:var(--teal)}.backlink{font-size:.9rem;padding-top:14px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:.2em 0}
+h2{font-size:1.25rem;margin:1.4em 0 .4em}
+.lede{color:var(--muted);max-width:46em}
+.note{border:1px solid var(--line);border-left:5px solid var(--amber);background:var(--amber-soft);border-radius:12px;padding:13px 16px;margin-top:18px;font-size:.95rem}
+.xpbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);margin-top:16px}
+.xpbar .track{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:8px}
+.xpbar .fill{height:100%;background:var(--teal);width:0%}
+.module{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-top:14px}
+.module h3{margin:.1em 0 .2em;font-size:1.05rem}
+.module .sub{color:var(--muted);font-size:.92rem;margin:0 0 8px}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.lesson .meta{font-size:.85rem;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:2.6rem}
+.btn.secondary{background:var(--card);color:var(--ink)}
+.done{color:var(--green);font-weight:700;font-size:.85rem}
+.locked{color:var(--muted);font-size:.85rem}
+#player{display:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;margin-top:8px;font:inherit;cursor:pointer}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.feedback{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.95rem;display:none}
+.feedback.ok{background:var(--green-soft);display:block}
+.feedback.bad{background:var(--red-soft);display:block}
+.fact{border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.93rem}
+input[type=range]{width:100%;margin:14px 0}
+.orditem{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;margin-top:8px;font:inherit;cursor:pointer}
+.orditem.picked{border-color:var(--teal);background:var(--teal-soft)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:.92rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink"><a href="/recomendaciones/">&larr; Volver a Recomendaciones</a></p>
+<header>
+<h1>Carne cultivada — De cero a hero</h1>
+<p class="lede">Un curso interactivo estilo Brilliant — manipula, predice, equivócate y entiende — con la gamificación de Duolingo: ruta por nodos, XP y niveles. 7 módulos, 14 lecciones de 3–5 minutos. Datos de industria actualizados a diciembre de 2026.</p>
+</header>
+
+<div class="note"><strong>Alcance de esta versión web:</strong> las dos primeras lecciones están completas y jugables, tal cual están en el Space local. Las lecciones 3 a 14 están en la ruta con sus temas, pero sus preguntas aún no se han trasladado a esta versión estática; el curso completo, con el progreso guardado, vive en el Space local «Carne cultivada — De cero a hero».</div>
+
+<div class="xpbar"><strong id="xptext">0 XP · 0/14 lecciones</strong><div class="track"><div class="fill" id="xpfill"></div></div><p id="lvltext" style="color:var(--muted);font-size:.88rem;margin:.4em 0 0">Nivel 1 · Aprendiz de laboratorio</p></div>
+
+<div id="route"></div>
+
+<section id="player" aria-live="polite">
+<h2 id="p-title"></h2>
+<div id="p-body"></div>
+<div id="p-fb" class="feedback"></div>
+<p style="margin-top:14px"><button class="btn" id="p-main"></button> <button class="btn secondary" id="p-exit">Volver a la ruta</button></p>
+</section>
+
+<h2>El tablero de la industria</h2>
+<p class="lede">9 empresas clave: qué hacen, dónde están aprobadas y cuáles ya cerraron. Entre ellas: UPSIDE Foods, GOOD Meat, Mosa Meat y Aleph Farms; el sector también vio los cierres de Believer Meats y Meatable, prohibiciones estatales en EE. UU. y una caída fuerte de la inversión. El detalle empresa por empresa está en el módulo 6 del Space local.</p>
+
+<footer><p>© 2026 Daniel Sanchez Andrade · <a href="/">danielsanchezandrade.me</a></p></footer>
+</div>
+<script>
+const MODULES=[
+{n:"Fundamentos",s:"Qué es (y qué no es) la carne cultivada",lessons:[
+ {id:"m1l1",t:"Carne de verdad, sin el animal entero",min:3,xp:30,steps:[
+  {type:"learn",title:"La idea en una frase",body:"La carne cultivada es tejido animal real — músculo, grasa y tejido conectivo — que crece fuera del animal, a partir de unas pocas células. No es una imitación vegetal: a nivel celular, es carne.",fact:"También se le llama carne de cultivo celular, carne in vitro o cell-based meat. El término preferido por la industria hoy es «carne cultivada»."},
+  {type:"choice",q:"¿Cuál es la diferencia clave frente a una hamburguesa plant-based?",options:["La cultivada usa células animales reales; la plant-based usa proteínas vegetales","La cultivada es 100% sintética, sin nada biológico","No hay diferencia, es marketing"],correct:0,explanation:"Exacto. Una plant-based imita la carne con plantas. La cultivada ES tejido animal, solo que creció en un tanque en vez de en un animal."},
+  {type:"choice",q:"En 2013, Mark Post presentó en Londres la primera hamburguesa cultivada. ¿Cuánto costó producirla, aproximadamente?",options:["Unos $300 USD","Unos $30,000 USD","Unos $300,000 USD"],correct:2,explanation:"Costó alrededor de $300,000 USD y tomó dos años. Era una demostración científica, no un producto. Todo el curso es, en parte, la historia de cómo ese número se desplomó."},
+  {type:"slider",q:"Desliza: ¿en qué orden de magnitud ha caído el costo por kilo desde 2013, según estimaciones de la industria?",min:0,max:100,step:5,unit:"% de reducción",correctMin:90,correctMax:100,reveal:"Más del 99% de reducción reportada en una década.",explanation:"De millones de dólares por kilo en 2013 a decenas de dólares por kilo en pilotos actuales. Aun así, sigue por encima de la carne convencional: ese es EL problema del sector."}]},
+ {id:"m1l2",t:"El mapa completo del proceso",min:4,xp:20,steps:[
+  {type:"learn",title:"De una biopsia a una hamburguesa",body:"Todo el proceso cabe en 6 etapas: obtener células, guardarlas en un banco, alimentarlas, multiplicarlas en un biorreactor, convertirlas en tejido y cosechar. Cada módulo de este curso abre una de esas etapas.",fact:"El ciclo completo suele tomar de 2 a 8 semanas. Un pollo tarda ~6-8 semanas en crecer; el cultivo celular busca comprimir esa biología sin el animal completo."},
+  {type:"order",q:"Ordena el proceso de producción de principio a fin:",items:["Biopsia: muestra pequeña de un animal vivo","Banco celular: células aisladas y congeladas","Proliferación: miles de millones de células en el biorreactor","Diferenciación: las células se vuelven músculo y grasa","Cosecha y procesamiento: forma, textura y empaque"],explanation:"Ese es el pipeline completo. Fíjate: el animal donante sigue vivo; una sola biopsia puede alimentar un banco celular durante años."},
+  {type:"choice",q:"¿Por qué se dice que el proceso se parece más a una cervecería que a un rancho?",options:["Porque usa tanques de fermentación cerrados y controlados","Porque el producto final es líquido","Porque usa cebada como ingrediente"],correct:0,explanation:"Los biorreactores son primos de los fermentadores de cerveza: tanques de acero, estériles, con temperatura, oxígeno y pH controlados al detalle."}]}]},
+{n:"Biología celular",s:"Las células que hacen el trabajo",lessons:[{id:"m2l1",t:"Células satélite: las obreras del músculo",min:4,xp:30},{id:"m2l2",t:"Bancos celulares: la bóveda",min:3,xp:20}]},
+{n:"El medio de cultivo",s:"La sopa que lo alimenta todo (y lo encarece)",lessons:[{id:"m3l1",t:"¿Qué comen las células?",min:4,xp:20},{id:"m3l2",t:"La guerra del costo por litro",min:3,xp:20}]},
+{n:"Biorreactores",s:"Escalar de un frasco a una fábrica",lessons:[{id:"m4l1",t:"El tanque donde crece la carne",min:4,xp:20},{id:"m4l2",t:"El problema de escalar",min:3,xp:20}]},
+{n:"Estructura y sabor",s:"De sopa de células a un filete",lessons:[{id:"m5l1",t:"Andamios: el esqueleto comestible",min:4,xp:20},{id:"m5l2",t:"Grasa, sabor y bioimpresión",min:3,xp:20}]},
+{n:"La industria hoy",s:"Empresas, aprobaciones y prohibiciones · dic 2026",lessons:[{id:"m6l1",t:"Quién es quién en 2026",min:5,xp:30},{id:"m6l2",t:"Regulación: luz verde federal, semáforos estatales",min:4,xp:20}]},
+{n:"Economía y futuro",s:"Dinero, ambiente y lo que sigue",lessons:[{id:"m7l1",t:"El invierno del capital (y las señales de deshielo)",min:4,xp:20},{id:"m7l2",t:"Ambiente, ética y tu veredicto",min:4,xp:20}]}
+];
+const KEY="carne-web-v1";
+let prog={}; try{prog=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){prog={}}
+function save(){localStorage.setItem(KEY,JSON.stringify(prog))}
+function flat(){const r=[];MODULES.forEach(m=>m.lessons.forEach(l=>r.push({m,l})));return r}
+function unlocked(idx){return idx===0||!!prog[flat()[idx-1].l.id]}
+function render(){
+ const F=flat();let xp=0,done=0;F.forEach(x=>{if(prog[x.l.id]){xp+=prog[x.l.id];done++}});
+ document.getElementById("xptext").textContent=xp+" XP · "+done+"/14 lecciones";
+ document.getElementById("xpfill").style.width=(done/14*100)+"%";
+ document.getElementById("lvltext").textContent="Nivel "+(1+Math.floor(xp/60))+" · "+(xp<60?"Aprendiz de laboratorio":xp<180?"Técnico de biorreactor":"Hero de la carne cultivada");
+ const R=document.getElementById("route");R.innerHTML="";
+ MODULES.forEach((m,mi)=>{const d=document.createElement("div");d.className="module";
+  d.innerHTML="<h3>"+(mi+1)+" · "+m.n+"</h3><p class='sub'>"+m.s+"</p>";
+  m.lessons.forEach((l,li)=>{const idx=mi*2+li;const row=document.createElement("div");row.className="lesson";
+   const left="<div><strong>"+l.t+"</strong><div class='meta'>~"+l.min+" min · hasta "+l.xp+" XP</div></div>";
+   let right;
+   if(prog[l.id])right="<span class='done'>✓ Completada · +"+prog[l.id]+" XP</span>";
+   else if(!l.steps)right="<span class='locked'>En el Space local</span>";
+   else if(!unlocked(idx))right="<span class='locked'>🔒 Completa la anterior</span>";
+   else right="<button class='btn' data-play='"+idx+"'>Jugar</button>";
+   row.innerHTML=left+right;d.appendChild(row)});
+  R.appendChild(d)});
+ R.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>play(+b.dataset.play)));
+}
+let cur=null,stepI=0,firstTry=true,lessonXP=0;
+function play(idx){cur=flat()[idx];stepI=0;lessonXP=0;
+ document.getElementById("route").style.display="none";
+ document.getElementById("player").style.display="block";showStep();window.scrollTo(0,0)}
+function exitPlayer(){document.getElementById("player").style.display="none";document.getElementById("route").style.display="";render()}
+document.getElementById("p-exit").addEventListener("click",exitPlayer);
+function showStep(){
+ const s=cur.l.steps[stepI],B=document.getElementById("p-body"),FB=document.getElementById("p-fb"),M=document.getElementById("p-main");
+ document.getElementById("p-title").textContent=cur.l.t+" — paso "+(stepI+1)+" de "+cur.l.steps.length;
+ FB.className="feedback";FB.style.display="none";FB.textContent="";firstTry=true;M.onclick=null;
+ if(s.type==="learn"){B.innerHTML="<h3>"+s.title+"</h3><p>"+s.body+"</p><div class='fact'><strong>Dato de laboratorio:</strong> "+s.fact+"</div>";
+  M.textContent="Entendido, seguir";M.onclick=next;}
+ else if(s.type==="choice"){B.innerHTML="<p><strong>"+s.q+"</strong></p>";M.textContent="Seguir";
+  s.options.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+   b.addEventListener("click",()=>{if(b.dataset.done)return;
+    if(i===s.correct){b.classList.add("right");b.dataset.done="1";if(firstTry)lessonXP+=10;
+     FB.className="feedback ok";FB.textContent="✓ "+s.explanation;M.onclick=next;}
+    else{b.classList.add("wrong");firstTry=false;FB.className="feedback bad";FB.textContent="No exactamente. Inténtalo de nuevo.";}});
+   B.appendChild(b)});}
+ else if(s.type==="slider"){B.innerHTML="<p><strong>"+s.q+"</strong></p><input type='range' id='rg' min='"+s.min+"' max='"+s.max+"' step='"+s.step+"' value='10'><p><span id='rv'>10</span> "+s.unit+"</p>";
+  const rg=B.querySelector("#rg"),rv=B.querySelector("#rv");rg.addEventListener("input",()=>rv.textContent=rg.value);
+  M.textContent="Comprobar";M.onclick=()=>{const v=+rg.value;
+   if(v>=s.correctMin&&v<=s.correctMax){if(firstTry)lessonXP+=10;FB.className="feedback ok";FB.textContent="✓ "+s.reveal+" "+s.explanation;M.textContent="Seguir";M.onclick=next;}
+   else{firstTry=false;FB.className="feedback bad";FB.textContent="Esa caída se queda corta. Sube más el deslizador.";}};}
+ else if(s.type==="order"){B.innerHTML="<p><strong>"+s.q+"</strong></p><p style='color:var(--muted);font-size:.9rem'>Toca las tarjetas en el orden correcto.</p>";M.textContent="Seguir";
+  const picked=[];const order=[2,0,4,1,3];
+  order.forEach(orig=>{const t=s.items[orig];const b=document.createElement("button");b.className="orditem";b.textContent=t;
+   b.addEventListener("click",()=>{if(b.classList.contains("picked"))return;
+    if(orig===picked.length){b.classList.add("picked");b.textContent=(picked.length+1)+". "+t;picked.push(orig);
+     if(picked.length===s.items.length){if(firstTry)lessonXP+=10;FB.className="feedback ok";FB.textContent="✓ "+s.explanation;M.onclick=next;}}
+    else{firstTry=false;FB.className="feedback bad";FB.textContent="Esa tarjeta no va ahí. Piensa en el pipeline: ¿qué paso sigue?";}});
+   B.appendChild(b)});}
+}
+function next(){stepI++;
+ if(stepI>=cur.l.steps.length){const prev=prog[cur.l.id]||0;prog[cur.l.id]=Math.max(prev,lessonXP);save();
+  document.getElementById("p-title").textContent="¡Lección completada!";
+  document.getElementById("p-body").innerHTML="<p>Ganaste <strong>"+lessonXP+" XP</strong> en «"+cur.l.t+"».</p>";
+  const FB=document.getElementById("p-fb");FB.className="feedback";FB.style.display="none";
+  const M=document.getElementById("p-main");M.textContent="Volver a la ruta";M.onclick=exitPlayer;return}
+ showStep()}
+render();
+</script>
+</div>
+</body>
+</html>

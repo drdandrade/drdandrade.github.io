@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Exalumnos Maestría Visión UNAM–Sorbonne — Trabajos de investigación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fcfcfd; --surface:#ffffff; --surface2:#eef2f7; --surface3:#e3eaf2;
+    --ink:#15202e; --ink2:#43536a; --ink3:#6b7a90;
+    --line:#d7dfea; --line2:#c3d0de;
+    --blue:#1b4f82; --blue2:#12365e; --gold:#9a7b2d; --gold-bg:#fdf6df;
+    --teal:#0f766e; --teal-bg:#e6f4f1;
+    --amber:#92400e; --amber-bg:#fef3c7;
+    --rose:#9d2449; --rose-bg:#fdf2f5;
+    --shadow:0 1px 3px rgba(21,32,46,.08),0 8px 24px rgba(21,32,46,.06);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1219; --surface:#131c28; --surface2:#182434; --surface3:#1f3045;
+      --ink:#e9eef5; --ink2:#b6c2d3; --ink3:#8a9ab0;
+      --line:#26374c; --line2:#344a66;
+      --blue:#7fb0e6; --blue2:#a8c8f2; --gold:#d9b45c; --gold-bg:#2c2410;
+      --teal:#5ec9bc; --teal-bg:#12302c;
+      --amber:#fbbf24; --amber-bg:#2e2106;
+      --rose:#f08bab; --rose-bg:#331622;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--blue);text-underline-offset:2px}
+  a:hover{color:var(--blue2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--ink)}
+  h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:700;margin:0 0 .4em;letter-spacing:-.01em}
+  h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:700;margin:0 0 .5em}
+  h3{font-size:1.15rem;font-weight:600;margin:0 0 .35em}
+  p{margin:0 0 1em}
+  .sans{font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+  /* Hero */
+  .hero{border-bottom:3px double var(--line2);padding:34px 0 26px;background:linear-gradient(180deg,var(--surface2),var(--bg))}
+  .hero .kicker{font-family:ui-sans-system,system-ui,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .hero .lede{font-size:1.13rem;color:var(--ink2);max-width:46em}
+  .hero .lede strong{color:var(--ink)}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-family:ui-sans-system,system-ui,sans-serif;font-size:.8rem;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink2)}
+  .chip b{color:var(--ink)}
+
+  .alert{border:1px solid var(--line2);border-left:5px solid var(--gold);background:var(--gold-bg);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.96rem}
+  .alert strong{color:var(--ink)}
+  .alert.blue{border-left-color:var(--blue);background:var(--surface2)}
+  .alert.rose{border-left-color:var(--rose);background:var(--rose-bg)}
+
+  section{padding:30px 0 6px}
+  .sec-head{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+  .sec-head p{color:var(--ink2);max-width:48em;margin-bottom:0}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 4px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow);text-align:left}
+  .stat .n{font-family:Fraunces,Georgia,serif;font-size:2rem;font-weight:700;line-height:1;color:var(--blue)}
+  .stat .l{font-family:ui-sans-system,system-ui,sans-serif;font-size:.78rem;font-weight:600;color:var(--ink2);margin-top:6px;line-height:1.35}
+  @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+
+  /* Program grid */
+  .prog{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.prog{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card .tag{font-family:ui-sans-system,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:.4em 0 0;padding-left:1.2em}
+  .card li{margin-bottom:.35em}
+  .small{font-size:.9rem;color:var(--ink2)}
+  .src{font-family:ui-sans-system,system-ui,sans-serif;font-size:.78rem;color:var(--ink3)}
+  .src a{color:var(--ink2)}
+
+  /* People */
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.people{grid-template-columns:1fr}}
+  .person{border-top:4px solid var(--blue)}
+  .person.gold{border-top-color:var(--gold)}
+  .person h3{font-size:1.35rem}
+  .person .role{font-family:ui-sans-system,system-ui,sans-serif;font-size:.85rem;font-weight:600;color:var(--ink2);margin-bottom:10px}
+  blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--line2);background:var(--surface2);border-radius:0 8px 8px 0;font-style:italic;font-size:.95rem}
+  blockquote p{margin:0}
+  .kv{font-size:.93rem}
+  .kv dt{font-family:ui-sans-system,system-ui,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:10px}
+  .kv dd{margin:2px 0 0}
+
+  /* Chart */
+  .chart-card{padding:20px 18px 10px}
+  .chart-wrap{overflow-x:auto}
+  svg text{font-family:ui-sans-system,system-ui,sans-serif}
+
+  /* Filters */
+  .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+  .filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fbtn{font-family:ui-sans-system,system-ui,sans-serif;font-size:.88rem;font-weight:600;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+  .fbtn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  @media (prefers-color-scheme: dark){.fbtn[aria-pressed="true"]{color:#0c1219}}
+  .search{flex:1 1 220px;display:flex}
+  .search input{width:100%;font-family:ui-sans-system,system-ui,sans-serif;font-size:.95rem;padding:9px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink)}
+  .count-line{font-family:ui-sans-system,system-ui,sans-serif;font-size:.85rem;color:var(--ink3);margin-top:8px}
+
+  /* Publications */
+  .pub-year{font-family:Fraunces,Georgia,serif;font-size:1.3rem;font-weight:700;margin:26px 0 10px;color:var(--blue);display:flex;align-items:center;gap:12px}
+  .pub-year::after{content:"";flex:1;border-top:1px solid var(--line)}
+  .pub{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .pub h4{font-family:"Source Serif 4",Georgia,serif;font-size:1.06rem;line-height:1.35;margin:0 0 6px;font-weight:600}
+  .pub .journal{font-style:italic;color:var(--ink2);font-size:.95rem}
+  .pub .authors{font-size:.9rem;color:var(--ink2);margin:6px 0}
+  .pub .authors b{color:var(--ink)}
+  .pub .topic{font-size:.95rem;margin:6px 0 8px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .badge{font-family:ui-sans-system,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:4px 10px;border:1px solid var(--line2);color:var(--ink2);background:var(--surface2)}
+  .badge.first{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+  .badge.second{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+  .badge.abstract{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+  .ids{font-family:ui-sans-system,system-ui,sans-serif;font-size:.8rem;color:var(--ink3);display:flex;flex-wrap:wrap;gap:6px 16px}
+  .ids a{color:var(--blue);font-weight:600;text-decoration:none}
+  .ids a:hover{text-decoration:underline}
+  .note-inline{font-size:.88rem;background:var(--amber-bg);border-radius:8px;padding:8px 12px;margin-top:8px;color:var(--ink)}
+  .empty{display:none;text-align:center;padding:34px 16px;color:var(--ink2);border:1px dashed var(--line2);border-radius:14px;font-family:ui-sans-system,system-ui,sans-serif}
+
+  /* Table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  @media(max-width:640px){
+    .table-wrap{overflow-x:visible}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-bottom:2px solid var(--line2);padding:6px 0}
+    tr:last-child{border-bottom:none}
+    td{border-bottom:none;padding:8px 14px}
+    td:first-child{font-weight:600}
+    .cls{white-space:normal}
+  }
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-family:ui-sans-system,system-ui,sans-serif;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--surface2)}
+  tr:last-child td{border-bottom:none}
+  .cls{font-family:ui-sans-system,system-ui,sans-serif;font-weight:700;font-size:.8rem;white-space:nowrap}
+  .cls.b{color:var(--teal)} .cls.c{color:var(--amber)} .cls.a{color:var(--rose)}
+
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.themes{grid-template-columns:1fr}}
+  .theme .num{font-family:Fraunces,Georgia,serif;font-size:1.6rem;color:var(--gold);font-weight:700;line-height:1}
+
+  .gaps li{margin-bottom:.6em}
+  .sources{font-size:.92rem}
+  .sources li{margin-bottom:.55em}
+  footer{border-top:3px double var(--line2);margin-top:36px;padding:22px 0 34px;color:var(--ink2);font-size:.9rem}
+  .toplink{font-family:ui-sans-system,system-ui,sans-serif;font-size:.85rem}
+</style>
+</head>
+<body>
+<div style="max-width:1080px;margin:0 auto;padding:14px 20px 0"><p style="margin:0;font-size:.9rem"><a href="/recomendaciones/">← Volver a Recomendaciones</a></p></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">UNAM · Sorbonne Université · Doble titulación</div>
+    <h1>¿Qué investigación ha salido de los exalumnos de la Maestría Internacional en Ciencias de la Visión?</h1>
+    <p class="lede">Búsqueda completa, nacional e internacional, en fuentes primarias e institucionales. El resultado es honesto y acotado: <strong>solo dos exalumnas están nombradas públicamente como tales</strong> en las fuentes oficiales del programa — <strong>Daniela Castro Farías</strong> y <strong>Yolotzin Mariana Garcia</strong> — y entre ambas suman <strong>26 trabajos verificables (2020–2026)</strong>: imagen retiniana de alta resolución, capilares telangiectásicos (TelCaps), acoplamiento neurovascular, y la retina como ventana al cerebro en glaucoma y Alzheimer.</p>
+    <div class="meta-row sans">
+      <span class="chip">Investigación web: <b>20–21 de diciembre de 2026</b></span>
+      <span class="chip">Programa: <b>iMOV → iSENSE</b> (Sorbonne) · <b>PMDCMOS</b> (UNAM)</span>
+      <span class="chip">Convenio renovado: <b>2023</b></span>
+    </div>
+    <div class="alert" role="note">
+      <strong>Lo que esta página no puede afirmar:</strong> no existe —o no es pública— ninguna lista oficial de egresados en UNAM, Sorbonne Université ni el Institut de la Vision, y <strong>ninguna tesis de maestría de ninguna de las dos fue localizada</strong> en TESIUNAM, HAL ni theses.fr. Por eso ningún trabajo se presenta aquí como «tesis» ni como «surgido de la maestría» sin evidencia: cada uno lleva su clasificación temporal y su nivel de verificación. El universo real de exalumnos es desconocido; el acuerdo inicial preveía cohortes de ~5 alumnos por año.
+    </div>
+    <div class="stats sans" aria-label="Cifras clave">
+      <div class="stat"><div class="n">2</div><div class="l">exalumnas nombradas en fuentes oficiales del programa</div></div>
+      <div class="stat"><div class="n">18 + 1</div><div class="l">artículos en revistas indexadas + 1 abstract ARVO/Euretina de Daniela Castro Farías (2020–2026)</div></div>
+      <div class="stat"><div class="n">4 + 3</div><div class="l">artículos + abstracts de congreso atribuidos a García-Bermúdez en Copenhague (2021–2026)</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">tesis de maestría localizadas en TESIUNAM, HAL o theses.fr</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PROGRAMA -->
+  <section id="programa" aria-labelledby="h-programa">
+    <div class="sec-head">
+      <h2 id="h-programa">1 · El programa</h2>
+      <p>En Sorbonne se llamó <strong>iMOV</strong> (International Master of Vision Sciences) y hoy continúa como <strong>parcours iSENSE</strong> (Integrative Sensory Neuroscience). En la UNAM está adscrito al Programa de Maestría y Doctorado en Ciencias Médicas, Odontológicas y de la Salud (PMDCMOS), campo Ciencias de la Visión.</p>
+    </div>
+    <div class="prog">
+      <article class="card">
+        <div class="tag">Sorbonne Université — iSENSE / iMOV</div>
+        <p>Según la página oficial de iSENSE (verificada en vivo el 21-dic-2026): gracias a una asociación única con la UNAM, el estudiante cursa el Máster 1 en Ciencias de la Visión en la UNAM y, al completar el Máster 2 iSENSE, obtiene un <strong>doble diploma de maestría (UNAM y Sorbonne Université)</strong>. En la UNAM el grado corresponde a la Maestría en Ciencias Médicas, Odontológicas y de la Salud; en Sorbonne, al de Biologie Intégrative et Physiologie, orientación Neurociencias.</p>
+        <ul>
+          <li>Para postular se selecciona «iMOV» en el sitio de candidaturas; contacto: Dr. Grégory Gauvain.</li>
+          <li>El programa se apoya en el <strong>Institut de la Vision</strong> y el hospital <strong>Quinze-Vingts (XV-XX)</strong>, en París.</li>
+          <li>En la estructura iMOV, el semestre 4 (S4) corresponde a la tesis de maestría (30 ECTS).</li>
+        </ul>
+        <p class="src">Fuentes: <a href="https://sciences.sorbonne-universite.fr/en/study/our-programmes-0/programs-french/masters/master-neurosciences/parcours-integrative-sensory" target="_blank" rel="noopener">Sorbonne — parcours iSENSE</a> · <a href="https://sciences.sorbonne-universite.fr/en/imov-international-master-vision-sciences" target="_blank" rel="noopener">Sorbonne — iMOV</a> · <a href="https://www.institut-vision.org/en/formation" target="_blank" rel="noopener">Institut de la Vision — Formation</a></p>
+      </article>
+      <article class="card">
+        <div class="tag">UNAM — PMDCMOS, Ciencias de la Visión</div>
+        <p>El campo de Ciencias de la Visión del PMDCMOS se describe como interdisciplinario —neurociencias, biomedicina, óptica y biología molecular— y remite a la página de Sorbonne.</p>
+        <ul>
+          <li><strong>2023:</strong> el rector Enrique Graue y la presidenta Nathalie Drach-Temam renovaron el convenio de colaboración para continuar el Programa de Doble Titulación de la Maestría en Ciencias de la Visión (Gaceta UNAM).</li>
+          <li><strong>Origen:</strong> convenio inicial UNAM–Université Pierre et Marie Curie (UPMC, hoy integrada en Sorbonne Université), anunciado en 2016–2017, con cohorte inicial prevista de cinco alumnos.</li>
+        </ul>
+        <p class="src">Fuentes: <a href="https://www.pmdcmos.unam.mx/?page_id=316" target="_blank" rel="noopener">UNAM PMDCMOS — Ciencias de la visión</a> · <a href="https://www.gaceta.unam.mx/la-unam-y-la-sorbonne-universite-renuevan-convenio-para-impartir-maestria-de-doble-titulacion-en-ciencias-de-la-vision/" target="_blank" rel="noopener">Gaceta UNAM — renovación del convenio (2023)</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PERSONAS -->
+  <section id="personas" aria-labelledby="h-personas">
+    <div class="sec-head">
+      <h2 id="h-personas">2 · Las dos exalumnas identificadas — ¿qué profesión tiene cada una?</h2>
+      <p>Ambas aparecen únicamente en los testimonios oficiales publicados por Sorbonne Université y el Institut de la Vision. No se encontró ningún otro nombre presentado públicamente como alumno o egresado del programa —ni en páginas de Sorbonne, UNAM, Institut de la Vision o PMDCMOS, ni entre los ponentes del 1er Encuentro Académico Binacional UNAM–Sorbonne (18-sep-2026), que figuran como académicos, no como exalumnos—.</p>
+    </div>
+    <div class="alert blue" role="note" style="margin:0 0 16px">
+      <strong>Respuesta rápida — profesión de cada una:</strong><br>
+      <strong>Daniela Castro Farías — Médica oftalmóloga</strong>, con especialidad clínica y quirúrgica en retina (MD-MSc), del Instituto de Oftalmología Conde de Valenciana, hoy en París.<br>
+      <strong>Yolotzin Mariana Garcia (Mariana Yolotzin García-Bermúdez) — Licenciada en Bioquímica Diagnóstica</strong> por la FES Cuautitlán, UNAM (tesis de licenciatura, 2016), hoy doctoranda / asistente de investigación en la Universidad de Copenhague.
+    </div>
+    <div class="people">
+      <article class="card person">
+        <h3>Daniela Castro Farías</h3>
+        <div class="role">Profesión: Médica oftalmóloga, especialista en retina · Paris Eye Imaging Group, Hôpital des Quinze-Vingts, París</div>
+        <blockquote><p>«My time in research has continued since I finished the masters. Currently I'm working in collaboration with Lariboisière Hospital on a project investigating Neurovascular coupling.» — Testimonio oficial, página iSENSE de Sorbonne</p></blockquote>
+        <dl class="kv">
+          <dt>Profesión</dt>
+          <dd><strong>Médica oftalmóloga</strong>, con especialidad clínica y quirúrgica en <strong>retina</strong>. Firma como <strong>MD-MSc</strong>. Su perfil institucional de Paris Eye Imaging la describe así: <em>“Ophthalmologist with a clinical and surgical retina specialty. From Instituto de Oftalmología Conde de Valenciana, Mexico City”</em>.</dd>
+          <dt>Evidencia de egreso</dt>
+          <dd>Testimonio oficial en Sorbonne Université / Institut de la Vision. Su perfil de Paris Eye Imaging la presenta como «Master in Neurosciences from Sorbonne Université».</dd>
+          <dt>Institución de origen</dt>
+          <dd>Instituto de Oftalmología Conde de Valenciana, Ciudad de México — oftalmóloga con especialidad clínica y quirúrgica de retina.</dd>
+          <dt>Generación / año</dt>
+          <dd>No consta en fuente pública.</dd>
+          <dt>Afiliación actual documentada</dt>
+          <dd>Paris Eye Imaging Group, Centre d'Investigation Clinique 1423, Hôpital des Quinze-Vingts, INSERM, París. Temas declarados: imagen retiniana, acoplamiento neurovascular, CADASIL y edema macular diabético (proyecto TalaDME).</dd>
+          <dt>ORCID (en metadatos Crossref/dblp)</dt>
+          <dd>0000-0002-2013-727X — figura como no autenticado en Crossref.</dd>
+        </dl>
+        <p class="src">Fuente: <a href="https://www.pariseyeimaging.com/Members/930e480d17-Daniela-Castro-Farias.en.htm" target="_blank" rel="noopener">Paris Eye Imaging — perfil de Daniela Castro Farías</a></p>
+      </article>
+      <article class="card person gold">
+        <h3>Yolotzin Mariana Garcia</h3>
+        <div class="role">Profesión: Licenciada en Bioquímica Diagnóstica · Primera generación · Hoy doctoranda / asistente de investigación en la University of Copenhagen</div>
+        <blockquote><p>«It was a real honor to be part of the first generation.» — Testimonio oficial, página iSENSE de Sorbonne</p></blockquote>
+        <div class="alert" role="note" style="margin:10px 0">
+          <strong>Advertencia de identidad:</strong> la autora de las publicaciones de Copenhague firma <strong>Mariana Yolotzin García-Bermúdez</strong>. La coincidencia del nombre completo (con el orden invertido), la temática visual y la cronología hacen la identificación <strong>altamente probable</strong>, pero <strong>ninguna fuente institucional localizada enlaza explícitamente</strong> a la testimoniante de Sorbonne con la investigadora de Copenhague. Todo su listado se reporta con ese nivel de evidencia.
+        </div>
+        <dl class="kv">
+          <dt>Profesión</dt>
+          <dd><strong>Licenciada en Bioquímica Diagnóstica</strong> por la <strong>FES Cuautitlán, UNAM</strong>. Así consta en su tesis de licenciatura de octubre de 2016, presentada como <strong>Mariana Yolotzin García Bermúdez</strong>: <em>“para obtener el título de Licenciada en Bioquímica Diagnóstica”</em>. Esa tesis la realizó en el Departamento de Bioquímica de la Facultad de Medicina y en la Unidad de Investigación del Instituto de Oftalmología Conde de Valenciana — el mismo instituto de origen de Daniela Castro Farías, dato que refuerza la identificación. Después de la maestría figura como <strong>estudiante de doctorado / asistente de investigación (MSc)</strong> en la Universidad de Copenhague, con beca doctoral de CONACYT, en la Eye Translational Research Unit.</dd>
+          <dt>Evidencia de egreso</dt>
+          <dd>Testimonio oficial en Sorbonne Université / Institut de la Vision, donde declara ser de la primera generación.</dd>
+          <dt>Generación / año</dt>
+          <dd><strong>Primera generación</strong> (declaración propia). El año no consta.</dd>
+          <dt>Formación de origen</dt>
+          <dd>Licenciatura en Bioquímica Diagnóstica, FES Cuautitlán, UNAM. Tesis realizada en el Departamento de Bioquímica de la Facultad de Medicina y en la Unidad de Investigación del Instituto de Oftalmología Conde de Valenciana. No consta en la fuente del testimonio de Sorbonne; consta en su tesis de licenciatura en TESIUNAM.</dd>
+          <dt>Afiliación en sus publicaciones</dt>
+          <dd>Eye Translational Research Unit, Department of Drug Design and Pharmacology, University of Copenhagen (Dinamarca) y Copenhagen University Hospital, Rigshospitalet-Glostrup; colaboraciones con Karolinska Institutet (Suecia) y Centre for Eye Research Australia / University of Melbourne.</dd>
+        </dl>
+        <p class="src">Fuentes: <a href="https://tesiunamdocumentos.dgb.unam.mx/ptd2016/octubre/0751042/0751042.pdf" target="_blank" rel="noopener">TESIUNAM — tesis de licenciatura en Bioquímica Diagnóstica, 2016 (PDF)</a> · <a href="https://loop.frontiersin.org/people/1164503/bio" target="_blank" rel="noopener">Frontiers Loop — perfil (doctoranda / asistente de investigación, Copenhague)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10649108/" target="_blank" rel="noopener">Revisión 2023 — afiliación Copenhague y beca doctoral CONACYT</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GRAFICA -->
+  <section id="ritmo" aria-labelledby="h-ritmo">
+    <div class="sec-head">
+      <h2 id="h-ritmo">3 · El ritmo de publicación</h2>
+      <p>Trabajos por año según el listado verificado. La producción de Castro Farías se acelera a partir de 2024 y se concentra en París; la de García-Bermúdez es más breve y está toda en Dinamarca/Suecia.</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-wrap">
+      <svg viewBox="0 0 720 250" style="width:100%;height:auto;display:block" role="img" aria-label="Gráfica de barras: trabajos por año. Castro Farías: 2020 uno, 2021 uno, 2022 uno, 2023 dos, 2024 tres, 2025 seis, 2026 cinco. García-Bermúdez: 2021 uno, 2022 uno, 2023 uno, 2024 uno, 2025 dos, 2026 uno.">
+        <!-- gridlines -->
+        <g stroke="var(--line)" stroke-width="1">
+          <line x1="46" y1="30" x2="700" y2="30"/><line x1="46" y1="75" x2="700" y2="75"/>
+          <line x1="46" y1="120" x2="700" y2="120"/><line x1="46" y1="165" x2="700" y2="165"/>
+          <line x1="46" y1="210" x2="700" y2="210" stroke="var(--line2)"/>
+        </g>
+        <g fill="var(--ink3)" font-size="11"><text x="34" y="214" text-anchor="end">0</text><text x="34" y="169" text-anchor="end">2</text><text x="34" y="124" text-anchor="end">4</text><text x="34" y="79" text-anchor="end">6</text></g>
+        <!-- Castro Farias bars (blue) x positions per year -->
+        <g fill="#1b4f82">
+          <rect x="66" y="187.5" width="26" height="22.5" rx="3"/><rect x="159" y="187.5" width="26" height="22.5" rx="3"/>
+          <rect x="252" y="187.5" width="26" height="22.5" rx="3"/><rect x="345" y="165" width="26" height="45" rx="3"/>
+          <rect x="438" y="142.5" width="26" height="67.5" rx="3"/><rect x="531" y="75" width="26" height="135" rx="3"/>
+          <rect x="624" y="97.5" width="26" height="112.5" rx="3"/>
+        </g>
+        <!-- Garcia-Bermudez bars (gold) -->
+        <g fill="#9a7b2d">
+          <rect x="96" y="187.5" width="26" height="22.5" rx="3"/><rect x="189" y="187.5" width="26" height="22.5" rx="3"/>
+          <rect x="282" y="187.5" width="26" height="22.5" rx="3"/><rect x="375" y="187.5" width="26" height="22.5" rx="3"/>
+          <rect x="468" y="165" width="26" height="45" rx="3"/><rect x="561" y="187.5" width="26" height="22.5" rx="3"/>
+        </g>
+        <g fill="var(--ink)" font-size="12" font-weight="700">
+          <text x="79" y="180" text-anchor="middle">1</text><text x="172" y="180" text-anchor="middle">1</text>
+          <text x="265" y="180" text-anchor="middle">1</text><text x="358" y="157" text-anchor="middle">2</text>
+          <text x="451" y="135" text-anchor="middle">3</text><text x="544" y="67" text-anchor="middle">6</text>
+          <text x="637" y="90" text-anchor="middle">5</text>
+        </g>
+        <g fill="var(--ink2)" font-size="12">
+          <text x="94" y="232" text-anchor="middle">2020</text><text x="187" y="232" text-anchor="middle">2021</text>
+          <text x="280" y="232" text-anchor="middle">2022</text><text x="373" y="232" text-anchor="middle">2023</text>
+          <text x="466" y="232" text-anchor="middle">2024</text><text x="559" y="232" text-anchor="middle">2025</text>
+          <text x="652" y="232" text-anchor="middle">2026</text>
+        </g>
+      </svg>
+      </div>
+      <p class="small" style="margin:4px 0 10px"><span style="color:#1b4f82;font-weight:700">■</span> Castro Farías — 19 trabajos (18 artículos + 1 abstract; el de <i>Brain Communications</i> se cuenta en 2026, su colección) &nbsp;·&nbsp; <span style="color:#9a7b2d;font-weight:700">■</span> García-Bermúdez — 7 trabajos (4 artículos + 3 abstracts). Los 2 preprints de Castro Farías no se cuentan: son versiones previas de artículos ya publicados.</p>
+    </div>
+  </section>
+
+  <!-- PUBLICACIONES -->
+  <section id="publicaciones" aria-labelledby="h-pubs">
+    <div class="sec-head">
+      <h2 id="h-pubs">4 · Todos los trabajos, por persona y en orden cronológico</h2>
+      <p>Método: búsqueda en vivo en PubMed <span class="sans">“Castro Farias D”[Author]</span> = 16 resultados (verificado el 20-dic-2026), más 2 artículos indexados bajo la variante «Farías DC» detectados por búsqueda cruzada. Para García-Bermúdez se buscó en PubMed, HAL, ORCID y los portales institucionales daneses (CURIS/VBN) con variantes de nombre. Filtra por persona o busca por título, revista o tema.</p>
+    </div>
+    <div class="filters sans">
+      <div class="row" role="group" aria-label="Filtrar por persona">
+        <button class="fbtn" data-filter="all" aria-pressed="true">Todas (26)</button>
+        <button class="fbtn" data-filter="daniela" aria-pressed="false">Daniela Castro Farías (19)</button>
+        <button class="fbtn" data-filter="yolotzin" aria-pressed="false">Yolotzin / García-Bermúdez (7)</button>
+        <label class="search"><span class="sr" style="position:absolute;left:-9999px">Buscar</span><input type="search" id="q" placeholder="Buscar: TelCaps, glaucoma, CADASIL, Science Advances…" aria-label="Buscar en los trabajos"></label>
+      </div>
+      <div class="count-line" id="countLine" aria-live="polite"></div>
+    </div>
+    <div id="pubList"></div>
+    <div class="empty" id="emptyState">Ningún trabajo coincide con ese filtro. Prueba con «TelCaps», «semaglutida» o «óptica adaptativa».</div>
+
+    <div class="alert blue" role="note">
+      <strong>Balance de autoría — Castro Farías:</strong> primera autora en 1 artículo (el fundacional de TelCaps, 2020) y en el abstract ARVO/Euretina de 2021; segunda autora en 2 (protocolo TalaDME 2024 y <i>Graefe's</i> 2026); coautora intermedia en los 15 restantes, casi siempre en el grupo Paris Eye Imaging / Quinze-Vingts de Michel Paques. <strong>Todos sus trabajos son de Francia (París), salvo el de 2020, binacional México–Francia. No se encontró ningún trabajo suyo en una revista mexicana ni tesis en TESIUNAM.</strong>
+    </div>
+    <div class="alert rose" role="note">
+      <strong>No atribuir:</strong> el preprint de bioRxiv «The novel phenomenon of inter-retinal coupling predicts cortical neurovascular responses in health and disease» (DOI 10.1101/2025.10.23.684136) <strong>no incluye a Castro Farías</strong> entre sus autores, según Crossref/ORCID de Paques. Es obra distinta del artículo de <i>Scientific Reports</i> 2025 sobre crosstalk inter-retiniano, en el que sí es coautora.
+    </div>
+  </section>
+
+  <!-- CLASIFICACION -->
+  <section id="clasificacion" aria-labelledby="h-clas">
+    <div class="sec-head">
+      <h2 id="h-clas">5 · ¿Durante la maestría o después?</h2>
+      <p>Criterio: <strong>a)</strong> durante la maestría / tesis · <strong>b)</strong> después, como exalumna · <strong>c)</strong> no determinable con fuentes públicas. No consta públicamente el año de graduación de ninguna de las dos, así que la clasificación es conservadora.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Trabajo(s)</th><th>Clase</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Castro Farías, <i>Br J Ophthalmol</i> 2020 (TelCaps)</td><td><span class="cls c">c) — con indicios de a/b</span></td><td>Recibido en abril de 2019, con afiliación simultánea Conde de Valenciana + Quinze-Vingts/Sorbonne y financiación TalaDME. Compatible con trabajo de fin de maestría/estancia o inmediatamente posterior, pero ninguna fuente lo vincula a su tesis. No afirmar que «surgió de la maestría».</td></tr>
+          <tr><td>Castro Farías, abstract ARVO/Euretina 2021 (acoplamiento neurovascular)</td><td><span class="cls b">b) Después</span></td><td>Su testimonio oficial dice que, <em>terminada</em> la maestría, seguía trabajando en el proyecto de neurovascular coupling con Lariboisière; el abstract es exactamente ese proyecto.</td></tr>
+          <tr><td>Castro Farías, resto 2022–2026 (17 ítems)</td><td><span class="cls b">b) Después</span></td><td>Todos posteriores a 2021, ya como investigadora del Paris Eye Imaging / Quinze-Vingts; ninguno declara vínculo con la maestría.</td></tr>
+          <tr><td>García-Bermúdez, todos (2021–2026)</td><td><span class="cls c">b) probable / c) en rigor</span></td><td>Posteriores y con afiliación en Copenhague (etapa posterior a la maestría), pero sin fecha pública de graduación ni puente documental de identidad: se clasifican b) solo bajo la identificación probable.</td></tr>
+          <tr><td>Tesis de maestría de ambas</td><td><span class="cls a">a) — sin casos</span></td><td>No localizada en TESIUNAM, HAL ni theses.fr.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TEMAS -->
+  <section id="temas" aria-labelledby="h-temas">
+    <div class="sec-head">
+      <h2 id="h-temas">6 · Los temas dominantes</h2>
+      <p>Cinco líneas concentran toda la producción documentada de ambas exalumnas.</p>
+    </div>
+    <div class="themes">
+      <article class="card theme"><div class="num">1</div><h3>Imagen retiniana de alta resolución como ventana vascular y neurológica</h3><p>Óptica adaptativa, OCT, angiografía con verde de indocianina y holografía Doppler láser. Es el hilo conductor de toda la producción de Castro Farías en París.</p></article>
+      <article class="card theme"><div class="num">2</div><h3>TelCaps y edema macular vascular</h3><p>Del artículo que acuña el término (2020) al ensayo clínico TalaDME y sus estudios ancilares (2024–2026): una línea completa concepto → ensayo → cribado por OCT, en edema macular diabético y por oclusión venosa.</p></article>
+      <article class="card theme"><div class="num">3</div><h3>Acoplamiento neurovascular retiniano</h3><p>Del abstract de 2021 al <i>Science Advances</i> de 2025 y al crosstalk inter-retiniano Coímbra–París, extendido a CADASIL, síndrome HANAC y esclerosis múltiple: la retina como biomarcador cerebral.</p></article>
+      <article class="card theme"><div class="num">4</div><h3>Retina, neurodegeneración y neuroprotección</h3><p>Toda la línea de García-Bermúdez en Copenhague: glía en glaucoma, metabolismo retiniano en modelos de Alzheimer y agonistas GLP-1 (semaglutida) como neuroprotectores.</p></article>
+      <article class="card theme"><div class="num">5</div><h3>Un patrón común: trayectorias internacionales post-maestría</h3><p>Ambas carreras documentadas ocurren fuera de México (París y Copenhague). La única producción con afiliación mexicana es el artículo de 2020 de Castro Farías, con el Instituto de Oftalmología Conde de Valenciana.</p></article>
+    </div>
+  </section>
+
+  <!-- VACIOS -->
+  <section id="vacios" aria-labelledby="h-vacios">
+    <div class="sec-head">
+      <h2 id="h-vacios">7 · Vacíos y límites — preguntas abiertas</h2>
+      <p>Lo que la búsqueda completa no pudo cerrar, dicho plainly, y qué haría falta para cerrarlo.</p>
+    </div>
+    <div class="card">
+      <ul class="gaps" style="margin:0;padding-left:1.2em">
+        <li><strong>Lista oficial de egresados:</strong> no existe o no es pública en UNAM, Sorbonne ni Institut de la Vision; solo hay dos testimonios. El universo real de exalumnos es desconocido.</li>
+        <li><strong>Tesis de maestría:</strong> ninguna localizada para ninguna de las dos en TESIUNAM, HAL, HAL-Sorbonne ni theses.fr. Las tesis del PMDCMOS y los mémoires M2 de Sorbonne se indexan de forma incompleta o no pública.</li>
+        <li><strong>Años de graduación:</strong> no constan en fuente pública para ninguna; por eso la clasificación temporal es probabilística.</li>
+        <li><strong>Identidad de Yolotzin:</strong> falta un documento puente —un CV institucional, un ORCID con historial UNAM/Sorbonne → Copenhague, o una página de su grupo que mencione la maestría—. Su ORCID propio no fue localizado.</li>
+        <li><strong>DOI discrepante:</strong> el abstract de <i>Acta Ophthalmologica</i> 2025 sobre semaglutida aparece con DOI 10.1111/aos.16972 en el PDF del abstract y 10.1111/aos.17134 en un agregador. Se cita sin resolver; verificar en Wiley antes de usarlo.</li>
+        <li><strong>Etapa UNAM/Sorbonne de García-Bermúdez:</strong> fuera de sus 7 ítems de Copenhague (2021–2026) no se encontró ninguna otra publicación suya en PubMed, HAL, ORCID ni portales institucionales — en particular, ninguna de su etapa de maestría en México o Francia.</li>
+      </ul>
+      <h3 style="margin-top:18px">Fuentes que cerrarían los vacíos</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>Coordinación del PMDCMOS-UNAM y responsable iMOV/iSENSE en Sorbonne (Dr. Grégory Gauvain): listas de cohortes y tesis defendidas.</li>
+        <li>Consulta directa en TESIUNAM y en la biblioteca de Sorbonne de los mémoires M2 BIP-Neurosciences.</li>
+        <li>CV/ORCID completos de ambas, solicitados a Paris Eye Imaging y a la Eye Translational Research Unit (Copenhague).</li>
+        <li>Actas del Seminario/Encuentro Binacional de Ciencias de la Visión UNAM–Sorbonne (contacto institucional: suicv@unam.mx).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes" aria-labelledby="h-fuentes">
+    <div class="sec-head">
+      <h2 id="h-fuentes">8 · Fuentes</h2>
+      <p>Todas leídas el 20–21 de diciembre de 2026. «En vivo» = leída directamente en la ventana de investigación; el resto, recuperada del índice web con DOI/PMID en la propia fuente.</p>
+    </div>
+    <ol class="sources">
+      <li>Sorbonne Université, parcours iSENSE — programa, doble diploma UNAM–SU y testimonios de ambas exalumnas. <a href="https://sciences.sorbonne-universite.fr/en/study/our-programmes-0/programs-french/masters/master-neurosciences/parcours-integrative-sensory" target="_blank" rel="noopener">Enlace</a> (en vivo).</li>
+      <li>Sorbonne Université, iMOV — estructura del dual master con UNAM. <a href="https://sciences.sorbonne-universite.fr/en/imov-international-master-vision-sciences" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>Institut de la Vision, Formation — iSENSE y testimonios. <a href="https://www.institut-vision.org/en/formation" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>UNAM, PMDCMOS — Ciencias de la visión. <a href="https://www.pmdcmos.unam.mx/?page_id=316" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>Gaceta UNAM — renovación del convenio de doble titulación (2023). <a href="https://www.gaceta.unam.mx/la-unam-y-la-sorbonne-universite-renuevan-convenio-para-impartir-maestria-de-doble-titulacion-en-ciencias-de-la-vision/" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>Paris Eye Imaging — perfil de Daniela Castro Farías (profesión: oftalmóloga con especialidad clínica y quirúrgica en retina; origen Conde de Valenciana, Master Sorbonne, temas). <a href="https://www.pariseyeimaging.com/Members/930e480d17-Daniela-Castro-Farias.en.htm" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>TESIUNAM — García Bermúdez, Mariana Yolotzin: tesis de licenciatura, octubre de 2016, “para obtener el título de Licenciada en Bioquímica Diagnóstica”, FES Cuautitlán, UNAM; trabajo en Depto. de Bioquímica, Facultad de Medicina y Unidad de Investigación del Instituto de Oftalmología Conde de Valenciana. <a href="https://tesiunamdocumentos.dgb.unam.mx/ptd2016/octubre/0751042/0751042.pdf" target="_blank" rel="noopener">Enlace (PDF)</a>.</li>
+      <li>Frontiers Loop — perfil de Mariana Yolotzin García-Bermúdez como estudiante de doctorado / asistente de investigación en la Universidad de Copenhague. <a href="https://loop.frontiersin.org/people/1164503/bio" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>PubMed — búsqueda “Castro Farias D”[Author], 16 resultados con DOI/PMID, base del listado. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22Castro%20Farias%20D%22%5BAuthor%5D" target="_blank" rel="noopener">Enlace</a> (en vivo).</li>
+      <li>HAL-Sorbonne — Castro Farías et al. 2020, afiliaciones México–Francia y propuesta del término TelCaps. <a href="https://hal.sorbonne-universite.fr/hal-02995350v1/document" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>ARVO/IOVS — abstract 2021 de acoplamiento neurovascular. <a href="https://iovs.arvojournals.org/article.aspx?articleid=2773947" target="_blank" rel="noopener">Enlace</a>; también en <a href="https://euretina.org/resource/abstract_2021_neurovascular-coupling-in-the-human-retina-evaluated-by-adaptive-optics-ophthalmoscopy/" target="_blank" rel="noopener">Euretina 2021</a>.</li>
+      <li>HAL — Rossant et al. 2024 (IEEE TBME), DOI 10.1109/TBME.2024.3408232. <a href="https://hal.science/hal-05362555/document" target="_blank" rel="noopener">Enlace</a>.</li>
+      <li>PubMed/PMC — García-Bermúdez et al.: <a href="https://pubmed.ncbi.nlm.nih.gov/33796062/" target="_blank" rel="noopener">2021</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10649108/" target="_blank" rel="noopener">2023</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/40597179/" target="_blank" rel="noopener">2025</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/41665299/" target="_blank" rel="noopener">2026</a>; repositorio danés VBN Aalborg para los abstracts de <i>Acta Ophthalmologica</i> (<a href="https://vbn.aau.dk/da/publications/metabolic-effect-of-the-retina-in-a-murine-model-of-ad" target="_blank" rel="noopener">2024</a>).</li>
+      <li>Crossref — bioRxiv 10.1101/2025.10.23.684136: lista de autores <em>sin</em> Castro Farías (base de la no-atribución). <a href="https://api.crossref.org/works/10.1101%2F2025.10.23.684136" target="_blank" rel="noopener">Enlace</a>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Búsqueda nacional e internacional realizada el 20–21 de diciembre de 2026 a partir de fuentes primarias e institucionales (Sorbonne Université, UNAM, Institut de la Vision, Paris Eye Imaging, PubMed/PMC, HAL). Cada valor lleva su fuente y sus reservas: donde la evidencia es solo probable —la identidad de García-Bermúdez— o inexistente —las tesis—, la página lo dice en vez de rellenarlo.</p>
+    <p class="toplink"><a href="#programa">↑ Volver al programa</a> · <a href="#publicaciones">Ir al listado completo</a></p>
+    <p>© 2026 Daniel Sanchez Andrade · <a href="/">danielsanchezandrade.me</a></p>
+  </footer>
+</main>
+
+<script>
+var PUBS = [
+/* ============ DANIELA CASTRO FARIAS ============ */
+{p:"daniela", y:2020, type:"Artículo", auth:"first", authLabel:"1ª autora", title:"Indocyanine green angiography for identifying telangiectatic capillaries in diabetic macular oedema", journal:"British Journal of Ophthalmology 2020;104(4):509–513 (epub 29-jul-2019)", authors:"<b>Castro Farías D</b>, Matsui Serrano R, Bianchi Gancharov J, de Dios Cuadras U, Sahel J, Graue Wiechers F, Dupas B, Paques M", place:"México + Francia — Instituto de Oftalmología Conde de Valenciana (CDMX) y Quinze-Vingts / Sorbonne / INSERM CIC 1423 y Hôpital Lariboisière (París)", topic:"Propone el término telangiectatic capillaries (TelCaps) para las grandes anomalías microvasculares del edema macular diabético con tinción tardía prolongada en angiografía con verde de indocianina, diferenciándolas de los microaneurismas. Es el único trabajo con afiliación mexicana. Financiación: proyecto TalaDME (PHRC-N-17-0334), IHU FOReSIGHT, ANR.", doi:"10.1136/bjophthalmol-2019-314355", pmid:"31358497", extra:"HAL: hal-02995350"},
+{p:"daniela", y:2021, type:"Abstract de congreso", auth:"first", authLabel:"1ª autora · ARVO / Euretina", title:"Neurovascular coupling in the human retina evaluated by adaptive optics ophthalmoscopy", journal:"Investigative Ophthalmology & Visual Science 2021;62:20 — ARVO Annual Meeting Abstract (jun-2021); también abstract en Euretina 2021", authors:"<b>Castro Farías D</b>, Lavia C, Rossant F, Paques M", place:"Francia — Quinze-Vingts / Paris Eye Imaging, París", topic:"Dilatación de arteriolas retinianas inducida por flicker (+2,98 % promedio, n=21 controles) medida con oftalmoscopía de óptica adaptativa (cámara rtx1); la dilatación se correlacionó inversamente con la relación pared/luz (WLR). Es exactamente el proyecto que su testimonio oficial describe como su trabajo posterior a la maestría con Lariboisière. Sin DOI/PMID: los abstracts ARVO no se indexan en PubMed bajo su nombre.", link:"https://iovs.arvojournals.org/article.aspx?articleid=2773947", linkLabel:"Abstract en IOVS/ARVO"},
+{p:"daniela", y:2022, type:"Revisión sistemática", auth:"co", authLabel:"Coautora (como «Farías DC»)", title:"Adaptive optics ophthalmoscopy: a systematic review of vascular biomarkers", journal:"Survey of Ophthalmology 2022;67(2):369–387 (online 6-jun-2021)", authors:"Bakker E, Dikland FA, van Bakel R, Andrade De Jesus D, Sánchez Brea L, Klein S, van Walsum T, Rossant F, <b>Farías DC</b>, Grieve K, Paques M", place:"Países Bajos + Francia — Erasmus MC Róterdam y Paris Eye Imaging", topic:"Revisión sistemática (42 estudios) y metanálisis de biomarcadores vasculares retinianos por óptica adaptativa (diámetros, grosor parietal, WLR, WCSA); en hipertensos, WLR, PT e ID difieren de los controles.", doi:"10.1016/j.survophthal.2021.05.012", pmid:"34090882"},
+{p:"daniela", y:2023, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Structural and functional analysis of retinal vasculature in HANAC syndrome with a novel intronic COL4A1 mutation", journal:"Microvascular Research 2023;145:104450 (epub 11-nov-2022)", authors:"Faure C, Castrale C, Benabed A, Cognard P, Lezé R, <b>Castro-Farias D</b>, Gérard M, Louapre C, Paques M", place:"Francia — Quinze-Vingts CIC 1423, París", topic:"En una familia con síndrome HANAC y una deleción intrónica nueva de COL4A1, además de tortuosidad arteriolar hay WLR reducido e hiperrespuesta vasodilatadora al flicker.", doi:"10.1016/j.mvr.2022.104450", pmid:"36372235"},
+{p:"daniela", y:2023, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Confocal microscopy of telangiectatic capillaries (TelCaps) and other features of microvascular remodeling following branch retinal vein occlusion", journal:"Journal of Anatomy 2023;243(2):235–244 (epub 24-ago-2022)", authors:"Darche M, Verschueren A, <b>Castro Farias D</b>, Borella Y, Paques M", place:"Francia — Quinze-Vingts / INSERM, París", topic:"Histología y microscopía confocal ex vivo de TelCaps y del remodelado microvascular tras oclusión venosa de rama: el sustrato tisular del concepto TelCaps de 2020.", doi:"10.1111/joa.13743", pmid:"36001480", extra:"PMCID: PMC10335372"},
+{p:"daniela", y:2024, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Early remodeling and loss of light-induced dilation of retinal small arteries in CADASIL", journal:"Journal of Cerebral Blood Flow & Metabolism 2024;44(7):1089–1101", authors:"Paques M, Krivosic V, <b>Castro-Farias D</b>, Dulière C, Hervé D, Chaumette C, Rossant F, Taleb A, Lebenberg J, Jouvent E, Tadayoni R, Chabriat H", place:"Francia — Paris Eye Imaging / Quinze-Vingts, Sorbonne, INSERM y Lariboisière, París", topic:"En CADASIL hay remodelado precoz y pérdida de la dilatación inducida por luz de las arterias retinianas pequeñas, medida con óptica adaptativa.", doi:"10.1177/0271678X241226484", pmid:"38217411", extra:"HAL: hal-04419668"},
+{p:"daniela", y:2024, type:"Protocolo de ensayo clínico", auth:"second", authLabel:"2ª autora", title:"Photocoagulation or sham laser in addition to conventional anti-VEGF therapy in macular edema associated with TelCaps due to diabetic macular edema or retinal vein occlusion (TalaDME): a study protocol", journal:"Trials 2024;25(1):273 · Ensayo NCT03751501 / EudraCT 2018-A00800-55", authors:"Dupas B, <b>Castro-Farias D</b>, Girmens JF, Eginay A, Couturier A, Villeroy F, Delyfer MN, Creuzot-Garcher C, Giocanti-Auregan A, Béral L, Arndt C, Mesnard C, Vicaut E, Chaumet-Riffaud P, Durand-Zaleski I, Paques M", place:"Francia — red multicéntrica (Lariboisière, Quinze-Vingts, etc.)", topic:"Protocolo del ensayo francés de no-inferioridad: fotocoagulación láser focal guiada de TelCaps + anti-VEGF frente a láser simulado + anti-VEGF.", doi:"10.1186/s13063-024-07994-1", pmid:"38649937", note:"Preprint previo: Research Square, 29-jun-2023, DOI 10.21203/rs.3.rs-2781241/v1 — es la misma obra, no contar doble."},
+{p:"daniela", y:2024, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Characterization of Retinal Arteries by Adaptive Optics Ophthalmoscopy Image Analysis", journal:"IEEE Transactions on Biomedical Engineering 2024;71(11):3085–3097", authors:"Rossant F, Bloch I, Trimèche I, de Regnault de Bellescize JB, <b>Castro Farias D</b>, Krivosic V, Chabriat H, Paques M", place:"Francia — ISEP / Sorbonne (LIP6) y Quinze-Vingts", topic:"Métodos de análisis de imagen para cuantificar biomarcadores de arterias retinianas en óptica adaptativa: segmentación, bifurcaciones y pared arterial.", doi:"10.1109/TBME.2024.3408232", pmid:"38829761", extra:"HAL: hal-05362555"},
+{p:"daniela", y:2025, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Submacular Choroidal Arteries: A Laser Doppler Holography and OCT Study", journal:"Ophthalmology Science 2025;5(3):100709", authors:"Paques M, Bratasz Z, Puyo L, Chaumette C, <b>Castro Farias D</b>, Atlan M, Mrejen S", place:"Francia — Paris Eye Imaging / Quinze-Vingts / Sorbonne", topic:"Aspecto, topografía y morfometría de las arterias coroideas submaculares normales mediante holografía Doppler láser y OCT.", doi:"10.1016/j.xops.2025.100709", pmid:"40124308"},
+{p:"daniela", y:2025, type:"Revisión", auth:"co", authLabel:"Coautora", title:"Perifoveal vascular anomalous complex and telangiectatic capillaries: An overview of two entities potentially sharing a common pathophysiology", journal:"Survey of Ophthalmology 2025;70(3):369–379", authors:"Forte P, Paques M, Cattaneo J, Dupas B, <b>Castro-Farias D</b>, Girmens JF, Siab M, Biagini F, Nicolò M, Eandi CM, Sacconi R, Querques G", place:"Francia + Italia/Suiza — Quinze-Vingts y centros italianos y suizos", topic:"Revisión que distingue el complejo anómalo vascular perifoveal (PVAC, primario/idiopático) de los TelCaps (secundarios a edema macular diabético u oclusión venosa) en imagen multimodal, histología y diagnóstico diferencial.", doi:"10.1016/j.survophthal.2025.01.007", pmid:"39824296"},
+{p:"daniela", y:2025, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Telangiectatic Capillaries in Retinal Vein Occlusion: Incidence, Topography, and Risk Factors", journal:"Ophthalmology Science 2025;5(4):100754", authors:"Forte P, Cattaneo J, Fontana V, Dupas B, Forte G, <b>Castro-Farías D</b>, Querques G, Paques M, Eandi CM", place:"Francia + Suiza/Italia — Quinze-Vingts y Lausana/Génova/Turín/Milán", topic:"Incidencia, topografía y factores de riesgo de TelCaps en oclusión venosa retiniana tratada con anti-VEGF; define los TelCaps «according to the criteria outlined by Castro Farías et al.» (2020).", doi:"10.1016/j.xops.2025.100754", pmid:"40212937", extra:"PMCID: PMC11985091"},
+{p:"daniela", y:2025, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Direct crosstalk between adult human retinas as suggested by interocular transfer of neurovascular coupling through photic stimulation", journal:"Scientific Reports 2025;15(1):13684", authors:"Jordão J, Figueira J, Morgado M, Guimarães P, Serranho P, <b>Castro-Farías D</b>, Cabrera DeBuc D, Castelo-Branco M, Paques M, Bernardes R", place:"Portugal + Francia — Universidad de Coímbra y Quinze-Vingts Paris Eye Imaging", topic:"Primer estudio en humanos de «crosstalk» inter-retiniano: la estimulación fótica de un ojo produce respuesta de acoplamiento neurovascular en la retina contralateral (31 % de controles con respuesta positiva; patrón distinto en diabetes tipo 1).", doi:"10.1038/s41598-025-98631-7", pmid:"40258943", note:"Preprint previo: Research Square 2024, DOI 10.21203/rs.3.rs-4357671/v2 — misma obra. No confundir con el preprint posterior de bioRxiv sobre acoplamiento inter-retiniano (10.1101/2025.10.23.684136), en el que Castro Farías NO es autora."},
+{p:"daniela", y:2025, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Revealing neurovascular coupling at a high spatial and temporal resolution in the living human retina", journal:"Science Advances 2025;11(26):eadx2941", authors:"Senée P, Krafft L, Loukili I, <b>Castro Farias D</b>, Thouvenin O, Atlan M, Paques M, Meimon S, Mecê P", place:"Francia — Institut Langevin/ESPCI, Institut de la Vision (Sorbonne/INSERM/CNRS) y Paris Eye Imaging, París", topic:"Nuevo oftalmoscopio de óptica adaptativa (AO-RSO) que mide el acoplamiento neurovascular a resolución celular en la retina humana viva, distinguiéndolo de la vasomoción y el ciclo cardíaco. Contribución declarada de Castro Farias: conceptualización, metodología, recursos y revisión del manuscrito.", doi:"10.1126/sciadv.adx2941", pmid:"40577479", extra:"PMCID: PMC12204158 · HAL: hal-05150570"},
+{p:"daniela", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora · Brain Commun. 2025, colección 2026", title:"In vivo characterization of a retinal cellular biomarker of inflammation in multiple sclerosis", journal:"Brain Communications 2025 (28-nov-2025);8(1):fcaf471, colección 2026 · Estudio vinculado al ensayo RETIMUS (NCT04289909)", authors:"Gofas-Salas E, Mossad M, Beigneux Y, Norberg N, <b>Castro Farias D</b>, Vignal C, Paques M, Louapre C, Grieve K", place:"Francia — Institut de la Vision / Quinze-Vingts CIC 1423 / Pitié-Salpêtrière, París", topic:"Con AOSLO se detectan infiltrados celulares tipo linfocito en la capa de células ganglionares de pacientes con esclerosis múltiple (93,6 % tras neuritis óptica reciente): candidato a biomarcador celular in vivo de neuroinflamación.", doi:"10.1093/braincomms/fcaf471", pmid:"41788164", extra:"PMCID: PMC12957951"},
+{p:"daniela", y:2026, type:"Artículo", auth:"second", authLabel:"2ª autora", title:"Islets persisting on OCT macular thickness map after intravitreal injections unmask telangiectatic capillaries (TelCaps) in diabetic macular edema", journal:"Graefe's Archive for Clinical and Experimental Ophthalmology 2026;264(5):1287–1296 (online 26-ene-2026)", authors:"Dupas B, <b>Castro Farias D</b>, Querques G, Forte P, Girmens JF, Couturier A, Erginay A, Delyfer MN, Paques M; TelCaps Study Group", place:"Francia + Italia — Lariboisière / Quinze-Vingts y Milán", topic:"Estudio ancilar de TalaDME: los «islotes» de engrosamiento persistentes en el mapa OCT tras anti-VEGF desenmascaran TelCaps — una estrategia simple de cribado.", doi:"10.1007/s00417-025-07095-y", pmid:"41586917"},
+{p:"daniela", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora (como «Farias DC»)", title:"The Organization of Choroidal Arteries in Normal Eyes", journal:"Ophthalmology Science 2026;6(9):101294", authors:"Barre A, LeGall C, Chaumette C, <b>Farias DC</b>, Mrejen S, Puyo L, Atlan M, Paques M", place:"Francia — Paris Eye Imaging / Quinze-Vingts", topic:"Organización 3D de las arterias coroideas normales (LDH+OCT, 132 ojos): arteria submacular horizontal en 63 %, arterias ciliares posteriores largas en 43 % y arterias paraópticas.", doi:"10.1016/j.xops.2026.101294", pmid:"42621306", extra:"PMCID: PMC13487285"},
+{p:"daniela", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora", title:"High-Resolution and Multimodal Structural Phenotyping of Intermediate and Advanced Non-Neovascular Age-Related Macular Degeneration", journal:"Ophthalmology Science 2026;6(9):101307", authors:"Eandi CM, Snyder VC, Grieve K, Gocho K, Chaumette C, <b>Castro-Farias D</b>, Norberg N, Eddy G, Friberg TR, Eller AW, Dansingani KK, Martel JN, Chhablani J, Sahel JA, Paques M, Rossi EA", place:"Francia + EE. UU. — Quinze-Vingts / Institut de la Vision y Pittsburgh, entre otros", topic:"Fenotipado estructural de alta resolución y multimodal de la degeneración macular asociada a la edad no neovascular, intermedia y avanzada.", doi:"10.1016/j.xops.2026.101307", pmid:"42621341"},
+{p:"daniela", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora", title:"En face localization of retinal telangiectatic capillaries using OCT compared with ICG angiography in chronic vascular macular oedema", journal:"Acta Ophthalmologica 2026 (online 3-jul-2026)", authors:"Unger L, Dupas B, Bennani M, <b>Castro Farias D</b>, Girmens JF, Couturier A, Paques M, Delyfer MN", place:"Francia — red Lariboisière / Quinze-Vingts", topic:"Localización en face de TelCaps por OCT frente a angiografía ICG en edema macular vascular crónico.", doi:"10.1111/aos.70182", pmid:"42397689"},
+{p:"daniela", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Time Series Segmentation in Adaptive Optics Ophthalmoscopy With Application to Flicker-Induced Vasodilation", journal:"Translational Vision Science & Technology 2026;15(10):8", authors:"Vard A, Aissa A, Rossant F, Bloch I, <b>Castro-Farias D</b>, Chabriat H, Paques M", place:"Francia — ISEP / Sorbonne y CIC 1423 Quinze-Vingts", topic:"Segmentación de series temporales en oftalmoscopía de óptica adaptativa aplicada a la vasodilatación inducida por flicker (línea CADASIL / acoplamiento neurovascular).", doi:"10.1167/tvst.15.10.8", pmid:"42841580", extra:"PMCID: PMC13657134"},
+/* ============ YOLOTZIN / GARCIA-BERMUDEZ ============ */
+{p:"yolotzin", y:2021, type:"Revisión", auth:"first", authLabel:"1ª autora", title:"Glial Cells in Glaucoma: Friends, Foes, and Potential Therapeutic Targets", journal:"Frontiers in Neurology 2021;12:624983", authors:"<b>García-Bermúdez MY</b>, Freude KK, Mouhammad ZA, van Wijngaarden P, Martin KK, Kolko M", place:"Dinamarca — Eye Translational Research Unit, University of Copenhagen; Rigshospitalet-Glostrup", topic:"Revisión del papel dual (protector/dañino) de microglía, astrocitos, células de Müller y oligodendrocitos en el glaucoma y su potencial como dianas terapéuticas.", doi:"10.3389/fneur.2021.624983", pmid:"33796062", extra:"PMCID: PMC8007906"},
+{p:"yolotzin", y:2022, type:"Abstract de congreso", auth:"first", authLabel:"1ª autora · EVER 2022", title:"Metabolic effects of the retina in a murine model of AD (TgSwDI)", journal:"Acta Ophthalmologica 2022;100(Suppl. 275) — abstract de congreso (EVER 2022)", authors:"<b>García-Bermúdez MY</b>, Vohra R, Freude K, Thomsen MS, Aldana BI, Kolko M", place:"Dinamarca — University of Copenhagen", topic:"Supervivencia de explantes retinianos y ATP reducidos en el modelo murino de Alzheimer TgSwDI.", link:"https://vbn.aau.dk/en/publications/potential-retinal-biomarkers-in-alzheimers-disease", linkLabel:"Registro en VBN Aalborg (repositorio danés)"},
+{p:"yolotzin", y:2023, type:"Revisión", auth:"first", authLabel:"1ª autora", title:"Potential Retinal Biomarkers in Alzheimer's Disease", journal:"International Journal of Molecular Sciences 2023;24(21):15834", authors:"<b>García-Bermúdez MY</b>, Vohra R, Freude K, van Wijngaarden P, Martin K, Thomsen MS, Aldana BI, Kolko M", place:"Dinamarca + Australia — University of Copenhagen; Centre for Eye Research Australia / University of Melbourne", topic:"Revisión: la retina como ventana no invasiva al cerebro para biomarcadores precoces de Alzheimer —vasculares, metabólicos, inflamatorios y neurodegenerativos—.", doi:"10.3390/ijms242115834", pmid:"37958816", extra:"PMCID: PMC10649108"},
+{p:"yolotzin", y:2024, type:"Abstract de congreso", auth:"first", authLabel:"1ª autora · EVER 2023 (Valencia)", title:"Metabolic effect of the retina in a murine model of AD", journal:"Acta Ophthalmologica 2024;102(S279)", authors:"Bermudez MYG, Vohra R, Freude KK, Thomsen MS, Aldana BI, Kolko M", place:"Dinamarca — University of Copenhagen", topic:"Versión ampliada del trabajo TgSwDI: placas Aβ retinianas, viabilidad reducida y sin diferencias en el metabolismo glucídico/lactato.", doi:"10.1111/aos.15970", link:"https://vbn.aau.dk/da/publications/metabolic-effect-of-the-retina-in-a-murine-model-of-ad", linkLabel:"Registro en VBN Aalborg"},
+{p:"yolotzin", y:2025, type:"Abstract de congreso", auth:"co", authLabel:"Coautora", title:"Does semaglutide provide neuroprotection in models of glaucoma?", journal:"Acta Ophthalmologica 2025;103(S284) — abstract de congreso", authors:"Mouhammad Z, Aldana B, Williams P, Tribble J, Rombaut A, <b>García Bermúdez MY</b>, Vohra R, Kolko M", place:"Dinamarca + Suecia — University of Copenhagen y Karolinska Institutet", topic:"La semaglutida aumenta la supervivencia de células ganglionares frente a rotenona y modifica el metabolismo y la glía en modelos animales. Es el abstract precursor de los dos artículos de 2025–2026 sobre semaglutida.", note:"DOI con discrepancia entre agregadores: 10.1111/aos.16972 en el PDF del abstract frente a 10.1111/aos.17134 en un agregador. Se cita sin resolver: verificar en Wiley antes de usar el DOI."},
+{p:"yolotzin", y:2025, type:"Artículo", auth:"co", authLabel:"Coautora (3ª)", title:"Systemic semaglutide provides a mild vasoprotective and antineuroinflammatory effect in a rat model of ocular hypertensive glaucoma", journal:"Molecular Brain 2025;18(1):54", authors:"Mouhammad ZA, Rombaut A, <b>García Bermúdez MY</b>, Vohra R, Tribble JR, Williams PA, Kolko M", place:"Dinamarca + Suecia — University of Copenhagen y Karolinska Institutet", topic:"En rata con hipertensión ocular, la semaglutida sistémica retrasa la subida de presión intraocular y previene el remodelado astrocitario/vascular, sin mejorar la supervivencia ganglionar.", doi:"10.1186/s13041-025-01224-8", pmid:"40597179", extra:"PMCID: PMC12211916"},
+{p:"yolotzin", y:2026, type:"Artículo", auth:"co", authLabel:"Coautora", title:"Semaglutide Protects Retinal Ganglion Cells Against Rotenone-Induced Degeneration via Improved Glucose Metabolism", journal:"Investigative Ophthalmology & Visual Science 2026;67(2):25", authors:"Mouhammad ZA, Tribble JR, Nicol A, Andreopoulou E, <b>García-Bermúdez MY</b>, Aldana BI, Vohra R, Kolko M, Williams PA", place:"Dinamarca + Suecia — University of Copenhagen y Karolinska Institutet", topic:"El pretratamiento con semaglutida previene en ratón la pérdida de células ganglionares inducida por rotenona (inhibidor del complejo I), mejorando el metabolismo de la glucosa.", doi:"10.1167/iovs.67.2.25", pmid:"41665299"}
+];
+
+var listEl = document.getElementById('pubList');
+var emptyEl = document.getElementById('emptyState');
+var countEl = document.getElementById('countLine');
+var currentFilter = 'all';
+var currentQuery = '';
+
+function badgeClass(pub){
+  if(pub.type.indexOf('Abstract')===0) return 'badge abstract';
+  if(pub.auth==='first') return 'badge first';
+  if(pub.auth==='second') return 'badge second';
+  return 'badge';
+}
+function render(){
+  var q = currentQuery.trim().toLowerCase();
+  var shown = PUBS.filter(function(pub){
+    if(currentFilter!=='all' && pub.p!=='daniela' && pub.p!==currentFilter) return false;
+    if(currentFilter!=='all' && pub.p!==currentFilter) return false;
+    if(!q) return true;
+    var hay = (pub.title+' '+pub.journal+' '+pub.topic+' '+pub.place+' '+pub.y).toLowerCase();
+    return hay.indexOf(q)!==-1;
+  });
+  var html = '', lastYear = null, lastPerson = null;
+  shown.forEach(function(pub){
+    if(pub.p!==lastPerson || pub.y!==lastYear){
+      var who = pub.p==='daniela' ? 'Daniela Castro Farías' : 'Yolotzin Mariana Garcia · García-Bermúdez (identificación probable)';
+      html += '<div class="pub-year">'+pub.y+' <span class="sans" style="font-size:.82rem;font-weight:600;color:var(--ink3)">'+who+'</span></div>';
+      lastYear = pub.y; lastPerson = pub.p;
+    }
+    html += '<article class="pub">';
+    html += '<div class="badges"><span class="'+badgeClass(pub)+'">'+pub.authLabel+'</span><span class="badge">'+pub.type+'</span><span class="badge">'+pub.place.split('—')[0].trim()+'</span></div>';
+    html += '<h4>'+pub.title+'</h4>';
+    html += '<div class="journal">'+pub.journal+'</div>';
+    html += '<p class="authors">'+pub.authors+'</p>';
+    html += '<p class="topic">'+pub.topic+'</p>';
+    html += '<p class="small" style="margin-bottom:8px">'+pub.place+'</p>';
+    var ids = '';
+    if(pub.doi) ids += '<span>DOI: <a href="https://doi.org/'+pub.doi+'" target="_blank" rel="noopener">'+pub.doi+'</a></span>';
+    if(pub.pmid) ids += '<span>PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/'+pub.pmid+'/" target="_blank" rel="noopener">'+pub.pmid+'</a></span>';
+    if(pub.extra) ids += '<span>'+pub.extra+'</span>';
+    if(pub.link) ids += '<span><a href="'+pub.link+'" target="_blank" rel="noopener">'+pub.linkLabel+'</a></span>';
+    if(ids) html += '<div class="ids">'+ids+'</div>';
+    if(pub.note) html += '<div class="note-inline">⚠ '+pub.note+'</div>';
+    html += '</article>';
+  });
+  listEl.innerHTML = html;
+  emptyEl.style.display = shown.length ? 'none' : 'block';
+  countEl.textContent = 'Mostrando '+shown.length+' de '+PUBS.length+' trabajos verificados.';
+}
+document.querySelectorAll('.fbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.fbtn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    currentFilter = btn.getAttribute('data-filter');
+    render();
+  });
+});
+document.getElementById('q').addEventListener('input', function(e){ currentQuery = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
