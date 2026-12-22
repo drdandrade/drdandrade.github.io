@@ -167,7 +167,7 @@
       .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
       @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast,.visitbar .fill,.node{transition:none}}
     </style>
-  <style>
+    <style>
 /* ===== Barra de navegación del sitio (réplica autocontenida de al-folio) ===== */
 .sitenav{
   --sn-bg:rgba(255,255,255,.95); --sn-text:#000000; --sn-theme:#b509ac;
@@ -270,6 +270,8 @@ body{padding-bottom:72px}
   .sidenav-toggle{display:block}
 }
 
+body{padding-top:57px}
+header.topbar{top:57px}
 </style>
 <link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
 <script defer src="/assets/js/dsa-sidebar.js"></script>
@@ -279,6 +281,7 @@ body{padding-bottom:72px}
   <div class="sidenav-course">
     <h3>Electricidad y Electrónica</h3>
     <a href="/electricidad-y-electronica/" class="sidenav-current" aria-current="page">Portal — inicio del curso</a>
+    <h3>Electricidad</h3>
     <a href="/electricidad-y-electronica/parte-1-fundamentos/">Parte 1 · Fundamentos</a>
     <a href="/electricidad-y-electronica/parte-2-el-circuito-electrico/">Parte 2 · El circuito eléctrico</a>
     <a href="/electricidad-y-electronica/parte-3-corriente-alterna/">Parte 3 · Corriente alterna</a>
@@ -286,6 +289,14 @@ body{padding-bottom:72px}
     <a href="/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/">Parte 5 · Equipo de prueba y medición</a>
     <a href="/electricidad-y-electronica/parte-6-fuentes-de-energia/">Parte 6 · Fuentes de energía</a>
     <a href="/electricidad-y-electronica/parte-7-motores-electricos/">Parte 7 · Motores eléctricos</a>
+    <h3>Electrónica</h3>
+    <a href="/electricidad-y-electronica/electronica-parte-1-senales-electronicas/">Parte 1 · Señales electrónicas</a>
+    <a href="/electricidad-y-electronica/electronica-parte-2-circuitos-electronicos/">Parte 2 · Circuitos electrónicos, transmisores y receptores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-3-tubos-electronicos/">Parte 3 · Tubos electrónicos</a>
+    <a href="/electricidad-y-electronica/electronica-parte-4-dispositivos-semiconductores/">Parte 4 · Dispositivos semiconductores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-5-fuentes-y-amplificadores/">Parte 5 · Fuentes de alimentación y amplificadores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-6-osciladores-y-moduladores/">Parte 6 · Osciladores, moduladores, demoduladores y discriminadores</a>
+    <a href="/electricidad-y-electronica/electronica-parte-7-circuitos-auxiliares-y-antenas/">Parte 7 · Circuitos auxiliares y antenas</a>
   </div>
   <h3>Sitio</h3>
     <a href="/">about</a>
@@ -320,26 +331,28 @@ body{padding-bottom:72px}
     <a href="/guias-eubl/">guías EUBL 2027</a>
 </aside>
 <button class="sidenav-toggle" id="sidenavToggle" type="button" aria-controls="sidenav" aria-expanded="false">☰ Menú</button>
+
     <div class="topbar">
       <div class="row">
         <div class="brand"><span class="bolt">⚡</span> Portal · Electricidad y Electrónica</div>
         <div class="grow"></div>
         <div class="visitbar" aria-label="Partes abiertas en esta sesión">
-          <div class="lab"><span>PARTES ABIERTAS EN ESTA SESIÓN</span><span id="visitCount">0 / 7</span></div>
+          <div class="lab"><span>PARTES ABIERTAS EN ESTA SESIÓN</span><span id="visitCount">0 / 14</span></div>
           <div class="track"><div class="fill" id="visitFill"></div></div>
         </div>
-        <div class="xpchip">⭐ <b>15,295 XP</b> en el libro de Electricidad</div>
+        <div class="xpchip">⭐ <b>27,125 XP</b> en los dos libros</div>
       </div>
     </div>
 
     <header class="hero">
       <div class="wrap">
-        <span class="kicker">Curso completo · Serie 1-7 de Mileaf · Formato interactivo tipo Brilliant</span>
+        <span class="kicker">Proyecto completo · Electricidad y Electrónica · Serie 1-7 de Mileaf · Formato interactivo tipo Brilliant</span>
         <h1>Aprende Electricidad y Electrónica <span class="casa">100% desde tu casa,</span> de manera interactiva</h1>
-        <p class="sub">Este es el punto de entrada a todo el curso. Desde aquí llegas a <strong>cada Parte en su propio espacio</strong>, con sus capítulos en el orden exacto del índice, sus simuladores, sus puntos de experiencia y su insignia. Nada de leer pasivamente: en cada capítulo <strong>manipulas, predices, mides y compruebas</strong>.</p>
+        <p class="sub">Este es el punto de entrada a todo el curso. Desde aquí llegas a <strong>cada Parte de los dos libros en su propio espacio</strong>, con sus capítulos en el orden exacto del índice, sus simuladores, sus puntos de experiencia y su insignia. Nada de leer pasivamente: en cada capítulo <strong>manipulas, predices, mides y compruebas</strong>.</p>
         <div class="ctas">
-          <a class="btn yellow" href="/electricidad-y-electronica/parte-1-fundamentos/" data-part-link="0">▶ Empezar por la Parte 1 · Fundamentos</a>
-          <a class="btn ghost" href="#ruta">Ver la ruta completa ↓</a>
+          <a class="btn yellow" href="/electricidad-y-electronica/parte-1-fundamentos/" data-visit="p0" data-label="Parte 1 de Electricidad">▶ Empezar por la Parte 1 · Fundamentos</a>
+          <a class="btn ghost" href="#ruta">Ver la ruta de Electricidad ↓</a>
+          <a class="btn ghost" href="#ruta-electronica">Ver la ruta de Electrónica ↓</a>
         </div>
       </div>
       <div class="heroimg">
@@ -347,11 +360,11 @@ body{padding-bottom:72px}
       </div>
       <div class="stats">
         <div class="row">
-          <div class="stat"><b>7</b><span>partes de Electricidad listas, cada una en su propio espacio</span></div>
-          <div class="stat"><b>133</b><span>capítulos en total, en el orden exacto del índice de Mileaf</span></div>
-          <div class="stat"><b>15,295 <em>XP</em></b><span>puntos de experiencia por ganar en todo el libro</span></div>
-          <div class="stat"><b>7</b><span>insignias, una al completar cada Parte</span></div>
-          <div class="stat"><b>+7</b><span>partes de Electrónica que seguirán en este mismo portal</span></div>
+          <div class="stat"><b>14</b><span>partes en total — 7 de Electricidad y 7 de Electrónica —, cada una en su propio espacio</span></div>
+          <div class="stat"><b>302</b><span>capítulos en total — 133 de Electricidad y 169 de Electrónica —, en el orden exacto del índice de Mileaf</span></div>
+          <div class="stat"><b>27,125 <em>XP</em></b><span>puntos de experiencia por ganar en los dos libros</span></div>
+          <div class="stat"><b>14</b><span>insignias, una al completar cada Parte de cada libro</span></div>
+          <div class="stat"><b>2</b><span>libros completos enlazados desde este único portal</span></div>
         </div>
       </div>
     </header>
@@ -412,55 +425,47 @@ body{padding-bottom:72px}
       <section class="blk" aria-label="Buscador de capítulos">
         <div class="sec-head">
           <h2>¿Buscas un tema concreto?</h2>
-          <p>Escribe una palabra — «Kirchhoff», «resonancia», «Wheatstone», «alternador» — y encuentra en qué Parte y capítulo está, entre los 133 del libro.</p>
+          <p>Escribe una palabra — «Kirchhoff», «resonancia», «Wheatstone», «alternador» — y encuentra en qué Parte y capítulo está, entre los 302 capítulos de los dos libros.</p>
         </div>
         <div class="searchbox">
-          <input type="search" id="searchInput" placeholder="Buscar entre los 133 capítulos…" aria-label="Buscar entre los 133 capítulos" />
+          <input type="search" id="searchInput" placeholder="Buscar entre los 302 capítulos…" aria-label="Buscar entre los 302 capítulos" />
           <div class="sres" id="searchResults"></div>
-          <p class="scount" id="searchCount">Mostrando el índice completo al buscar · 133 capítulos en 7 partes</p>
+          <p class="scount" id="searchCount">Mostrando el índice completo al buscar · 302 capítulos en 14 partes</p>
         </div>
       </section>
 
       <!-- ======= BADGES ======= -->
       <section class="blk" aria-label="Insignias del curso">
         <div class="sec-head">
-          <h2>Las 7 insignias de Electricidad</h2>
-          <p>Una por Parte, y no se regalan: cada una se desbloquea únicamente al completar todos los capítulos de su Parte, con su repaso final aprobado.</p>
+          <h2>Las 14 insignias del proyecto</h2>
+          <p>Una por Parte — 7 de Electricidad y 7 de Electrónica —, y no se regalan: cada una se desbloquea únicamente al completar todos los capítulos de su Parte, con su repaso final aprobado.</p>
         </div>
         <div class="badges" id="badges"></div>
       </section>
 
-      <!-- ======= ELECTRONICA ======= -->
-      <section class="blk" aria-label="Libro de Electrónica, siguiente etapa">
+      <!-- ======= ELECTRONICA PATH ======= -->
+      <section class="blk" id="ruta-electronica" aria-label="Ruta del libro de Electrónica">
         <div class="sec-head">
-          <h2>Y después: el libro de Electrónica</h2>
+          <h2>La ruta: el libro de Electrónica, Parte por Parte</h2>
+          <p>El segundo libro también está completo: 7 espacios, uno por Parte, con los <strong>169 capítulos</strong> en el orden exacto de su índice. Empieza en las señales y termina en las antenas: modulación, transmisores y receptores, tubos, semiconductores, fuentes y amplificadores, osciladores y los circuitos auxiliares que lo sostienen todo. Despliega cualquier Parte para ver su índice completo antes de entrar.</p>
         </div>
-        <div class="elec">
-          <h3>📗 Electrónica · Serie 1-7 — la segunda mitad del proyecto</h3>
-          <p>Cuando el libro de Electricidad esté completo y aprobado, este mismo portal crece: las 7 partes de Electrónica se construyen con el mismo formato — un espacio por Parte, capítulos en el orden exacto de su índice, simulador por capítulo, enlaces PhET, XP, insignia y repaso final conjunto — y se enlazan desde aquí. El proyecto completo será <strong style="color:#fff">14 espacios de Partes + este portal = 15 espacios</strong>, todos accesibles desde esta única entrada.</p>
-          <div class="grid">
-            <div class="cell">Parte 1 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 2 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 3 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 4 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 5 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 6 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell">Parte 7 de Electrónica <span class="soon">PRÓXIMAMENTE</span></div>
-            <div class="cell" style="background:#1d324e">Este portal crece con ellas <span class="soon" style="background:#7ed6a8">MISMA ENTRADA</span></div>
-          </div>
+        <div class="elec" style="margin-bottom:26px">
+          <h3>📗 Electrónica · Serie 1-7 — el proyecto completo</h3>
+          <p>Con este libro terminado, el proyecto queda completo: <strong style="color:#fff">14 espacios de Partes + este portal</strong>, <strong style="color:#fff">302 capítulos</strong> entre los dos libros y <strong style="color:#fff">14 insignias</strong> por ganar, todo accesible desde esta única entrada y con el mismo formato: simulador por capítulo, enlaces PhET, XP y repaso final conjunto.</p>
         </div>
+        <div class="path" id="pathElec"></div>
       </section>
 
       <!-- ======= PUBLISH ======= -->
       <section class="blk" aria-label="Publicación en la página web">
         <div class="sec-head">
           <h2>Ya está en tu página web</h2>
-          <p>El curso de <strong>Electricidad</strong> ya está publicado aquí, en <strong>danielsanchezandrade.me</strong>, en el apartado «electricidad y electrónica» de la lista desplegable del menú, con este portal como su página principal: <a href="/electricidad-y-electronica/">danielsanchezandrade.me/electricidad-y-electronica/</a>. Las 7 partes de Electrónica llegarán próximamente a esta misma sección.</p>
+          <p>Los dos libros — <strong>Electricidad</strong> y <strong>Electrónica</strong> — están completos: 14 Partes y 302 capítulos enlazados desde este portal, publicado en <strong>danielsanchezandrade.me</strong>, en el apartado «electricidad y electrónica» de la lista desplegable del menú, con esta página como su entrada principal: <a href="/electricidad-y-electronica/">danielsanchezandrade.me/electricidad-y-electronica/</a>.</p>
         </div>
         <div class="pubsteps">
-          <div class="stepc"><span class="n">1</span><h3>Revisas cada espacio aquí</h3><p>Las 7 Partes y este portal se muestran <b>uno por uno</b> para tu visto bueno, en este formato.</p></div>
-          <div class="stepc"><span class="n">2</span><h3>Se publica en danielsanchezandrade.me</h3><p>Un <b>apartado nuevo en el menú desplegable</b>: el portal como página principal y cada Parte como su página enlazada desde ahí.</p></div>
-          <div class="stepc"><span class="n">3</span><h3>Se verifica en vivo</h3><p>Se comprueba que el apartado <b>abra desde el menú</b> y que cada enlace entre el portal y las Partes funcione en la página publicada.</p></div>
+          <div class="stepc"><span class="n">1</span><h3>Revisaste cada espacio aquí</h3><p>Las 14 Partes — 7 de Electricidad y 7 de Electrónica — y este portal se mostraron <b>uno por uno</b> para tu visto bueno, en este formato, y quedaron aprobados.</p></div>
+          <div class="stepc"><span class="n">2</span><h3>Ya está publicado en danielsanchezandrade.me</h3><p>Un <b>apartado nuevo en el menú desplegable</b>: el portal como página principal y cada Parte como su página enlazada desde ahí.</p></div>
+          <div class="stepc"><span class="n">3</span><h3>Verificado en vivo</h3><p>Se comprobó que el apartado <b>abre desde el menú</b> y que cada enlace entre el portal y las Partes funciona en la página publicada.</p></div>
         </div>
       </section>
     </main>
@@ -468,7 +473,7 @@ body{padding-bottom:72px}
     <footer>
       <div class="wrap">
         <strong>Aprende Electricidad y Electrónica — Portal</strong><br />
-        Curso interactivo basado en el índice de <em>Electricidad. Serie 1-7</em> de Harry Mileaf (Editorial Limusa). Simulaciones complementarias de <a href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidad de Colorado Boulder. El XP y las insignias se ganan dentro de cada Parte; este portal es la entrada que las vincula a todas.
+        Curso interactivo basado en los índices de <em>Electricidad. Serie 1-7</em> y <em>Electrónica. Serie 1-7</em> de Harry Mileaf (Editorial Limusa): 302 capítulos en 14 Partes. Simulaciones complementarias de <a href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidad de Colorado Boulder. El XP y las insignias se ganan dentro de cada Parte; este portal es la entrada que las vincula a todas.
       </div>
     </footer>
 
@@ -487,135 +492,181 @@ var FIGS=[
  svgWrap('<circle cx="40" cy="40" r="24" stroke="CUR" stroke-width="4"/><path d="M40 40 L40 22 M40 40 L56 48" stroke="CUR" stroke-width="4"/><path d="M63 24 a26 26 0 0 1 4 10" stroke="CUR" stroke-width="4"/><path d="M71 26 l-4 9 l-9 -3" stroke="CUR" stroke-width="4" fill="none"/><circle cx="40" cy="40" r="4.5" fill="CUR"/>')
 ];
 var PARTS=[
- {slug:"parte-1-fundamentos", title:"Fundamentos", color:"#2563eb", badge:"Fundamentos de la Electricidad", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-1-fundamentos", title:"Fundamentos", color:"#2563eb", badge:"Fundamentos de la Electricidad", medal:"🏅",
   desc:"El punto de partida de todo el libro: qué es la materia, cómo está hecho el átomo, qué es una carga eléctrica, cómo se produce la electricidad y qué es la corriente. Cierra con <b>magnetismo y electromagnetismo</b>, la pareja de fenómenos sobre la que se construye todo lo demás.",
   domina:"Dominas: la estructura de la materia, las cargas, las formas de producir electricidad y los efectos de la corriente.",
   chapters:["Introducción","Estructura de la materia","Teoría atómica","Cargas eléctricas","Teoría electrónica","Cómo se produce la electricidad","Corriente eléctrica","Efectos de la electricidad","Magnetismo","Electromagnetismo","Aplicaciones de la electricidad y el magnetismo"]},
- {slug:"parte-2-el-circuito-electrico", title:"El circuito eléctrico", color:"#d97706", badge:"Maestro de Circuitos", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-2-el-circuito-electrico", title:"El circuito eléctrico", color:"#d97706", badge:"Maestro de Circuitos", medal:"🏅",
   desc:"El corazón práctico de la corriente continua: resistencia y resistores, la <b>Ley de Ohm</b>, potencia, y las tres arquitecturas de circuito — <b>serie, paralelo y serie-paralelo</b> — comparadas en vivo. Cierra con las <b>leyes de Kirchhoff</b>, la superposición, la resistencia interna y el diagnóstico de fallas en c.c.",
   domina:"Dominas: calcular cualquier circuito de c.c., reducir redes serie-paralelo y localizar una falla con método.",
   chapters:["El circuito eléctrico","Resistencia","Resistores","Ley de Ohm","Potencia","Circuitos en serie","Circuitos en paralelo","Comparación serie y paralelo","Circuitos en serie-paralelo","Leyes de Kirchhoff","Principio de superposición","Resistencia interna de las fuentes","Fallas en circuitos de c.c."]},
- {slug:"parte-3-corriente-alterna", title:"Corriente alterna", color:"#7c3aed", badge:"Maestro de la Corriente Alterna", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-3-corriente-alterna", title:"Corriente alterna", color:"#7c3aed", badge:"Maestro de la Corriente Alterna", medal:"🏅",
   desc:"La electricidad que llega a tu casa: formas de onda y sus valores característicos, inductancia y capacitancia con sus reactancias, <b>transformadores</b> y sus pérdidas, el <b>factor de potencia</b> y el código de colores de los capacitores. Cada fenómeno, con su laboratorio de onda en vivo.",
   domina:"Dominas: leer una onda de c.a., calcular XL y XC, usar un transformador por su relación de vueltas y corregir el factor de potencia.",
   chapters:["Corriente alterna","Formas de onda","Características de C.A.","Circuitos resistivos","Circuitos no resistivos","Efectos del electromagnetismo","Inductancia","Circuitos inductivos de C.C.","Circuitos inductivos de C.A.","Inductancia mutua","Transformadores","Tipos de transformadores","Pérdidas en transformadores","Capacitancia y capacitores","Circuitos capacitivos de C.C.","Circuitos capacitivos de C.A.","Circuitos capacitivos de C.C. fluctuante","Factor de potencia","Tipos de capacitores","Código de color para capacitores","Circuitos RC"]},
- {slug:"parte-4-vectores-y-circuitos-lcr", title:"Vectores y circuitos LCR", color:"#0891b2", badge:"Maestro de Fasores y Resonancia", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-4-vectores-y-circuitos-lcr", title:"Vectores y circuitos LCR", color:"#0891b2", badge:"Maestro de Fasores y Resonancia", medal:"🏅",
   desc:"El lenguaje matemático de la c.a.: los <b>vectores (fasores)</b> y su aplicación a circuitos RL, RC y LCR en serie y en paralelo, con sus comparaciones. El clímax es la <b>resonancia</b> — en serie y en paralelo — y su uso real: circuitos sintonizados, filtros y acoplamiento de impedancia.",
   domina:"Dominas: dibujar y sumar fasores, calcular impedancias y encontrar la frecuencia de resonancia f₀ de cualquier circuito LCR.",
   chapters:["Vectores","Circuitos RL","Serie RL","Paralelo RL","Comparación RL serie y paralelo","Circuitos RC","Serie RC","Paralelo RC","Comparación RC serie y paralelo","Circuitos LCR","Serie LC","Serie LCR","Resonancia en serie","Paralelo LC","Paralelo LCR","Resonancia en paralelo","Comparación de resonantes","Circuitos serie y paralelo RL RC y LCR","Circuitos sintonizados","Circuitos de filtro","Vectores de transformadores","Acoplamiento de impedancia"]},
- {slug:"parte-5-equipo-de-prueba-y-medicion", title:"Equipo de prueba y medición", color:"#059669", badge:"Técnico de Medición", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion", title:"Equipo de prueba y medición", color:"#059669", badge:"Técnico de Medición", medal:"🏅",
   desc:"Medir es saber: el mecanismo de D'Arsonval por dentro, cómo se construyen amperímetros, voltímetros y ohmímetros a partir de él, el <b>puente de Wheatstone</b> que equilibras hasta el cero, el megohmímetro, los medidores de potencia, el <b>multímetro</b> y el voltímetro de tubo al vacío.",
   domina:"Dominas: elegir el instrumento correcto, conectarlo sin dañarlo, leerlo con precisión y saber cuándo el propio medidor altera la medición.",
   chapters:["Introducción","Mecanismos del medidor","Estructura del medidor","Características del medidor","Medidores de c-c y c-a","Medidores con rectificador","Calibración y precisión","Rangos de los amperímetros","Amperímetros de alcance múltiple","Medición de corriente","Voltímetros","Ohmímetros","Puente de Wheatstone","Megohmímetro","Medidores de potencia","Multímetros","Voltímetro de tubo al vacío"]},
- {slug:"parte-6-fuentes-de-energia", title:"Fuentes de energía", color:"#ea580c", badge:"Guardián de las Fuentes", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-6-fuentes-de-energia", title:"Fuentes de energía", color:"#ea580c", badge:"Guardián de las Fuentes", medal:"🏅",
   desc:"De dónde sale la electricidad: las celdas y baterías — húmeda, seca, plomo-ácido, alcalina — y después las máquinas que la generan: <b>generadores de c-c y de c-a</b> pieza por pieza, su regulación, el alternador del automóvil y los convertidores rotativos, motogenerador y dinamotor. Es la Parte más larga del libro.",
   domina:"Dominas: cómo se genera voltaje por química y por movimiento, y cómo se regula para que llegue estable a la carga.",
   chapters:["Fuentes de energía","Celda húmeda","Pila seca","Batería secundaria","Celda de plomo-ácido","Celda alcalina","Características de una batería","Otras celdas voltaicas","Generadores","Generador de c-c","Devanado de campo","Devanado de armadura","Plano neutro","Regulación del voltaje","Estructura del generador de c-c","Regulación del generador de c-c","Generadores de c-a","Generador de c-a con armadura estacionaria","Fase de salida","Regulación del generador de c-a","Clasificación de generadores de c-a","Estructura de generadores de c-a","Comparación de generadores","Alternador de automóvil","Resistencia interna del generador","Motogenerador","Dinamotor"]},
- {slug:"parte-7-motores-electricos", title:"Motores eléctricos", color:"#4f46e5", badge:"Maestro de Motores", medal:"🏅",
+ {slug:"electricidad-y-electronica/parte-7-motores-electricos", title:"Motores eléctricos", color:"#4f46e5", badge:"Maestro de Motores", medal:"🏅",
   desc:"El cierre del libro: la electricidad convertida en trabajo. Motores de c-c por dentro — la <b>fuerza contraelectromotriz</b>, derivación, serie y compound con su tabla comparativa — sus arrancadores y controles, y los motores de c-a: velocidad sincrónica, sincrónicos y de <b>inducción</b>.",
   domina:"Dominas: elegir el motor correcto para cada trabajo, arrancarlo sin dañarlo y predecir su velocidad y su par.",
   chapters:["Motores eléctricos","Motores de c-c","Motores prácticos de c-c","Partes del motor de c-c","Motores y generadores","Fuerza contraelectromotriz","Clasificación de motores de c-c","Potencia nominal","Motor de derivación","Motor de serie","Sentido de rotación","Motores compound","Tabla comparativa de motores de c-c","Arrancadores y controles","Arrancadores","Controles","Motores de c-a","Velocidad sincrónica","Motores sincrónicos","Motores de inducción","Otros motores de c-a","Arrancadores y control de c-a"]}
 ];
 PARTS.forEach(function(p){ p.xp = p.chapters.length * 115; });
 
-/* ================= RENDER: PATH ================= */
+/* ================= DATA — las 7 Partes de Electrónica, índices exactos de Mileaf ================= */
+var EFIGS=[
+ svgWrap('<path d="M8 44 Q20 18 32 44 T56 44" stroke="CUR" stroke-width="4" fill="none"/><path d="M8 30 Q20 16 32 30 T56 30" stroke="CUR" stroke-width="2.5" fill="none" opacity=".65" transform="translate(6 22) scale(0.9)"/><circle cx="66" cy="20" r="3.5" fill="CUR"/>'),
+ svgWrap('<rect x="16" y="30" width="34" height="26" rx="5" stroke="CUR" stroke-width="4"/><path d="M50 38 L64 30 M50 48 L64 56" stroke="CUR" stroke-width="3.5"/><path d="M24 30 V16 M33 30 V10" stroke="CUR" stroke-width="3.5"/><path d="M20 12 a6 6 0 0 1 8 0 M29 6 a10 10 0 0 1 9 1" stroke="CUR" stroke-width="3" fill="none"/>'),
+ svgWrap('<path d="M28 12 h24 v34 a12 12 0 0 1 -24 0 z" stroke="CUR" stroke-width="4"/><path d="M33 58 v8 M40 60 v8 M47 58 v8" stroke="CUR" stroke-width="4"/><path d="M34 30 h12 M40 24 v12" stroke="CUR" stroke-width="3"/>'),
+ svgWrap('<rect x="22" y="22" width="36" height="36" rx="4" stroke="CUR" stroke-width="4"/><path d="M30 22 v-10 M40 22 v-10 M50 22 v-10 M30 68 v-10 M40 68 v-10 M50 68 v-10 M22 32 H12 M22 40 H12 M22 48 H12 M68 32 H58 M68 40 H58 M68 48 H58" stroke="CUR" stroke-width="3.5"/><circle cx="40" cy="40" r="5" fill="CUR"/>'),
+ svgWrap('<path d="M14 26 h20 M46 26 h20" stroke="CUR" stroke-width="3" opacity=".6"/><path d="M14 40 Q24 22 34 40 T54 40 T74 40" stroke="CUR" stroke-width="3.5" transform="translate(-4 -6) scale(0.95)"/><path d="M12 58 h56" stroke="CUR" stroke-width="4"/><path d="M12 66 h56" stroke="CUR" stroke-width="2.5" opacity=".55"/>'),
+ svgWrap('<circle cx="34" cy="42" r="17" stroke="CUR" stroke-width="3.5"/><path d="M20 42 Q27 28 34 42 T48 42" stroke="CUR" stroke-width="3.5" fill="none"/><path d="M51 30 a15 15 0 1 0 4 12" stroke="CUR" stroke-width="3.5" fill="none"/><path d="M59 26 l-4 10 l-10 -3" stroke="CUR" stroke-width="3.5" fill="none"/>'),
+ svgWrap('<path d="M40 68 V30" stroke="CUR" stroke-width="4"/><path d="M28 68 L40 44 L52 68" stroke="CUR" stroke-width="3.5" fill="none"/><path d="M24 68 h32" stroke="CUR" stroke-width="4"/><path d="M52 22 a14 14 0 0 1 10 10 M58 14 a22 22 0 0 1 14 16 M22 22 a14 14 0 0 0 -10 10" stroke="CUR" stroke-width="3.5" fill="none"/><circle cx="40" cy="28" r="4" fill="CUR"/>')
+];
+var EPARTS=[
+ {slug:"electricidad-y-electronica/electronica-parte-1-senales-electronicas", title:"Señales electrónicas", color:"#db2777", badge:"Explorador de Señales", medal:"🏅", xp:1190,
+  desc:"El lenguaje de todo el libro: qué es una señal, cómo son las de <b>c-c</b> y las de <b>c-a</b>, y la idea que lo cambia todo — la <b>modulación</b> — en todas sus formas: bandas laterales, banda lateral única, amplitud, frecuencia, fase y pulsos. Cierra con el <b>multiplexado</b>, la televisión, el estéreo de FM, las señales de navegación, el facsímil y el mapa de las <b>bandas de frecuencia</b>.",
+  domina:"Dominas: cómo un mensaje se monta sobre una portadora, qué ocupa en el espectro y cómo varios mensajes comparten un mismo canal.",
+  chapters:["Señales electrónicas","Señales de c-c","Señales de c-a","Modulación","Bandas laterales","Modulación de banda lateral","Modulación de amplitud","Modulación de frecuencia","Modulación de fase","Modulación de pulsos","Multiplexado","Señal de televisión","Televisión en color","Estéreo de FM","Señales de navegación","Facsímil","Bandas de frecuencia"]},
+ {slug:"electricidad-y-electronica/electronica-parte-2-circuitos-electronicos", title:"Circuitos electrónicos, transmisores y receptores", color:"#0f766e", badge:"Arquitecto de Radio", medal:"🏅", xp:2800,
+  desc:"La Parte más larga de Electrónica: primero los bloques con los que se construye todo — procesamiento de señales, mezclado, armónicas, osciladores, moduladores, controles automáticos de frecuencia y de ganancia — y después los sistemas completos: <b>transmisores</b> de AM, FM, televisión, facsímil y teletipo, y <b>receptores</b> de AM, FM, UHF, telemetría, televisión, radar y sonar. Es el mapa entero de la radio, de principio a fin.",
+  domina:"Dominas: leer cualquier equipo como una cadena de bloques, y seguir una señal desde el micrófono del transmisor hasta el parlante del receptor.",
+  chapters:["Procesamiento especial de señales","Mezclado de frecuencias","Armónicas","Conformación de ondas","Circuitos electrónicos","Fuente de alimentación","Oscilador","Amplificadores","Moduladores","Demoduladores","El mezclador","El limitador","Separadores","Circuitos de control automático de frecuencia","Circuitos de control automático de ganancia","Trampas","Circuitos de retroalimentación","Contadores","Compuertas","Circuitos amplificadores","Transmisores","Transmisiones de AM","Transmisor multicanal","Transmisores de FM","Transmisores de televisión","Transmisor simple de facsímil","Transmisor de teletipo","Multiplexado por división de tiempo","Receptores","Receptores de AM","Receptores de FM","Receptor de AM-FM","Receptor de UHF","Receptor de telemetría","Receptor de televisión","Receptor de radar","Radiogoniómetros","Receptores de radionavegación","Sistemas de guiado por radiocontrol","Receptor de sonar"]},
+ {slug:"electricidad-y-electronica/electronica-parte-3-tubos-electronicos", title:"Tubos electrónicos", color:"#b45309", badge:"Maestro de Tubos", medal:"🏅", xp:1330,
+  desc:"El dispositivo que lo empezó todo: la <b>emisión electrónica</b> dentro del vacío y la familia completa — <b>diodos, triodos, tetrodos y pentodos</b> —, los tubos de gas y fotoeléctricos, el <b>tubo de rayos catódicos</b> que pintó la televisión, y los tubos de microondas: <b>magnetrones, klistrones</b> y el tubo de onda progresiva. Cierra con zócalos, designaciones y especificaciones para leer cualquier tubo por su nombre.",
+  domina:"Dominas: cómo un voltaje pequeño en una rejilla gobierna una corriente grande, y por qué cada electrodo extra resolvió un problema concreto.",
+  chapters:["Tubos electrónicos","Emisión electrónica","Diodos","Problemas de control","Triodos","Tetrodos","Pentodos","Tubos múltiples y de elementos múltiples","Tubos de gas","Tubos fotoeléctricos","Indicadores de haz electrónico","Tubos de rayos catódicos","Tubos de UHF y de microondas","Magnetrones","Klistrones","Tubo de onda progresiva","Zócalo de tubo","Cómo se designan los tubos","Especificaciones del tubo"]},
+ {slug:"electricidad-y-electronica/electronica-parte-4-dispositivos-semiconductores", title:"Dispositivos semiconductores", color:"#16a34a", badge:"Maestro del Silicio", medal:"🏅", xp:1890,
+  desc:"La revolución que reemplazó al tubo: la teoría del semiconductor y del <b>diodo P-N</b>, con su familia — avalancha, <b>zener</b>, efecto túnel y diodo túnel — y después el <b>transistor</b> por dentro: ganancia, las tres configuraciones (base, emisor y colector común), polarización y estabilización, clases de operación, respuesta de frecuencia y adaptación de impedancias. Cierra con fotodiodos, los tipos de transistores, el <b>SCR</b> y la temperatura.",
+  domina:"Dominas: cómo se controla la corriente en un cristal, leer las curvas de un transistor y polarizarlo para que amplifique sin distorsionar.",
+  chapters:["Semiconductores","Teorías atómica y electrónica","Teoría de los semiconductores","El diodo P-N","Descarga en avalancha","Diodos interruptor y rectificador controlado","Diodo zener","El efecto túnel","Diodo túnel","Teoría de los transistores","Ganancia","Comparación entre tubos y transistores","Transistor de base común","Transistor de emisor común","Transistor de colector común","Características de los transistores","Polarización","Sistemas estabilizadores","Configuración de un circuito","Oscilación","Clases de operación","Respuesta de frecuencia","Adaptación de impedancias","Fotodiodos y fototransistores","Tipos de transistores","Transistores SCR","Consideraciones de temperatura"]},
+ {slug:"electricidad-y-electronica/electronica-parte-5-fuentes-y-amplificadores", title:"Fuentes de alimentación y amplificadores", color:"#7c3aed", badge:"Maestro de Fuentes y Amplificadores", medal:"🏅", xp:1960,
+  desc:"Las dos mitades que sostienen a todo equipo. Primero la energía: <b>rectificadores, filtros</b>, divisores y multiplicadores de voltaje, regulación de voltaje y de corriente, hasta la <b>fuente completa</b>. Después la fuerza: amplificadores de audio y el <b>push-pull</b>, separadores de fase y seguidores, y toda la familia de <b>R-F</b> — cascada, cascodo, separador, multiplicador de frecuencia, potencia de R-F, etapas de <b>F-I</b> y sus limitadores.",
+  domina:"Dominas: convertir la c-a de la red en c-c limpia y regulada, y hacer crecer una señal débil hasta mover una bocina o una antena.",
+  chapters:["Fuentes de alimentación","Rectificadores","Filtros","Frecuencia de c-a rectificadores y filtros","Resistor de carga","Divisor de voltaje","Multiplicadores de voltaje","Fuentes con vibrador","Fuentes polifásicas","Regulación de voltaje","Regulación de corriente","Una fuente de alimentación completa","Un sistema rectificador completo","Características de las fuentes","Circuitos amplificadores","Amplificadores de audio","Amplificador de potencia en contrafase","Separadores de fase","Circuitos seguidores","Amplificadores de video","Amplificadores de R-F","Amplificadores de voltaje de R-F en cascada","Amplificadores cascodo de R-F","Amplificador separador de R-F","Paso multiplicador de frecuencia","Amplificadores de potencia de R-F","Amplificadores de F-I","Limitadores de F-I"]},
+ {slug:"electricidad-y-electronica/electronica-parte-6-osciladores-y-moduladores", title:"Osciladores, moduladores, demoduladores y discriminadores", color:"#dc2626", badge:"Maestro de Oscilaciones y Modulación", medal:"🏅", xp:1120,
+  desc:"Crear la señal y recuperarla. Los <b>osciladores</b> en todas sus familias — LC, de <b>cristal</b>, RC, intermitentes, de relajación y los <b>multivibradores</b> — con su frecuencia y su forma de onda; y el camino de vuelta: <b>moduladores</b>, mezcladores y convertidores que suben el mensaje a la portadora, y <b>detectores, demoduladores y discriminadores</b> que lo bajan de ella al llegar.",
+  domina:"Dominas: hacer que un circuito cante a la frecuencia exacta que necesitas, y deshacer en el receptor lo que el transmisor hizo.",
+  chapters:["Osciladores","Osciladores LC","Osciladores de cristal","Osciladores RC de onda sinusoidal","Osciladores intermitentes","Osciladores para altas frecuencias","Osciladores excitados por choque","Osciladores de relajación","Multivibradores","Frecuencia y forma de onda","Moduladores","Mezcladores y convertidores","Mezcladores","Convertidores","Detectores y demoduladores","Discriminadores"]},
+ {slug:"electricidad-y-electronica/electronica-parte-7-circuitos-auxiliares-y-antenas", title:"Circuitos auxiliares y antenas", color:"#0284c7", badge:"Maestro de Antenas", medal:"🏅", xp:1540,
+  desc:"El cierre del libro y del proyecto. Primero los circuitos que no tocan el mensaje pero lo hacen posible: <b>CAV y CAG</b>, limitadores, fijadores, recortadores, <b>CAF</b>, contadores, compuertas y retardos. Después, el salto al aire: las <b>antenas</b> — trayectorias de transmisión, longitud, impedancia, redes directivas, dipolo doblado y de cuadro, ganancia, líneas de transmisión de R.F., diseño y los <b>diagramas de radiación</b> que dicen hacia dónde habla cada antena.",
+  domina:"Dominas: los circuitos de servicio que mantienen estable a todo el equipo, y cómo una antena convierte la corriente en onda — y la onda en corriente.",
+  chapters:["Circuitos auxiliares","Circuitos de CAV y CAG","Circuitos limitadores","Circuitos fijadores","Circuitos recortadores","Circuitos de CAF","Circuitos contadores","Circuitos de compuerta","Circuitos de retardo","Antenas","Trayectorias de transmisión","Longitud de antena","Impedancia de antena","Redes directivas de antena","Antena dipolo doblado y de cuadro","Otros tipos de antenas","Ganancia de antena e impedancia","Antenas receptoras","Líneas de transmisión de R.F.","Diseño de antenas","Adaptación de impedancias","Diagramas típicos de radiación y de recepción"]}
+];
+
+/* ================= RENDER: PATHS (los dos libros) ================= */
+var TOTAL_PARTS = 14;
 var visited = {};
 var toastT = null;
 function toast(msg){
-  var t = document.getElementById('toastEl');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  var el = document.getElementById('toastEl');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove('show'); }, 2200);
 }
-function markVisited(i){
-  if(visited[i]) return;
-  visited[i] = true;
-  var el = document.getElementById('part-' + i);
-  if(el) el.classList.add('visited');
+function markVisited(key, label){
+  if(visited[key]) return;
+  visited[key] = true;
+  var card = document.getElementById('partcard-' + key);
+  if(card) card.classList.add('visited');
   var n = Object.keys(visited).length;
-  document.getElementById('visitCount').textContent = n + ' / 7';
-  document.getElementById('visitFill').style.width = (n / 7 * 100) + '%';
-  toast('📘 Parte ' + (i + 1) + ' abierta · ' + n + ' de 7 partes en esta sesión');
+  document.getElementById('visitCount').textContent = n + ' / ' + TOTAL_PARTS;
+  document.getElementById('visitFill').style.width = (n / TOTAL_PARTS * 100) + '%';
+  toast('📘 ' + label + ' abierta · ' + n + ' de ' + TOTAL_PARTS + ' partes en esta sesión');
 }
-function renderPath(){
-  var host = document.getElementById('path');
+function partCard(p, i, book, keyPrefix, figs){
+  var fig = figs[i].split('CUR').join(p.color);
+  var lis = '';
+  p.chapters.forEach(function(c, j){ lis += '<li><span class="cn">' + (j + 1) + '</span><span>' + c + '</span></li>'; });
+  return '<div class="part" id="partcard-' + keyPrefix + i + '">'
+    + '<div class="node" style="border-color:' + p.color + ';color:' + p.color + '">' + (i + 1) + '</div>'
+    + '<article class="pcard">'
+    +   '<div class="top"><div class="fig">' + fig + '</div>'
+    +   '<div class="tt"><span class="tag" style="color:' + p.color + '">Parte ' + (i + 1) + ' de 7 · ' + book + ' · Espacio propio</span>'
+    +   '<h3>' + p.title + '</h3>'
+    +   '<p class="desc">' + p.desc + '</p>'
+    +   '<p class="desc" style="margin-top:8px"><b>' + p.domina + '</b></p></div></div>'
+    +   '<div class="chips"><span class="chip">📚 ' + p.chapters.length + ' capítulos</span>'
+    +   '<span class="chip xp">⭐ ' + p.xp.toLocaleString('es-MX') + ' XP</span>'
+    +   '<span class="chip badge">' + p.medal + ' Insignia: ' + p.badge + '</span></div>'
+    +   '<details><summary><span class="arr">▸</span> Ver el índice completo · ' + p.chapters.length + ' capítulos en orden</summary>'
+    +   '<ol class="chaplist" style="list-style:none">' + lis + '</ol></details>'
+    +   '<div class="prow"><a class="btn navy" href="/' + p.slug + '/" data-visit="' + keyPrefix + i + '" data-label="Parte ' + (i + 1) + ' de ' + book + '">Entrar a la Parte ' + (i + 1) + ' →</a>'
+    +   '<span class="visited-note">✓ Abierta en esta sesión</span></div>'
+    + '</article></div>';
+}
+function renderPath(hostId, list, book, keyPrefix, figs){
+  var host = document.getElementById(hostId);
   var html = '';
-  PARTS.forEach(function(p, i){
-    var fig = FIGS[i].split('CUR').join(p.color);
-    var lis = '';
-    p.chapters.forEach(function(c, j){ lis += '<li><span class="cn">' + (j + 1) + '</span><span>' + c + '</span></li>'; });
-    html += '<div class="part" id="part-' + i + '">'
-      + '<div class="node" style="border-color:' + p.color + ';color:' + p.color + '">' + (i + 1) + '</div>'
-      + '<article class="pcard">'
-      +   '<div class="top"><div class="fig">' + fig + '</div>'
-      +   '<div class="tt"><span class="tag" style="color:' + p.color + '">Parte ' + (i + 1) + ' de 7 · Electricidad · Espacio propio</span>'
-      +   '<h3>' + p.title + '</h3>'
-      +   '<p class="desc">' + p.desc + '</p>'
-      +   '<p class="desc" style="margin-top:8px"><b>' + p.domina + '</b></p></div></div>'
-      +   '<div class="chips"><span class="chip">📚 ' + p.chapters.length + ' capítulos</span>'
-      +   '<span class="chip xp">⭐ ' + p.xp.toLocaleString('es-MX') + ' XP</span>'
-      +   '<span class="chip badge">' + p.medal + ' Insignia: ' + p.badge + '</span></div>'
-      +   '<details><summary><span class="arr">▸</span> Ver el índice completo · ' + p.chapters.length + ' capítulos en orden</summary>'
-      +   '<ol class="chaplist" style="list-style:none">' + lis + '</ol></details>'
-      +   '<div class="prow"><a class="btn navy" href="/electricidad-y-electronica/' + p.slug + '/" data-part-link="' + i + '">Entrar a la Parte ' + (i + 1) + ' →</a>'
-      +   '<span class="visited-note">✓ Abierta en esta sesión</span></div>'
-      + '</article></div>';
-  });
+  list.forEach(function(p, i){ html += partCard(p, i, book, keyPrefix, figs); });
   host.innerHTML = html;
-  var links = host.querySelectorAll('[data-part-link]');
+}
+function bindVisitLinks(scope){
+  var links = scope.querySelectorAll('[data-visit]');
   for(var k = 0; k < links.length; k++){
     (function(a){
-      a.addEventListener('click', function(){ markVisited(parseInt(a.getAttribute('data-part-link'), 10)); });
+      a.addEventListener('click', function(){ markVisited(a.getAttribute('data-visit'), a.getAttribute('data-label')); });
     })(links[k]);
   }
 }
-renderPath();
-/* hero CTA also counts as opening Part 1 */
-var heroLinks = document.querySelectorAll('[data-part-link]');
-for(var h = 0; h < heroLinks.length; h++){
-  if(!document.getElementById('path').contains(heroLinks[h])){
-    (function(a){ a.addEventListener('click', function(){ markVisited(0); }); })(heroLinks[h]);
-  }
-}
+renderPath('path', PARTS, 'Electricidad', 'p', FIGS);
+renderPath('pathElec', EPARTS, 'Electrónica', 'e', EFIGS);
+bindVisitLinks(document);
 
-/* ================= RENDER: BADGES ================= */
+/* ================= RENDER: BADGES (14) ================= */
 (function(){
   var html = '';
   PARTS.forEach(function(p, i){
     html += '<div class="badgec"><div class="medal">' + p.medal + '</div><h3>' + p.badge + '</h3>'
-      + '<p>Parte ' + (i + 1) + ' · ' + p.title + '<br />Al completar sus ' + p.chapters.length + ' capítulos · ' + p.xp.toLocaleString('es-MX') + ' XP</p></div>';
+      + '<p>Electricidad · Parte ' + (i + 1) + ' · ' + p.title + '<br />Al completar sus ' + p.chapters.length + ' capítulos · ' + p.xp.toLocaleString('es-MX') + ' XP</p></div>';
+  });
+  EPARTS.forEach(function(p, i){
+    html += '<div class="badgec"><div class="medal">' + p.medal + '</div><h3>' + p.badge + '</h3>'
+      + '<p>Electrónica · Parte ' + (i + 1) + ' · ' + p.title + '<br />Al completar sus ' + p.chapters.length + ' capítulos · ' + p.xp.toLocaleString('es-MX') + ' XP</p></div>';
   });
   document.getElementById('badges').innerHTML = html;
 })();
 
-/* ================= SEARCH ================= */
+/* ================= SEARCH (los dos libros, 302 capítulos) ================= */
 function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 var searchInput = document.getElementById('searchInput');
 var searchResults = document.getElementById('searchResults');
 var searchCount = document.getElementById('searchCount');
 function doSearch(){
   var q = norm(searchInput.value.trim());
-  if(q.length < 2){ searchResults.innerHTML = ''; searchCount.textContent = 'Mostrando el índice completo al buscar · 133 capítulos en 7 partes'; return; }
+  if(q.length < 2){ searchResults.innerHTML = ''; searchCount.textContent = 'Mostrando el índice completo al buscar · 302 capítulos en 14 partes'; return; }
   var hits = [];
   PARTS.forEach(function(p, i){
     p.chapters.forEach(function(c, j){
-      if(norm(c).indexOf(q) !== -1) hits.push({p: p, i: i, c: c, n: j + 1});
+      if(norm(c).indexOf(q) !== -1) hits.push({p: p, i: i, c: c, n: j + 1, book: 'Electricidad', key: 'p' + i});
+    });
+  });
+  EPARTS.forEach(function(p, i){
+    p.chapters.forEach(function(c, j){
+      if(norm(c).indexOf(q) !== -1) hits.push({p: p, i: i, c: c, n: j + 1, book: 'Electrónica', key: 'e' + i});
     });
   });
   if(!hits.length){
-    searchResults.innerHTML = '<p class="empty">Sin resultados para «' + searchInput.value.trim() + '». Prueba con una palabra más corta: «motor», «circuito», «corriente», «generador»…</p>';
+    searchResults.innerHTML = '<p class="empty">Sin resultados para «' + searchInput.value.trim() + '». Prueba con una palabra más corta: «motor», «antena», «modulación», «transistor», «oscilador»…</p>';
     searchCount.textContent = '0 resultados';
     return;
   }
   var html = '';
   hits.slice(0, 30).forEach(function(hit){
-    html += '<a href="/electricidad-y-electronica/' + hit.p.slug + '/" data-part-link="' + hit.i + '"><span>Cap. ' + hit.n + ' · ' + hit.c + '</span><span class="pl">PARTE ' + (hit.i + 1) + ' · ' + hit.p.title.toUpperCase() + ' →</span></a>';
+    html += '<a href="/' + hit.p.slug + '/" data-visit="' + hit.key + '" data-label="Parte ' + (hit.i + 1) + ' de ' + hit.book + '"><span>Cap. ' + hit.n + ' · ' + hit.c + '</span><span class="pl">' + hit.book.toUpperCase() + ' · PARTE ' + (hit.i + 1) + ' · ' + hit.p.title.toUpperCase() + ' →</span></a>';
   });
   searchResults.innerHTML = html;
   searchCount.textContent = hits.length + (hits.length === 1 ? ' capítulo encontrado' : ' capítulos encontrados') + (hits.length > 30 ? ' · mostrando los primeros 30' : '');
-  var links = searchResults.querySelectorAll('[data-part-link]');
-  for(var k = 0; k < links.length; k++){
-    (function(a){ a.addEventListener('click', function(){ markVisited(parseInt(a.getAttribute('data-part-link'), 10)); }); })(links[k]);
-  }
+  bindVisitLinks(searchResults);
 }
 searchInput.addEventListener('input', doSearch);
 
