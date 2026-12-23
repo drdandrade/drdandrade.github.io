@@ -84,61 +84,158 @@ body{padding-bottom:72px}
 
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f4;--ink:#14212b;--muted:#5a6b76;--line:#d8e0e5;--accent:#0b6fa4;--accent2:#7b2d8b;--warn-bg:#fff4d6;--warn-ink:#6b5310;--ok:#177245}
-@media (prefers-color-scheme: dark){:root{--bg:#10161b;--surface:#18222a;--surface2:#1f2c36;--ink:#e8eef2;--muted:#9db0bc;--line:#2c3d49;--accent:#4db2e8;--accent2:#c98ae0;--warn-bg:#3a2f10;--warn-ink:#f2d98c;--ok:#5ec98d}}
+:root{
+  --navy-950:#081426; --navy-900:#0b1e3a; --navy-800:#10305c; --navy-700:#173f74;
+  --navy-600:#1f4e8c; --navy-400:#5b83b8; --navy-200:#c3d3e8; --navy-100:#e3ebf5;
+  --gold:#c9a227; --gold-600:#a9861d; --gold-300:#e7c65a; --gold-100:#f7ecd0;
+}
+:root{
+  --ink:#182540; --ink-soft:#4d5a72; --paper:#f8f6f0; --card:#ffffff; --line:#ddd5bf;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#edf1f8; --ink-soft:#a9b7cc; --paper:#0a1424; --card:#122540; --line:#2a3f61; --gold-100:#3a2f10; }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:930px;margin:0 auto;padding:0 15px 40px}
-.hero{padding:34px 0 8px}
-.hero h1{font-size:2rem;line-height:1.2;margin:0 0 8px;font-weight:900}
-.hero .sub{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
-.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 16px;font-size:.95rem;margin:14px 0}
-section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
-section h2{margin:0 0 10px;font-size:1.3rem}
-section h3{margin:18px 0 6px;font-size:1.05rem}
-p{margin:8px 0}
-ul{margin:8px 0 8px 20px;padding:0}
-li{margin:4px 0}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--surface2)}
-.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-right:6px}
-.round{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}
-.round.r2{border-left-color:var(--accent2)}
-.round.r3{border-left-color:var(--ok)}
-.src{font-size:.85rem;color:var(--muted)}
-a{color:var(--accent)}
-.checklist{columns:2;column-gap:28px}
-@media (max-width:640px){.checklist{columns:1}}
-.small{font-size:.9rem;color:var(--muted)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Sora",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------- HERO ---------- */
+.ds-hero{position:relative;min-height:calc(100svh - 57px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 1rem 5rem;background:radial-gradient(ellipse 90% 55% at 50% -10%, rgba(201,162,39,.28), transparent 60%),linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);color:#fff;overflow:hidden}
+.ds-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(195,211,232,.07) 1px, transparent 1px),linear-gradient(90deg, rgba(195,211,232,.07) 1px, transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%);pointer-events:none}
+.ds-hero-inner{position:relative;z-index:1;will-change:transform,opacity;max-width:72rem}
+.ds-eyebrow{margin:0 0 1.1rem;font-size:clamp(.72rem,2.4vw,.92rem);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-300)}
+.ds-wordmark{margin:0;font-family:"Bricolage Grotesque","Sora",sans-serif;font-weight:800;line-height:.95;letter-spacing:-.015em;color:#fff}
+.ds-wordmark .l1{display:block;font-size:clamp(3rem,13.5vw,11.5rem);white-space:nowrap}
+.ds-wordmark .l2{display:block;font-size:clamp(1.9rem,8vw,6rem);letter-spacing:.14em;color:var(--gold);margin-top:.08em;white-space:nowrap}
+.ds-wordmark .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(10px);animation:dsChIn .9s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--i) * 60ms + 120ms)}
+@keyframes dsChIn{to{opacity:1;transform:translateY(0) rotate(0);filter:blur(0)}}
+.ds-tag{margin:1.7rem auto 0;max-width:40rem;font-size:clamp(1rem,2.6vw,1.28rem);line-height:1.55;color:var(--navy-200);opacity:0;animation:dsFadeUp .8s ease .95s forwards}
+.ds-tag strong{color:#fff}
+@keyframes dsFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.ds-cta{margin-top:2.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;opacity:0;animation:dsFadeUp .8s ease 1.15s forwards}
+.ds-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;transition:transform .2s ease, background .2s ease, border-color .2s ease}
+.ds-btn:active{transform:scale(.97)}
+.ds-btn-solid{background:var(--gold);color:#231a02}
+.ds-btn-solid:hover{background:var(--gold-300)}
+.ds-btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.ds-btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.ds-stats{margin:2.6rem auto 0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;justify-content:center;opacity:0;animation:dsFadeUp .8s ease 1.35s forwards}
+.ds-stats div{text-align:center}
+.ds-stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;color:#fff;line-height:1}
+.ds-stats span{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-200)}
+.ds-badge{display:inline-block;margin-top:1.4rem;background:rgba(201,162,39,.16);color:var(--gold-300);border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:.3rem .9rem;font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.ds-cue{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:.45rem;color:var(--gold-300);font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;min-height:44px;justify-content:flex-end}
+.ds-cue .arrow{width:22px;height:22px;border-right:2.5px solid var(--gold-300);border-bottom:2.5px solid var(--gold-300);transform:rotate(45deg);animation:dsCue 1.8s ease-in-out infinite}
+@keyframes dsCue{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.55}50%{transform:rotate(45deg) translate(5px,5px);opacity:1}}
+
+/* ---------- MARQUEE ---------- */
+.ds-marquee{background:var(--navy-950);color:var(--navy-200);overflow:hidden;padding:.85rem 0;border-top:1px solid rgba(201,162,39,.25)}
+.ds-marquee-track{display:flex;width:max-content;animation:dsMarquee 30s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.ds-marquee-track span{padding:0 1.4rem}
+.ds-marquee-track .star{color:var(--gold);padding:0}
+@keyframes dsMarquee{to{transform:translateX(-50%)}}
+
+/* ---------- LAYOUT ---------- */
+.ds-main{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+section.ds-block{padding:4.2rem 0 .5rem}
+.ds-head{max-width:44rem}
+.ds-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.08;margin:0 0 .8rem;letter-spacing:-.01em}
+.ds-head p{margin:0;color:var(--ink-soft);font-size:1.05rem;line-height:1.6}
+.reveal{transform:translateY(30px);transition:transform .7s cubic-bezier(.2,.7,.25,1)}
+.reveal.in{transform:none}
+
+/* capas */
+.ds-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2.2rem}
+.ds-layer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:.55rem}
+.ds-layer .glyph{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--gold-100);color:var(--gold-600);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem}
+@media (prefers-color-scheme: dark){.ds-layer .glyph{color:var(--gold-300)}}
+.ds-layer h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.22rem;margin:.3rem 0 0}
+.ds-layer p{margin:0;color:var(--ink-soft);line-height:1.55;font-size:.95rem;flex:1}
+.ds-layer .st{font-weight:700;font-size:.85rem;color:var(--navy-600)}
+@media (prefers-color-scheme: dark){.ds-layer .st{color:var(--navy-200)}}
+
+/* piloto */
+.ds-piloto{margin-top:2.6rem;border-radius:28px;padding:clamp(1.8rem,5vw,3.2rem);background:linear-gradient(135deg, var(--navy-800), var(--navy-700) 55%, #2a5d9e);color:#fff;display:grid;gap:1.3rem;position:relative;overflow:hidden}
+.ds-piloto::before{content:"§";position:absolute;right:-.05em;top:-.38em;font-family:"Bricolage Grotesque",serif;font-weight:800;font-size:clamp(9rem,26vw,17rem);color:rgba(255,255,255,.09);line-height:1;pointer-events:none}
+.ds-piloto .tag{align-self:start;background:rgba(201,162,39,.2);border:1px solid rgba(231,198,90,.55);color:var(--gold-300);padding:.35rem .85rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ds-piloto h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.8rem,5.4vw,3rem);line-height:1.05;margin:0;max-width:18ch;position:relative}
+.ds-piloto p{margin:0;max-width:36rem;line-height:1.65;color:var(--navy-100);position:relative}
+.ds-piloto .ds-btn{position:relative;justify-self:start;background:#fff;color:var(--navy-800)}
+.ds-piloto .ds-btn:hover{background:var(--gold-100)}
+
+/* herramientas */
+.ds-tools{position:sticky;top:57px;z-index:40;background:color-mix(in srgb, var(--paper) 92%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:.9rem;margin-top:2.4rem;display:grid;gap:.7rem}
+.ds-tools input[type="search"]{width:100%;padding:.75rem 1rem;border:1.5px solid var(--line);border-radius:999px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--ink)}
+.ds-tools input[type="search"]:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,162,39,.3)}
+.ds-chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.5rem 1rem;font-family:inherit;font-size:.92rem;font-weight:600;cursor:pointer;min-height:44px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231a02}}
+#ds-count{margin:0;font-size:.92rem;color:var(--ink-soft);font-weight:600}
+#ds-empty{display:none;border:1.5px dashed var(--line);border-radius:16px;padding:1.6rem;text-align:center;color:var(--ink-soft);margin-top:1.2rem}
+
+/* grupos y tarjetas */
+.group{margin-top:2.8rem}
+.level-title{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:0 0 1.1rem}
+.level-title h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;margin:0}
+.level-title .rule{flex:1;height:1px;background:var(--line);min-width:40px}
+.level-title small{color:var(--ink-soft);font-size:.9rem}
+.group-note{color:var(--ink-soft);line-height:1.6;max-width:46rem;margin:0 0 1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem 1.15rem;text-decoration:none;display:flex;flex-direction:column;gap:.55rem;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+.mcard:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 34px -20px rgba(11,30,58,.5)}
+.mcard-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.clave{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-600)}
+@media (prefers-color-scheme: dark){.clave{color:var(--navy-200)}}
+.guia{font-size:.75rem;font-weight:700;border-radius:999px;padding:.22rem .65rem;white-space:nowrap}
+.guia.con{background:var(--gold-100);color:var(--gold-600);border:1px solid rgba(201,162,39,.45)}
+@media (prefers-color-scheme: dark){.guia.con{color:var(--gold-300)}}
+.guia.sin{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+.mcard-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.18rem;line-height:1.25;flex:1}
+.mcard-meta{color:var(--ink-soft);font-size:.88rem}
+.mcard .go{font-weight:700;color:var(--gold-600);font-size:.93rem}
+@media (prefers-color-scheme: dark){.mcard .go{color:var(--gold-300)}}
+.mcard .go::after{content:" →"}
+.mcard.hide{display:none}
+
+/* cierre */
+.ds-final{margin:5rem 0 0;background:var(--navy-950);color:#fff;text-align:center;padding:4.5rem 1.25rem 5rem;border-radius:28px 28px 0 0}
+.ds-final h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.9rem,6vw,3.1rem);margin:0 auto 1rem;max-width:22ch;line-height:1.1}
+.ds-final p{color:var(--navy-200);margin:0 auto 2rem;max-width:34rem;line-height:1.6}
+.ds-final .ds-btn{background:var(--gold);color:#231a02}
+.ds-final .ds-btn:hover{background:var(--gold-300)}
+
+@media (max-width:560px){
+  .ds-wordmark .l1{font-size:15.5vw}
+  .ds-wordmark .l2{font-size:11vw}
+  section.ds-block{padding-top:3.2rem}
+  .ds-cta .ds-btn{width:100%;justify-content:center}
+  .ds-tools{top:57px}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ds-wordmark .ch{animation:none;opacity:1;transform:none;filter:none}
+  .ds-tag,.ds-cta,.ds-stats{animation:none;opacity:1}
+  .ds-cue .arrow{animation:none}
+  .ds-marquee-track{animation:none}
+  .reveal{transform:none;transition:none}
+  .mcard{transition:none}
+}
 </style>
 <link rel="stylesheet" href="/assets/css/dsa-sidebar.css">
 <script defer src="/assets/js/dsa-sidebar.js"></script>
 
-<style>
-.ds-wrap{max-width:930px;margin:0 auto;padding:24px 15px 90px;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#212529;line-height:1.6}
-@media (prefers-color-scheme: dark){.ds-wrap{color:#e8e8e8}}
-.ds-wrap h1{font-size:1.9rem;font-weight:700;line-height:1.2;margin:.2em 0 .3em}
-.ds-wrap h2{font-size:1.3rem;margin:1.4em 0 .5em;border-bottom:2px solid #b509ac;padding-bottom:.2em}
-.ds-meta{color:#666;font-size:.95rem}
-@media (prefers-color-scheme: dark){.ds-meta{color:#aaa}}
-.ds-badge{display:inline-block;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
-.ds-card{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:16px;margin:12px 0}
-.ds-btn{display:inline-block;background:#b509ac;color:#fff!important;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700;margin:6px 0}
-.ds-btn:hover{background:#8f0789}
-.ds-frame{width:100%;height:480px;border:1px solid rgba(128,128,128,.35);border-radius:8px;margin-top:10px}
-.ds-empty{color:#666;font-style:italic}
-@media (prefers-color-scheme: dark){.ds-empty{color:#aaa}}
-.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:10px 0 20px}
-.ds-sub{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:10px 12px}
-.ds-sub a{font-weight:700;text-decoration:none;color:#b509ac}
-.ds-sub small{display:block;color:#666}
-.ds-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.ds-tools input,.ds-tools select{padding:9px 12px;border:1px solid rgba(128,128,128,.5);border-radius:8px;font-size:1rem;flex:1;min-width:180px}
-.ds-wrap ul{padding-left:1.2em}
-.ds-wrap li{margin:.25em 0}
-</style>
+
 </head>
 <body>
 <header class="sitenav-header">
@@ -204,110 +301,241 @@ a{color:var(--accent)}
 </nav>
 </header>
 
-<div class="ds-wrap">
-
-<h1>Derecho SUAyED — Plan 2125</h1>
-<p class="ds-meta">Licenciatura en Derecho · Sistema Universidad Abierta y Educación a Distancia (SUAyED), UNAM · 63 asignaturas (51 obligatorias + 12 optativas) · 450 créditos · Proyección de egreso de Daniel: junio de 2032</p>
-<p><span class="ds-badge">Versión en revisión</span></p>
-<p>Índice de las páginas de estudio de <strong>todas las materias del programa completo</strong>. Cada materia tiene su propia página con tres capas: su <strong>guía SUAyED</strong> (hoy es el contenido principal: 51 de las 63 páginas ya la tienen), el <strong>material de Moodle</strong> (se incorporará cuando Daniel inscriba materias; la revisión automática cada 2 días empieza el 6 de enero de 2027) y el <strong>material adicional de su Obsidian</strong> (la página piloto completa es Derecho del Trabajo).</p>
-<p class="ds-meta">Conteos: 63 páginas de materia · 51 con guía SUAyED enlazada e incrustada · 12 optativas sin guía · 1 página piloto con material de Obsidian (Derecho del Trabajo).</p>
-<div class="ds-tools">
-<input type="search" id="ds-q" placeholder="Buscar materia por nombre…" aria-label="Buscar materia">
-<select id="ds-f" aria-label="Filtrar materias">
-<option value="">Todas</option>
-<option value="obligatoria">Solo obligatorias</option>
-<option value="optativa">Solo optativas</option>
-<option value="con">Con guía SUAyED</option>
-<option value="sin">Sin guía SUAyED</option>
-</select>
+<header class="ds-hero" id="dsHero">
+  <div class="ds-hero-inner" id="dsHeroInner">
+    <p class="ds-eyebrow">Licenciatura en Derecho · SUAyED · UNAM</p>
+    <h1 class="ds-wordmark"><span class="l1"><span class="ch" style="--i:0">D</span><span class="ch" style="--i:1">E</span><span class="ch" style="--i:2">R</span><span class="ch" style="--i:3">E</span><span class="ch" style="--i:4">C</span><span class="ch" style="--i:5">H</span><span class="ch" style="--i:6">O</span></span><span class="l2"><span class="ch" style="--i:7">S</span><span class="ch" style="--i:8">U</span><span class="ch" style="--i:9">A</span><span class="ch" style="--i:10">y</span><span class="ch" style="--i:11">E</span><span class="ch" style="--i:12">D</span></span></h1>
+    <p class="ds-tag">El <strong>Plan 2125</strong> completo, materia por materia: cada asignatura con su página de estudio, su <strong>guía SUAyED</strong>, el material de Moodle y el material adicional de Obsidian de Daniel.</p>
+    <div class="ds-cta">
+      <a class="ds-btn ds-btn-solid" href="#materias">Explorar las 63 materias</a>
+      <a class="ds-btn ds-btn-ghost" href="/derecho-suayed/derecho-del-trabajo/">Página piloto: Derecho del Trabajo</a>
+    </div>
+    <div class="ds-stats">
+      <div><b>63</b><span>Materias</span></div>
+      <div><b>51</b><span>Con guía SUAyED</span></div>
+      <div><b>450</b><span>Créditos</span></div>
+      <div><b>2032</b><span>Egreso proyectado</span></div>
+    </div>
+    <span class="ds-badge">Versión en revisión</span>
+  </div>
+  <a class="ds-cue" href="#capas">Explorar<span class="arrow"></span></a>
+</header>
+<div class="ds-marquee" aria-hidden="true"><div class="ds-marquee-track"><span>Plan 2125</span><span class="star">✦</span><span>63 materias</span><span class="star">✦</span><span>Guías SUAyED</span><span class="star">✦</span><span>Moodle</span><span class="star">✦</span><span>Obsidian</span><span class="star">✦</span><span>UNAM</span><span class="star">✦</span><span>450 créditos</span><span class="star">✦</span><span>Plan 2125</span><span class="star">✦</span><span>63 materias</span><span class="star">✦</span><span>Guías SUAyED</span><span class="star">✦</span><span>Moodle</span><span class="star">✦</span><span>Obsidian</span><span class="star">✦</span><span>UNAM</span><span class="star">✦</span><span>450 créditos</span><span class="star">✦</span></div></div>
+<div class="ds-main">
+<section class="ds-block" id="capas">
+  <div class="ds-head reveal">
+    <h2>Cada materia, en tres capas</h2>
+    <p>Índice de las páginas de estudio de <strong>todas las materias del programa completo</strong>. Así está construida la página de cada una:</p>
+  </div>
+  <div class="ds-layers">
+    <article class="ds-layer reveal">
+      <span class="glyph">§</span>
+      <h3>1 · Guía SUAyED</h3>
+      <p>La guía oficial de la materia en el Sistema Universidad Abierta y Educación a Distancia: temario, lecturas y criterios de evaluación.</p>
+      <span class="st">Hoy: 51 de 63 páginas ya la tienen</span>
+    </article>
+    <article class="ds-layer reveal">
+      <span class="glyph">M</span>
+      <h3>2 · Material de Moodle</h3>
+      <p>Contenidos, foros y entregas de la plataforma, compilados en la página de cada materia cuando Daniel la inscriba.</p>
+      <span class="st">Revisión automática cada 2 días desde el 6 de enero de 2027</span>
+    </article>
+    <article class="ds-layer reveal">
+      <span class="glyph">O</span>
+      <h3>3 · Material de Obsidian</h3>
+      <p>Las notas y PDFs del vault personal de Daniel, organizados por unidad dentro de la página de su materia.</p>
+      <span class="st">Piloto completa: Derecho del Trabajo</span>
+    </article>
+  </div>
+  <article class="ds-piloto reveal">
+    <span class="tag">Página piloto completa</span>
+    <h3>Derecho del Trabajo, con todo su material</h3>
+    <p>La primera página terminada de principio a fin: guía SUAyED de 135 páginas y el material de Obsidian de Daniel organizado por las 10 unidades de la materia. Es la muestra de cómo quedará cada materia.</p>
+    <a class="ds-btn" href="/derecho-suayed/derecho-del-trabajo/">Ver la página piloto</a>
+  </article>
+</section>
+<section class="ds-block" id="materias">
+  <div class="ds-head reveal">
+    <h2>Las 63 materias del Plan 2125</h2>
+    <p>51 obligatorias agrupadas por semestre y las 12 optativas seleccionadas por Daniel. Conteos honestos: <strong>51 páginas con guía SUAyED</strong> y <strong>12 optativas sin guía</strong>, marcadas en cada tarjeta.</p>
+  </div>
+  <div class="ds-tools">
+    <input type="search" id="ds-q" placeholder="Buscar materia por nombre…" aria-label="Buscar materia por nombre">
+    <div class="ds-chips" role="group" aria-label="Filtrar materias">
+      <button type="button" class="chip" data-f="" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-f="obligatoria" aria-pressed="false">Obligatorias</button>
+      <button type="button" class="chip" data-f="optativa" aria-pressed="false">Optativas</button>
+      <button type="button" class="chip" data-f="con" aria-pressed="false">Con guía SUAyED</button>
+      <button type="button" class="chip" data-f="sin" aria-pressed="false">Sin guía SUAyED</button>
+    </div>
+    <p id="ds-count" role="status"></p>
+  </div>
+  <div id="ds-empty">Ninguna materia coincide con ese criterio. Prueba con otro nombre o quita el filtro.</div>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 1</h3><span class="rule"></span><small>7 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/acto-juridico-y-derecho-de-las-personas/" data-nombre="acto jurídico y derecho de las personas" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1121</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Acto Jurídico y Derecho de las Personas</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-romano-i/" data-nombre="derecho romano i" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1122</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Romano I</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/historia-del-derecho-mexicano/" data-nombre="historia del derecho mexicano" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1123</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Historia del Derecho Mexicano</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/introduccion-a-la-teoria-del-derecho/" data-nombre="introducción a la teoría del derecho" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1124</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Introducción a la Teoría del Derecho</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/ser-universitario-y-cultura-de-la-legalidad/" data-nombre="ser universitario y cultura de la legalidad" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1125</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Ser Universitario y Cultura de la Legalidad</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/sociologia-juridica/" data-nombre="sociología jurídica" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1126</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Sociología Jurídica</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/teoria-general-del-estado/" data-nombre="teoría general del estado" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1127</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Teoría General del Estado</span><span class="mcard-meta">Obligatoria · Semestre 1</span><span class="go">Abrir página</span></a>
 </div>
-<p class="ds-meta" id="ds-count"></p>
-<h2>Semestre 1 — obligatorias (51)</h2>
-<div class='ds-grid'>
-<div class="ds-sub" data-nombre="acto jurídico y derecho de las personas" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/acto-juridico-y-derecho-de-las-personas/">Acto Jurídico y Derecho de las Personas</a><small>Clave 1121 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho romano i" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-romano-i/">Derecho Romano I</a><small>Clave 1122 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="historia del derecho mexicano" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/historia-del-derecho-mexicano/">Historia del Derecho Mexicano</a><small>Clave 1123 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="introducción a la teoría del derecho" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/introduccion-a-la-teoria-del-derecho/">Introducción a la Teoría del Derecho</a><small>Clave 1124 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="ser universitario y cultura de la legalidad" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/ser-universitario-y-cultura-de-la-legalidad/">Ser Universitario y Cultura de la Legalidad</a><small>Clave 1125 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="sociología jurídica" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/sociologia-juridica/">Sociología Jurídica</a><small>Clave 1126 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="teoría general del estado" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/teoria-general-del-estado/">Teoría General del Estado</a><small>Clave 1127 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="bienes y derechos reales" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/bienes-y-derechos-reales/">Bienes y Derechos Reales</a><small>Clave 1221 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho penal" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-penal/">Derecho Penal</a><small>Clave 1222 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho romano ii" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-romano-ii/">Derecho Romano II</a><small>Clave 1223 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="ética profesional del jurista" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/etica-profesional-del-jurista/">Ética Profesional del Jurista</a><small>Clave 1224 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="oratoria forense y debate jurídico" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/oratoria-forense-y-debate-juridico/">Oratoria Forense y Debate Jurídico</a><small>Clave 1225 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="sistemas jurídicos contemporáneos" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/sistemas-juridicos-contemporaneos/">Sistemas Jurídicos Contemporáneos</a><small>Clave 1226 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="teoría de la constitución" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/teoria-de-la-constitucion/">Teoría de la Constitución</a><small>Clave 1227 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="delitos en particular" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/delitos-en-particular/">Delitos en Particular</a><small>Clave 1321 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho constitucional" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-constitucional/">Derecho Constitucional</a><small>Clave 1322 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="metodología de la investigación jurídica" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/metodologia-de-la-investigacion-juridica/">Metodología de la Investigación Jurídica</a><small>Clave 1323 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="obligaciones" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/obligaciones/">Obligaciones</a><small>Clave 1324 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="retórica para la interpretación y argumentación jurídica" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/retorica-para-la-interpretacion-y-argumentacion-juridica/">Retórica para la Interpretación y Argumentación Jurídica</a><small>Clave 1325 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="teoría general del proceso" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/teoria-general-del-proceso/">Teoría General del Proceso</a><small>Clave 1326 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="contratos civiles" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/contratos-civiles/">Contratos Civiles</a><small>Clave 1421 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho internacional público" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-internacional-publico/">Derecho Internacional Público</a><small>Clave 1422 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho mercantil" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-mercantil/">Derecho Mercantil</a><small>Clave 1423 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derechos humanos y sus garantías" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derechos-humanos-y-sus-garantias/">Derechos Humanos y sus Garantías</a><small>Clave 1424 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="economía y derecho económico" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/economia-y-derecho-economico/">Economía y Derecho Económico</a><small>Clave 1425 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="mecanismos alternos de solución de controversias" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/mecanismos-alternos-de-solucion-de-controversias/">Mecanismos Alternos de Solución de Controversias</a><small>Clave 1426 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho administrativo" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-administrativo/">Derecho Administrativo</a><small>Clave 1521 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho familiar" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-familiar/">Derecho Familiar</a><small>Clave 1522 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho internacional privado" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-internacional-privado/">Derecho Internacional Privado</a><small>Clave 1523 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho procesal civil" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-procesal-civil/">Derecho Procesal Civil</a><small>Clave 1524 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="juicio de amparo" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/juicio-de-amparo/">Juicio de Amparo</a><small>Clave 1525 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="títulos y operaciones de crédito" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/titulos-y-operaciones-de-credito/">Títulos y Operaciones de Crédito</a><small>Clave 1526 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="contratos mercantiles" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/contratos-mercantiles/">Contratos Mercantiles</a><small>Clave 1621 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="control de convencionalidad" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/control-de-convencionalidad/">Control de Convencionalidad</a><small>Clave 1622 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho del trabajo" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-del-trabajo/">Derecho del Trabajo</a><small>Clave 1623 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho indígena" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-indigena/">Derecho Indígena</a><small>Clave 1624 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho procesal administrativo" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-procesal-administrativo/">Derecho Procesal Administrativo</a><small>Clave 1625 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho procesal penal" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-procesal-penal/">Derecho Procesal Penal</a><small>Clave 1626 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho sucesorio" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-sucesorio/">Derecho Sucesorio</a><small>Clave 1627 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho agrario y desarrollo rural" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-agrario-y-desarrollo-rural/">Derecho Agrario y Desarrollo Rural</a><small>Clave 1721 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho bancario y bursátil" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-bancario-y-bursatil/">Derecho Bancario y Bursátil</a><small>Clave 1722 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho fiscal" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-fiscal/">Derecho Fiscal</a><small>Clave 1723 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho procesal del trabajo" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-procesal-del-trabajo/">Derecho Procesal del Trabajo</a><small>Clave 1724 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="filosofía del derecho" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/filosofia-del-derecho/">Filosofía del Derecho</a><small>Clave 1725 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="régimen jurídico de comercio exterior" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/regimen-juridico-de-comercio-exterior/">Régimen Jurídico de Comercio Exterior</a><small>Clave 1726 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho ambiental y desarrollo sustentable" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-ambiental-y-desarrollo-sustentable/">Derecho Ambiental y Desarrollo Sustentable</a><small>Clave 1821 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho de la seguridad social" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-de-la-seguridad-social/">Derecho de la Seguridad Social</a><small>Clave 1822 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho de las telecomunicaciones" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-de-las-telecomunicaciones/">Derecho de las Telecomunicaciones</a><small>Clave 1823 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho energético" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-energetico/">Derecho Energético</a><small>Clave 1824 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho procesal fiscal" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/derecho-procesal-fiscal/">Derecho Procesal Fiscal</a><small>Clave 1825 · Obligatoria · Con guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="método del caso" data-tipo="obligatoria" data-guia="con"><a href="/derecho-suayed/metodo-del-caso/">Método del Caso</a><small>Clave 1826 · Obligatoria · Con guía SUAyED</small></div>
-</div><h2>Optativas seleccionadas (12)</h2>
-<p class='ds-meta'>Daniel elige 12 optativas de un catálogo oficial de 62; estas son las 12 afines a su perfil médico-jurídico previstas en su plan. Ninguna tiene guía SUAyED en su Drive por ahora; sus páginas lo dicen abiertamente.</p>
-<div class='ds-grid'>
-<div class="ds-sub" data-nombre="derecho sanitario" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/derecho-sanitario/">Derecho Sanitario</a><small>Clave 0423 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="bioética y derecho" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/bioetica-y-derecho/">Bioética y Derecho</a><small>Clave 0400 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="responsabilidad médica" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/responsabilidad-medica/">Responsabilidad Médica</a><small>Clave 0453 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho de las tecnologías de la información y comunicación" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/derecho-de-las-tecnologias-de-la-informacion-y-comunicacion/">Derecho de las Tecnologías de la Información y Comunicación</a><small>Clave 0427 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="inglés jurídico – legal english" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/ingles-juridico-legal-english/">Inglés Jurídico – Legal English</a><small>Clave 0432 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="género y derecho" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/genero-y-derecho/">Género y Derecho</a><small>Clave 0310 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="ciencias forenses en el sistema penal acusatorio" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/ciencias-forenses-en-el-sistema-penal-acusatorio/">Ciencias Forenses en el Sistema Penal Acusatorio</a><small>Clave 0401 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="criminología y victimología" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/criminologia-y-victimologia/">Criminología y Victimología</a><small>Clave 0403 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="delitos especiales" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/delitos-especiales/">Delitos Especiales</a><small>Clave 0404 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho corporativo" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/derecho-corporativo/">Derecho Corporativo</a><small>Clave 0409 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="derecho de la competencia económica" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/derecho-de-la-competencia-economica/">Derecho de la Competencia Económica</a><small>Clave 0410 · Optativa · Sin guía SUAyED</small></div>
-<div class="ds-sub" data-nombre="propiedad intelectual" data-tipo="optativa" data-guia="sin"><a href="/derecho-suayed/propiedad-intelectual/">Propiedad Intelectual</a><small>Clave 0443 · Optativa · Sin guía SUAyED</small></div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 2</h3><span class="rule"></span><small>7 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/bienes-y-derechos-reales/" data-nombre="bienes y derechos reales" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1221</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Bienes y Derechos Reales</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-penal/" data-nombre="derecho penal" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1222</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Penal</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-romano-ii/" data-nombre="derecho romano ii" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1223</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Romano II</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/etica-profesional-del-jurista/" data-nombre="ética profesional del jurista" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1224</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Ética Profesional del Jurista</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/oratoria-forense-y-debate-juridico/" data-nombre="oratoria forense y debate jurídico" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1225</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Oratoria Forense y Debate Jurídico</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/sistemas-juridicos-contemporaneos/" data-nombre="sistemas jurídicos contemporáneos" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1226</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Sistemas Jurídicos Contemporáneos</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/teoria-de-la-constitucion/" data-nombre="teoría de la constitución" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1227</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Teoría de la Constitución</span><span class="mcard-meta">Obligatoria · Semestre 2</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 3</h3><span class="rule"></span><small>6 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/delitos-en-particular/" data-nombre="delitos en particular" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1321</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Delitos en Particular</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-constitucional/" data-nombre="derecho constitucional" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1322</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Constitucional</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/metodologia-de-la-investigacion-juridica/" data-nombre="metodología de la investigación jurídica" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1323</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Metodología de la Investigación Jurídica</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/obligaciones/" data-nombre="obligaciones" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1324</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Obligaciones</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/retorica-para-la-interpretacion-y-argumentacion-juridica/" data-nombre="retórica para la interpretación y argumentación jurídica" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1325</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Retórica para la Interpretación y Argumentación Jurídica</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/teoria-general-del-proceso/" data-nombre="teoría general del proceso" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1326</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Teoría General del Proceso</span><span class="mcard-meta">Obligatoria · Semestre 3</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 4</h3><span class="rule"></span><small>6 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/contratos-civiles/" data-nombre="contratos civiles" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1421</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Contratos Civiles</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-internacional-publico/" data-nombre="derecho internacional público" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1422</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Internacional Público</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-mercantil/" data-nombre="derecho mercantil" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1423</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Mercantil</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derechos-humanos-y-sus-garantias/" data-nombre="derechos humanos y sus garantías" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1424</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derechos Humanos y sus Garantías</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/economia-y-derecho-economico/" data-nombre="economía y derecho económico" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1425</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Economía y Derecho Económico</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/mecanismos-alternos-de-solucion-de-controversias/" data-nombre="mecanismos alternos de solución de controversias" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1426</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Mecanismos Alternos de Solución de Controversias</span><span class="mcard-meta">Obligatoria · Semestre 4</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 5</h3><span class="rule"></span><small>6 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/derecho-administrativo/" data-nombre="derecho administrativo" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1521</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Administrativo</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-familiar/" data-nombre="derecho familiar" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1522</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Familiar</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-internacional-privado/" data-nombre="derecho internacional privado" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1523</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Internacional Privado</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-procesal-civil/" data-nombre="derecho procesal civil" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1524</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Procesal Civil</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/juicio-de-amparo/" data-nombre="juicio de amparo" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1525</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Juicio de Amparo</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/titulos-y-operaciones-de-credito/" data-nombre="títulos y operaciones de crédito" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1526</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Títulos y Operaciones de Crédito</span><span class="mcard-meta">Obligatoria · Semestre 5</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 6</h3><span class="rule"></span><small>7 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/contratos-mercantiles/" data-nombre="contratos mercantiles" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1621</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Contratos Mercantiles</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/control-de-convencionalidad/" data-nombre="control de convencionalidad" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1622</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Control de Convencionalidad</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-del-trabajo/" data-nombre="derecho del trabajo" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1623</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho del Trabajo</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-indigena/" data-nombre="derecho indígena" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1624</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Indígena</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-procesal-administrativo/" data-nombre="derecho procesal administrativo" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1625</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Procesal Administrativo</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-procesal-penal/" data-nombre="derecho procesal penal" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1626</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Procesal Penal</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-sucesorio/" data-nombre="derecho sucesorio" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1627</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Sucesorio</span><span class="mcard-meta">Obligatoria · Semestre 6</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 7</h3><span class="rule"></span><small>6 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/derecho-agrario-y-desarrollo-rural/" data-nombre="derecho agrario y desarrollo rural" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1721</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Agrario y Desarrollo Rural</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-bancario-y-bursatil/" data-nombre="derecho bancario y bursátil" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1722</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Bancario y Bursátil</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-fiscal/" data-nombre="derecho fiscal" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1723</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Fiscal</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-procesal-del-trabajo/" data-nombre="derecho procesal del trabajo" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1724</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Procesal del Trabajo</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/filosofia-del-derecho/" data-nombre="filosofía del derecho" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1725</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Filosofía del Derecho</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/regimen-juridico-de-comercio-exterior/" data-nombre="régimen jurídico de comercio exterior" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1726</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Régimen Jurídico de Comercio Exterior</span><span class="mcard-meta">Obligatoria · Semestre 7</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Semestre 8</h3><span class="rule"></span><small>6 materias obligatorias</small></div>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/derecho-ambiental-y-desarrollo-sustentable/" data-nombre="derecho ambiental y desarrollo sustentable" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1821</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Ambiental y Desarrollo Sustentable</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-de-la-seguridad-social/" data-nombre="derecho de la seguridad social" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1822</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho de la Seguridad Social</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-de-las-telecomunicaciones/" data-nombre="derecho de las telecomunicaciones" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1823</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho de las Telecomunicaciones</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-energetico/" data-nombre="derecho energético" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1824</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Energético</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-procesal-fiscal/" data-nombre="derecho procesal fiscal" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1825</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Derecho Procesal Fiscal</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/metodo-del-caso/" data-nombre="método del caso" data-tipo="obligatoria" data-guia="con"><span class="mcard-top"><span class="clave">Clave 1826</span><span class="guia con">Con guía SUAyED</span></span><span class="mcard-name">Método del Caso</span><span class="mcard-meta">Obligatoria · Semestre 8</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+<section class="group" data-group>
+<div class="level-title reveal"><h3>Optativas seleccionadas</h3><span class="rule"></span><small>12 materias</small></div>
+<p class="group-note reveal">Daniel elige 12 optativas de un catálogo oficial de 62; estas son las 12 afines a su perfil médico-jurídico previstas en su plan. Ninguna tiene guía SUAyED en su Drive por ahora; sus páginas lo dicen abiertamente.</p>
+<div class="grid">
+<a class="mcard" href="/derecho-suayed/derecho-sanitario/" data-nombre="derecho sanitario" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0423</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Derecho Sanitario</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/bioetica-y-derecho/" data-nombre="bioética y derecho" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0400</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Bioética y Derecho</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/responsabilidad-medica/" data-nombre="responsabilidad médica" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0453</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Responsabilidad Médica</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-de-las-tecnologias-de-la-informacion-y-comunicacion/" data-nombre="derecho de las tecnologías de la información y comunicación" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0427</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Derecho de las Tecnologías de la Información y Comunicación</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/ingles-juridico-legal-english/" data-nombre="inglés jurídico – legal english" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0432</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Inglés Jurídico – Legal English</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/genero-y-derecho/" data-nombre="género y derecho" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0310</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Género y Derecho</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/ciencias-forenses-en-el-sistema-penal-acusatorio/" data-nombre="ciencias forenses en el sistema penal acusatorio" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0401</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Ciencias Forenses en el Sistema Penal Acusatorio</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/criminologia-y-victimologia/" data-nombre="criminología y victimología" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0403</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Criminología y Victimología</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/delitos-especiales/" data-nombre="delitos especiales" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0404</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Delitos Especiales</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-corporativo/" data-nombre="derecho corporativo" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0409</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Derecho Corporativo</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/derecho-de-la-competencia-economica/" data-nombre="derecho de la competencia económica" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0410</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Derecho de la Competencia Económica</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+<a class="mcard" href="/derecho-suayed/propiedad-intelectual/" data-nombre="propiedad intelectual" data-tipo="optativa" data-guia="sin"><span class="mcard-top"><span class="clave">Clave 0443</span><span class="guia sin">Sin guía SUAyED</span></span><span class="mcard-name">Propiedad Intelectual</span><span class="mcard-meta">Optativa · Optativa</span><span class="go">Abrir página</span></a>
+</div>
+</section>
+</section>
+</div>
+<div class="ds-final">
+  <h2>Plan 2125, materia por materia</h2>
+  <p>Proyección de egreso de Daniel: junio de 2032. Las páginas se irán llenando con el material de Moodle y de Obsidian conforme avance la carrera.</p>
+  <a class="ds-btn" href="#materias">Volver al índice de materias</a>
 </div>
 <script>
 (function(){
-  var q=document.getElementById('ds-q'), f=document.getElementById('ds-f'), c=document.getElementById('ds-count');
-  var items=Array.prototype.slice.call(document.querySelectorAll('.ds-sub'));
+  var q=document.getElementById('ds-q'), c=document.getElementById('ds-count'), e=document.getElementById('ds-empty');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items=Array.prototype.slice.call(document.querySelectorAll('.mcard'));
+  var groups=Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+  var filtro='';
   function upd(){
-    var t=q.value.toLowerCase(), v=f.value, n=0;
+    var t=q.value.toLowerCase(), n=0;
     items.forEach(function(it){
-      var ok=(!t||it.getAttribute('data-nombre').indexOf(t)>=0)&&(!v||it.getAttribute('data-tipo')===v||it.getAttribute('data-guia')===v);
-      it.style.display=ok?'':'none'; if(ok)n++;
+      var ok=(!t||it.getAttribute('data-nombre').indexOf(t)>=0)&&(!filtro||it.getAttribute('data-tipo')===filtro||it.getAttribute('data-guia')===filtro);
+      it.classList.toggle('hide',!ok); if(ok)n++;
     });
+    groups.forEach(function(g){
+      var any=g.querySelector('.mcard:not(.hide)');
+      g.style.display=any?'':'none';
+    });
+    e.style.display=n?'none':'block';
     c.textContent='Mostrando '+n+' de '+items.length+' materias';
   }
-  q.addEventListener('input',upd); f.addEventListener('change',upd); upd();
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      filtro=ch.getAttribute('data-f'); upd();
+    });
+  });
+  q.addEventListener('input',upd); upd();
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    var hero=document.getElementById('dsHero'), inner=document.getElementById('dsHeroInner');
+    if(hero&&inner){
+      var tick=false;
+      window.addEventListener('scroll',function(){
+        if(tick) return; tick=true;
+        requestAnimationFrame(function(){
+          var h=hero.offsetHeight||window.innerHeight, y=window.scrollY;
+          if(y<h){ inner.style.transform='translateY('+(y*.18)+'px)'; inner.style.opacity=String(1-(y/h)*.55); }
+          tick=false;
+        });
+      },{passive:true});
+    }
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
 })();
 </script>
-
-</div>
 </main>
 <footer class="sitefoot sitefoot-fixed" role="contentinfo">
   <div class="sitefoot-inner"><div class="sitefoot-social">
