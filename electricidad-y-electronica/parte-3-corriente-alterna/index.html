@@ -672,5 +672,26 @@ function rcSim(h){h.innerHTML='<div class="lab"><h3>📐 El RC completo: impedan
 function sRCUpd(){var R=+document.getElementById('sRCR').value,C=+document.getElementById('sRCC2').value,f=+document.getElementById('sRCF').value;document.getElementById('sRCRv').textContent=R+' Ω';document.getElementById('sRCCv').textContent=C+' µF';document.getElementById('sRCFv').textContent=f+' Hz';var XC=1/(2*Math.PI*f*C*1e-6),Z=Math.sqrt(R*R+XC*XC),phi=Math.atan2(XC,R)*180/Math.PI,I=12/Z,fc=1/(2*Math.PI*R*C*1e-6),tau=R*C/1000;var cv=document.getElementById('sRCC');var ctx=cv.getContext('2d');ctx.clearRect(0,0,700,200);drawAxes(ctx,700,200);ctx.strokeStyle='#ffd166';ctx.lineWidth=4;sinePath(ctx,700,200,75,0,'seno',2);ctx.strokeStyle='#7dd3fc';ctx.lineWidth=3;sinePath(ctx,700,200,55,-phi*Math.PI/180,'seno',2);document.getElementById('sRCR2').innerHTML='XC = <b>'+XC.toFixed(0)+' Ω</b> · Z = √('+R+'² + '+XC.toFixed(0)+'²) = <b>'+Z.toFixed(0)+' Ω</b> · Con 12 V: I = <b>'+I.toFixed(3)+' A</b> adelantada <b>'+phi.toFixed(1)+'°</b>.<br>Este RC tiene fc = 1/(2πRC) = <b>'+fc.toFixed(0)+' Hz</b> y τ = R·C = <b>'+tau.toFixed(1)+' ms</b>. '+(Math.abs(f-fc)/fc<0.15?'🎯 Estás en la frecuencia de corte: XC ≈ R y φ ≈ 45°.':(f<fc?'Por debajo de fc domina XC: el capacitor manda y la corriente se adelanta mucho.':'Por encima de fc domina R: el circuito se comporta casi como resistivo.'));}
 renderPath();updStats();
 </script>
+
+<script>
+/* ===== Persistencia de progreso en este dispositivo (localStorage) ===== */
+(function(){var K='dsa-progreso-parte-3-corriente-alterna';
+function save(){try{var d=null;
+if(typeof state!=='undefined'&&state&&typeof state==='object'&&'xp' in state){d={t:'s',xp:state.xp,done:state.done||{},steps:state.stepsDone||state.stepXP||{}};}
+else if(typeof doneSet!=='undefined'){d={t:'g',xp:XP,done:doneSet,step:stepAward,rev:reviewAward};}
+else if(typeof completed!=='undefined'){d={t:'p',xp:XP,completed:completed,labDone:labDone,learnDone:learnDone};}
+if(d)localStorage.setItem(K,JSON.stringify(d));}catch(e){}}
+function load(){try{var s=localStorage.getItem(K);if(!s)return;var d=JSON.parse(s);if(!d)return;
+if(d.t==='s'&&typeof state!=='undefined'&&state){state.xp=d.xp||0;state.done=d.done||{};if(state.stepsDone)state.stepsDone=d.steps||{};else if(state.stepXP)state.stepXP=d.steps||{};}
+else if(d.t==='g'&&typeof doneSet!=='undefined'){XP=d.xp||0;doneSet=d.done||{};stepAward=d.step||{};reviewAward=d.rev||{};}
+else if(d.t==='p'&&typeof completed!=='undefined'){XP=d.xp||0;completed=d.completed||{};labDone=d.labDone||{};learnDone=d.learnDone||{};}
+}catch(e){}}
+load();
+['updStats','syncStats','updateTop','renderPath'].forEach(function(f){if(typeof window[f]==='function'){try{window[f]();}catch(e){}}});
+['addXP','submitReview','completeStep','nextStep'].forEach(function(f){if(typeof window[f]==='function'){var o=window[f];window[f]=function(){var r=o.apply(this,arguments);save();return r;};}});
+window.addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();});
+})();
+</script>
 </body>
 </html>

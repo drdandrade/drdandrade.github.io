@@ -652,5 +652,26 @@ function sJUpd(){var m=document.getElementById('sJMat').value,v=+document.getEle
 
 renderPath();updStats();
 </script>
+
+<script>
+/* ===== Persistencia de progreso en este dispositivo (localStorage) ===== */
+(function(){var K='dsa-progreso-parte-1-fundamentos';
+function save(){try{var d=null;
+if(typeof state!=='undefined'&&state&&typeof state==='object'&&'xp' in state){d={t:'s',xp:state.xp,done:state.done||{},steps:state.stepsDone||state.stepXP||{}};}
+else if(typeof doneSet!=='undefined'){d={t:'g',xp:XP,done:doneSet,step:stepAward,rev:reviewAward};}
+else if(typeof completed!=='undefined'){d={t:'p',xp:XP,completed:completed,labDone:labDone,learnDone:learnDone};}
+if(d)localStorage.setItem(K,JSON.stringify(d));}catch(e){}}
+function load(){try{var s=localStorage.getItem(K);if(!s)return;var d=JSON.parse(s);if(!d)return;
+if(d.t==='s'&&typeof state!=='undefined'&&state){state.xp=d.xp||0;state.done=d.done||{};if(state.stepsDone)state.stepsDone=d.steps||{};else if(state.stepXP)state.stepXP=d.steps||{};}
+else if(d.t==='g'&&typeof doneSet!=='undefined'){XP=d.xp||0;doneSet=d.done||{};stepAward=d.step||{};reviewAward=d.rev||{};}
+else if(d.t==='p'&&typeof completed!=='undefined'){XP=d.xp||0;completed=d.completed||{};labDone=d.labDone||{};learnDone=d.learnDone||{};}
+}catch(e){}}
+load();
+['updStats','syncStats','updateTop','renderPath'].forEach(function(f){if(typeof window[f]==='function'){try{window[f]();}catch(e){}}});
+['addXP','submitReview','completeStep','nextStep'].forEach(function(f){if(typeof window[f]==='function'){var o=window[f];window[f]=function(){var r=o.apply(this,arguments);save();return r;};}});
+window.addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();});
+})();
+</script>
 </body>
 </html>
