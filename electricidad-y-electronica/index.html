@@ -784,5 +784,23 @@ searchInput.addEventListener('input', doSearch);
   if(reduced){ draw(); } else { requestAnimationFrame(loop); }
 })();
 </script>
-  </body>
+  
+<script>
+/* ===== Progreso guardado en este dispositivo (lee las claves de las 14 partes) ===== */
+(function(){
+var DIRS=['parte-1-fundamentos','parte-2-el-circuito-electrico','parte-3-corriente-alterna','parte-4-vectores-y-circuitos-lcr','parte-5-equipo-de-prueba-y-medicion','parte-6-fuentes-de-energia','parte-7-motores-electricos','electronica-parte-1-senales-electronicas','electronica-parte-2-circuitos-electronicos','electronica-parte-3-tubos-electronicos','electronica-parte-4-dispositivos-semiconductores','electronica-parte-5-fuentes-y-amplificadores','electronica-parte-6-osciladores-y-moduladores','electronica-parte-7-circuitos-auxiliares-y-antenas'];
+var totXP=0,totDone=0,withData=0;
+DIRS.forEach(function(dir,i){
+ var d=null;try{var s=localStorage.getItem('dsa-progreso-'+dir);if(s)d=JSON.parse(s);}catch(e){}
+ if(!d)return;
+ var xp=d.xp||0,doneObj=d.done||d.completed||{},n=Object.keys(doneObj).length;
+ if(!xp&&!n)return;
+ withData++;totXP+=xp;totDone+=n;
+ var card=document.getElementById('partcard-'+(i<7?'p':'e')+(i%7));
+ if(card){var row=card.querySelector('.prow');if(row){var sp=document.createElement('span');sp.className='visited-note';sp.style.display='inline';sp.style.color='#ffd166';sp.textContent='⭐ Progreso guardado: '+xp+' XP · '+n+' cap. completados';row.appendChild(sp);}}
+});
+if(withData){var vb=document.querySelector('.visitbar');if(vb&&vb.parentNode){var dv=document.createElement('div');dv.style.cssText='margin-top:10px;font-weight:800;font-size:13.5px;color:#ffd166';dv.textContent='⭐ Progreso guardado en este dispositivo: '+totXP+' XP · '+totDone+' capítulos completados en '+withData+' de 14 partes';vb.parentNode.insertBefore(dv,vb.nextSibling);}}
+})();
+</script>
+</body>
 </html>
