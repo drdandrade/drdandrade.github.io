@@ -67,6 +67,13 @@
         { label: "Parte 5 — Equipo de prueba y medición", url: "/electricidad-y-electronica/parte-5-equipo-de-prueba-y-medicion/" },
         { label: "Parte 6 — Fuentes de energía", url: "/electricidad-y-electronica/parte-6-fuentes-de-energia/" },
         { label: "Parte 7 — Motores eléctricos", url: "/electricidad-y-electronica/parte-7-motores-electricos/" },
+        { label: "Electrónica Parte 1 — Señales electrónicas", url: "/electricidad-y-electronica/electronica-parte-1-senales-electronicas/" },
+        { label: "Electrónica Parte 2 — Circuitos electrónicos", url: "/electricidad-y-electronica/electronica-parte-2-circuitos-electronicos/" },
+        { label: "Electrónica Parte 3 — Tubos electrónicos", url: "/electricidad-y-electronica/electronica-parte-3-tubos-electronicos/" },
+        { label: "Electrónica Parte 4 — Dispositivos semiconductores", url: "/electricidad-y-electronica/electronica-parte-4-dispositivos-semiconductores/" },
+        { label: "Electrónica Parte 5 — Fuentes y amplificadores", url: "/electricidad-y-electronica/electronica-parte-5-fuentes-y-amplificadores/" },
+        { label: "Electrónica Parte 6 — Osciladores y moduladores", url: "/electricidad-y-electronica/electronica-parte-6-osciladores-y-moduladores/" },
+        { label: "Electrónica Parte 7 — Circuitos auxiliares y antenas", url: "/electricidad-y-electronica/electronica-parte-7-circuitos-auxiliares-y-antenas/" },
       ],
     },
     {
