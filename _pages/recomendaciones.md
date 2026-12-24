@@ -95,6 +95,7 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 Sitios y herramientas que seleccioné de mis notas para investigar, escribir y estudiar:
 
 - **[OpenAI Academy](https://academy.openai.com)** — academy.openai.com
+- **[Claude Academy](https://academy.claude.com/)** — la academia y los cursos oficiales de Claude
 - **[The Calgary Guide to Understanding Disease](https://calgaryguide.ucalgary.ca)** — calgaryguide.ucalgary.ca
 - **[Critical Appraisal Checklists - Criterios CASP](https://casp-uk.net/casp-tools-checklists)** — casp-uk.net
 - **[Consensus](https://consensus.app)** — consensus.app
