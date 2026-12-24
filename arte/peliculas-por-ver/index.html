@@ -1,0 +1,412 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> películas por ver | Daniel Sanchez Andrade </title> <meta name="author" content="Daniel Sanchez Andrade"> <meta name="description" content="A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. "> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://danielsanchezandrade.me/arte/peliculas-por-ver/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Daniel</span> Sanchez Andrade </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">my academy </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/omicademy/inicio/">Omicademy — inicio</a> <a class="dropdown-item " href="/omicademy/connect/">Omicademy Connect — clases de inglés</a> <a class="dropdown-item " href="/omicademy/research/">Omicademy Research</a> <a class="dropdown-item " href="/omicademy/edu/">Omicademy Edu</a> <a class="dropdown-item " href="/omicademy/omicademip/">OmicadeMIP</a> <a class="dropdown-item " href="/omicademy/stem/">Omicademy STEM</a> <a class="dropdown-item " href="/omicademy/sociolex/">Omicademy SocioLex</a> <a class="dropdown-item " href="/omicademy/kids-teens/">Omicademy Kids&amp;Teens</a> <a class="dropdown-item " href="/omicademy/campus/">Campus Omicademy</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">académico </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/publications/">publications</a> <a class="dropdown-item " href="/teaching/">teaching</a> <a class="dropdown-item " href="/people/">people</a> <a class="dropdown-item " href="/cv/">CV</a> <a class="dropdown-item " href="/omicademy/tematicas-posgrado/">temáticas de posgrado (Omicademy)</a> <a class="dropdown-item " href="/recomendaciones/investigaciones-connectomics/">Investigaciones Connectomics</a> <a class="dropdown-item " href="/derecho-suayed/">Derecho SUAyED — Plan 2125</a> </div> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">más </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/english/">english</a> <a class="dropdown-item " href="/faqs/">faqs</a> <a class="dropdown-item " href="/media/">media</a> <a class="dropdown-item " href="/social/">social</a> <a class="dropdown-item " href="/consultas/">consultas</a> <a class="dropdown-item " href="/eventos/">eventos</a> <a class="dropdown-item " href="/cursos/">cursos</a> <a class="dropdown-item " href="/recomendaciones/">recomendaciones</a> <a class="dropdown-item " href="/recomendaciones/hallmarks-del-cancer/">los 14 sellos del cáncer</a> <a class="dropdown-item " href="/guias-eubl/">guías EUBL 2027</a> <a class="dropdown-item " href="/electricidad-y-electronica/">electricidad y electrónica</a> </div> </li> <li class="nav-item dropdown active"> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">arte <span class="sr-only">(current)</span> </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/arte/">arte</a> <a class="dropdown-item active" href="/arte/peliculas-por-ver/">películas por ver</a> <a class="dropdown-item " href="/arte/lecturas-personales-por-hacer/">lecturas personales por hacer</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">películas por ver</h1> <p class="post-description"></p> </header> <article> <style>
+.arte-grid { columns: 3 250px; column-gap: 1.1rem; margin-top: 1.2rem; }
+.arte-card { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 1.1rem; border: 1px solid var(--global-divider-color); border-radius: 14px; overflow: hidden; background: var(--global-bg-color); box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.arte-card img { width: 100%; display: block; }
+.arte-card .arte-body { padding: .8rem 1rem 1rem; }
+.arte-card .arte-title { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.arte-card .arte-detail { opacity: .75; font-size: .9rem; margin-top: .25rem; }
+.arte-card.arte-typo .arte-body { padding: 1.6rem 1.1rem 1.8rem; }
+.arte-card.arte-typo .arte-title { font-size: 1.3rem; font-family: Georgia, 'Times New Roman', serif; }
+.arte-card.arte-typo:nth-child(6n+1) { background: #f6e8d8; color: #3a2a18; }
+.arte-card.arte-typo:nth-child(6n+2) { background: #dde7f0; color: #1d2f42; }
+.arte-card.arte-typo:nth-child(6n+3) { background: #e4efe0; color: #26381f; }
+.arte-card.arte-typo:nth-child(6n+4) { background: #f3dde3; color: #47222c; }
+.arte-card.arte-typo:nth-child(6n+5) { background: #e7e2f2; color: #2f2748; }
+.arte-card.arte-typo:nth-child(6n+6) { background: #fbf0cd; color: #4a3a10; }
+</style> <p><strong>104 películas por ver.</strong> Mi lista personal de cine pendiente, tal como la llevo en mis notas. Cada tarjeta trae el póster de la película cuando pude conseguirlo; las demás van en tarjeta tipográfica.</p> <div class="arte-grid"> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Un día de vida, de 1952; las mañanitas yugoslavas</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/76/My-Cousin-Vinny-Poster.jpg" alt="Póster de My Cousin Vinny"><div class="arte-body"><div class="arte-title">My Cousin Vinny</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/e/e8/InterviewWithTheVampire.jpg" alt="Póster de Entrevista con el vampiro"><div class="arte-body"><div class="arte-title">Entrevista con el vampiro</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/b/b8/A_Beautiful_Mind_Poster.jpg" alt="Póster de A Beautiful Mind"><div class="arte-body"><div class="arte-title">A Beautiful Mind</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">La verdad oculta (Concussion)</div></div></div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Pinocchio</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/39/Soul_%282020_film%29_poster.jpg" alt="Póster de Soul"><div class="arte-body"><div class="arte-title">Soul</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">A cielo abierto</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/3d/1988They_Live_poster300.jpg" alt="Póster de They Live"><div class="arte-body"><div class="arte-title">They Live</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/f/ff/Censor_2021_poster.jpg" alt="Póster de Censor"><div class="arte-body"> <div class="arte-title">Censor</div> <div class="arte-detail">2021</div> </div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Above Majestic</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/da/Past_Lives_film_poster.png" alt="Póster de Vidas pasadas"><div class="arte-body"><div class="arte-title">Vidas pasadas</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/05/Argylle_poster.jpg" alt="Póster de Argylle"><div class="arte-body"><div class="arte-title">Argylle</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/4/44/Tusk_%282014_film%29_poster.jpg" alt="Póster de Tusk"><div class="arte-body"><div class="arte-title">Tusk</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/73/ReminiscencePoster.jpeg" alt="Póster de Reminiscencia"><div class="arte-body"><div class="arte-title">Reminiscencia</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/a/a0/Incendies.jpg" alt="Póster de Incendies"><div class="arte-body"><div class="arte-title">Incendies</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png" alt="Póster de Your Name"><div class="arte-body"><div class="arte-title">Your Name</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/0d/The_Ridiculous_6_poster.jpg" alt="Póster de The Ridiculous 6"><div class="arte-body"><div class="arte-title">The Ridiculous 6</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/01/Whiplash_poster.jpg" alt="Póster de Whiplash"><div class="arte-body"><div class="arte-title">Whiplash</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">En busca del tesoro</div></div></div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Scott Pilgrim</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/dc/Meet_the_robinsons.jpg" alt="Póster de La familia del futuro"><div class="arte-body"><div class="arte-title">La familia del futuro</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">The Peanuts Movie</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/3e/Biutiful_%282010_movie_poster%29.jpg" alt="Póster de Biutiful"><div class="arte-body"><div class="arte-title">Biutiful</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/16/Someone_Great_poster.jpeg" alt="Póster de Someone Great"><div class="arte-body"><div class="arte-title">Someone Great</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg" alt="Póster de Arrival"><div class="arte-body"><div class="arte-title">Arrival</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">La vida inmoral de la pareja ideal</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/8/80/Mother_film_poster.jpg" alt="Póster de Mother!"><div class="arte-body"><div class="arte-title">Mother!</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/69/Frances_Ha_poster.png" alt="Póster de Frances Ha"><div class="arte-body"><div class="arte-title">Frances Ha</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Perfectos desconocidos</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/6c/My_sisters_keeper_poster.jpg" alt="Póster de La decisión más difícil"><div class="arte-body"><div class="arte-title">La decisión más difícil</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/e/e3/Unbearable_lightness_of_being_poster.jpg" alt="Póster de La película de la insoportable levedad del ser"><div class="arte-body"><div class="arte-title">La película de la insoportable levedad del ser</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/33/Taxi_Driver_%281976_film_poster%29.jpg" alt="Póster de Taxi Driver"><div class="arte-body"><div class="arte-title">Taxi Driver</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/1a/The_Little_Prince_%282015_film%29_poster.png" alt="Póster de The Little Prince"><div class="arte-body"><div class="arte-title">The Little Prince</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">La fille de Brest</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6e/BendingtheArc_SFfilmfestival.jpg" alt="Póster de Bending the Arc"><div class="arte-body"><div class="arte-title">Bending the Arc</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/9/9e/KoHposter.jpg" alt="Póster de Kingdom of Heaven"><div class="arte-body"><div class="arte-title">Kingdom of Heaven</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/01/Salinui-chueok-south-korean-movie-poster-md.jpg" alt="Póster de Memorias de un asesino"><div class="arte-body"><div class="arte-title">Memorias de un asesino</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/8/8a/Minari_%28film%29.png" alt="Póster de Minari"><div class="arte-body"><div class="arte-title">Minari</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/2/22/Splice-poster.jpg" alt="Póster de Splice"><div class="arte-body"><div class="arte-title">Splice</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/13/Drive2011Poster.jpg" alt="Póster de Drive"><div class="arte-body"><div class="arte-title">Drive</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/f/f7/Georgia_rule.jpg" alt="Póster de Georgia Rule"><div class="arte-body"><div class="arte-title">Georgia Rule</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Isle of Dogs</div></div></div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Blaise Pascal</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/4/4f/The_official_poster_for_the_film_Hidden_Figures%2C_2016.jpg" alt="Póster de Talentos ocultos"><div class="arte-body"><div class="arte-title">Talentos ocultos</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/8/81/Agoraposter09.jpg" alt="Póster de Ágora"><div class="arte-body"><div class="arte-title">Ágora</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/76/Society_of_the_Snow_poster.jpg" alt="Póster de La sociedad de la nieve"><div class="arte-body"><div class="arte-title">La sociedad de la nieve</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">No mires arriba</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/73/Eyes_Wide_Shut_%281999%29.png" alt="Póster de Eyes Wide Shut"><div class="arte-body"><div class="arte-title">Eyes Wide Shut</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/5/52/Saltburn_Film_Poster.jpg" alt="Póster de Saltburn"><div class="arte-body"><div class="arte-title">Saltburn</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/7c/About_Time_%282013_film%29_Poster.jpg" alt="Póster de Cuestión de tiempo"><div class="arte-body"><div class="arte-title">Cuestión de tiempo</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Fuimos canciones</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/60/Theholidayposter.jpg" alt="Póster de El descanso"><div class="arte-body"><div class="arte-title">El descanso</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/7e/Eat_pray_love_ver2.jpg" alt="Póster de Comer, rezar, amar"><div class="arte-body"><div class="arte-title">Comer, rezar, amar</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/d5/The_Amazing_Catfish.jpg" alt="Póster de Los insólitos peces gato"><div class="arte-body"><div class="arte-title">Los insólitos peces gato</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/9/91/I_Dream_in_Another_Language.jpg" alt="Póster de Sueño en otro idioma"><div class="arte-body"><div class="arte-title">Sueño en otro idioma</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/37/Prayers_for_the_Stolen_poster.jpg" alt="Póster de Noche de fuego"><div class="arte-body"><div class="arte-title">Noche de fuego</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/8/88/I%27m_No_Longer_Here_poster.jpg" alt="Póster de Ya no estoy aquí"><div class="arte-body"><div class="arte-title">Ya no estoy aquí</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/d9/Los_lobos.jpg" alt="Póster de Los lobos"><div class="arte-body"><div class="arte-title">Los lobos</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Life of Pi</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/a/a3/Kaze_Tachinu_poster.jpg" alt="Póster de Se levanta el viento"><div class="arte-body"><div class="arte-title">Se levanta el viento</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/61/1492film.jpg" alt="Póster de 1492 (1992)"><div class="arte-body"> <div class="arte-title">1492 (1992)</div> <div class="arte-detail">Ridley Scott</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Dos_Monjes_poster_%28b%26w%29.jpg" alt="Póster de Dos monjes"><div class="arte-body"><div class="arte-title">Dos monjes</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/4/4a/The_King%27s_Speech_poster.jpg" alt="Póster de El discurso del rey"><div class="arte-body"><div class="arte-title">El discurso del rey</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">La otra</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Macario_poster.jpg" alt="Póster de Macario"><div class="arte-body"><div class="arte-title">Macario</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg" alt="Póster de Pulp Fiction"><div class="arte-body"><div class="arte-title">Pulp Fiction</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Tepeyac</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/36/Modern_Times_poster.jpg" alt="Póster de Tiempos modernos"><div class="arte-body"> <div class="arte-title">Tiempos modernos</div> <div class="arte-detail">1936 · Charles Chaplin</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/5/58/A_Royal_Affair.jpg" alt="Póster de A Royal Affair"><div class="arte-body"> <div class="arte-title">A Royal Affair</div> <div class="arte-detail">2012 · Nikolaj Arcel</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/66/DantonPoster.jpg" alt="Póster de Danton"><div class="arte-body"> <div class="arte-title">Danton</div> <div class="arte-detail">1983 · Andrzej Wajda</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/4/4e/El_camino_bb_film_poster.jpg" alt="Póster de El camino"><div class="arte-body"><div class="arte-title">El camino</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/52/Das_Cabinet_des_Dr._Caligari.JPG" alt="Póster de El gabinete del Doctor Caligari"><div class="arte-body"><div class="arte-title">El gabinete del Doctor Caligari</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/The_Great_Dictator_%281940%29_poster.jpg" alt="Póster de El gran dictador"><div class="arte-body"> <div class="arte-title">El gran dictador</div> <div class="arte-detail">1940 · Charles Chaplin</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/9/90/El_Jerem%C3%ADas.jpg" alt="Póster de El Jeremías"><div class="arte-body"><div class="arte-title">El Jeremías</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/63/Judgment_at_Nuremberg_%281961_film_poster%29.jpg" alt="Póster de El juicio de Núremberg"><div class="arte-body"> <div class="arte-title">El juicio de Núremberg</div> <div class="arte-detail">Stanley Kramer</div> </div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">El ombligo de Guie'dani</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/0/02/The_Servant_%28film%29.jpg" alt="Póster de El sirviente"><div class="arte-body"> <div class="arte-title">El sirviente</div> <div class="arte-detail">Joseph Losey</div> </div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Eme el vampiro negro</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/79/La_Grande_Bouffe.jpg" alt="Póster de La comilona"><div class="arte-body"><div class="arte-title">La comilona</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/6a/Lincoln_2012_Teaser_Poster.jpg" alt="Póster de Lincoln"><div class="arte-body"> <div class="arte-title">Lincoln</div> <div class="arte-detail">2012 · Steven Spielberg</div> </div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Memorias de un mexicano</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/9/97/Metropolis_%28German_three-sheet_poster%29.jpg" alt="Póster de Metrópolis"><div class="arte-body"><div class="arte-title">Metrópolis</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Moolaadé</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/a/ac/Shadows_and_fog.jpg" alt="Póster de Sombras y niebla"><div class="arte-body"> <div class="arte-title">Sombras y niebla</div> <div class="arte-detail">Woody Allen</div> </div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/a/ab/La_La_Land_%28film%29.png" alt="Póster de La La Land"><div class="arte-body"><div class="arte-title">La La Land</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/2/20/Detachment_poster.jpg" alt="Póster de Detachment"><div class="arte-body"><div class="arte-title">Detachment</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/8/8c/Princess_Mononoke_Japanese_poster.png" alt="Póster de La Princesa Mononoke"><div class="arte-body"><div class="arte-title">La Princesa Mononoke</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/1f/Stand_and_deliver.jpg" alt="Póster de Stand and Deliver"><div class="arte-body"><div class="arte-title">Stand and Deliver</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png" alt="Póster de Matrix"><div class="arte-body"><div class="arte-title">Matrix</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/29/Salvo_D%27Acquisto.jpg" alt="Póster de Salvo D'Acquisto"><div class="arte-body"><div class="arte-title">Salvo D'Acquisto</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/19/T%C3%A1r_poster.jpg" alt="Póster de Tár"><div class="arte-body"><div class="arte-title">Tár</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">El Profesor</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/5/53/Amelie_poster.jpg" alt="Póster de Amélie"><div class="arte-body"><div class="arte-title">Amélie</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/a/a4/Eternal_Sunshine_of_the_Spotless_Mind.png" alt="Póster de Eterno resplandor de una mente sin recuerdos"><div class="arte-body"><div class="arte-title">Eterno resplandor de una mente sin recuerdos</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/16/Paprikaposter.jpg" alt="Póster de Paprika"><div class="arte-body"><div class="arte-title">Paprika</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">El camino al infinito</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/1/1f/Knives_Out_poster.jpeg" alt="Póster de Entre navajas y secretos"><div class="arte-body"><div class="arte-title">Entre navajas y secretos</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/4/44/Her2013Poster.jpg" alt="Póster de Her"><div class="arte-body"><div class="arte-title">Her</div></div> </div> <div class="arte-card arte-typo"><div class="arte-body"><div class="arte-title">Monster</div></div></div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/f/f6/A_King_in_New_York_%28poster%29.jpg" alt="Póster de Un rey en Nueva York"><div class="arte-body"><div class="arte-title">Un rey en Nueva York</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/6/60/BruceAlmighty_poster.jpg" alt="Póster de Todopoderoso"><div class="arte-body"><div class="arte-title">Todopoderoso</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/e/ea/The_Hummingbird_Project.jpg" alt="Póster de The Hummingbird Project"><div class="arte-body"><div class="arte-title">The Hummingbird Project</div></div> </div> <div class="arte-card"> <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/2/2b/Awakenings.jpg" alt="Póster de Awakenings"><div class="arte-body"><div class="arte-title">Awakenings</div></div> </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Daniel Sanchez Andrade. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. <br><a href="https://www.linkedin.com/in/daniel-sanchez-andrade" target="_blank" rel="external nofollow noopener">LinkedIn</a> · <a href="mailto:danielsanchezandrade@ieee.org">danielsanchezandrade@ieee.org</a> · <a href="https://github.com/drdandrade" target="_blank" rel="external nofollow noopener">GitHub</a> · <a href="https://www.instagram.com/d.sanchezandrade" target="_blank" rel="external nofollow noopener">Instagram médico (@d.sanchezandrade)</a> </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "dropdown-omicademy-inicio",
+              title: "Omicademy — inicio",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/inicio/";
+              },
+            },{id: "dropdown-omicademy-connect-clases-de-inglés",
+              title: "Omicademy Connect — clases de inglés",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/connect/";
+              },
+            },{id: "dropdown-omicademy-research",
+              title: "Omicademy Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/research/";
+              },
+            },{id: "dropdown-omicademy-edu",
+              title: "Omicademy Edu",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/edu/";
+              },
+            },{id: "dropdown-omicademip",
+              title: "OmicadeMIP",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/omicademip/";
+              },
+            },{id: "dropdown-omicademy-stem",
+              title: "Omicademy STEM",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/stem/";
+              },
+            },{id: "dropdown-omicademy-sociolex",
+              title: "Omicademy SocioLex",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/sociolex/";
+              },
+            },{id: "dropdown-omicademy-kids-amp-teens",
+              title: "Omicademy Kids&amp;Teens",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/kids-teens/";
+              },
+            },{id: "dropdown-campus-omicademy",
+              title: "Campus Omicademy",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/campus/";
+              },
+            },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "dropdown-publications",
+              title: "publications",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/publications/";
+              },
+            },{id: "dropdown-teaching",
+              title: "teaching",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/teaching/";
+              },
+            },{id: "dropdown-people",
+              title: "people",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/people/";
+              },
+            },{id: "dropdown-cv",
+              title: "CV",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/cv/";
+              },
+            },{id: "dropdown-temáticas-de-posgrado-omicademy",
+              title: "temáticas de posgrado (Omicademy)",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/omicademy/tematicas-posgrado/";
+              },
+            },{id: "dropdown-investigaciones-connectomics",
+              title: "Investigaciones Connectomics",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/recomendaciones/investigaciones-connectomics/";
+              },
+            },{id: "dropdown-derecho-suayed-plan-2125",
+              title: "Derecho SUAyED — Plan 2125",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/derecho-suayed/";
+              },
+            },{id: "dropdown-english",
+              title: "english",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/english/";
+              },
+            },{id: "dropdown-faqs",
+              title: "faqs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/faqs/";
+              },
+            },{id: "dropdown-media",
+              title: "media",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/media/";
+              },
+            },{id: "dropdown-social",
+              title: "social",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/social/";
+              },
+            },{id: "dropdown-consultas",
+              title: "consultas",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/consultas/";
+              },
+            },{id: "dropdown-eventos",
+              title: "eventos",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/eventos/";
+              },
+            },{id: "dropdown-cursos",
+              title: "cursos",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/cursos/";
+              },
+            },{id: "dropdown-recomendaciones",
+              title: "recomendaciones",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/recomendaciones/";
+              },
+            },{id: "dropdown-los-14-sellos-del-cáncer",
+              title: "los 14 sellos del cáncer",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/recomendaciones/hallmarks-del-cancer/";
+              },
+            },{id: "dropdown-guías-eubl-2027",
+              title: "guías EUBL 2027",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/guias-eubl/";
+              },
+            },{id: "dropdown-electricidad-y-electrónica",
+              title: "electricidad y electrónica",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/electricidad-y-electronica/";
+              },
+            },{id: "dropdown-arte",
+              title: "arte",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/arte/";
+              },
+            },{id: "dropdown-películas-por-ver",
+              title: "películas por ver",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/arte/peliculas-por-ver/";
+              },
+            },{id: "dropdown-lecturas-personales-por-hacer",
+              title: "lecturas personales por hacer",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/arte/lecturas-personales-por-hacer/";
+              },
+            },{id: "post-bienvenido-a-mi-página",
+        
+          title: "Bienvenido a mi página",
+        
+        description: "Primera publicación de la página personal de Daniel Sanchez Andrade.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/bienvenida/";
+          
+        },
+      },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "news-en-2026-participé-como-parlamentarista-en-el-segundo-parlamento-nacional-de-salud-en-el-senado-de-la-república-con-una-iniciativa-de-reforma-a-la-ley-general-de-salud-en-materia-de-política-de-salud-basada-en-evidencia-e-inversión-estratégica-en-investigación-para-la-salud",
+          title: 'En 2026 participé como parlamentarista en el Segundo Parlamento Nacional de Salud en...',
+          description: "",
+          section: "News",},{id: "news-en-2026-participé-en-el-taller-la-ciencia-de-la-música-de-clubes-de-ciencia-con-instructores-de-la-uaslp-y-harvard-en-la-universidad-de-guadalajara",
+          title: 'En 2026 participé en el taller “La ciencia de la música” de Clubes...',
+          description: "",
+          section: "News",},{id: "news-nueva-versión-de-mi-página-personal-con-apartados-de-blog-publicaciones-proyectos-cursos-y-más",
+          title: 'Nueva versión de mi página personal, con apartados de blog, publicaciones, proyectos, cursos...',
+          description: "",
+          section: "News",},{id: "projects-traducción-del-black-book",
+          title: 'Traducción del Black Book',
+          description: "Traducción al español del Blackbook, Approaches to Medical Presentations (University of Calgary), en preparación para 2027.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/black-book/";
+            },},{id: "projects-dendritic",
+          title: 'Dendritic',
+          description: "Vicepresidente y jefe del Comité de Innovación (desde septiembre de 2024).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/dendritic/";
+            },},{id: "projects-ieee-embs-buap",
+          title: 'IEEE EMBS BUAP',
+          description: "Sociedad de Ingeniería en Medicina y Biología (EMBS) del IEEE en la BUAP, fundada y presidida por Daniel Sanchez Andrade (2024-2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ieee-embs-buap/";
+            },},{id: "projects-ieee-npss-buap",
+          title: 'IEEE NPSS BUAP',
+          description: "Fundador y presidente del capítulo estudiantil de Nuclear and Plasma Sciences Society en la BUAP (desde febrero de 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ieee-npss-buap/";
+            },},{id: "projects-mexsabi",
+          title: 'MEXSABI',
+          description: "Miembro del consejo académico de Mexicana de Salud y Biotecnología (desde febrero de 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/mexsabi/";
+            },},{id: "projects-omicademy",
+          title: 'Omicademy',
+          description: "Academia de entrenamiento profesional de inglés y de asignaturas de salud y derecho, fundada y dirigida por Daniel Sanchez Andrade. Esta es su sede temporal en la web personal de Daniel; a mediano plazo Omicademy tendrá su propio dominio.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/omicademy/";
+            },},{id: "projects-sandrade-md",
+          title: '@sandrade.md',
+          description: "Canal de YouTube e Instagram de divulgación en medicina nuclear, ingeniería biomédica y ciencia (desde agosto de 2025).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sandrade-md/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%64%61%6E%69%65%6C%73%61%6E%63%68%65%7A%61%6E%64%72%61%64%65@%69%65%65%65.%6F%72%67", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
