@@ -89,3 +89,67 @@ Dos aplicaciones interactivas propias para aprender a interpretar la tomografía
 **[Guiones Nobel de Medicina — Reels](/recomendaciones/guiones-nobel-medicina/)**: la serie completa de guiones de reels sobre cada Premio Nobel de Fisiología o Medicina (1901–2025): 235 guiones con su gancho, guion completo y texto en pantalla, más 131 ideas de temas agrupadas por año, con buscador y filtros por año y estado de producción.
 
 **[Guiones Connectome 2026–2027 — Reels](/recomendaciones/guiones-connectome/)**: los 14 guiones de la serie de reels de la competencia Connectome 2026–2027, cada uno con duración, gancho, guion completo, animación, interacción y llamada a la acción.
+
+## Herramientas y recursos de investigación
+
+Sitios y herramientas que seleccioné de mis notas para investigar, escribir y estudiar:
+
+- **[OpenAI Academy](https://academy.openai.com)** — academy.openai.com
+- **[The Calgary Guide to Understanding Disease](https://calgaryguide.ucalgary.ca)** — calgaryguide.ucalgary.ca
+- **[Critical Appraisal Checklists - Criterios CASP](https://casp-uk.net/casp-tools-checklists)** — casp-uk.net
+- **[Consensus](https://consensus.app)** — consensus.app
+- **[CONGRESO INTERNACIONAL SOBRE METADATOS 2020](https://difusion.iibi.unam.mx/CIM/memoriaCIM.html)** — difusion.iibi.unam.mx
+- **[citationchaser](https://estech.shinyapps.io/citationchaser)** — estech.shinyapps.io
+- **[Global Health Training Center](http://globalhealthtrainingcentre.tghn.org)** — globalhealthtrainingcentre.tghn.org
+- **[Critical Appraisal Tools](https://jbi.global/critical-appraisal-tools)** — jbi.global
+- **[PRESS 2015 - checklist for search strategies](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies)** — kib.ki.se
+- **[Labstep](https://www.labstep.com)** — labstep.com
+- **[Lindau Nobel Laureate Meetings](https://www.lindau-nobel.org)** — lindau-nobel.org
+- **[Dr Najeeb Clases](https://members.drnajeeblectures.com)** — members.drnajeeblectures.com
+- **[Mapas mentales con programación](https://mermaid.js.org)** — mermaid.js.org
+- **[Metascience 2021 meeting](https://metascience2021.org)** — metascience2021.org
+- **[Respirador artificial pediátrico](http://museum.aarc.org/gallery/negp)** — museum.aarc.org
+- **[Respirador artificial pediátrico](http://www.neonatology.org/pdf/EmersonInfantRespirator.pdf)** — neonatology.org
+- **[Neuroelectrics - Revolutionizing  Neurocircuit  Therapeutics - Treating brain disorders with personalized neuromodulation](https://www.neuroelectrics.com)** — neuroelectrics.com
+- **[How to create an onboarding process for your company](https://www.notion.com/blog/how-to-create-an-onboarding-process)** — notion.com
+- **[Research and Innovation Careers Observatory - ReICO](https://www.oecd.org/en/networks/research-and-innovation-careers-observatory.html)** — oecd.org
+- **[GenAI for Legal Practice](https://oercollective.caul.edu.au/gen-ai-legal-practice)** — oercollective.caul.edu.au
+- **[Open Textbook Library](https://open.umn.edu/opentextbooks)** — open.umn.edu
+- **[OpenAI Residency](https://openai.com/residency)** — openai.com
+- **[resurrecion y realidad](https://peacefulscience.org/articles/zachary-ardern-resurrection-and-reality)** — peacefulscience.org
+- **[Polyglot is a natural language pipeline that supports massive multilingual applications.](https://pypi.org/project/polyglot/14.11)** — pypi.org
+- **[wordfreq 3.1.1 Look up the frequencies of words in many languages, based on many sources of data.](https://pypi.org/project/wordfreq)** — pypi.org
+- **[Cochrane Review Manager](https://revman.cochrane.org/info)** — revman.cochrane.org
+- **[risk-of-bias assessments performed as part of a systematic review.](https://www.riskofbias.info/welcome/robvis-visualization-tool)** — riskofbias.info
+- **[Meta ESMFold como alternativa AlphaFold2](https://salvatore-raieli.medium.com/metas-esmfold-the-rival-of-alpahfold2-2223b67f6021)** — salvatore-raieli.medium.com
+- **[Science in School - The Journal for European Science Teacher](https://scienceinschool.org)** — scienceinschool.org
+- **[Servier Medical Art](https://smart.servier.com)** — smart.servier.com
+- **[Statistics 110 - Probability](https://stat110.hsites.harvard.edu)** — stat110.hsites.harvard.edu
+- **[LAS PRIMERAS GRÚAS PARA MOVILIZAR PACIENTES.](http://www.taringa.net/posts/imagenes/13113939/100-Extranas-fotos-antiguas-Megapost-N-9.html)** — taringa.net
+- **[Tripdatabase](https://www.tripdatabase.com)** — tripdatabase.com
+- **[LAS PRIMERAS DISECCIONES-](https://upload.wikimedia.org/wikipedia/commons/2/2f/PCOM_Archives_1908_Dissection_Lab.jpg)** — upload.wikimedia.org
+- **[RADIOGRAFÍA 1925.](https://wellcomecollection.org/search/works?query=X-rays)** — wellcomecollection.org
+- **[The Society for Brain Mapping and Therapeutics (SBMT)](https://www.worldbrainmapping.org)** — worldbrainmapping.org
+- **[International Youth Neuroscience Association](https://youthneuro.org)** — youthneuro.org
+- **[The Introduction to the Zettelkasten Method](https://zettelkasten.de/overview)** — zettelkasten.de
+
+## Videos recomendados
+
+Videos de YouTube que seleccioné de mis notas, sobre todo animaciones y explicaciones de medicina y ciencia:
+
+- **[The Inner Life of the Cell - Harvard Animation](https://www.youtube.com/watch?v=6wGAVxe7cik)** — YouTube
+- **[Trainer Central UX View](https://www.youtube.com/watch?v=875UQFw7Nz0)** — YouTube
+- **[How polarity makes water behave strangely - Christina Kleinberg](https://www.youtube.com/watch?v=ASLUY2U1M-8)** — YouTube
+- **[Muscle Contraction - Cross Bridge Cycle, Animation.](https://www.youtube.com/watch?v=BVcgO4p88AA)** — YouTube
+- **[Mecanismo de la contracción muscular](https://www.youtube.com/watch?v=C4fmTtO1bbo)** — YouTube
+- **[🧪 Entendiendo la Acidosis y Alcalosis (Respiratorias y Metabólicas) 🧪](https://www.youtube.com/watch?v=HA7DBS9nX6k)** — YouTube
+- **[What is fat - George Zaidan](https://www.youtube.com/watch?v=QhUrc4BnPgg)** — YouTube
+- **[SR Accelerator's Methods Wizard](https://www.youtube.com/watch?v=Qo90V0kkPaA)** — YouTube
+- **[Introduction to PRISMA-S](https://www.youtube.com/watch?v=aDytVS5Tumk)** — YouTube
+- **[Qué pasa si no tomamos agua - Mia Nacamulli](https://www.youtube.com/watch?v=b7AAHNUTK7U)** — YouTube
+- **[Por qué el hielo flota en el agua - George Zaidan y Charles Morton](https://www.youtube.com/watch?v=iqeaKpAEbyA)** — YouTube
+- **[CDC NERD Academy Student Quick Learn - How is an outbreak investigated](https://www.youtube.com/watch?v=kYFIqTbRd2o)** — YouTube
+- **[Cómo el azúcar afecta el cerebro - Nicole Avena](https://www.youtube.com/watch?v=lagowvVjzNY)** — YouTube
+- **[Qué nos enseñaron los perros sobre la diabetes a los seres humanos - Duncan Ferguson](https://www.youtube.com/watch?v=ufWMAy_iMCs)** — YouTube
+- **[El azúcar, oculta a simple vista - Robert Lustig](https://www.youtube.com/watch?v=v_cGnCNfrE8)** — YouTube
+- **[How do carbohydrates impact your health - Richard J. Wood](https://www.youtube.com/watch?v=wxzc_2c6GMg)** — YouTube
