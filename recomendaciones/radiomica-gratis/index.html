@@ -313,6 +313,251 @@ body{padding-bottom:72px}
       </article>
     </div>
   </section>
+
+<style>
+  .ideas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .idea-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .idea-card.rec{border:2px solid var(--amber);box-shadow:var(--shadow-lg)}
+  .idea-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .idea-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--teal);font-size:.95rem}
+  .idea-badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+  .idea-badge.n-Intermedio{background:var(--amber-soft);color:var(--amber)}
+  .idea-badge.n-Avanzado{background:var(--coral-soft);color:var(--coral)}
+  .idea-star{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--amber);color:#fff}
+  .idea-card h3{margin:2px 0 0;font-size:1.04rem;line-height:1.3}
+  .idea-q{margin:0;color:var(--ink);font-weight:600;font-size:.92rem;line-height:1.45}
+  .idea-d{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+  .idea-kv{margin-top:auto;border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:6px}
+  .idea-kv p{margin:0;font-size:.83rem;line-height:1.5;color:var(--muted)}
+  .idea-kv b{color:var(--ink)}
+</style>
+  <section class="block" aria-labelledby="ideas-h">
+    <h2 id="ideas-h">20 ideas de investigación en radiómica</h2>
+    <p class="sub">Investigar en radiómica no es «entrenar un modelo y ver qué sale»: es formular una pregunta clínica o metodológica, responderla con una cadena de decisiones documentadas (qué imágenes, qué segmentación, qué características, qué validación) y reportarla de forma que otro equipo pueda repetirla. Como estudiante de pregrado, tu ventaja es que hoy todo eso se puede hacer con datos públicos y software gratuito, sin pacientes propios ni infraestructura hospitalaria. La recomendación de oro para elegir: empieza reproduciendo un estudio ya publicado con datos públicos — aprendes el flujo completo con una red de seguridad — y solo después propón tu variación. Las 20 ideas siguientes están ordenadas de lo más accesible a lo más exigente; tres llevan la etiqueta ⭐ Recomendada para empezar.</p>
+    <div class="ideas-grid">
+    <article class="idea-card rec">
+      <div class="idea-top"><span class="idea-num">Idea 01</span><span class="idea-badge n-Inicial">Nivel Inicial</span><span class="idea-star">⭐ Recomendada para empezar</span></div>
+      <h3>Reproducir el estudio clásico de Aerts 2014 en cáncer de pulmón</h3>
+      <p class="idea-q">¿Se puede replicar, con herramientas gratuitas de hoy, la firma radiómica pronóstica del estudio que fundó el campo?</p>
+      <p class="idea-d"><b>Diseño:</b> Descarga la cohorte NSCLC-Radiomics (Lung1) de TCIA — CT, segmentaciones y datos clínicos de supervivencia — y repite el flujo completo: extracción con PyRadiomics o QRadiomics en Google Colab, selección de características estables y modelo de supervivencia. Compara tu concordancia (índice C) con la reportada en el artículo original y documenta cada diferencia de parámetros.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Sin programar desde cero: el curso medimage (cap. 13) y QRadiomics ya reproducen este estudio paso a paso; basta seguirlos y entender cada paso.</p>
+        <p><b>Producto esperado:</b> Capítulo de tesis (marco teórico + primera replicación) y póster para congreso estudiantil.</p>
+        <p><b>Por qué vale la pena:</b> Es la puerta de entrada clásica del campo: si tu pipeline reproduce un resultado publicado, todo lo que construyas después parte de una base verificada.</p>
+      </div>
+    </article>
+    <article class="idea-card rec">
+      <div class="idea-top"><span class="idea-num">Idea 02</span><span class="idea-badge n-Inicial">Nivel Inicial</span><span class="idea-star">⭐ Recomendada para empezar</span></div>
+      <h3>PyRadiomics contra LIFEx: ¿el extractor cambia las características?</h3>
+      <p class="idea-q">¿Cuánto coinciden dos extractores gratuitos al calcular las mismas características sobre los mismos tumores?</p>
+      <p class="idea-d"><b>Diseño:</b> Toma una cohorte pública con segmentaciones listas — Head-Neck-Radiomics-HN1 o NSCLC-Radiomics, ambas en TCIA — y extrae las características comunes (forma, primer orden, GLCM) con PyRadiomics (código) y con LIFEx (interfaz gráfica, sin programar). Calcula la concordancia característica por característica (ICC o coeficiente de correlación de concordancia) y clasifica cuáles son intercambiables y cuáles no, siguiendo las definiciones IBSI.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> LIFEx no exige código; PyRadiomics se corre en Colab con notebooks guiados. Estadística básica de concordancia.</p>
+        <p><b>Producto esperado:</b> Artículo metodológico breve o póster; material directo para el capítulo de Métodos de la tesis.</p>
+        <p><b>Por qué vale la pena:</b> Hay evidencia publicada de que la herramienta elegida cambia los resultados; cuantificarlo en una cohorte abierta es un aporte metodológico real y muy citable.</p>
+      </div>
+    </article>
+    <article class="idea-card rec">
+      <div class="idea-top"><span class="idea-num">Idea 03</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span><span class="idea-star">⭐ Recomendada para empezar</span></div>
+      <h3>Segmentación automática contra manual: ¿cuánto se mueve el modelo?</h3>
+      <p class="idea-q">¿Qué tanto cambian las características y el desempeño de un modelo si el tumor lo segmenta una IA en vez de una persona?</p>
+      <p class="idea-d"><b>Diseño:</b> Usa NSCLC-Radiomics (TCIA), que trae segmentaciones de referencia, y genera segmentaciones automáticas con TotalSegmentator o un modelo nnU-Net del Medical Segmentation Decathlon. Extrae características de ambas versiones con PyRadiomics, mide su acuerdo (Dice para las máscaras, ICC para las características) y entrena el mismo modelo pronóstico con cada juego de características para comparar su desempeño.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python en Colab para correr la segmentación automática y el análisis; estadística intermedia (ICC, comparación de AUC/índice C).</p>
+        <p><b>Producto esperado:</b> Artículo o capítulo central de tesis: es exactamente el tipo de pregunta que un jurado hace en la sustentación.</p>
+        <p><b>Por qué vale la pena:</b> La segmentación es el eslabón más frágil de la cadena radiómica; medir su impacto con datos públicos ataca un problema reconocido por todo el campo.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 04</span><span class="idea-badge n-Inicial">Nivel Inicial</span></div>
+      <h3>¿Qué características sobreviven a un segundo escaneo? Reproducibilidad test–retest</h3>
+      <p class="idea-q">¿Qué características radiómicas son estables cuando al mismo paciente se le repite el CT el mismo día?</p>
+      <p class="idea-d"><b>Diseño:</b> La cohorte RIDER Lung CT de TCIA trae dos CT del mismo paciente tomados con ~15 minutos de diferencia. Extrae características de ambos escaneos con PyRadiomics configurado según IBSI, calcula la reproducibilidad de cada una (ICC / coeficiente de concordancia) y construye la lista de características «confiables». Como control de calidad, verifica tu extracción contra el fantoma digital de referencia de IBSI.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> PyRadiomics en Colab y estadística básica de reproducibilidad; no se entrena ningún modelo complejo.</p>
+        <p><b>Producto esperado:</b> Póster y anexo metodológico de tesis: tu lista de características estables justificará cualquier modelo posterior.</p>
+        <p><b>Por qué vale la pena:</b> La mayoría de los modelos radiómicos fracasan al validarse porque usan características inestables; empezar por la reproducibilidad es lo que distingue un trabajo serio.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 05</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Armonización entre escáneres y centros: el efecto ComBat</h3>
+      <p class="idea-q">¿La armonización estadística de características (ComBat) mejora la validación de un modelo entre centros distintos?</p>
+      <p class="idea-d"><b>Diseño:</b> NSCLC-Radiomics y Head-Neck-Radiomics-HN1 (TCIA) provienen de instituciones y equipos distintos. Entrena un modelo pronóstico en una cohorte y valídalo en la otra — o entre subgrupos por centro — con y sin armonización ComBat aplicada a las características (matRadiomics ya la integra; también hay implementaciones en Python). Compara el desempeño externo en ambos escenarios.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y comprensión de validación externa y de fugas de datos (la armonización también va dentro de la validación cruzada).</p>
+        <p><b>Producto esperado:</b> Artículo metodológico o capítulo de tesis sobre generalización de modelos.</p>
+        <p><b>Por qué vale la pena:</b> Que un modelo funcione en otro hospital es EL problema abierto de la radiómica clínica; demostrar el efecto de armonizar, en abierto, tiene demanda real.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 06</span><span class="idea-badge n-Avanzado">Nivel Avanzado</span></div>
+      <h3>Radiogenómica en pulmón: ¿la imagen anticipa la genética del tumor?</h3>
+      <p class="idea-q">¿Una firma radiómica del CT se asocia con los perfiles de expresión génica del mismo tumor?</p>
+      <p class="idea-d"><b>Diseño:</b> La colección NSCLC-Radiomics-Genomics de TCIA reúne CT, segmentaciones, datos clínicos y expresión génica de los mismos pacientes. Extrae características con PyRadiomics, reduce a las reproducibles y busca asociaciones con vías génicas publicadas (proliferación, hipoxia) usando los análisis del artículo original como referencia a reproducir y extender con estadística actual.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python, estadística multivariante y nociones de genómica/expresión génica; es la idea más exigente de la lista.</p>
+        <p><b>Producto esperado:</b> Capítulo fuerte de tesis o artículo de radiogenómica; excelente puente hacia la inmunología y la biología molecular.</p>
+        <p><b>Por qué vale la pena:</b> Conectar imagen con biología es la promesa fundacional de la radiómica (el artículo de Aerts nació así) y esta cohorte abierta es de las pocas que lo permite sin datos propios.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 07</span><span class="idea-badge n-Avanzado">Nivel Avanzado</span></div>
+      <h3>Radiómica y microambiente inmune: ¿la imagen refleja la infiltración inmunitaria?</h3>
+      <p class="idea-q">¿Las características radiómicas de un tumor se asocian con firmas públicas de infiltración inmune de ese mismo tipo de cáncer?</p>
+      <p class="idea-d"><b>Diseño:</b> Cruza dos fuentes públicas: las imágenes de las colecciones TCGA en TCIA (p. ej., TCGA-LUAD, adenocarcinoma de pulmón) y las estimaciones de infiltración inmune y subtipos inmunitarios publicadas para TCGA (disponibles en portales abiertos como cBioPortal y en los datos del Immune Landscape of Cancer). Extrae características con PyRadiomics y explora asociaciones con abundancia de linfocitos y subtipo inmune, declarándolo como estudio exploratorio generador de hipótesis.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python, manejo de datos genómicos tabulares y cautela estadística: muchas comparaciones exigen corrección por pruebas múltiples.</p>
+        <p><b>Producto esperado:</b> Póster o artículo exploratorio; conecta directamente con tu línea de inmunología y tu docencia en la materia.</p>
+        <p><b>Por qué vale la pena:</b> La inmunoterapia necesita biomarcadores no invasivos del microambiente; unir radiómica e inmunología es un nicho activo y encaja con tu perfil como pocos.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 08</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Delta-radiómica sin tratamiento: ¿cuánto «cambio» es solo ruido?</h3>
+      <p class="idea-q">Si dos escaneos son del mismo día y sin tratamiento de por medio, ¿cuánto cambian las características? Esa es la línea base de cualquier delta-radiómica.</p>
+      <p class="idea-d"><b>Diseño:</b> Con RIDER Lung CT (TCIA, escaneos repetidos el mismo día), calcula el «delta» de cada característica entre escaneo 1 y 2 y su distribución: eso define el cambio mínimo detectable. Después contrasta ese ruido basal con los deltas que la literatura atribuye a respuesta a tratamiento, y propón umbrales de delta «real» por familia de características.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> PyRadiomics y estadística descriptiva e inferencial básica; el diseño es simple, la interpretación es el trabajo fino.</p>
+        <p><b>Producto esperado:</b> Nota metodológica publicable o sección de discusión de tesis: pone un piso de honestidad a cualquier estudio delta.</p>
+        <p><b>Por qué vale la pena:</b> Muchos trabajos de delta-radiómica no demuestran que su «cambio» supere al ruido de medición; cuantificar ese ruido en datos abiertos es un aporte directo.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 09</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Hábitat tumoral en gliomas: subregiones con comportamiento distinto</h3>
+      <p class="idea-q">¿Dividir el tumor en subregiones (hábitats) por sus patrones de imagen aporta más que tratarlo como un solo volumen?</p>
+      <p class="idea-d"><b>Diseño:</b> Usa la tarea de tumores cerebrales del Medical Segmentation Decathlon (datos de BraTS: RM multiparamétrica con edema, tumor realzado y núcleo necrótico ya segmentados). Agrupa voxeles en hábitats por agrupamiento no supervisado de intensidades y texturas, extrae características por hábitat con PyRadiomics y compara su asociación con los datos de supervivencia de la cohorte frente al enfoque de tumor completo.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio (agrupamiento, manejo de volúmenes NIfTI con SimpleITK); no necesitas segmentar: las máscaras ya vienen hechas.</p>
+        <p><b>Producto esperado:</b> Artículo o capítulo de tesis en neurooncología; puente natural hacia tus intereses en neuroimagen.</p>
+        <p><b>Por qué vale la pena:</b> El hábitat tumoral es una de las líneas más activas del campo porque reconoce que el tumor no es homogéneo; con BraTS/MSD se puede trabajar sin recolectar un solo caso.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 10</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Radiómica cerebral más allá del tumor: regiones sanas y conectómica</h3>
+      <p class="idea-q">¿Las características radiómicas de regiones cerebrales en RM de voluntarios sanos se relacionan con medidas cognitivas públicas?</p>
+      <p class="idea-d"><b>Diseño:</b> El Human Connectome Project ofrece RM estructural de alta calidad de adultos jóvenes, de acceso gratuito con registro, junto con baterías cognitivas. Segmenta regiones corticales y subcorticales con herramientas automáticas (p. ej., las salidas ya procesadas del propio proyecto), extrae características de forma y textura por región y explora su asociación con puntajes cognitivos, cuidando las comparaciones múltiples.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python y manejo de datos tabulares grandes; el registro en HCP y sus términos de uso son el único trámite.</p>
+        <p><b>Producto esperado:</b> Póster o proyecto paralelo a tu tesis; conecta la radiómica con tu interés en conectómica cerebral.</p>
+        <p><b>Por qué vale la pena:</b> Casi toda la radiómica es oncológica; llevarla al cerebro sano y a la conectómica abre una línea propia, diferenciada, con datos de primer nivel.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 11</span><span class="idea-badge n-Avanzado">Nivel Avanzado</span></div>
+      <h3>El microambiente del glioma visto por RM: radiómica e inmunología tumoral</h3>
+      <p class="idea-q">¿Las características de la RM de gliomas se asocian con los subtipos inmunitarios descritos para esos mismos tumores?</p>
+      <p class="idea-d"><b>Diseño:</b> Las colecciones TCGA-GBM y TCGA-LGG en TCIA tienen su contraparte genómica e inmunológica pública (subtipos inmunitarios de TCGA, datos en cBioPortal). Extrae características de las RM preoperatorias con PyRadiomics sobre las segmentaciones disponibles en TCIA/IDC y explora la asociación entre características del edema y del tumor realzado y el subtipo inmune, como estudio exploratorio con corrección estadística estricta.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python, estadística multivariante y bases de inmunología tumoral — tu materia fuerte como instructor de inmunología.</p>
+        <p><b>Producto esperado:</b> Artículo exploratorio o capítulo de tesis que une tus dos líneas: inmunología y neuroimagen.</p>
+        <p><b>Por qué vale la pena:</b> Los gliomas son tumores inmunológicamente «fríos» y entender su microambiente sin biopsias repetidas es una necesidad clínica real; la intersección con radiómica está poco poblada.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 12</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Cáncer de mama en RM: predecir subtipo y respuesta a neoadyuvancia</h3>
+      <p class="idea-q">¿Una firma radiómica de la RM mamaria se asocia al subtipo molecular o a la respuesta al tratamiento neoadyuvante?</p>
+      <p class="idea-d"><b>Diseño:</b> La colección Duke-Breast-Cancer-MRI de TCIA incluye RM con contraste, segmentaciones tumorales y datos clínicos y de tratamiento de cientos de pacientes. Extrae características con PyRadiomics, construye modelos para subtipo molecular y, si el tamaño muestral lo permite, para respuesta patológica, con validación cruzada anidada y reporte según IBSI.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y modelos de clasificación con clases desbalanceadas; cohorte grande pero variables clínicas que hay que curar con cuidado.</p>
+        <p><b>Producto esperado:</b> Artículo o capítulo de tesis en oncología mamaria, un área con comunidad radiómica muy activa.</p>
+        <p><b>Por qué vale la pena:</b> La mama es, junto con pulmón, el territorio clásico de la radiómica; esta colección abierta es de las más completas y menos explotadas por estudiantes.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 13</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Próstata en RM: radiómica contra cáncer clínicamente significativo</h3>
+      <p class="idea-q">¿Las características radiómicas de la RM de próstata ayudan a distinguir cáncer clínicamente significativo del indolente?</p>
+      <p class="idea-d"><b>Diseño:</b> Trabaja con PROSTATEx (TCIA: RM multiparamétrica con lesiones anotadas y verdad de biopsia) o con los datos del reto PI-CAI en Grand Challenge. Extrae características de las lesiones con PyRadiomics y entrena un clasificador de significancia clínica; compara su desempeño con la categorización visual reportada en la propia cohorte cuando esté disponible.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y nociones de RM de próstata (secuencias T2 y difusión); las anotaciones ya vienen con los datos.</p>
+        <p><b>Producto esperado:</b> Póster o artículo; la próstata tiene retos públicos activos donde luego puedes contrastar tu enfoque.</p>
+        <p><b>Por qué vale la pena:</b> Evitar biopsias innecesarias sin perder cánceres importantes es un problema clínico vigente, y los datos abiertos de próstata son de los mejores curados que existen.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 14</span><span class="idea-badge n-Inicial">Nivel Inicial</span></div>
+      <h3>Firma radiómica contra lectura visual: nódulos pulmonares en LIDC-IDRI</h3>
+      <p class="idea-q">¿Un modelo radiómico clasifica la malignidad de un nódulo tan bien como la puntuación que le dieron los radiólogos que lo anotaron?</p>
+      <p class="idea-d"><b>Diseño:</b> LIDC-IDRI (TCIA) trae más de mil CT de tórax con nódulos delineados por cuatro radiólogos y su puntuación de malignidad (1 a 5). Extrae características de los nódulos con PyRadiomics, entrena un clasificador usando como referencia los casos con diagnóstico confirmado y compara su curva ROC contra la puntuación visual promedio de los anotadores.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> PyRadiomics en Colab y estadística básica de clasificación (ROC/AUC); ideal como primer proyecto con modelo propio.</p>
+        <p><b>Producto esperado:</b> Artículo breve o póster con una comparación muy presentable: máquina contra lectura humana, con datos de referencia públicos.</p>
+        <p><b>Por qué vale la pena:</b> «¿Y esto supera lo que ya hace el radiólogo?» es la primera pregunta de cualquier clínico; responderla con la cohorte de referencia mundial es un diseño elegante y factible.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 15</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>¿Cuántos casos bastan? Curvas de aprendizaje y radiómica con pocos datos</h3>
+      <p class="idea-q">¿Cómo se degrada un modelo radiómico cuando la cohorte se reduce a 50, 30 o 20 pacientes?</p>
+      <p class="idea-d"><b>Diseño:</b> Toma NSCLC-Radiomics (TCIA) y entrena el mismo modelo pronóstico con submuestras crecientes generadas por remuestreo repetido, registrando desempeño e inestabilidad de la selección de características en cada tamaño. El resultado es una curva de aprendizaje que dice, con evidencia, el tamaño mínimo razonable para un estudio piloto.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python y estadística de remuestreo (bootstrap / validación repetida); el cómputo es ligero y cabe en Colab.</p>
+        <p><b>Producto esperado:</b> Nota metodológica muy útil para justificar el tamaño de muestra del protocolo de tu propia tesis.</p>
+        <p><b>Por qué vale la pena:</b> Los estudios de pregrado y de hospitales pequeños viven con pocos casos; saber qué se puede y qué no se puede concluir con n=30 es una pregunta práctica sin respuesta única en la literatura.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 16</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Explicabilidad: ¿qué características usa el modelo y tienen sentido biológico?</h3>
+      <p class="idea-q">¿Las características que más pesan en un modelo radiómico son interpretables en términos de la biología del tumor?</p>
+      <p class="idea-d"><b>Diseño:</b> Entrena dos modelos sobre Head-Neck-Radiomics-HN1 o NSCLC-Radiomics (TCIA) — uno lineal e interpretable y uno de bosque aleatorio — y analiza la importancia de características con SHAP. Contrasta el ranking con lo que se sabe del tumor (tamaño, heterogeneidad, necrosis) y discute qué explicaciones serían aceptables para un clínico y cuáles son artefactos estadísticos.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio (scikit-learn y librería SHAP, ambas gratuitas y con tutoriales).</p>
+        <p><b>Producto esperado:</b> Artículo o sección de tesis sobre IA explicable en medicina, tema con alta demanda editorial.</p>
+        <p><b>Por qué vale la pena:</b> La caja negra es la objeción número uno contra la IA médica; un análisis de explicabilidad honesto, sobre datos abiertos, es publicable y formativo.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 17</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Radioclínica en cabeza y cuello: imagen + datos clínicos contra cada uno por separado</h3>
+      <p class="idea-q">¿Combinar características radiómicas con variables clínicas supera a usar solo la imagen o solo la clínica?</p>
+      <p class="idea-d"><b>Diseño:</b> El reto HECKTOR (datos en Grand Challenge/Zenodo) ofrece PET/CT de cáncer de cabeza y cuello con supervivencia libre de recurrencia. Construye tres modelos: solo clínico, solo radiómico (PyRadiomics sobre PET y CT) y combinado, con el mismo esquema de validación, y compara su índice C. El diseño de tres brazos es simple y muy demostrativo.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y modelos de supervivencia (riesgos proporcionales o bosques de supervivencia).</p>
+        <p><b>Producto esperado:</b> Artículo o capítulo de tesis con un diseño que los revisores reconocen como el estándar de comparación justo.</p>
+        <p><b>Por qué vale la pena:</b> La pregunta «¿la radiómica aporta algo MÁS que lo que ya sé del paciente?» es la que decide si un biomarcador sirve; HECKTOR permite responderla con datos de reto internacional.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 18</span><span class="idea-badge n-Avanzado">Nivel Avanzado</span></div>
+      <h3>Validación externa de verdad: entrenar en una cohorte y probar en otra</h3>
+      <p class="idea-q">¿Un modelo de supervivencia en cabeza y cuello sobrevive al cambio de cohorte, de país y de escáner?</p>
+      <p class="idea-d"><b>Diseño:</b> Entrena en Head-Neck-Radiomics-HN1 (TCIA, cohorte de un centro, CT) y valida sin reentrenar en la cohorte multicéntrica de HECKTOR (PET/CT), armonizando antes las características comunes. Reporta la caída de desempeño con honestidad y analiza qué la explica: diferencias de adquisición, de población o de definición del desenlace.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python, armonización de variables entre cohortes y modelos de supervivencia; el trabajo de curaduría de datos es considerable.</p>
+        <p><b>Producto esperado:</b> Capítulo central de tesis: la validación externa es la defensa más fuerte ante un jurado escéptico.</p>
+        <p><b>Por qué vale la pena:</b> La literatura está llena de modelos con validación solo interna; un ejercicio de validación externa bien reportado, aunque el resultado sea modesto, enseña y aporta más.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 19</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Robustez ante la calidad de imagen: ruido, remuestreo y grosor de corte</h3>
+      <p class="idea-q">¿Cuánto se mueven las características si la imagen se degrada, y qué preprocesamiento según IBSI lo compensa?</p>
+      <p class="idea-d"><b>Diseño:</b> Parte de una cohorte limpia (NSCLC-Radiomics o una tarea del Medical Segmentation Decathlon) y genera versiones perturbadas de las imágenes: ruido gaussiano, remuestreo a distintos espaciamientos, suavizado. Extrae características en cada versión con PyRadiomics/SimpleITK y mide la deriva respecto al original; después prueba qué pasos de preprocesamiento (remuestreo isótropo, discretización fija) reducen más esa deriva.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y manejo de imágenes con SimpleITK; diseño experimental claro, cómputo moderado.</p>
+        <p><b>Producto esperado:</b> Artículo metodológico o anexo de tesis directamente reutilizable en tus trabajos futuros.</p>
+        <p><b>Por qué vale la pena:</b> Los escáneres reales no son los de los artículos: cuantificar la fragilidad ante la calidad de imagen es un tema práctico que los clínicos entienden al instante.</p>
+      </div>
+    </article>
+    <article class="idea-card">
+      <div class="idea-top"><span class="idea-num">Idea 20</span><span class="idea-badge n-Intermedio">Nivel Intermedio</span></div>
+      <h3>Radiómica fuera de la oncología: miocardiopatías en cine-RM</h3>
+      <p class="idea-q">¿Las características de textura del miocardio en cine-RM distinguen miocardiopatías que a simple vista se parecen?</p>
+      <p class="idea-d"><b>Diseño:</b> El dataset ACDC (Automated Cardiac Diagnosis Challenge, acceso público con registro) trae cine-RM de 150 pacientes en cinco grupos — sanos y cuatro patologías — con segmentaciones del ventrículo y el miocardio. Extrae características de forma y textura del miocardio con PyRadiomics y entrena un clasificador multiclase, comparándolo contra las medidas clásicas (volúmenes y fracción de eyección) que el propio dataset documenta.</p>
+      <div class="idea-kv">
+        <p><b>Exige:</b> Python intermedio y nociones de anatomía cardiaca por RM; las segmentaciones ya vienen hechas.</p>
+        <p><b>Producto esperado:</b> Póster o artículo que demuestra que tu caja de herramientas sirve más allá del cáncer.</p>
+        <p><b>Por qué vale la pena:</b> La radiómica no oncológica está mucho menos saturada y el corazón tiene datos abiertos ejemplares; diferenciarte temáticamente desde pregrado es una ventaja.</p>
+      </div>
+    </article>
+    </div>
+    <p class="sub" style="margin-top:18px">Nota honesta: todas estas ideas son proyectos de investigación con datos públicos y fines académicos; no son recomendaciones médicas ni sustituyen la validación clínica. Revisa la licencia y los términos de uso de cada colección (TCIA, IDC, Grand Challenge, HCP) antes de publicar resultados.</p>
+  </section>
 </div>
 
 <footer>
