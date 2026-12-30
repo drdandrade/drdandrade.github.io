@@ -48,3 +48,8 @@
   font-size: 1.15em;
   line-height: 1.35;
 }
+
+/* Ampliación 30 dic 2026: la clase .daniel-heading se aplica también a los
+   títulos de sección y a los títulos de cada elemento (proyectos, noticias,
+   cursos, libros, publicaciones) en todo el sitio, vía
+   _plugins/dsa_daniel_hand.rb. Sigue sin usarse en cuerpo de texto. */
