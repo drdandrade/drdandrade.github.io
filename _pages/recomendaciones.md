@@ -101,7 +101,6 @@ Sitios y herramientas que seleccioné de mis notas para investigar, escribir y e
 - **[Consensus](https://consensus.app)** — consensus.app
 - **[CONGRESO INTERNACIONAL SOBRE METADATOS 2020](https://difusion.iibi.unam.mx/CIM/memoriaCIM.html)** — difusion.iibi.unam.mx
 - **[citationchaser](https://estech.shinyapps.io/citationchaser)** — estech.shinyapps.io
-- **[Global Health Training Center](http://globalhealthtrainingcentre.tghn.org)** — globalhealthtrainingcentre.tghn.org
 - **[Critical Appraisal Tools](https://jbi.global/critical-appraisal-tools)** — jbi.global
 - **[PRESS 2015 - checklist for search strategies](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies)** — kib.ki.se
 - **[Labstep](https://www.labstep.com)** — labstep.com
@@ -154,3 +153,50 @@ Videos de YouTube que seleccioné de mis notas, sobre todo animaciones y explica
 - **[Qué nos enseñaron los perros sobre la diabetes a los seres humanos - Duncan Ferguson](https://www.youtube.com/watch?v=ufWMAy_iMCs)** — YouTube
 - **[El azúcar, oculta a simple vista - Robert Lustig](https://www.youtube.com/watch?v=v_cGnCNfrE8)** — YouTube
 - **[How do carbohydrates impact your health - Richard J. Wood](https://www.youtube.com/watch?v=wxzc_2c6GMg)** — YouTube
+
+## Radiología e imagen médica
+
+- **[AuntMinnie](https://www.auntminnie.com)** — Portal líder de noticias, casos y educación en radiología e imagen médica.
+- **[Radiopaedia](https://radiopaedia.org)** — Referencia radiológica gratuita y colaborativa: artículos, casos y cursos de imagen médica.
+- **[RadioVyra](https://radiovyra.com)** — Atlas de anatomía sobre imágenes reales (TC, RM, Rx, ultrasonido) con modelos 3D, casos clínicos y cuestionarios; incluye medicina humana y veterinaria.
+
+## Medicina y estudio clínico
+
+- **[MDEnglish](https://www.mdenglish.us)** — «MD English»: programa de inglés exclusivo para médicos (inglés médico para hispanohablantes).
+- **[Graphic Guide to Infectious Disease](https://www.mea.elsevierhealth.com/graphic-guide-to-infectious-disease-9780323442145.html)** — Libro de Elsevier (Brian Kloss y Travis Bruce, 2019) que enseña enfermedades infecciosas con ilustraciones estilo cómic.
+- **[Kurt's Notes](https://schaberg.faculty.ucdavis.edu)** — Guías diagnósticas gratuitas de patología quirúrgica y citopatología del Dr. Kurt Schaberg (UC Davis).
+- **[MedSchoolCoach](https://www.medschoolcoach.com)** — Asesoría de admisión a escuelas de medicina en EE. UU. y tutorías MCAT/USMLE con médicos asesores.
+- **[FreeCME.com](https://www.freecme.com)** — Cursos gratuitos de educación médica continua (CME) acreditados para profesionales de la salud.
+- **[Global Health Training Centre](https://globalhealthtrainingcentre.tghn.org)** — Centro de The Global Health Network con cursos gratuitos en línea de formación en investigación en salud global (con apoyo de WHO/TDR).
+
+## Neurociencia y cerebro
+
+- **[Neurosynth](https://neurosynth.org)** — Plataforma de metaanálisis automatizado a gran escala de estudios de neuroimagen funcional (fMRI).
+- **[Virtual Fly Brain](https://www.virtualflybrain.org)** — Atlas interactivo 3D de la neuroanatomía, conectómica y expresión génica de *Drosophila melanogaster*.
+- **[The Folded Mind](https://thefoldedmind.com)** — Atlas cerebral 3D interactivo de neuropsiquiatría: circuitos cerebrales detrás de diagnósticos, neurotransmisores y tratamientos, con boletín semanal.
+- **[Cerebrarium](https://cerebrarium.com)** — Atlas 3D gratuito de neuroanatomía humana construido con RM/TC reales (730 estructuras); el atlas en sí vive en atlas.cerebrarium.com.
+- **[NeuroMatch](https://neuromatch.io)** — Neuromatch Academy: cursos abiertos y gratuitos de neurociencia computacional y temas afines, con libros de curso (coursebooks) en línea.
+
+## Investigación y datos
+
+- **[Reactome](https://reactome.org)** — Base de conocimiento gratuita, curada y revisada por pares, de vías biológicas humanas, con herramientas de análisis ómicas.
+- **[Open Access Theses and Dissertations (OATD)](https://oatd.org)** — Índice buscable de millones de tesis y disertaciones de posgrado de acceso abierto de más de 1,100 instituciones.
+- **[Wolfram MathWorld](https://mathworld.wolfram.com)** — Enciclopedia matemática en línea de Wolfram Research: definiciones, fórmulas y referencias de todas las áreas de las matemáticas.
+- **[National Resource for Network Biology (NRNB)](https://nrnb.org)** — Centro (NIH) que desarrolla software abierto de biología de redes —Cytoscape, WikiPathways, cBioPortal— para visualización y análisis de redes biológicas.
+
+## Prácticas, empleo y voluntariado
+
+- **[Wellfound](https://wellfound.com)** — Plataforma de empleo en startups (antes AngelList Talent) con vacantes de prácticas y empleo, contacto directo con fundadores.
+- **[Parker Dewey](https://www.parkerdewey.com)** — Plataforma de microprácticas pagadas: proyectos profesionales cortos (10–40 h) para estudiantes y recién egresados.
+- **[Forage](https://www.theforage.com)** — Simulaciones laborales virtuales gratuitas y a tu ritmo, creadas con grandes empleadores, con certificado al completarlas.
+- **[The Borgen Project](https://borgenproject.org)** — ONG que combate la pobreza global por vía política; ofrece prácticas remotas no pagadas y voluntariado (advocacy, redacción, liderazgo).
+
+## Aprendizaje interactivo y habilidades
+
+- **[Speed Anatomy](https://speedanatomy.app)** — Juego web gratuito para aprender anatomía escribiendo el nombre de la estructura que se ilumina en un modelo 3D (incluye español).
+- **[Atlas of Emotions](https://atlasofemotions.org)** — Mapa interactivo de las emociones creado por Paul y Eve Ekman a encargo del Dalái Lama: cinco emociones, sus estados, detonantes y acciones.
+- **[PlayZebra](https://playzebra.io)** — «Zebra», juego diario gratuito de trivia médica de The Handover: 7 preguntas abiertas contrarreloj; las respuestas más raras dan más puntos.
+- **[The Bias Map](https://thebiasmap.com)** — «Cognitive Bias Explorer»: mapa interactivo de 188 sesgos cognitivos, efectos y falacias, con definiciones, ejemplos y experimentos.
+- **[Roadmap.sh](https://roadmap.sh)** — Rutas de aprendizaje interactivas y comunitarias para roles y tecnologías de desarrollo de software.
+- **[Autodesk Instructables](https://www.instructables.com)** — Comunidad de Autodesk con más de 135,000 guías paso a paso de proyectos DIY (electrónica, taller, cocina, manualidades).
+- **[bobdoto.computer](https://bobdoto.computer)** — Sitio de Bob Doto, escritor y maestro del método Zettelkasten; su blog de escritura y notas está en writing.bobdoto.computer (autor de *A System for Writing*).
