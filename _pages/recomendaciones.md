@@ -176,13 +176,18 @@ Videos de YouTube que seleccioné de mis notas, sobre todo animaciones y explica
 - **[The Folded Mind](https://thefoldedmind.com)** — Atlas cerebral 3D interactivo de neuropsiquiatría: circuitos cerebrales detrás de diagnósticos, neurotransmisores y tratamientos, con boletín semanal.
 - **[Cerebrarium](https://cerebrarium.com)** — Atlas 3D gratuito de neuroanatomía humana construido con RM/TC reales (730 estructuras); el atlas en sí vive en atlas.cerebrarium.com.
 - **[NeuroMatch](https://neuromatch.io)** — Neuromatch Academy: cursos abiertos y gratuitos de neurociencia computacional y temas afines, con libros de curso (coursebooks) en línea.
+- **[DANDI Archive](https://www.dandiarchive.org)** — Archivo de la BRAIN Initiative (NIH) para publicar, compartir y procesar datos abiertos de neurofisiología celular (electrofisiología, optofisiología y series conductuales) en formato NWB.
+- **[OpenNeuro](https://openneuro.org)** — Plataforma gratuita y abierta para compartir datos de neuroimagen (RM, PET, MEG, EEG e iEEG) en formato BIDS, bajo principios FAIR.
+- **[Human Connectome Project](https://www.humanconnectomeproject.org)** — Proyecto del NIH que mapeó la conectividad estructural y funcional del cerebro humano sano; sus datos de neuroimagen y conducta de 1,200 adultos están abiertos a la comunidad.
+- **[Allen Brain Atlas](https://www.brain-map.org)** — Portal del Allen Institute que integra expresión génica, conectividad y neuroanatomía del cerebro de ratón, humano y primate no humano, con herramientas de búsqueda y visualización 3D.
+- **[NeuroMorpho.Org](https://neuromorpho.org)** — Repositorio público curado de reconstrucciones digitales 3D de neuronas y glía de más de 90 especies, explorable por tipo celular, región cerebral y laboratorio.
+- **[OASIS (Open Access Series of Imaging Studies)](https://www.oasis-brains.org)** — Conjuntos de datos abiertos de neuroimagen (RM y PET) sobre envejecimiento normal y enfermedad de Alzheimer, de la Washington University.
 
 ## Investigación y datos
 
 - **[Reactome](https://reactome.org)** — Base de conocimiento gratuita, curada y revisada por pares, de vías biológicas humanas, con herramientas de análisis ómicas.
 - **[Open Access Theses and Dissertations (OATD)](https://oatd.org)** — Índice buscable de millones de tesis y disertaciones de posgrado de acceso abierto de más de 1,100 instituciones.
 - **[Wolfram MathWorld](https://mathworld.wolfram.com)** — Enciclopedia matemática en línea de Wolfram Research: definiciones, fórmulas y referencias de todas las áreas de las matemáticas.
-- **[Calculus and Its Applications](https://bookdown.org/dsciencelabs/calculus/)** — Libro gratuito en línea de Bakti Siregar (ITSB) publicado en bookdown.org: cálculo con enfoque aplicado — números reales, funciones, límites, derivadas (optimización y modelado) e integrales con aplicaciones.
 - **[National Resource for Network Biology (NRNB)](https://nrnb.org)** — Centro (NIH) que desarrolla software abierto de biología de redes —Cytoscape, WikiPathways, cBioPortal— para visualización y análisis de redes biológicas.
 
 ## Prácticas, empleo y voluntariado
