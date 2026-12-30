@@ -1,0 +1,50 @@
+/* ==========================================================================
+   daniel-hand.css — Tipografía con la letra de Daniel (DanielHand v2)
+   Daniel Sanchez Andrade · danielsanchezandrade.me
+   Prefijo de clases: daniel-  (safelist en purgecss.config.js: /^daniel-/)
+
+   La letra de Daniel es identidad, no fuente de lectura. Se usa SOLO en:
+   su nombre en la portada, su firma en el blog, títulos cortos de secciones
+   personales, citas propias y notas personales. Nunca en cuerpo de texto
+   largo, navegación, tablas, listados ni material académico/médico.
+   El enlace a esta hoja lo inyecta _plugins/dsa_daniel_hand.rb en todas
+   las páginas generadas por Jekyll.
+   ========================================================================== */
+
+@font-face {
+  font-family: "DanielHand";
+  src:
+    url("/assets/fonts/DanielHand-v2.woff2") format("woff2"),
+    url("/assets/fonts/DanielHand-v2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.daniel-hand {
+  font-family: "DanielHand", cursive;
+}
+
+.daniel-signature {
+  font-family: "DanielHand", cursive;
+  font-size: 1.9em;
+  line-height: 1.2;
+  margin-top: 1.2em;
+}
+
+.daniel-heading {
+  font-family: "DanielHand", cursive;
+  line-height: 1.15;
+}
+
+.daniel-quote {
+  font-family: "DanielHand", cursive;
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+
+.daniel-note {
+  font-family: "DanielHand", cursive;
+  font-size: 1.15em;
+  line-height: 1.35;
+}
