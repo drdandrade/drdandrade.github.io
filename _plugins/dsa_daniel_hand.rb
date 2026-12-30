@@ -41,11 +41,25 @@ module DsaDanielHand
 
     output = output.sub("</head>", "    #{LINK_TAG}\n  </head>")
 
-    # Nombre en la portada (H1 de About, "/") y título de cada entrada
-    # del blog: ambos son <h1 class="post-title">.
-    es_post = page.respond_to?(:collection) && page.collection&.label == "posts"
-    if page.url == "/" || es_post
+    # Títulos con la letra de Daniel (todos son <h1 class="post-title">):
+    # nombre en la portada (H1 de About, "/"), título de cada entrada del
+    # blog y de cada elemento de las colecciones (projects, news,
+    # teachings, books), y título de las páginas índice de las secciones
+    # principales (ampliación pedida el 30 dic 2026).
+    coleccion_titulo = page.respond_to?(:collection) &&
+      %w[posts news projects teachings books].include?(page.collection&.label)
+    indice_seccion = %w[/projects/ /repositories/ /news/ /teaching/ /publications/ /books/].include?(page.url)
+    if page.url == "/" || coleccion_titulo || indice_seccion
       output = output.sub('<h1 class="post-title">', '<h1 class="post-title daniel-heading">')
+    end
+
+    # Títulos de cada elemento dentro de las páginas índice de Projects
+    # (nombre de cada proyecto) y Publications (título de cada entrada).
+    if page.url == "/projects/"
+      output = output.gsub('<h2 class="card-title">', '<h2 class="card-title daniel-heading">')
+    end
+    if page.url == "/publications/"
+      output = output.gsub('<div class="title">', '<div class="title daniel-heading">')
     end
 
     # Firma al final de cada entrada del blog.
