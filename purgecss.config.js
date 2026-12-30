@@ -7,6 +7,9 @@ module.exports = {
     // dsa-sidebar.css / dsa-graph: the left sidebar DOM is built at runtime by
     // assets/js/dsa-sidebar.js, so its classes never appear in static HTML.
     /^dsa-/,
+    // daniel-hand.css: .daniel-hand, .daniel-quote and .daniel-note are
+    // ready-to-use classes that may not appear in any static HTML yet.
+    /^daniel-/,
     "collapse",
     "collapsing",
     "show",

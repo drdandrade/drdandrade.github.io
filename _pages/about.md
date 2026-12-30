@@ -31,10 +31,12 @@ Soy **Daniel Sanchez Andrade**, estudiante de tercer año de las licenciaturas e
 Me apasiona la convergencia de la medicina, la ingeniería, el derecho y la tecnología para abordar los complejos desafíos de la salud global. Soy fundador y director de **Omicademy**, escuela online de idiomas para profesionales de la salud y el derecho, y fui presidente fundador de la Sociedad de Ingeniería en Medicina y Biología (EMBS) del IEEE en la BUAP. Tengo experiencia como asistente de investigación y docencia, divulgador científico, y traductor e intérprete profesional consecutivo en contextos médicos, jurídicos y de emergencia para clientes en Estados Unidos y el Reino Unido. En 2026 participé como parlamentarista en el Segundo Parlamento Nacional de Salud en el Senado de la República, con una iniciativa de reforma a la Ley General de Salud en materia de política de salud basada en evidencia e inversión estratégica en investigación para la salud. También trabajo en la traducción al español del *Blackbook: Approaches to Medical Presentations* (University of Calgary), por publicar en 2027.
 
 ## Intereses de investigación
+{: .daniel-heading}
 
 Interfaces cerebro-computadora, biofísica, bioimagen, cienciometría, comunicación animal, comportamiento y evolución, desarrollo de radiotrazadores, desarrollo económico y econometría, inteligencia computacional, metacognición, multiómica, nanomedicina, neuroética, neurotecnología, política de investigación, políticas públicas en salud, sistemas y redes complejas.
 
 ## Afiliaciones actuales
+{: .daniel-heading}
 
 - Escuela de Medicina, Universidad de la Salud del Estado de Puebla (USEP) — Instructor Honorario del Departamento de Inmunología
 - Facultad de Derecho, Universidad Nacional Autónoma de México (UNAM)
