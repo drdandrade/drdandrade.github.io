@@ -188,6 +188,7 @@ Videos de YouTube que seleccioné de mis notas, sobre todo animaciones y explica
 - **[Reactome](https://reactome.org)** — Base de conocimiento gratuita, curada y revisada por pares, de vías biológicas humanas, con herramientas de análisis ómicas.
 - **[Open Access Theses and Dissertations (OATD)](https://oatd.org)** — Índice buscable de millones de tesis y disertaciones de posgrado de acceso abierto de más de 1,100 instituciones.
 - **[Wolfram MathWorld](https://mathworld.wolfram.com)** — Enciclopedia matemática en línea de Wolfram Research: definiciones, fórmulas y referencias de todas las áreas de las matemáticas.
+- **[Calculus and Its Applications](https://bookdown.org/dsciencelabs/calculus/)** — Libro gratuito en línea de Bakti Siregar (ITSB) publicado en bookdown.org: cálculo con enfoque aplicado — números reales, funciones, límites, derivadas (optimización y modelado) e integrales con aplicaciones.
 - **[National Resource for Network Biology (NRNB)](https://nrnb.org)** — Centro (NIH) que desarrolla software abierto de biología de redes —Cytoscape, WikiPathways, cBioPortal— para visualización y análisis de redes biológicas.
 
 ## Prácticas, empleo y voluntariado
