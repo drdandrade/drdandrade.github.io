@@ -9,10 +9,14 @@
 #    generadas por Jekyll (plantilla), para que la fuente cargue en todo el
 #    sitio. Las páginas HTML estáticas autocontenidas (secciones de apps y
 #    recursos) no pasan por estos hooks y no lo reciben.
-# 2. En la portada ("/", página About) agrega la clase .daniel-heading al
-#    <h1 class="post-title"> con su nombre, para que se vea en su letra como
-#    logotipo personal. NO toca el título de la barra de navegación ni los
-#    <h1> de ninguna otra página (incluidos los títulos de entradas del blog).
+# 2. Agrega la clase .daniel-heading al <h1 class="post-title"> de la
+#    portada ("/", página About, su nombre como logotipo personal) y, desde
+#    el 30 dic 2026 a petición de Daniel, también al título de CADA entrada
+#    del blog (colección posts). NO toca el título de la barra de navegación
+#    ni los <h1> de ninguna otra página. El título y el subtítulo de la
+#    página del blog (/blog/) llevan .daniel-heading directamente en
+#    _pages/blog.md, con los textos de _config.yml (blog / baúl de
+#    pensamientos).
 # 3. En cada entrada del blog (colección posts) agrega su firma
 #    (.daniel-signature) al final del <article> del contenido. La firma no
 #    altera la distinción ya aprobada del blog (texto original en negro,
@@ -37,8 +41,10 @@ module DsaDanielHand
 
     output = output.sub("</head>", "    #{LINK_TAG}\n  </head>")
 
-    # Nombre en la portada: solo el H1 de la página About ("/").
-    if page.url == "/"
+    # Nombre en la portada (H1 de About, "/") y título de cada entrada
+    # del blog: ambos son <h1 class="post-title">.
+    es_post = page.respond_to?(:collection) && page.collection&.label == "posts"
+    if page.url == "/" || es_post
       output = output.sub('<h1 class="post-title">', '<h1 class="post-title daniel-heading">')
     end
 
