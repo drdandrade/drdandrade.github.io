@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Blackbook — The Interactive Experience | La experiencia interactiva</title>
+<link rel="alternate" hreflang="es" href="./es/">
+<link rel="alternate" hreflang="en" href="./en/">
+<link rel="preload" href="cover/blackbook.png" as="image">
+<style>
+:root{color-scheme:dark;background:#000;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:3rem 0;overflow:hidden;background:#000}
+main::before,main::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url('cover/plate.webp') no-repeat;background-size:auto max(110vh,80vw);opacity:.35}
+main::before{background-position:left -16vw bottom -4vh;mask-image:linear-gradient(to right,black,rgba(0,0,0,.56) 13%,transparent 32%)}
+main::after{background-position:right -11vw top -4vh;mask-image:linear-gradient(to left,black,rgba(0,0,0,.56) 13%,transparent 32%)}
+.cover{display:flex;align-items:center;flex-direction:column;width:min(88vw,770px);text-align:center;transform:translateY(-1vh)}
+h1{margin:0;width:min(100%,max(45vw,510px),76vh);line-height:0}
+h1 img{display:block;width:100%;height:auto}
+p{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.3vw,22px);font-size:clamp(1rem,1.45vw,1.47rem);font-weight:400;letter-spacing:.012em;color:#d0d0d0;line-height:1.42;margin:clamp(16px,2.8vh,30px) 0 0}
+.divider{font-size:1em;line-height:1;color:#717171;font-weight:300}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.4vw,38px);margin-top:clamp(30px,6vh,68px)}
+a{display:grid;place-items:center;padding:8px;border-radius:9px;outline-offset:3px;transition:transform .22s ease,filter .22s ease}
+a img{display:block;width:clamp(55px,4.7vw,76px);aspect-ratio:1.5;border-radius:4px;box-shadow:0 0 0 1px #ffffff26,0 4px 16px #000a}
+a:hover,a:focus-visible{transform:translateY(-3px) scale(1.08);filter:brightness(1.12)}
+a:focus-visible{outline:2px solid #77e1ce}
+a:active{transform:scale(.97)}
+@property --radius{syntax:'<percentage>';inherits:false;initial-value:135%}
+@keyframes reveal{0%{--radius:-2%;filter:blur(14px);opacity:0}16%{opacity:1}68%{filter:blur(1px)}100%{--radius:135%;filter:blur(0);opacity:1}}
+@keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ h1{mask-image:radial-gradient(circle farthest-corner at center,#000 calc(var(--radius) - 32%),transparent var(--radius));animation:reveal 1.85s cubic-bezier(.4,.04,.25,1) both}
+ p{animation:settle .8s .76s backwards}
+ nav{animation:settle .75s 1.03s backwards}
+ nav:focus-within,nav:hover{animation:none}
+}
+@media(max-width:630px){
+ .cover{width:90vw}h1{width:88%}
+ p{font-size:clamp(.78rem,3.34vw,1.125rem);gap:2vw;letter-spacing:0}
+ nav{gap:23px;margin-top:clamp(27px,5vh,54px)}
+ main::before,main::after{background-size:auto 74vh;opacity:.33}
+ main::before{background-position:29% -27vh;mask-image:linear-gradient(155deg,black 0%,transparent 40%)}
+ main::after{background-position:71% calc(100% + 28vh);mask-image:linear-gradient(-25deg,black 0%,transparent 40%)}
+}
+@media(max-height:500px){main{padding:1rem 0}h1{width:min(55vw,92vh)}p{margin-top:14px;font-size:.95rem}nav{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <div class="cover">
+  <h1><img src="cover/blackbook.png" alt="Blackbook" width="1002" height="252" fetchpriority="high"></h1>
+  <p><span>The Interactive Experience</span><span class="divider" aria-hidden="true">|</span><span lang="es">La experiencia interactiva</span></p>
+  <nav aria-label="Choose language · Elige el idioma">
+   <a href="./es/" lang="es" hreflang="es" aria-label="Español"><img src="cover/es.svg" alt="" width="66"></a>
+   <a href="./en/" hreflang="en" aria-label="English"><img src="cover/us.svg" alt="" width="66"></a>
+  </nav>
+ </div>
+</main>
+</body>
+</html>
