@@ -1,0 +1,186 @@
+/* ==========================================================================
+   ondel-home.css — Diseño Ondel para la portada (homepage) de
+   danielsanchezandrade.me, aprobado por Daniel Sanchez Andrade el
+   2 ene 2027: gama oscura azul marino profundo con un canvas fijo de
+   partículas vivas de fondo (assets/js/ondel-particles.js).
+
+   Alcance: SOLO la portada. Todo va prefijado con body.ondel-home, clase
+   que inyecta _plugins/dsa_ondel_home.rb únicamente en la página "/".
+   Ninguna otra página del sitio recibe esta clase ni este archivo.
+   Las tipografías no cambian: Roboto (cuerpo) y Roboto Slab (títulos)
+   del tema, y DanielHand solo donde ya la usa el sitio.
+   ========================================================================== */
+
+#ondel-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+body.ondel-home {
+  background:
+    radial-gradient(120% 70% at 85% 0%, #1b3263 0%, rgba(27, 50, 99, 0) 55%),
+    radial-gradient(100% 60% at 0% 100%, #13264e 0%, rgba(19, 38, 78, 0) 60%),
+    linear-gradient(160deg, #0a1330 0%, #081026 45%, #050914 100%);
+  background-attachment: fixed;
+  background-color: #070d21;
+  color: #dbe6ff;
+}
+
+/* El contenido va por encima del canvas; la barra y el pie conservan
+   su propio apilado del tema. */
+body.ondel-home > .container,
+body.ondel-home > div.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- barra de navegación real del tema, en oscuro ---------- */
+body.ondel-home .navbar {
+  background: rgba(6, 11, 26, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 178, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+body.ondel-home .navbar .navbar-brand,
+body.ondel-home .navbar .navbar-brand:hover {
+  color: #eef2ff;
+}
+body.ondel-home .navbar .nav-link,
+body.ondel-home .navbar .dropdown-toggle {
+  color: #bcc9e6 !important;
+}
+body.ondel-home .navbar .nav-link:hover,
+body.ondel-home .navbar .dropdown-toggle:hover,
+body.ondel-home .navbar .nav-item.active .nav-link {
+  color: #ffffff !important;
+}
+body.ondel-home .navbar .dropdown-menu {
+  background: #0b1836;
+  border: 1px solid rgba(148, 178, 255, 0.22);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+body.ondel-home .navbar .dropdown-item {
+  color: #bcc9e6;
+}
+body.ondel-home .navbar .dropdown-item:hover,
+body.ondel-home .navbar .dropdown-item:focus {
+  background: rgba(148, 178, 255, 0.12);
+  color: #ffffff;
+}
+body.ondel-home .navbar-toggler {
+  border-color: rgba(148, 178, 255, 0.35);
+}
+
+/* ---------- texto y títulos ---------- */
+body.ondel-home h1,
+body.ondel-home h2,
+body.ondel-home h3,
+body.ondel-home h4,
+body.ondel-home strong,
+body.ondel-home b {
+  color: #eef2ff;
+}
+body.ondel-home p,
+body.ondel-home li,
+body.ondel-home .post-description,
+body.ondel-home .profile .more-info {
+  color: #c3d2f2;
+}
+body.ondel-home a {
+  color: #6aa8f2;
+}
+body.ondel-home a:hover {
+  color: #e055b8;
+}
+body.ondel-home hr {
+  border-top-color: rgba(148, 178, 255, 0.18);
+}
+body.ondel-home ::selection {
+  background: rgba(224, 85, 184, 0.35);
+}
+
+/* ---------- foto de perfil ---------- */
+body.ondel-home .profile img {
+  border: 1px solid rgba(148, 178, 255, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- tablas de news y latest posts ---------- */
+body.ondel-home .table {
+  --bs-table-color: #dbe6ff;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: rgba(148, 178, 255, 0.14);
+  --bs-table-hover-color: #ffffff;
+  --bs-table-hover-bg: rgba(148, 178, 255, 0.07);
+  color: #dbe6ff;
+}
+body.ondel-home .table td,
+body.ondel-home .table th {
+  border-color: rgba(148, 178, 255, 0.14);
+}
+body.ondel-home .news .badge,
+body.ondel-home .badge {
+  background: rgba(148, 178, 255, 0.14);
+  color: #eef2ff;
+}
+
+/* ---------- tarjetas (publicaciones seleccionadas y demás) ---------- */
+body.ondel-home .card {
+  background: linear-gradient(180deg, rgba(21, 40, 84, 0.88), rgba(10, 20, 45, 0.93));
+  border: 1px solid rgba(148, 178, 255, 0.22);
+  color: #dbe6ff;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+body.ondel-home .card .card-title {
+  color: #eef2ff;
+}
+body.ondel-home .card .card-text,
+body.ondel-home .card p {
+  color: #bcc9e6;
+}
+
+/* ---------- sección del grafo / mapa del sitio (inyectada en la portada) --- */
+body.ondel-home .dsa-graph-section {
+  color: #dbe6ff;
+}
+body.ondel-home .dsa-graph-box {
+  background: rgba(4, 8, 20, 0.55);
+  border-color: rgba(148, 178, 255, 0.22);
+}
+
+/* ---------- pie real del tema, en oscuro ---------- */
+body.ondel-home footer,
+body.ondel-home footer.fixed-bottom {
+  background: rgba(3, 6, 15, 0.94) !important;
+  border-top: 1px solid rgba(148, 178, 255, 0.14);
+  color: #8b9cc0;
+}
+body.ondel-home footer a {
+  color: #bcc9e6;
+}
+body.ondel-home footer a:hover {
+  color: #e055b8;
+}
+
+/* ---------- iconos sociales ---------- */
+body.ondel-home .social .contact-icons a,
+body.ondel-home .contact-icons a {
+  color: #dbe6ff;
+}
+body.ondel-home .social .contact-icons a:hover,
+body.ondel-home .contact-icons a:hover {
+  color: #e055b8;
+}
+
+@media (max-width: 640px) {
+  #ondel-particles {
+    opacity: 0.6;
+  }
+}
