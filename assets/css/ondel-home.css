@@ -219,6 +219,34 @@ body.ondel-home .dsa-graph-box {
   background: linear-gradient(180deg, rgba(14, 25, 54, 0.475), rgba(8, 15, 34, 0.505));
 }
 
+/* ---------- foto de perfil NÍTIDA, fuera del mate (corrección 2 ene 2027) --
+   Causa raíz: .profile es un flotante (float-right) que precede a .clearfix
+   en el DOM; la caja de bloque de .clearfix se extiende a todo lo ancho
+   bajo el flotante, así que su backdrop-filter (blur 5.5px + saturate .85)
+   y su fondo semitransparente caían SOBRE la foto y su pie (.more-info),
+   dejándolos borrosos y con acabado mate. Corrección: .profile se eleva
+   como elemento posicionado con z-index por encima de la caja mate y se
+   le retira todo filtro: foto y texto adjunto con colores normales. */
+body.ondel-home .profile {
+  position: relative;
+  z-index: 6;
+  filter: none;
+  -webkit-filter: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 1;
+}
+body.ondel-home .profile img,
+body.ondel-home .profile figure,
+body.ondel-home .profile .more-info,
+body.ondel-home .profile .more-info p {
+  filter: none;
+  -webkit-filter: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
   #ondel-particles {
     opacity: 0.30;
