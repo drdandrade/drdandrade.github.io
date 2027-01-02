@@ -18,7 +18,18 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.45;
+}
+
+/* Velo radial fijo entre el canvas y el contenido: calma la zona
+   detrás de la columna central de texto (ajuste de contraste
+   aprobado por Daniel el 2 ene 2027, probado en el Space local). */
+.ondel-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(115% 85% at 50% 42%, rgba(3, 6, 14, 0.62) 0%, rgba(3, 6, 14, 0.40) 55%, rgba(3, 6, 14, 0) 82%);
 }
 
 body.ondel-home {
@@ -179,8 +190,34 @@ body.ondel-home .contact-icons a:hover {
   color: #e055b8;
 }
 
+/* ---------- cajas mate al 25% (contraste, ajuste del 2 ene 2027) ----------
+   Bloques de texto principales de la portada con acabado mate ligero:
+   partículas atenuadas + fondo azul oscuro semitransparente con blur.
+   Valores exactos probados por Daniel en el Space local (matidez 25%):
+   fondo .475/.505, blur 5.5px, saturate .85, borde rgba(148,178,255,.30). */
+body.ondel-home .clearfix,
+body.ondel-home .news,
+body.ondel-home .publications {
+  background: linear-gradient(180deg, rgba(14, 25, 54, 0.475), rgba(8, 15, 34, 0.505));
+  backdrop-filter: blur(5.5px) saturate(0.85);
+  -webkit-backdrop-filter: blur(5.5px) saturate(0.85);
+  border: 1px solid rgba(148, 178, 255, 0.30);
+  border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  margin-bottom: 1.4rem;
+}
+body.ondel-home .card {
+  background: linear-gradient(180deg, rgba(14, 25, 54, 0.475), rgba(8, 15, 34, 0.505));
+  backdrop-filter: blur(5.5px) saturate(0.85);
+  -webkit-backdrop-filter: blur(5.5px) saturate(0.85);
+}
+body.ondel-home .dsa-graph-box {
+  background: linear-gradient(180deg, rgba(14, 25, 54, 0.475), rgba(8, 15, 34, 0.505));
+}
+
 @media (max-width: 640px) {
   #ondel-particles {
-    opacity: 0.6;
+    opacity: 0.30;
   }
 }
