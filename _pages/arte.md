@@ -10,7 +10,7 @@ Un espacio personal para el cine y la lectura: las películas que quiero ver y l
 
 ## Películas por ver
 
-**[Películas por ver](/arte/peliculas-por-ver/)**: 104 películas pendientes, en tarjetas tipo Pinterest con su póster cuando está disponible.
+**[Películas por ver](/arte/peliculas-por-ver/)**: 128 películas pendientes, en tarjetas tipo Pinterest con su póster cuando está disponible.
 
 ## Lecturas personales por hacer
 
