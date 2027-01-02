@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+<defs>
+<path id="s" fill="#fff" d="M0-1.44.34-.45l1.04-.01-.85.62.32 1L0 .55l-.85.61.32-1-.85-.62 1.04.01Z"/>
+<g id="a"><use href="#s" x="3"/><use href="#s" x="9"/><use href="#s" x="15"/><use href="#s" x="21"/><use href="#s" x="27"/><use href="#s" x="33"/></g>
+<g id="b"><use href="#s" x="6"/><use href="#s" x="12"/><use href="#s" x="18"/><use href="#s" x="24"/><use href="#s" x="30"/></g>
+</defs>
+<path fill="#fff" d="M0 0h90v60H0z"/>
+<path stroke="#b31942" stroke-width="4.616" d="M0 2.308h90M0 11.538h90M0 20.769h90M0 30h90M0 39.231h90M0 48.462h90M0 57.692h90"/>
+<path fill="#193468" d="M0 0h36v32.308H0z"/>
+<use href="#a" y="3.23"/><use href="#b" y="6.46"/><use href="#a" y="9.69"/><use href="#b" y="12.92"/><use href="#a" y="16.15"/><use href="#b" y="19.38"/><use href="#a" y="22.61"/><use href="#b" y="25.84"/><use href="#a" y="29.07"/>
+</svg>
