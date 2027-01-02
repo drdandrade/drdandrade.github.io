@@ -10,7 +10,10 @@
 #    en el <head>.
 # 2. Agrega la clase "ondel-home" al <body> (todo el CSS va prefijado
 #    con body.ondel-home, así que ninguna otra página se ve afectada).
-# 3. Inserta el <canvas id="ondel-particles"> justo al abrir el <body>.
+# 3. Inserta el <canvas id="ondel-particles"> y el velo de contraste
+#    (.ondel-veil, ajuste del 2 ene 2027: partículas atenuadas + cajas
+#    mate al 25% para que el texto se lea sobre el fondo vivo)
+#    justo al abrir el <body>.
 #
 # No toca el menú del tema, ni el contenido, ni el pie: solo el
 # ambiente visual de la portada. Mismo patrón post_render que
@@ -22,7 +25,7 @@ module DsaOndelHome
     <script defer src="/assets/js/ondel-particles.js"></script>
   HTML
 
-  CANVAS_TAG = '<canvas id="ondel-particles" aria-hidden="true"></canvas>'.freeze
+  CANVAS_TAG = '<canvas id="ondel-particles" aria-hidden="true"></canvas><div class="ondel-veil" aria-hidden="true"></div>'.freeze
 
   def self.inject(page)
     return unless page.url == "/"
